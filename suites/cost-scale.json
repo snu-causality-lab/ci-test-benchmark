@@ -1,0 +1,13 @@
+{
+  "seed": 2026121209,
+  "replicates": {"reference": 1, "null": 8, "alternative": 8},
+  "timeout_s": 15,
+  "methods": [
+    "kci_causal_learn", "kci_causal_learn_median", "kci_causal_learn_gp",
+    "rcit_causal_learn", "rcot_causal_learn", "cmiknn_tigramite"
+  ],
+  "cases": [
+    {"id": "cost-medium-budgeted", "family": "post_nonlinear", "n": 360, "dz": 3,
+     "alternatives": [["correlation", 0.45]]}
+  ]
+}

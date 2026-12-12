@@ -1,0 +1,24 @@
+{
+  "seed": 2026121207,
+  "replicates": {"reference": 2000, "null": 2000, "alternative": 800},
+  "timeout_s": 10,
+  "methods": [
+    "fisher_z", "gcm_krr", "kci_causal_learn", "kci_causal_learn_median",
+    "rcit_causal_learn", "rcot_causal_learn", "crt_gaussian", "crt_oracle",
+    "g2_stratified_perm", "g2_stratified_asymptotic"
+  ],
+  "cases": [
+    {"id": "gaussian-standard", "family": "linear_gaussian", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.35], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "postnonlinear-padding", "family": "post_nonlinear", "n": 240, "dz": 5, "relevant_dz": 1,
+     "alternatives": [["correlation", 0.25], ["correlation", 0.45]]},
+    {"id": "postnonlinear-all-relevant", "family": "post_nonlinear", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.25], ["correlation", 0.45]]},
+    {"id": "heteroskedastic", "family": "heteroskedastic", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.35], ["sign_flip", 0.35]]},
+    {"id": "categorical-dense-strata", "family": "categorical", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.35]]},
+    {"id": "categorical-sparse-strata", "family": "categorical", "n": 240, "dz": 7,
+     "alternatives": [["correlation", 0.35]]}
+  ]
+}

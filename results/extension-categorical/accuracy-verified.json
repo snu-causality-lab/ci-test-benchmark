@@ -1,0 +1,641 @@
+{
+  "suite_sha256": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+  "shards": {
+    "3": {
+      "archived": {
+        "csv_sha256": "0cc584e9f32c8be19a90fc31249443d600ed261b7285054c7d442f75068c9106",
+        "metadata_sha256": "49fcc072a9ed73a497fbaf9d05a92c73a3db3ccd070f03aac7c51b8bc757b9fd",
+        "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+        "execution_mode": "reusable_worker"
+      },
+      "corrected": {
+        "csv_sha256": "c4d4deef901df368b9f2fd3ef3e5ce5c8402e37786352d44ba76f146afe9ad96",
+        "metadata_sha256": "39085a18b3aee543d147e6928ef7cd2599557b233ba836a2fb81b4c08d085f46",
+        "source_sha256": "5a731f49096be2240f1b5d86cd7b07b0048c1037a4dc204a10519a22c88aaa87",
+        "execution_mode": "reusable_worker"
+      }
+    },
+    "4": {
+      "archived": {
+        "csv_sha256": "9470f5c202de82fe332dba754e543107afbe9aaa58404c0cac2ec07c7f373794",
+        "metadata_sha256": "d47455642ed2691a388eb4a365641a9d3ba74d6cc0a3a15b1139a091bafe0449",
+        "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+        "execution_mode": "reusable_worker"
+      },
+      "corrected": {
+        "csv_sha256": "443cb867edd1e56b07cd3e24aa1e2d8a36c48b55c442f2a51af64141522fb2ce",
+        "metadata_sha256": "6196ae7c092e041877cec4e58b63aa5020447879780bdcedc538e7cf5c8a4bb1",
+        "source_sha256": "5a731f49096be2240f1b5d86cd7b07b0048c1037a4dc204a10519a22c88aaa87",
+        "execution_mode": "reusable_worker"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "case": "extension-discrete-dense",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_asymptotic",
+      "calls": 80,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 66,
+          "replay_rejections": 66,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 77,
+          "replay_rejections": 77,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 67,
+          "replay_rejections": 67,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 77,
+          "replay_rejections": 77,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_perm",
+      "calls": 80,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 65,
+          "replay_rejections": 65,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 76,
+          "replay_rejections": 76,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 69,
+          "replay_rejections": 69,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 77,
+          "replay_rejections": 77,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "wuci_author",
+      "calls": 80,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 62,
+          "replay_rejections": 62,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 77,
+          "replay_rejections": 77,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 77,
+          "replay_rejections": 77,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 78,
+          "replay_rejections": 78,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 160,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 7,
+          "replay_rejections": 7,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 22,
+          "replay_rejections": 22,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 18,
+          "replay_rejections": 18,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 160,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 4,
+          "replay_rejections": 4,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 11,
+          "replay_rejections": 11,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 11,
+          "replay_rejections": 11,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 160,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 13,
+          "replay_rejections": 13,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 11,
+          "replay_rejections": 11,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 100,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 100,
+      "pvalues_changed": 1,
+      "pvalues_increased": 1,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-discrete-dense",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 100,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_asymptotic",
+      "calls": 80,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 80,
+          "replay_rejections": 80,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 80,
+          "replay_rejections": 80,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 80,
+          "replay_rejections": 80,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 21,
+          "replay_rejections": 21,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 31,
+          "replay_rejections": 31,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 42,
+          "replay_rejections": 42,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_perm",
+      "calls": 80,
+      "pvalues_changed": 23,
+      "pvalues_increased": 23,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 9,
+          "replay_rejections": 9,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 25,
+          "replay_rejections": 24,
+          "rejections_changed": 1
+        },
+        "0.1": {
+          "archived_rejections": 35,
+          "replay_rejections": 34,
+          "rejections_changed": 1
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 31,
+          "replay_rejections": 29,
+          "rejections_changed": 2
+        },
+        "0.1": {
+          "archived_rejections": 36,
+          "replay_rejections": 38,
+          "rejections_changed": 2
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "wuci_author",
+      "calls": 80,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 9,
+          "replay_rejections": 9,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 18,
+          "replay_rejections": 18,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 8,
+          "replay_rejections": 8,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 15,
+          "replay_rejections": 15,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 160,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 139,
+          "replay_rejections": 139,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 159,
+          "replay_rejections": 159,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 160,
+          "replay_rejections": 160,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 14,
+          "replay_rejections": 14,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 26,
+          "replay_rejections": 26,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 160,
+      "pvalues_changed": 51,
+      "pvalues_increased": 51,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 3,
+          "replay_rejections": 3,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 9,
+          "replay_rejections": 9,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 15,
+          "replay_rejections": 14,
+          "rejections_changed": 1
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 10,
+          "replay_rejections": 10,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 16,
+          "replay_rejections": 16,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 160,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 10,
+          "replay_rejections": 10,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 19,
+          "replay_rejections": 19,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 8,
+          "replay_rejections": 8,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 16,
+          "replay_rejections": 16,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 100,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 100,
+      "pvalues_changed": 34,
+      "pvalues_increased": 34,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-discrete-sparse",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 100,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    }
+  ]
+}

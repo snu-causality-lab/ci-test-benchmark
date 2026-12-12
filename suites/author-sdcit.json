@@ -1,0 +1,12 @@
+{
+  "seed": 2026121208,
+  "replicates": {"reference": 80, "null": 80, "alternative": 80},
+  "timeout_s": 30,
+  "methods": ["sdcit_author", "kci_causal_learn", "rcot_causal_learn", "gcm_krr"],
+  "cases": [
+    {"id": "heteroskedastic", "family": "heteroskedastic", "n": 160, "dz": 3,
+     "alternatives": [["correlation", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "postnonlinear-padding", "family": "post_nonlinear", "n": 160, "dz": 3, "relevant_dz": 1,
+     "alternatives": [["correlation", 0.35]]}
+  ]
+}

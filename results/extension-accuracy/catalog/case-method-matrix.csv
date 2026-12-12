@@ -1,0 +1,12 @@
+suite,case,family,track,n,dz,relevant_dz,alternatives,fisher_z,gcm_linear,gcm_krr,gcm_krr_low_ridge,kci_rbf_median,kci_causal_learn,kci_causal_learn_0138,kci_causal_learn_median,kci_causal_learn_gp,splitkci_fixed,splitkci_fixed_1999,rcit_causal_learn,rcot_causal_learn,rcot_causal_learn_rff25,cmiknn_tigramite,wgcm_gam_author,sdcit_author,g2_stratified_asymptotic,cmiknn_mixed,crt_gaussian,crt_local_kde,crt_local_binary,crt_oracle,g2_stratified_perm,blitz_author,fastkci_author,ciml_author,cdcsis_author,wuci_author,cg_lrt_micd
+extension-frozen,extension-copula,gaussian_copula,continuous,144,2,,"[[""directional"",0.48],[""sign_switch"",0.58]]",configured,,configured,,,configured,,,,,,,configured,,,configured,,,,,,,,,configured,configured,configured,configured,,
+extension-frozen,extension-tails,tail_coupling,continuous,192,3,,"[[""tail_agreement"",0.72],[""tail_switch"",0.76]]",,,configured,,,configured,,,,,,,configured,,configured,,configured,,,,,,,,configured,configured,configured,configured,,
+extension-frozen,extension-mixed,continuous_binary,mixed,160,5,,"[[""graded"",0.68],[""symmetric"",0.7]]",,,,,,,,,,,,,,,,,,,configured,configured,configured,,,,,,configured,,,configured
+extension-frozen,extension-discrete-dense,categorical,discrete,320,2,,"[[""correlation"",0.4]]",,,,,,,,,,,,,,,,,,configured,,,,,,configured,,,,,configured,
+extension-frozen,extension-discrete-sparse,categorical,discrete,320,7,,"[[""correlation"",0.4]]",,,,,,,,,,,,,,,,,,configured,,,,,,configured,,,,,configured,
+extension-cost,extension-cold-continuous,gaussian_copula,continuous,144,2,,"[[""directional"",0.48]]",,,,,,configured,,,,,,,configured,,,,,,,,,,,,configured,configured,configured,configured,,
+extension-cost,extension-cold-mixed,continuous_binary,mixed,160,5,,"[[""graded"",0.68]]",,,,,,,,,,,,,,,,,,,configured,configured,configured,,,,,,configured,,,configured
+extension-cost,extension-cold-discrete,categorical,discrete,320,7,,"[[""correlation"",0.4]]",,,,,,,,,,,,,,,,,,configured,,,,,,configured,,,,,configured,
+extension-cost,extension-scale-384,gaussian_copula,continuous,384,5,,"[[""directional"",0.48]]",,,,,,configured,,,,,,,configured,,,,,,,,,,,,configured,configured,,,,
+extension-cost,extension-scale-768,gaussian_copula,continuous,768,5,,"[[""directional"",0.48]]",,,,,,configured,,,,,,,configured,,,,,,,,,,,,configured,configured,,,,
+extension-cost,extension-scale-1536,gaussian_copula,continuous,1536,5,,"[[""directional"",0.48]]",,,,,,configured,,,,,,,configured,,,,,,,,,,,,configured,configured,,,,

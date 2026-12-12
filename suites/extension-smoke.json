@@ -1,0 +1,113 @@
+{
+  "seed": 2026121330,
+  "replicates": {
+    "reference": 1,
+    "null": 1,
+    "alternative": 1
+  },
+  "timeout_s": 120,
+  "methods": [
+    "fisher_z",
+    "kci_causal_learn",
+    "rcot_causal_learn",
+    "gcm_krr",
+    "wgcm_gam_author",
+    "blitz_author",
+    "fastkci_author",
+    "ciml_author",
+    "cdcsis_author",
+    "cmiknn_tigramite",
+    "sdcit_author",
+    "cg_lrt_micd",
+    "cmiknn_mixed",
+    "crt_gaussian",
+    "crt_local_kde",
+    "wuci_author",
+    "g2_stratified_asymptotic",
+    "g2_stratified_perm"
+  ],
+  "cases": [
+    {
+      "id": "extension-copula",
+      "family": "gaussian_copula",
+      "n": 144,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "blitz_author",
+        "fastkci_author",
+        "ciml_author",
+        "cdcsis_author"
+      ]
+    },
+    {
+      "id": "extension-tails",
+      "family": "tail_coupling",
+      "n": 192,
+      "dz": 3,
+      "alternatives": [
+        [
+          "tail_agreement",
+          0.72
+        ]
+      ],
+      "methods": [
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "gcm_krr",
+        "cmiknn_tigramite",
+        "sdcit_author",
+        "blitz_author",
+        "fastkci_author",
+        "ciml_author",
+        "cdcsis_author"
+      ]
+    },
+    {
+      "id": "extension-mixed",
+      "family": "continuous_binary",
+      "n": 160,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ]
+      ],
+      "methods": [
+        "cg_lrt_micd",
+        "ciml_author",
+        "cmiknn_mixed",
+        "crt_gaussian",
+        "crt_local_kde"
+      ]
+    },
+    {
+      "id": "extension-discrete-dense",
+      "family": "categorical",
+      "n": 320,
+      "dz": 2,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "wuci_author",
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ]
+    }
+  ]
+}

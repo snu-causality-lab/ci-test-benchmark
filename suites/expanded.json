@@ -1,0 +1,24 @@
+{
+  "seed": 2026121203,
+  "replicates": {"reference": 120, "null": 120, "alternative": 120},
+  "timeout_s": 10,
+  "methods": [
+    "fisher_z", "gcm_linear", "gcm_krr", "kci_causal_learn",
+    "kci_causal_learn_median", "rcit_causal_learn", "rcot_causal_learn",
+    "crt_gaussian", "crt_oracle"
+  ],
+  "cases": [
+    {"id": "gaussian-low-d", "family": "linear_gaussian", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.20], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "postnonlinear-all-relevant", "family": "post_nonlinear", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.25], ["correlation", 0.45]]},
+    {"id": "postnonlinear-one-relevant", "family": "post_nonlinear", "n": 240, "dz": 5, "relevant_dz": 1,
+     "alternatives": [["correlation", 0.25], ["correlation", 0.45]]},
+    {"id": "heteroskedastic", "family": "heteroskedastic", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.35], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "strobl2019-dgp", "family": "strobl2019_post_nonlinear", "n": 1000, "dz": 3,
+     "alternatives": [["shared_noise", 0.25]]},
+    {"id": "runge2018-dgp", "family": "runge2018_oscillatory", "n": 1000, "dz": 1,
+     "alternatives": [["shared_noise", 0.5]]}
+  ]
+}

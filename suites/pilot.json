@@ -1,0 +1,29 @@
+{
+  "seed": 2026121201,
+  "replicates": {"reference": 100, "null": 100, "alternative": 100},
+  "timeout_s": 10,
+  "methods": [
+    "fisher_z", "gcm_linear", "gcm_krr", "kci_rbf_median", "kci_causal_learn_0138",
+    "crt_gaussian", "crt_oracle", "g2_stratified_perm"
+  ],
+  "cases": [
+    {"id": "gaussian-unconditional", "family": "linear_gaussian", "n": 160, "dz": 0,
+     "alternatives": [["correlation", 0.20]]},
+    {"id": "gaussian-low-d", "family": "linear_gaussian", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.20], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "postnonlinear-low-d", "family": "post_nonlinear", "n": 240, "dz": 1,
+     "alternatives": [["correlation", 0.25]]},
+    {"id": "postnonlinear-padding", "family": "post_nonlinear", "n": 240, "dz": 5, "relevant_dz": 1,
+     "alternatives": [["correlation", 0.25]]},
+    {"id": "heteroskedastic", "family": "heteroskedastic", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.25], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "nonlinear-stress", "family": "nonlinear_holdout", "n": 400, "dz": 10,
+     "alternatives": [["correlation", 0.30], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "categorical-dense-strata", "family": "categorical", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.35]]},
+    {"id": "categorical-sparse-strata", "family": "categorical", "n": 240, "dz": 7,
+     "alternatives": [["correlation", 0.35]]},
+    {"id": "mixed", "family": "mixed", "n": 400, "dz": 4,
+     "alternatives": [["correlation", 0.35]]}
+  ]
+}

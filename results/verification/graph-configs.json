@@ -1,0 +1,323 @@
+{
+  "graph-gaussian": {
+    "module": "ci_benchmark.graph",
+    "arguments": [
+      "--methods",
+      "fisher_z",
+      "gcm_linear",
+      "gcm_krr",
+      "kci_rbf_median",
+      "kci_causal_learn_0138",
+      "crt_gaussian",
+      "--models",
+      "fork_diamond",
+      "chain_collider",
+      "--n",
+      "240",
+      "--replicates",
+      "20",
+      "--seed",
+      "2026121202",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "4"
+    ],
+    "backend": null,
+    "method_details": null,
+    "raw_file": "graph-results.json",
+    "raw_sha256": "d43a08cc6fd6eb0653bbfa256fd18ca994f390d0780bf87bcd93ee3be6d5fbdf"
+  },
+  "graph-monotone": {
+    "module": "ci_benchmark.graph",
+    "arguments": [
+      "--methods",
+      "fisher_z",
+      "gcm_linear",
+      "gcm_krr",
+      "kci_rbf_median",
+      "kci_causal_learn",
+      "rcot_causal_learn",
+      "crt_gaussian",
+      "--models",
+      "fork_diamond",
+      "chain_collider",
+      "--n",
+      "240",
+      "--replicates",
+      "20",
+      "--seed",
+      "2026121202",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "4",
+      "--observation",
+      "monotone"
+    ],
+    "backend": null,
+    "method_details": null,
+    "raw_file": "graph-monotone.json",
+    "raw_sha256": "5b9c5fad988855ec888461cdfc4fc49e4ff84a03d3d4d329455e26bce3d4185d"
+  },
+  "graph-gaussian-matched": {
+    "module": "ci_benchmark.graph",
+    "arguments": [
+      "--methods",
+      "fisher_z",
+      "gcm_linear",
+      "gcm_krr",
+      "kci_rbf_median",
+      "kci_causal_learn",
+      "rcot_causal_learn",
+      "crt_gaussian",
+      "--models",
+      "fork_diamond",
+      "chain_collider",
+      "--n",
+      "240",
+      "--replicates",
+      "20",
+      "--seed",
+      "2026121202",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "4",
+      "--observation",
+      "identity"
+    ],
+    "backend": null,
+    "method_details": null,
+    "raw_file": "graph-gaussian-matched.json",
+    "raw_sha256": "deb62d9881b9abfbb671585ec67df472a16f62ad5297ad96d55098839da4244e"
+  },
+  "graph-binary": {
+    "module": "ci_benchmark.typed_graph",
+    "arguments": [
+      "--methods",
+      "g2_stratified_asymptotic",
+      "g2_stratified_perm",
+      "crt_local_binary",
+      "crt_oracle",
+      "--model",
+      "binary_fork",
+      "--n",
+      "180",
+      "--replicates",
+      "32",
+      "--seed",
+      "2026121222",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "3"
+    ],
+    "backend": null,
+    "method_details": {
+      "g2_stratified_asymptotic": {
+        "backend": "NumPy/SciPy",
+        "settings": "summed conditional likelihood-ratio G² and degrees of freedom over observed Z strata, chi-square reference without correction, p=1 if no stratum has variation in both endpoints",
+        "oracle": false
+      },
+      "g2_stratified_perm": {
+        "backend": "NumPy",
+        "settings": "199 Y permutations within identical Z, summed conditional likelihood-ratio statistic",
+        "oracle": false
+      },
+      "crt_local_binary": {
+        "backend": "NumPy/SciPy",
+        "settings": "199 resamples; same half split and statistic as Gaussian CRT. training-half nearest-neighbor Bernoulli probabilities with 0.5 pseudocount per label, k=max(2,ceil(n_train**0.5)) on training-standardized Z, pooled Bernoulli for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT; binary X coded 0/1",
+        "oracle": false
+      },
+      "crt_oracle": {
+        "backend": "NumPy / DGP sampler",
+        "settings": "199 resamples, known X|Z, same split and score as fitted CRT",
+        "oracle": true
+      }
+    },
+    "raw_file": "binary_fork.json",
+    "raw_sha256": "dc91e841bd37116300a631dfcecc355cb66ce8d55bb4f31574017ef53f67d590"
+  },
+  "graph-mixed": {
+    "module": "ci_benchmark.typed_graph",
+    "arguments": [
+      "--methods",
+      "cmiknn_mixed_typed",
+      "crt_local_typed",
+      "crt_oracle",
+      "--model",
+      "mixed_sinks",
+      "--n",
+      "120",
+      "--replicates",
+      "16",
+      "--seed",
+      "2026121222",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "3"
+    ],
+    "backend": null,
+    "method_details": {
+      "cmiknn_mixed_typed": {
+        "backend": "tigramite==5.2.10.1, scikit-learn==1.8.0",
+        "settings": "Declared binary or continuous type per graph node. MSinf estimator, global k=max(1,floor(0.2*n)), ranks, 5 local X-shuffle neighbors, 199 empirical surrogates, global i.i.d. X shuffle if Z is empty, one worker, seeded by the caller's generator",
+        "oracle": false
+      },
+      "crt_local_typed": {
+        "backend": "NumPy/SciPy",
+        "settings": "Binary X uses training-half nearest-neighbor Bernoulli probabilities with 0.5 pseudocount per label, k=max(2,ceil(n_train**0.5)) on training-standardized Z, pooled Bernoulli for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT; binary X coded 0/1. Continuous X uses training-half OLS shift with uniform nearest-neighbor residual weights, k=max(2,ceil(n_train**0.5)) on training-standardized Z, Gaussian response bandwidth k**(-1/5)*max(local residual sample SD, 0.05*global residual sample SD), unconditional KDE for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT; continuous X.",
+        "oracle": false
+      },
+      "crt_oracle": {
+        "backend": "NumPy / DGP sampler",
+        "settings": "199 resamples, known X|Z, same split and score as fitted CRT",
+        "oracle": true
+      }
+    },
+    "raw_file": "mixed_sinks.json",
+    "raw_sha256": "6c31de0fdcf17904ee55487c16b3f4aeb85ab47cad7033fc5cb002d8a9a839f2"
+  },
+  "fci-identity": {
+    "module": "ci_benchmark.fci_graph",
+    "arguments": [
+      "--methods",
+      "fisher_z",
+      "gcm_krr",
+      "kci_causal_learn_median",
+      "rcot_causal_learn",
+      "crt_local_kde",
+      "crt_oracle",
+      "--models",
+      "latent_double_collider",
+      "latent_noncollider_chain",
+      "--n",
+      "180",
+      "--replicates",
+      "64",
+      "--seed",
+      "2026121228",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "3",
+      "--observation",
+      "identity",
+      "--fas-depth",
+      "2",
+      "--max-path-length",
+      "-1"
+    ],
+    "backend": "causal-learn==0.1.4.8",
+    "method_details": {
+      "fisher_z": {
+        "backend": "NumPy/SciPy",
+        "settings": "OLS on Z with intercept, normal-reference Fisher transform under joint Gaussianity",
+        "oracle": false
+      },
+      "gcm_krr": {
+        "backend": "NumPy/SciPy",
+        "settings": "in-sample conditional means, centered RBF on standardized Z, nonzero median distance width, ridge 0.001 in the average-loss objective, normal reference",
+        "oracle": false
+      },
+      "kci_causal_learn_median": {
+        "backend": "causal-learn==0.1.4.8",
+        "settings": "Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z",
+        "oracle": false
+      },
+      "rcot_causal_learn": {
+        "backend": "causal-learn==0.1.4.8 + momentchi2==0.1.8",
+        "settings": "causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.",
+        "oracle": false
+      },
+      "crt_local_kde": {
+        "backend": "NumPy/SciPy",
+        "settings": "199 resamples; same half split and statistic as Gaussian CRT. training-half OLS shift with uniform nearest-neighbor residual weights, k=max(2,ceil(n_train**0.5)) on training-standardized Z, Gaussian response bandwidth k**(-1/5)*max(local residual sample SD, 0.05*global residual sample SD), unconditional KDE for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT; continuous X",
+        "oracle": false
+      },
+      "crt_oracle": {
+        "backend": "NumPy / DGP sampler",
+        "settings": "199 resamples, known X|Z, same split and score as fitted CRT",
+        "oracle": true
+      }
+    },
+    "raw_file": "fci-identity.json",
+    "raw_sha256": "582d005c99aec75eb74741942118bdd6beacfdba3e56a989b7835259e8c5b822"
+  },
+  "fci-monotone": {
+    "module": "ci_benchmark.fci_graph",
+    "arguments": [
+      "--methods",
+      "fisher_z",
+      "gcm_krr",
+      "kci_causal_learn_median",
+      "rcot_causal_learn",
+      "crt_local_kde",
+      "--models",
+      "latent_double_collider",
+      "latent_noncollider_chain",
+      "--n",
+      "180",
+      "--replicates",
+      "64",
+      "--seed",
+      "2026121228",
+      "--alpha",
+      "0.05",
+      "--max-order",
+      "2",
+      "--per-class",
+      "3",
+      "--observation",
+      "monotone",
+      "--fas-depth",
+      "2",
+      "--max-path-length",
+      "-1"
+    ],
+    "backend": "causal-learn==0.1.4.8",
+    "method_details": {
+      "fisher_z": {
+        "backend": "NumPy/SciPy",
+        "settings": "OLS on Z with intercept, normal-reference Fisher transform under joint Gaussianity",
+        "oracle": false
+      },
+      "gcm_krr": {
+        "backend": "NumPy/SciPy",
+        "settings": "in-sample conditional means, centered RBF on standardized Z, nonzero median distance width, ridge 0.001 in the average-loss objective, normal reference",
+        "oracle": false
+      },
+      "kci_causal_learn_median": {
+        "backend": "causal-learn==0.1.4.8",
+        "settings": "Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z",
+        "oracle": false
+      },
+      "rcot_causal_learn": {
+        "backend": "causal-learn==0.1.4.8 + momentchi2==0.1.8",
+        "settings": "causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.",
+        "oracle": false
+      },
+      "crt_local_kde": {
+        "backend": "NumPy/SciPy",
+        "settings": "199 resamples; same half split and statistic as Gaussian CRT. training-half OLS shift with uniform nearest-neighbor residual weights, k=max(2,ceil(n_train**0.5)) on training-standardized Z, Gaussian response bandwidth k**(-1/5)*max(local residual sample SD, 0.05*global residual sample SD), unconditional KDE for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT; continuous X",
+        "oracle": false
+      }
+    },
+    "raw_file": "fci-monotone.json",
+    "raw_sha256": "56166da8d520beb930696692f0d6664984364b96820a28f142e78d40b32ac1ed"
+  }
+}

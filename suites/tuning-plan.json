@@ -1,0 +1,27 @@
+{
+  "alpha": 0.05,
+  "size_tolerance": 0.10,
+  "simultaneous_error": 0.05,
+  "budget": {"wall_s": 480, "cpus": 1, "memory_mib": 1024},
+  "development": {
+    "seed": 2026121211,
+    "replicates": {"reference": 1, "null": 480, "alternative": 220},
+    "timeout_s": 10,
+    "cases": [
+      {"id": "dev-linear", "family": "linear_gaussian", "n": 144, "dz": 2,
+       "alternatives": [["sign_flip", 0.35]]},
+      {"id": "dev-postnonlinear", "family": "post_nonlinear", "n": 144, "dz": 3,
+       "alternatives": [["correlation", 0.30]]},
+      {"id": "dev-heteroskedastic", "family": "heteroskedastic", "n": 144, "dz": 3,
+       "alternatives": [["correlation", 0.30]]}
+    ]
+  },
+  "families": [
+    {"id": "gcm", "default": "gcm_krr",
+     "candidates": ["gcm_krr", "gcm_krr_low_ridge"]},
+    {"id": "kci", "default": "kci_causal_learn",
+     "candidates": ["kci_causal_learn", "kci_causal_learn_median"]},
+    {"id": "rcot", "default": "rcot_causal_learn",
+     "candidates": ["rcot_causal_learn", "rcot_causal_learn_rff25"]}
+  ]
+}

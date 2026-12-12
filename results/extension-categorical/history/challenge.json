@@ -1,0 +1,23 @@
+{
+  "suite_sha256": "7708b82abfcdd86d72be834a2697960f4afb44eedf327ce80fb0db03a990dd1b",
+  "archived_methods_sha256": "45254b66c125544c0b933ffac66a691e07c7c25b26c3fe4135c99fbf3ba78fc4",
+  "corrected_source_sha256": "5a731f49096be2240f1b5d86cd7b07b0048c1037a4dc204a10519a22c88aaa87",
+  "cases": [
+    {
+      "case": "categorical-dense-strata",
+      "repeats": 160,
+      "input_digests_sha256": "a0237bf843784f4302242b7fb93bfb42967380857bb2a0fd2a52822d9bc31ebb",
+      "archived_rejections": 11,
+      "corrected_rejections": 11,
+      "changed_pvalues": 0
+    },
+    {
+      "case": "categorical-sparse-strata",
+      "repeats": 160,
+      "input_digests_sha256": "cdbb40b0bccd27df3b2a096ef7bdc3bb31c6430a4a4df1dac238950122cfb5f6",
+      "archived_rejections": 8,
+      "corrected_rejections": 8,
+      "changed_pvalues": 54
+    }
+  ]
+}

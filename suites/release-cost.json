@@ -1,0 +1,115 @@
+{
+  "seed": 2026121224,
+  "replicates": {
+    "reference": 1,
+    "null": 8,
+    "alternative": 8
+  },
+  "timeout_s": 40,
+  "methods": [
+    "fisher_z",
+    "kci_causal_learn",
+    "rcit_causal_learn",
+    "rcot_causal_learn",
+    "splitkci_fixed",
+    "gcm_krr",
+    "wgcm_gam_author",
+    "sdcit_author",
+    "crt_gaussian",
+    "crt_local_kde",
+    "kci_causal_learn_median",
+    "cmiknn_tigramite",
+    "cmiknn_mixed",
+    "g2_stratified_perm",
+    "g2_stratified_asymptotic",
+    "crt_local_binary"
+  ],
+  "cases": [
+    {
+      "id": "cold-copula-short",
+      "family": "gaussian_copula",
+      "n": 144,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "kci_causal_learn_median",
+        "cmiknn_tigramite"
+      ]
+    },
+    {
+      "id": "cold-copula-wide",
+      "family": "gaussian_copula",
+      "n": 288,
+      "dz": 7,
+      "alternatives": [
+        [
+          "directional",
+          0.36
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "kci_causal_learn_median",
+        "cmiknn_tigramite"
+      ]
+    },
+    {
+      "id": "cold-continuous-binary",
+      "family": "continuous_binary",
+      "n": 360,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ]
+      ],
+      "methods": [
+        "cmiknn_mixed",
+        "crt_gaussian",
+        "crt_local_kde"
+      ]
+    },
+    {
+      "id": "cold-categorical-sparse",
+      "family": "categorical",
+      "n": 240,
+      "dz": 7,
+      "alternatives": [
+        [
+          "correlation",
+          0.35
+        ]
+      ],
+      "methods": [
+        "g2_stratified_perm",
+        "g2_stratified_asymptotic",
+        "crt_local_binary"
+      ]
+    }
+  ]
+}

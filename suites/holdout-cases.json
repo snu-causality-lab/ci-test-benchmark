@@ -1,0 +1,37 @@
+[
+  {
+    "id": "holdout-copula-short",
+    "family": "gaussian_copula",
+    "n": 144,
+    "dz": 2,
+    "alternatives": [["directional", 0.48], ["sign_switch", 0.58]]
+  },
+  {
+    "id": "holdout-copula-wide",
+    "family": "gaussian_copula",
+    "n": 288,
+    "dz": 7,
+    "alternatives": [["directional", 0.36], ["sign_switch", 0.56]]
+  },
+  {
+    "id": "holdout-tails-short",
+    "family": "tail_coupling",
+    "n": 192,
+    "dz": 3,
+    "alternatives": [["tail_agreement", 0.72], ["tail_switch", 0.76]]
+  },
+  {
+    "id": "holdout-tails-wide",
+    "family": "tail_coupling",
+    "n": 320,
+    "dz": 9,
+    "alternatives": [["tail_agreement", 0.59], ["tail_switch", 0.72]]
+  },
+  {
+    "id": "holdout-continuous-binary",
+    "family": "continuous_binary",
+    "n": 360,
+    "dz": 5,
+    "alternatives": [["graded", 0.68], ["symmetric", 0.70]]
+  }
+]

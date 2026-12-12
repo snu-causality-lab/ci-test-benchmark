@@ -1,0 +1,132 @@
+# Run the benchmark
+
+## Quickstart
+
+Use Linux x86-64 and Python 3.11 from the repository root. The cold runner uses forked workers and records each worker's peak RSS. The quickstart uses only NumPy and SciPy. The two synthetic cases exercise Gaussian and categorical CI with 24 calls per execution mode.
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-core.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+python -m ci_benchmark.runner suites/quickstart.json .runs/quickstart-cold
+python -m ci_benchmark.accuracy suites/quickstart.json .runs/quickstart-warm
+python -m extension.check_smoke .runs/quickstart-cold/part-000.csv
+python -m extension.check_smoke .runs/quickstart-warm/part-000.csv
+python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .runs/quickstart-summary
+```
+
+Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
+
+Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. A runner will record backend or timeout failures in the CSV and may still exit successfully. The smoke checker requires successful rows, and the full summary requires the complete scheduled workload. If you rerun a command, give it a fresh output directory.
+
+## Install the recorded backends
+
+The full installation targets Linux x86-64 with Bash, micromamba, Git, GCC and standard utilities including `curl`, `tar`, `unzip`, `sha256sum` and `taskset`. The pinned CPU XGBoost wheel for CIml requires glibc 2.28 or later. Use a writable compute filesystem with space for the environment. The locks record Python 3.11.18, R 4.5.3, and the native libraries. Start with a fresh checkout when rebuilding the runtime and its R overlays. The SDCIT adapter compiles the authors' code and Blossom V 2.05. Review the upstream terms before including it in a run. [XGBoost wheel](https://pypi.org/project/xgboost-cpu/3.1.3/#files) · [Blossom V terms](https://pub.ista.ac.at/~vnk/software.html)
+
+```sh
+bash environment/install-release.sh .runs/runtime --with-sdcit
+export CI_BENCHMARK_RUNTIME="$PWD/.runs/runtime"
+
+# Add the six extension methods.
+bash extension/build.sh python
+bash extension/build.sh r
+bash environment/install-micd.sh
+
+ci_cpu=$(bash extension/runtime.sh python -c 'import os; print(min(os.sched_getaffinity(0)))')
+ci_run() {
+    bash extension/runtime.sh taskset --cpu-list "$ci_cpu" python "$@"
+}
+```
+
+The install steps fetch upstream packages and check the declared source archives. They retain the author's SDCIT checkout and use the same interpreter for the extension overlays. The micd installer uses the recorded R 4.5.3 dependency lock and adds packages absent from the base and common R libraries. Choose a different allowed CPU for each simultaneously running shard when your scheduler allocates separate CPUs. Keep timing comparisons on one host and within one execution mode. See the [implementation notes](implementation.md) for exact backend behaviour.
+
+```sh
+ci_run -m ci_benchmark.accuracy suites/release-smoke.json .runs/release-smoke
+ci_run -m extension.check_smoke .runs/release-smoke/part-000.csv
+ci_run -m ci_benchmark.runner suites/extension-smoke.json .runs/extension-smoke
+ci_run -m extension.check_smoke .runs/extension-smoke/part-000.csv
+```
+
+The release and extension smokes schedule 57 and 78 calls, respectively. Run the extension smoke on a compute node because CIml executes its original model-selection and resampling workload. Reproduce on a different host to compare data digests, p-values, decisions and failure status. Floating-point results and timings depend on the host and libraries.
+
+A fresh Linux x86-64 installation reproduced all 135 smoke input hashes and p-values on the recorded host. All 68 repository tests passed in that environment. [Installation check](../results/verification/fresh-install.json)
+
+## Run a frozen experiment
+
+Submit the following as Linux compute tasks. Set `task_index` to the zero-based index for the selected workload. Accuracy uses reusable workers. Cold calls start a fresh worker and record per-call peak RSS. Copy the same source to every shard, keeping suites unchanged, and wait for all shards before aggregation.
+
+| Workload | Manifest | Mode | Shard indices |
+| --- | --- | --- | --- |
+| Original held-out accuracy | `suites/holdout-frozen.json` | `ci_benchmark.accuracy` | 0–4 |
+| Original cost | `suites/release-cost.json` | `ci_benchmark.runner` | 0–3 |
+| Extension accuracy | `suites/extension-frozen.json` | `ci_benchmark.accuracy` | 0–4 |
+| Extension cost | `suites/extension-cost.json` | `ci_benchmark.runner` | 0–5 |
+
+```sh
+# One task of the five-shard original accuracy run.
+ci_run -m ci_benchmark.accuracy suites/holdout-frozen.json .runs/raw-holdout \
+    --shard-index "$task_index" --shard-count 5
+
+# One task of the six-shard extension cost run.
+ci_run -m ci_benchmark.runner suites/extension-cost.json .runs/raw-extension-cost \
+    --shard-index "$task_index" --shard-count 6
+```
+
+On Slurm, use `extension/task.sh accuracy` to split the first three cases into chunks. A CIml call can take close to a minute. Use array indices 0–19 with one task per allocation, `extension/task.sh cost` for indices 0–5, and `extension/task.sh smoke` for indices 0–3. Pin the shards and merge of each extension workload to the same compute host and environment, for example with `--nodes=1 --nodelist="$node"` on each submission. Run under `srun --cpu-bind=cores bash` with `CI_BENCHMARK_RUNTIME` set to the runtime directory. The tasks write to `raw-cost/` and `raw-accuracy/`. The merge verifies the suite, data hashes, and replay sentinels for the first three accuracy cases. [Slurm node allocation](https://slurm.schedmd.com/sbatch.html#OPT_nodelist)
+
+```sh
+for case_index in 0 1 2; do
+    case_dir=$(printf 'components/case-%03d' "$case_index")
+    ci_run replay_splits.py merge suites/extension-frozen.json "$case_dir" raw-accuracy \
+        --case-index "$case_index" --chunk-size 80
+done
+```
+
+Generate a summary from complete accuracy shards. Substitute the manifest and raw path to summarize the extension.
+
+```sh
+suite=suites/holdout-frozen.json
+raw=.runs/raw-holdout
+summary=.runs/holdout-summary
+ci_run -m ci_benchmark.metrics "$suite" "$raw" "$summary"
+ci_run -m ci_benchmark.calibration "$suite" "$raw" "$summary/calibration.csv"
+ci_run -m ci_benchmark.bootstrap "$suite" "$raw" "$summary/paired-bootstrap.csv" --repeats 500
+ci_run verify_holdout.py "$suite" "$raw" "$summary" .runs/holdout-verification.json
+ci_run verify_splits.py "$suite" "$raw" .runs/holdout-split-independence.json
+ci_run -m ci_benchmark.frontier "$summary/metrics.csv" "$summary/frontier.csv"
+```
+
+Summarize cold shards separately. The resource verifier requires one logical CPU and one platform across shards.
+
+```sh
+ci_run -m ci_benchmark.metrics suites/extension-cost.json .runs/raw-extension-cost .runs/extension-cost
+ci_run -m extension.verify_runtime .runs/raw-extension-cost .runs/extension-cost-verification.json \
+    --metrics .runs/extension-cost/metrics.csv
+ci_run -m extension.plot_cost suites/extension-cost.json .runs/extension-cost/metrics.csv \
+    .runs/extension-cost.pdf
+```
+
+After running the Slurm task script, `srun --cpu-bind=cores bash extension/aggregate.sh cost` summarizes the same six shards and writes the cost and dataset verification receipts. Use the `accuracy` mode to merge completed accuracy components and create the accuracy tables.
+
+## Repeat tuning and discovery
+
+Run `ci_benchmark.tuning run-family` once for each of the three indices in [the tuning plan](../suites/tuning-plan.json), using one CPU per task and the same host. Give each task enough wall time for the internal tuning budget. Select after all tasks complete.
+
+```sh
+ci_run -m ci_benchmark.tuning run-family suites/tuning-plan.json "$task_index" .runs/tuning
+ci_run -m ci_benchmark.tuning select suites/tuning-plan.json .runs/tuning .runs/selection.json
+ci_run -m ci_benchmark.tuning freeze suites/tuning-plan.json .runs/selection.json \
+    suites/holdout-template.json .runs/holdout-from-your-selection.json
+```
+
+Use the checked-in `holdout-frozen.json` to replay the reported evaluation. Freezing your own selection records its new digest and the settings selected in your run.
+
+The published [graph command configurations](../results/verification/graph-configs.json) list the exact arguments for each workload. Use `ci_benchmark.graph` for continuous models, `ci_benchmark.typed_graph` for categorical and mixed models, and `ci_benchmark.fci_graph` for latent-variable models. Run a binary PC-Stable workload with the commands below.
+
+```sh
+ci_run -m ci_benchmark.typed_graph --model binary_fork --n 180 --replicates 32 --seed 2026121222 \
+    --alpha .05 --max-order 2 --per-class 3 --output .runs/binary-fork.json
+ci_run -m ci_benchmark.graph_metrics .runs/binary-fork.json .runs/binary-fork-summary
+```

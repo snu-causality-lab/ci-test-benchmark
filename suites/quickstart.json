@@ -1,0 +1,22 @@
+{
+  "seed": 42,
+  "replicates": {"reference": 2, "null": 2, "alternative": 2},
+  "timeout_s": 10,
+  "methods": ["fisher_z", "gcm_linear", "g2_stratified_asymptotic", "g2_stratified_perm"],
+  "cases": [
+    {
+      "id": "quickstart-continuous",
+      "family": "linear_gaussian",
+      "n": 64,
+      "dz": 2,
+      "alternatives": [["correlation", 0.35]]
+    },
+    {
+      "id": "quickstart-discrete",
+      "family": "categorical",
+      "n": 64,
+      "dz": 2,
+      "alternatives": [["correlation", 0.35]]
+    }
+  ]
+}

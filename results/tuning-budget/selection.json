@@ -1,0 +1,313 @@
+{
+  "plan_sha256": "c199c42a8115c53093b711462ef7c5678886ad022c825864bc4ea0c3dc7d4fab",
+  "development_seed": 2026121211,
+  "development_families": [
+    "heteroskedastic",
+    "linear_gaussian",
+    "post_nonlinear"
+  ],
+  "number_of_size_checks": 18,
+  "per_interval_error": 0.002777777777777778,
+  "families": [
+    {
+      "family": "gcm",
+      "default": "gcm_krr",
+      "budget": {
+        "family": "gcm",
+        "plan_sha256": "c199c42a8115c53093b711462ef7c5678886ad022c825864bc4ea0c3dc7d4fab",
+        "manifest_sha256": "709190759f13f65cd84d797ff55f913b517f07bb65adc0cb892b1b967e952969",
+        "allocation": {
+          "wall_s": 480,
+          "cpus": 1,
+          "memory_mib": 1024
+        },
+        "slurm_job_id": "969405",
+        "wall_s": 14.198776176024694,
+        "waited_tree_cpu_s": 11.880833,
+        "exit_code": 0,
+        "status": "complete"
+      },
+      "selected": null,
+      "candidates": [
+        {
+          "candidate": "gcm_krr",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 23,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.08149527450506071
+            },
+            "dev-postnonlinear": {
+              "rejections": 37,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.11688685644413435
+            },
+            "dev-heteroskedastic": {
+              "rejections": 35,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.11193536823314462
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.03636363636363636
+            ],
+            "dev-postnonlinear": [
+              0.9318181818181818
+            ],
+            "dev-heteroskedastic": [
+              0.9409090909090909
+            ]
+          },
+          "mean_case_power": 0.6363636363636364,
+          "worst_size_upper": 0.11688685644413435,
+          "method_cpu_s": 1.991363177999995,
+          "failures": {},
+          "eligible": false
+        },
+        {
+          "candidate": "gcm_krr_low_ridge",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 25,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.0866728777615586
+            },
+            "dev-postnonlinear": {
+              "rejections": 47,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.1412620239402275
+            },
+            "dev-heteroskedastic": {
+              "rejections": 31,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.10194007953157547
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.04090909090909091
+            ],
+            "dev-postnonlinear": [
+              0.9227272727272727
+            ],
+            "dev-heteroskedastic": [
+              0.9227272727272727
+            ]
+          },
+          "mean_case_power": 0.6287878787878788,
+          "worst_size_upper": 0.1412620239402275,
+          "method_cpu_s": 1.9886797590000014,
+          "failures": {},
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "family": "kci",
+      "default": "kci_causal_learn",
+      "budget": {
+        "family": "kci",
+        "plan_sha256": "c199c42a8115c53093b711462ef7c5678886ad022c825864bc4ea0c3dc7d4fab",
+        "manifest_sha256": "1bbfde8ea4153509ffb1ab58748ec4dd4f140f5e1c8a4edf9cad0f5ec455c825",
+        "allocation": {
+          "wall_s": 480,
+          "cpus": 1,
+          "memory_mib": 1024
+        },
+        "slurm_job_id": "969406",
+        "wall_s": 54.04273596499115,
+        "waited_tree_cpu_s": 48.450913,
+        "exit_code": 0,
+        "status": "complete"
+      },
+      "selected": null,
+      "candidates": [
+        {
+          "candidate": "kci_causal_learn",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 18,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.06830348406473738
+            },
+            "dev-postnonlinear": {
+              "rejections": 40,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.12426257168609973
+            },
+            "dev-heteroskedastic": {
+              "rejections": 46,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.1388499488642122
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.2818181818181818
+            ],
+            "dev-postnonlinear": [
+              0.8363636363636363
+            ],
+            "dev-heteroskedastic": [
+              0.8227272727272728
+            ]
+          },
+          "mean_case_power": 0.646969696969697,
+          "worst_size_upper": 0.1388499488642122,
+          "method_cpu_s": 18.85323048300001,
+          "failures": {},
+          "eligible": false
+        },
+        {
+          "candidate": "kci_causal_learn_median",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 18,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.06830348406473738
+            },
+            "dev-postnonlinear": {
+              "rejections": 43,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.13158188130436602
+            },
+            "dev-heteroskedastic": {
+              "rejections": 31,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.10194007953157547
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.31363636363636366
+            ],
+            "dev-postnonlinear": [
+              0.8409090909090909
+            ],
+            "dev-heteroskedastic": [
+              0.8590909090909091
+            ]
+          },
+          "mean_case_power": 0.6712121212121213,
+          "worst_size_upper": 0.13158188130436602,
+          "method_cpu_s": 21.203065476,
+          "failures": {},
+          "eligible": false
+        }
+      ]
+    },
+    {
+      "family": "rcot",
+      "default": "rcot_causal_learn",
+      "budget": {
+        "family": "rcot",
+        "plan_sha256": "c199c42a8115c53093b711462ef7c5678886ad022c825864bc4ea0c3dc7d4fab",
+        "manifest_sha256": "f7912a3f3e15a9a61f8ee8af516334871c262f486c3dddbee91d83d440cf1e00",
+        "allocation": {
+          "wall_s": 480,
+          "cpus": 1,
+          "memory_mib": 1024
+        },
+        "slurm_job_id": "969403",
+        "wall_s": 40.960718793969136,
+        "waited_tree_cpu_s": 33.932853,
+        "exit_code": 0,
+        "status": "complete"
+      },
+      "selected": null,
+      "candidates": [
+        {
+          "candidate": "rcot_causal_learn",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 35,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.11193536823314462
+            },
+            "dev-postnonlinear": {
+              "rejections": 71,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.19788293934269835
+            },
+            "dev-heteroskedastic": {
+              "rejections": 85,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.23004728166830982
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.21818181818181817
+            ],
+            "dev-postnonlinear": [
+              0.6727272727272727
+            ],
+            "dev-heteroskedastic": [
+              0.5863636363636363
+            ]
+          },
+          "mean_case_power": 0.4924242424242424,
+          "worst_size_upper": 0.23004728166830982,
+          "method_cpu_s": 13.970287448999997,
+          "failures": {},
+          "eligible": false
+        },
+        {
+          "candidate": "rcot_causal_learn_rff25",
+          "nulls": {
+            "dev-linear": {
+              "rejections": 32,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.10445122709293309
+            },
+            "dev-postnonlinear": {
+              "rejections": 44,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.13401003407184062
+            },
+            "dev-heteroskedastic": {
+              "rejections": 43,
+              "attempts": 480,
+              "complete": 480,
+              "upper": 0.13158188130436602
+            }
+          },
+          "within_case_powers": {
+            "dev-linear": [
+              0.2545454545454545
+            ],
+            "dev-postnonlinear": [
+              0.8045454545454546
+            ],
+            "dev-heteroskedastic": [
+              0.7227272727272728
+            ]
+          },
+          "mean_case_power": 0.5939393939393939,
+          "worst_size_upper": 0.13401003407184062,
+          "method_cpu_s": 11.756211665999999,
+          "failures": {},
+          "eligible": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "seed": 2026121205,
+  "replicates": {"reference": 160, "null": 160, "alternative": 160},
+  "timeout_s": 15,
+  "methods": [
+    "gcm_linear", "gcm_krr", "kci_causal_learn", "kci_causal_learn_median",
+    "rcit_causal_learn", "rcot_causal_learn", "crt_gaussian", "crt_oracle",
+    "g2_stratified_perm", "g2_stratified_asymptotic", "cmiknn_mixed"
+  ],
+  "cases": [
+    {"id": "tail-checkerboard", "family": "tail_checkerboard", "n": 360, "dz": 3,
+     "alternatives": [["tail_association", 0.8]]},
+    {"id": "mixed-dispersion", "family": "binary_dispersion", "n": 240, "dz": 1,
+     "swap_xy": true, "alternatives": [["conditional_dispersion", 0.85]]},
+    {"id": "categorical-dense-strata", "family": "categorical", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.35]]},
+    {"id": "categorical-sparse-strata", "family": "categorical", "n": 240, "dz": 7,
+     "alternatives": [["correlation", 0.35]]},
+    {"id": "mixed-correlation", "family": "mixed", "n": 240, "dz": 4,
+     "alternatives": [["correlation", 0.35]]}
+  ]
+}

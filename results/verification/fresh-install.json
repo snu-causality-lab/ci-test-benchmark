@@ -1,0 +1,25 @@
+{
+  "release_smoke": {
+    "calls": 57,
+    "matching_input_hashes": 57,
+    "pvalue_differences": {},
+    "different_rejections_at_nominal_0.05": 0
+  },
+  "extension_smoke": {
+    "calls": 78,
+    "matching_input_hashes": 78,
+    "pvalue_differences": {},
+    "different_rejections_at_nominal_0.05": 0
+  },
+  "platform": "Linux x86-64",
+  "python": "3.11.18",
+  "quickstart": {
+    "cold_completed": 24,
+    "warm_completed": 24,
+    "matching_data_and_pvalues": 24
+  },
+  "pytest": {
+    "passed": 68,
+    "warnings": 29
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "seed": 2026121203,
+  "replicates": {
+    "reference": 120,
+    "null": 120,
+    "alternative": 120
+  },
+  "timeout_s": 10,
+  "methods": [
+    "fisher_z",
+    "gcm_linear",
+    "gcm_krr",
+    "kci_causal_learn",
+    "kci_causal_learn_median",
+    "rcit_causal_learn",
+    "rcot_causal_learn",
+    "crt_gaussian",
+    "crt_oracle"
+  ],
+  "cases": [
+    {
+      "id": "strobl2019-dgp",
+      "family": "strobl2019_post_nonlinear",
+      "n": 1000,
+      "dz": 3,
+      "alternatives": [
+        [
+          "shared_noise",
+          0.25
+        ]
+      ]
+    },
+    {
+      "id": "runge2018-dgp",
+      "family": "runge2018_oscillatory",
+      "n": 1000,
+      "dz": 1,
+      "alternatives": [
+        [
+          "shared_noise",
+          0.5
+        ]
+      ]
+    }
+  ]
+}

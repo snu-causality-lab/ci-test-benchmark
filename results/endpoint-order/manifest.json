@@ -1,0 +1,44 @@
+{
+  "seed": 2026121314,
+  "n": 240,
+  "dz": 1,
+  "null": 1000,
+  "alternative": 600,
+  "strength": 0.85,
+  "alpha": 0.05,
+  "family": "binary_dispersion",
+  "execution_mode": "in_process_nominal_diagnostic",
+  "python": "3.11.18",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "scikit-learn": "1.8.0",
+    "causal-learn": "0.1.4.8",
+    "momentchi2": "0.1.8",
+    "tigramite": "5.2.10.1",
+    "numba": "0.63.1",
+    "SDCIT": "2.0.0",
+    "rpy2-robjects": "3.6.6",
+    "rpy2-rinterface": "3.6.7"
+  },
+  "source_sha256": "fd6df339e6df4041a96c6fa2b7ef3795279a096c5ede59d5e2ef394e116ba41f",
+  "procedures": {
+    "oracle_crt": [
+      "crt_oracle",
+      "crt_oracle"
+    ],
+    "fitted_local_crt": [
+      "crt_local_binary",
+      "crt_local_kde"
+    ],
+    "gcm_krr_control": [
+      "gcm_krr",
+      "gcm_krr"
+    ]
+  },
+  "assumptions": {
+    "oracle_crt": "Each direction uses the exact law for the resampled endpoint.",
+    "fitted_local_crt": "Changing endpoints also changes the conditional fit from binary to KDE.",
+    "gcm_krr_control": "Symmetry diagnostic for numeric endpoints; calibration is evaluated on its own."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seed": 2026121204,
+  "replicates": {"reference": 30, "null": 30, "alternative": 30},
+  "timeout_s": 15,
+  "methods": [
+    "kci_causal_learn", "kci_causal_learn_median", "kci_causal_learn_gp",
+    "rcit_causal_learn", "rcot_causal_learn", "cmiknn_tigramite"
+  ],
+  "cases": [
+    {"id": "cost-small", "family": "post_nonlinear", "n": 120, "dz": 3,
+     "alternatives": [["correlation", 0.45]]},
+    {"id": "cost-medium", "family": "post_nonlinear", "n": 360, "dz": 3,
+     "alternatives": [["correlation", 0.45]]}
+  ]
+}

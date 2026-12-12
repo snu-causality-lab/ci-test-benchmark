@@ -1,0 +1,64 @@
+{
+  "seed": 2026121216,
+  "replicates": {
+    "reference": 1,
+    "null": 1,
+    "alternative": 1
+  },
+  "timeout_s": 40,
+  "methods": [
+    "fisher_z",
+    "kci_causal_learn",
+    "rcit_causal_learn",
+    "rcot_causal_learn",
+    "splitkci_fixed",
+    "gcm_krr",
+    "wgcm_gam_author",
+    "cmiknn_tigramite",
+    "sdcit_author",
+    "crt_gaussian",
+    "crt_local_kde",
+    "crt_oracle",
+    "cmiknn_mixed",
+    "g2_stratified_perm",
+    "crt_local_binary"
+  ],
+  "cases": [
+    {
+      "id": "smoke-continuous",
+      "family": "gaussian_copula",
+      "n": 80,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "smoke-mixed",
+      "family": "continuous_binary",
+      "n": 80,
+      "dz": 2,
+      "alternatives": [
+        [
+          "graded",
+          0.65
+        ]
+      ]
+    },
+    {
+      "id": "smoke-discrete",
+      "family": "categorical",
+      "n": 80,
+      "dz": 2,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Architecture:                            x86_64
+Model name:                              Intel(R) Xeon(R) Gold 6342 CPU @ 2.80GHz
+CPU family:                              6
+Thread(s) per core:                      2

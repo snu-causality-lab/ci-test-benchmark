@@ -1,0 +1,13 @@
+case,split,alternative,strength,calibration,alpha,method_a,method_b,both_completed,difference_a_minus_b,conditional_mcse
+extension-cold-discrete,null,null,0.0,nominal,0.05,g2_stratified_asymptotic,g2_stratified_perm,5,1.0,0.0
+extension-cold-discrete,null,null,0.0,nominal,0.05,g2_stratified_asymptotic,wuci_author,5,1.0,0.0
+extension-cold-discrete,null,null,0.0,nominal,0.05,g2_stratified_perm,wuci_author,5,0.0,0.0
+extension-cold-discrete,null,null,0.0,matched,0.05,g2_stratified_asymptotic,g2_stratified_perm,5,0.0,0.0
+extension-cold-discrete,null,null,0.0,matched,0.05,g2_stratified_asymptotic,wuci_author,5,0.0,0.0
+extension-cold-discrete,null,null,0.0,matched,0.05,g2_stratified_perm,wuci_author,5,0.0,0.0
+extension-cold-discrete,alternative,correlation,0.4,nominal,0.05,g2_stratified_asymptotic,g2_stratified_perm,5,0.6,0.24494897427831783
+extension-cold-discrete,alternative,correlation,0.4,nominal,0.05,g2_stratified_asymptotic,wuci_author,5,0.8,0.19999999999999998
+extension-cold-discrete,alternative,correlation,0.4,nominal,0.05,g2_stratified_perm,wuci_author,5,0.2,0.20000000000000004
+extension-cold-discrete,alternative,correlation,0.4,matched,0.05,g2_stratified_asymptotic,g2_stratified_perm,5,0.0,0.0
+extension-cold-discrete,alternative,correlation,0.4,matched,0.05,g2_stratified_asymptotic,wuci_author,5,0.0,0.0
+extension-cold-discrete,alternative,correlation,0.4,matched,0.05,g2_stratified_perm,wuci_author,5,0.0,0.0

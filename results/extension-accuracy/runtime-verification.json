@@ -1,0 +1,7 @@
+{
+  "shards": 5,
+  "execution_components": 20,
+  "logical_cpus": 1,
+  "host": "compute-c",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+}

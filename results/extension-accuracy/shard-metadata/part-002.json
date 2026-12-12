@@ -1,0 +1,299 @@
+{
+  "execution_mode": "reusable_worker",
+  "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "scikit-learn": "1.8.0",
+    "causal-learn": "0.1.4.8",
+    "momentchi2": "0.1.8",
+    "tigramite": "5.2.10.1",
+    "numba": "0.63.1",
+    "SDCIT": "2.0.0",
+    "rpy2-robjects": "3.6.6",
+    "rpy2-rinterface": "3.6.7",
+    "xgboost-cpu": "3.1.3"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "host": "compute-c",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "suite_sha256": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+  "shard_index": 2,
+  "shard_count": 5,
+  "recovery": {
+    "worker_lifecycle": "Each component starts independent workers.",
+    "absolute_sentinel_pvalue_tolerance": 1e-08,
+    "components": [
+      {
+        "variant": [
+          "reference",
+          "null",
+          0.0
+        ],
+        "manifest": "variant-000/chunk-000/suite.json",
+        "raw_sha256": "c07534b9ba4f8cb29cfd769d2f7bc9662273287c6edab0ec2181847ebd68eceb",
+        "metadata": {
+          "suite_sha256": "061413ef557651ff671c56d6b224b57ae70d2ffc6db46a62e8200cd5b16f85f7",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            0
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 0,
+        "replicate_offset": 0,
+        "replicate_count": 80
+      },
+      {
+        "variant": [
+          "reference",
+          "null",
+          0.0
+        ],
+        "manifest": "variant-000/chunk-001/suite.json",
+        "raw_sha256": "0d07291184a402944715b37458492c662cc06d7512e54d495bdb901d5b5591d8",
+        "metadata": {
+          "suite_sha256": "08b7f3f516a6b63899e0f72ec84aa391774eec2c583578b2b103e089dd9e9071",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            4
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 1,
+        "replicate_offset": 80,
+        "replicate_count": 20
+      },
+      {
+        "variant": [
+          "null",
+          "null",
+          0.0
+        ],
+        "manifest": "variant-001/chunk-000/suite.json",
+        "raw_sha256": "c930e73b02735df3b707dae936eee888556c2d3f556b72fb3047a479a6a1311c",
+        "metadata": {
+          "suite_sha256": "985351841045856dd80f2097ba6ad3adc1add598f0ef76c65e601b6dc4ffecdc",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            5
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 0,
+        "replicate_offset": 0,
+        "replicate_count": 80
+      },
+      {
+        "variant": [
+          "null",
+          "null",
+          0.0
+        ],
+        "manifest": "variant-001/chunk-001/suite.json",
+        "raw_sha256": "7be57df1031801ae3bfe927a61ebe78df69bca0db722ede7691a8f20376d778f",
+        "metadata": {
+          "suite_sha256": "b2f5372552ea08fd6956b92f613033dba067c0f14b712ef0e2df4fe013e48129",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            16
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 1,
+        "replicate_offset": 80,
+        "replicate_count": 80
+      },
+      {
+        "variant": [
+          "alternative",
+          "graded",
+          0.68
+        ],
+        "manifest": "variant-002/chunk-000/suite.json",
+        "raw_sha256": "b33da8b29012c6f737b240195f7bb5fa08ee3c566fada06c7688e372017b1cc4",
+        "metadata": {
+          "suite_sha256": "b482e7172bcb5cfb7b16d274c4ca1f769f88ce8117984c106bbe1a4a4d2a78d1",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            17
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 0,
+        "replicate_offset": 0,
+        "replicate_count": 80
+      },
+      {
+        "variant": [
+          "alternative",
+          "symmetric",
+          0.7
+        ],
+        "manifest": "variant-003/chunk-000/suite.json",
+        "raw_sha256": "13f83c04a31999ad544c9562c53977bed3b27ef0c1937029e615c74296946160",
+        "metadata": {
+          "suite_sha256": "a129ad3dbc7c1598f8ea88701e3ec80aea5f486b1de992a86c7fbb72156b0d92",
+          "shard_index": 0,
+          "shard_count": 1,
+          "host": "compute-c",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "python": "3.11.18",
+          "numpy": "1.26.4",
+          "execution_mode": "reusable_worker",
+          "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+          "versions": {
+            "numpy": "1.26.4",
+            "scipy": "1.12.0",
+            "scikit-learn": "1.8.0",
+            "causal-learn": "0.1.4.8",
+            "momentchi2": "0.1.8",
+            "tigramite": "5.2.10.1",
+            "numba": "0.63.1",
+            "SDCIT": "2.0.0",
+            "rpy2-robjects": "3.6.6",
+            "rpy2-rinterface": "3.6.7",
+            "xgboost-cpu": "3.1.3"
+          },
+          "cpu_affinity": [
+            18
+          ],
+          "threads": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1"
+          }
+        },
+        "chunk_index": 0,
+        "replicate_offset": 0,
+        "replicate_count": 80
+      }
+    ]
+  }
+}

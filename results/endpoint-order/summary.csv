@@ -1,0 +1,7 @@
+split,strength,procedure,binary_x_method,continuous_x_method,alpha,attempted_pairs,binary_x_completed,continuous_x_completed,both_completed,binary_x_nominal_rejection,continuous_x_nominal_rejection,rejected_only_binary_x,rejected_only_continuous_x,paired_discordance_rate,paired_discordance_mcse,paired_continuous_minus_binary,paired_difference_mcse
+null,0.0,oracle_crt,crt_oracle,crt_oracle,0.05,1000,1000,1000,1000,0.04,0.048,16,24,0.04,0.006199874066337029,0.008,0.006322655769214072
+null,0.0,fitted_local_crt,crt_local_binary,crt_local_kde,0.05,1000,1000,1000,1000,0.047,0.059,15,27,0.042,0.006346359293033784,0.012,0.006472858556920419
+null,0.0,gcm_krr_control,gcm_krr,gcm_krr,0.05,1000,1000,1000,1000,0.045,0.045,0,0,0.0,0.0,0.0,0.0
+alternative,0.85,oracle_crt,crt_oracle,crt_oracle,0.05,600,600,600,600,0.2,0.24166666666666667,13,38,0.085,0.011394797160863758,0.041666666666666664,0.011790030655299545
+alternative,0.85,fitted_local_crt,crt_local_binary,crt_local_kde,0.05,600,600,600,600,0.18666666666666668,0.25166666666666665,11,50,0.10166666666666667,0.012347943639034823,0.065,0.012754367916365795
+alternative,0.85,gcm_krr_control,gcm_krr,gcm_krr,0.05,600,600,600,600,0.06333333333333334,0.06333333333333334,0,0,0.0,0.0,0.0,0.0

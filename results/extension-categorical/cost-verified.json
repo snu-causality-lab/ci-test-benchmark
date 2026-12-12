@@ -1,0 +1,324 @@
+{
+  "suite_sha256": "695b11fba2bca9c9dc79e3bf66c274ea576bf6c73880be18e6fd2bd889dbd265",
+  "shards": {
+    "2": {
+      "archived": {
+        "csv_sha256": "1606cc4949d00a8df0a924ecd04abe8420c3a6e6a119b2a01437b9fea2092843",
+        "metadata_sha256": "c355bd8e3d741cdd74e8e61bc6a50d65ebc6f8e34f50036153c40217721accb4",
+        "source_sha256": "138f027977bf6eaca5de4fdcb246ee94e8904fa7db318cf0ff755580a7bc6dfb",
+        "execution_mode": "cold_worker"
+      },
+      "corrected": {
+        "csv_sha256": "6e81be7ec87598b27186de0d667330d22610c24f7cab6772f6333db20b3dee86",
+        "metadata_sha256": "da52bf33e85e48e2331aeb02b43476e357beadc8d14f0c374dd2e874d95ed46e",
+        "source_sha256": "5a731f49096be2240f1b5d86cd7b07b0048c1037a4dc204a10519a22c88aaa87",
+        "execution_mode": "cold_worker"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "case": "extension-cold-discrete",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_asymptotic",
+      "calls": 5,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "g2_stratified_perm",
+      "calls": 5,
+      "pvalues_changed": 1,
+      "pvalues_increased": 1,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 2,
+          "replay_rejections": 2,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 3,
+          "replay_rejections": 3,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "alternative",
+      "alternative": "correlation",
+      "strength": 0.4,
+      "method": "wuci_author",
+      "calls": 5,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 1,
+          "replay_rejections": 1,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 5,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 4,
+          "replay_rejections": 4,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 5,
+          "replay_rejections": 5,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 5,
+      "pvalues_changed": 2,
+      "pvalues_increased": 2,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "null",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 5,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0,
+      "nominal": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      },
+      "matched": {
+        "0.01": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.05": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        },
+        "0.1": {
+          "archived_rejections": 0,
+          "replay_rejections": 0,
+          "rejections_changed": 0
+        }
+      }
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_asymptotic",
+      "calls": 1,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "g2_stratified_perm",
+      "calls": 1,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    },
+    {
+      "case": "extension-cold-discrete",
+      "split": "reference",
+      "alternative": "null",
+      "strength": 0.0,
+      "method": "wuci_author",
+      "calls": 1,
+      "pvalues_changed": 0,
+      "pvalues_increased": 0,
+      "pvalues_decreased": 0
+    }
+  ]
+}

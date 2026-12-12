@@ -1,0 +1,19 @@
+{
+  "seed": 2026121227,
+  "replicates": {"reference": 240, "null": 320, "alternative": 160},
+  "timeout_s": 30,
+  "methods": [
+    "fisher_z", "gcm_krr", "kci_causal_learn_median", "rcit_causal_learn",
+    "rcot_causal_learn", "splitkci_fixed", "crt_local_kde", "crt_oracle"
+  ],
+  "cases": [
+    {"id": "scale-base-d5", "family": "post_nonlinear", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]},
+    {"id": "scale-padding-d32", "family": "post_nonlinear", "n": 240, "dz": 32, "relevant_dz": 5,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]},
+    {"id": "scale-active-d32", "family": "post_nonlinear", "n": 240, "dz": 32,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]},
+    {"id": "scale-active-d32-n480", "family": "post_nonlinear", "n": 480, "dz": 32,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "datasets": {
+    "holdout": 5600,
+    "extension_accuracy": 1940,
+    "extension_cost": 66
+  },
+  "recorded_digest_intersections": {
+    "holdout/extension_accuracy": 0,
+    "holdout/extension_cost": 0,
+    "extension_accuracy/extension_cost": 0
+  }
+}

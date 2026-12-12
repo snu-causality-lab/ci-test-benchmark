@@ -1,0 +1,69 @@
+{
+  "suite_sha256": "695b11fba2bca9c9dc79e3bf66c274ea576bf6c73880be18e6fd2bd889dbd265",
+  "datasets_verified": 66,
+  "raw_rows_verified": 286,
+  "datasets_by_case_and_split": {
+    "extension-cold-continuous": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "extension-cold-mixed": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "extension-cold-discrete": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "extension-scale-384": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "extension-scale-768": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "extension-scale-1536": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    }
+  },
+  "raw_shards": [
+    {
+      "index": 0,
+      "raw_sha256": "0467554baba31d3ec86b08ea88456e6719ff42e793a490eaee61b4577184cf22",
+      "sidecar_sha256": "f016b27769ccfc81e2be786a128fa0a3928714fb3ccb97975db13dcd2bee437a"
+    },
+    {
+      "index": 1,
+      "raw_sha256": "efbf7a03fe677961b2d8bade7e7aed393f5e0cce71b298b2afbf907c8c6649e0",
+      "sidecar_sha256": "e2e21522243c79eadf8934aa23559efd0dc61c5ce474970ecb49ace541d09cd8"
+    },
+    {
+      "index": 2,
+      "raw_sha256": "1606cc4949d00a8df0a924ecd04abe8420c3a6e6a119b2a01437b9fea2092843",
+      "sidecar_sha256": "c355bd8e3d741cdd74e8e61bc6a50d65ebc6f8e34f50036153c40217721accb4"
+    },
+    {
+      "index": 3,
+      "raw_sha256": "3b97e3f7aa4d51f1815e5c2d7b43fcd2cc054dca5dd09ca3e2854fb3695b0f8e",
+      "sidecar_sha256": "b2e837f50038c6bbf9ed747251d88ce346fc3f047711b514c46f5107f9e7f9a8"
+    },
+    {
+      "index": 4,
+      "raw_sha256": "3e7dd1aa42b7f0dcb48b34b43cea7740887c29ca323f0eea57b0d7446330cf27",
+      "sidecar_sha256": "a6506611ef5909105363e4ba89412372a81edde575c79b2c33e42f170c7cc0be"
+    },
+    {
+      "index": 5,
+      "raw_sha256": "418de683ecf0632c69c567265fe90f5072e6891a0088c9b202dc9a7305e23ca5",
+      "sidecar_sha256": "424340a6692422fa46da935d8376d77c77552ce3191def609e49cd459ebb903c"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "suite_sha256": "d14f3068dd133b0f46ce88ec7ffac735e14f3165da89111e667ca08b6dcf98d4",
+  "shard_index": 1,
+  "shard_count": 5,
+  "host": "compute-a",
+  "platform": "Linux-6.8.0-35-generic-x86_64-with-glibc2.39",
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "execution_mode": "reusable_worker",
+  "source_sha256": "6be72f2a48373dbbd116d28377f86c5c31aaf1720ee8b118c4b1bfc85054cda8",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "scikit-learn": "1.8.0",
+    "causal-learn": "0.1.4.8",
+    "momentchi2": "0.1.8",
+    "tigramite": "5.2.10.1",
+    "numba": "0.63.1",
+    "SDCIT": "2.0.0",
+    "rpy2-robjects": "3.6.6",
+    "rpy2-rinterface": "3.6.7"
+  },
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

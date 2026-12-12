@@ -1,0 +1,52 @@
+{
+  "suite_sha256": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+  "selected_shards": [
+    3,
+    4
+  ],
+  "shard_count": 2,
+  "calls": 2040,
+  "successful_calls": 2040,
+  "statuses_by_case": {
+    "extension-discrete-dense": {
+      "ok": 1020
+    },
+    "extension-discrete-sparse": {
+      "ok": 1020
+    }
+  },
+  "platforms_by_case": {
+    "extension-discrete-dense": {
+      "host": "compute-c",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+    },
+    "extension-discrete-sparse": {
+      "host": "compute-c",
+      "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43"
+    }
+  },
+  "summary_rows": {
+    "paired-differences.csv": 24,
+    "paired-bootstrap.csv": 12,
+    "metrics.csv": 72,
+    "calibration.csv": 6
+  },
+  "bootstrap_draws": 500,
+  "summary_sha256": {
+    "calibration.csv": "aa896b0b7715693511649525ecba76afb0af99a6de6a7e6c4c6f6aa15a56e197",
+    "metrics.csv": "d4354954aa4ebd2122ac760e13fb3719e07285c516aba443bd8e57de3ebba99f",
+    "paired-bootstrap.csv": "e6282beb8381cf5b1d1baaab3c33059c577cea6108048a5a4976ac32b3e35f5c",
+    "paired-differences.csv": "7cd0211fb69544b111b49622befd7f7a333a77570878c658b4c3ea4988ad604e",
+    "provenance.json": "788d5a77a3500b7bfd14eed93be367a312f8fab41a92fd7b00ad46ea03bbbf1b"
+  },
+  "raw_shards": {
+    "part-003": {
+      "csv_sha256": "c4d4deef901df368b9f2fd3ef3e5ce5c8402e37786352d44ba76f146afe9ad96",
+      "metadata_sha256": "39085a18b3aee543d147e6928ef7cd2599557b233ba836a2fb81b4c08d085f46"
+    },
+    "part-004": {
+      "csv_sha256": "443cb867edd1e56b07cd3e24aa1e2d8a36c48b55c442f2a51af64141522fb2ce",
+      "metadata_sha256": "6196ae7c092e041877cec4e58b63aa5020447879780bdcedc538e7cf5c8a4bb1"
+    }
+  }
+}

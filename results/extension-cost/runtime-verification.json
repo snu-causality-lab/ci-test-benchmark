@@ -1,0 +1,9 @@
+{
+  "shards": 6,
+  "execution_components": 6,
+  "logical_cpus": 1,
+  "host": "compute-c",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "resource_groups_verified": 52,
+  "resource_quantiles_verified": 416
+}

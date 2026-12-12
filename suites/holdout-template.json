@@ -1,0 +1,181 @@
+{
+  "seed": 2026121217,
+  "replicates": {
+    "reference": 320,
+    "null": 400,
+    "alternative": 200
+  },
+  "timeout_s": 30,
+  "methods": [
+    "fisher_z",
+    "kci_causal_learn",
+    "rcit_causal_learn",
+    "rcot_causal_learn",
+    "splitkci_fixed",
+    "gcm_krr",
+    "wgcm_gam_author",
+    "cmiknn_tigramite",
+    "sdcit_author",
+    "crt_gaussian",
+    "crt_local_kde",
+    "crt_oracle",
+    "cmiknn_mixed",
+    "kci_causal_learn_median",
+    "rcot_causal_learn_rff25",
+    "gcm_krr_low_ridge"
+  ],
+  "cases": [
+    {
+      "id": "holdout-copula-short",
+      "family": "gaussian_copula",
+      "n": 144,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ],
+        [
+          "sign_switch",
+          0.58
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "cmiknn_tigramite",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_oracle",
+        "kci_causal_learn_median",
+        "rcot_causal_learn_rff25",
+        "gcm_krr_low_ridge"
+      ]
+    },
+    {
+      "id": "holdout-copula-wide",
+      "family": "gaussian_copula",
+      "n": 288,
+      "dz": 7,
+      "alternatives": [
+        [
+          "directional",
+          0.36
+        ],
+        [
+          "sign_switch",
+          0.56
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_oracle",
+        "kci_causal_learn_median",
+        "rcot_causal_learn_rff25",
+        "gcm_krr_low_ridge"
+      ]
+    },
+    {
+      "id": "holdout-tails-short",
+      "family": "tail_coupling",
+      "n": 192,
+      "dz": 3,
+      "alternatives": [
+        [
+          "tail_agreement",
+          0.72
+        ],
+        [
+          "tail_switch",
+          0.76
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "cmiknn_tigramite",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_oracle",
+        "kci_causal_learn_median",
+        "rcot_causal_learn_rff25",
+        "gcm_krr_low_ridge"
+      ]
+    },
+    {
+      "id": "holdout-tails-wide",
+      "family": "tail_coupling",
+      "n": 320,
+      "dz": 9,
+      "alternatives": [
+        [
+          "tail_agreement",
+          0.59
+        ],
+        [
+          "tail_switch",
+          0.72
+        ]
+      ],
+      "methods": [
+        "fisher_z",
+        "kci_causal_learn",
+        "rcit_causal_learn",
+        "rcot_causal_learn",
+        "splitkci_fixed",
+        "gcm_krr",
+        "wgcm_gam_author",
+        "sdcit_author",
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_oracle",
+        "kci_causal_learn_median",
+        "rcot_causal_learn_rff25",
+        "gcm_krr_low_ridge"
+      ]
+    },
+    {
+      "id": "holdout-continuous-binary",
+      "family": "continuous_binary",
+      "n": 360,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ],
+        [
+          "symmetric",
+          0.7
+        ]
+      ],
+      "methods": [
+        "cmiknn_mixed",
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_oracle"
+      ]
+    }
+  ]
+}

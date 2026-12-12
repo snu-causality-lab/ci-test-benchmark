@@ -1,0 +1,22 @@
+{
+  "suite_sha256": "018a27071d3e9ae51762c528427d9b8fa7b9b3a3254d0a8264845f6489ca6a1d",
+  "g2_statistic_ast_sha256": "72206a8ea8bc5da5eb3a55d43f67200f34211b29eeefcced6953ae2f12332f8b",
+  "shards": [
+    {
+      "shard": 4,
+      "host": "compute-b",
+      "numpy": "1.26.4",
+      "source_sha256": "a3e54ab455177291dad1947379e599941b9a8e6207f04f70c735ce6efcd2b71d",
+      "input_digests_sha256": "bf14840a0ff4a9762e8f0b167e24eb5bf0950e1aec919d21099caf498f79b905",
+      "rejected": 99
+    },
+    {
+      "shard": 5,
+      "host": "compute-b",
+      "numpy": "1.26.4",
+      "source_sha256": "a3e54ab455177291dad1947379e599941b9a8e6207f04f70c735ce6efcd2b71d",
+      "input_digests_sha256": "073bbc1f19a38cf844cf5c4b75a3c86d53864911e315737500de606acfd26338",
+      "rejected": 104
+    }
+  ]
+}

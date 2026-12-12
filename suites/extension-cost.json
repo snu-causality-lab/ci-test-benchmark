@@ -1,0 +1,136 @@
+{
+  "seed": 2026121329,
+  "replicates": {
+    "reference": 1,
+    "null": 5,
+    "alternative": 5
+  },
+  "timeout_s": 120,
+  "methods": [
+    "kci_causal_learn",
+    "rcot_causal_learn",
+    "blitz_author",
+    "fastkci_author",
+    "ciml_author",
+    "cdcsis_author",
+    "cg_lrt_micd",
+    "cmiknn_mixed",
+    "crt_gaussian",
+    "crt_local_kde",
+    "wuci_author",
+    "g2_stratified_asymptotic",
+    "g2_stratified_perm"
+  ],
+  "cases": [
+    {
+      "id": "extension-cold-continuous",
+      "family": "gaussian_copula",
+      "n": 144,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "blitz_author",
+        "fastkci_author",
+        "ciml_author",
+        "cdcsis_author"
+      ]
+    },
+    {
+      "id": "extension-cold-mixed",
+      "family": "continuous_binary",
+      "n": 160,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ]
+      ],
+      "methods": [
+        "cg_lrt_micd",
+        "ciml_author",
+        "cmiknn_mixed",
+        "crt_gaussian",
+        "crt_local_kde"
+      ]
+    },
+    {
+      "id": "extension-cold-discrete",
+      "family": "categorical",
+      "n": 320,
+      "dz": 7,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "wuci_author",
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ]
+    },
+    {
+      "id": "extension-scale-384",
+      "family": "gaussian_copula",
+      "n": 384,
+      "dz": 5,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "blitz_author",
+        "fastkci_author"
+      ]
+    },
+    {
+      "id": "extension-scale-768",
+      "family": "gaussian_copula",
+      "n": 768,
+      "dz": 5,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "blitz_author",
+        "fastkci_author"
+      ]
+    },
+    {
+      "id": "extension-scale-1536",
+      "family": "gaussian_copula",
+      "n": 1536,
+      "dz": 5,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "kci_causal_learn",
+        "rcot_causal_learn",
+        "blitz_author",
+        "fastkci_author"
+      ]
+    }
+  ]
+}

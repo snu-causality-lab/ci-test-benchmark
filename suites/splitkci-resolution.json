@@ -1,0 +1,15 @@
+{
+  "seed": 2026121229,
+  "replicates": {"reference": 320, "null": 400, "alternative": 200},
+  "timeout_s": 30,
+  "methods": ["splitkci_fixed", "splitkci_fixed_1999"],
+  "cases": [
+    {"id": "resolution-d5", "family": "post_nonlinear", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]},
+    {"id": "resolution-padding-d32", "family": "post_nonlinear", "n": 240,
+     "dz": 32, "relevant_dz": 5,
+     "alternatives": [["correlation", 0.30], ["correlation", 0.45]]},
+    {"id": "resolution-active-d32-n480", "family": "post_nonlinear", "n": 480,
+     "dz": 32, "alternatives": [["correlation", 0.30], ["correlation", 0.45]]}
+  ]
+}

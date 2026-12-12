@@ -1,0 +1,12 @@
+{
+  "seed": 2026121206,
+  "replicates": {"reference": 80, "null": 80, "alternative": 80},
+  "timeout_s": 15,
+  "methods": ["gcm_krr", "kci_rbf_median", "wgcm_gam_author"],
+  "cases": [
+    {"id": "weighted-covariance", "family": "linear_gaussian", "n": 240, "dz": 2,
+     "alternatives": [["correlation", 0.35], ["sign_flip", 0.35], ["zero_covariance", 0.65]]},
+    {"id": "weighted-heteroskedastic", "family": "heteroskedastic", "n": 240, "dz": 5,
+     "alternatives": [["correlation", 0.35], ["sign_flip", 0.35], ["zero_covariance", 0.65]]}
+  ]
+}

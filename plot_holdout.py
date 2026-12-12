@@ -70,7 +70,7 @@ def _metric_index(path):
     return index
 
 
-def _matrix(suite, index, calibration, *, power=False):
+def _matrix(suite, index, calibration, *, power=False, case_label=_case_label):
     columns = [
         (case, alternative, strength)
         for case in suite["cases"]
@@ -95,9 +95,9 @@ def _matrix(suite, index, calibration, *, power=False):
             partial = row["completed"] != row["attempted"]
             labels[i, j] = f"{100 * rate:.1f}" + ("*" if partial else "")
     case_labels = [
-        f"{_case_label(case)}\n{ALTERNATIVE_LABELS.get(alt, alt)}"
+        f"{case_label(case)}\n{ALTERNATIVE_LABELS.get(alt, alt)}"
         if power
-        else _case_label(case)
+        else case_label(case)
         for case, alt, _ in columns
     ]
     return values, labels, case_labels

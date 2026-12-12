@@ -2,7 +2,7 @@
 
 ## Quickstart
 
-Use Linux x86-64 and Python 3.11 from the repository root. The cold runner uses forked workers and records each worker's peak RSS. The quickstart uses only NumPy and SciPy. The two synthetic cases exercise Gaussian and categorical CI with 24 calls per execution mode.
+Use Linux x86-64 and Python 3.11 from the repository root. The quickstart uses only NumPy and SciPy. Its two synthetic cases exercise Gaussian and categorical CI with 24 calls per execution mode. See how the modes account for resources in the [measurement protocol](protocol.md#measurement-and-uncertainty).
 
 ```sh
 python3.11 -m venv .venv
@@ -110,9 +110,30 @@ ci_run -m extension.plot_cost suites/extension-cost.json .runs/extension-cost/me
 
 After running the Slurm task script, `srun --cpu-bind=cores bash extension/aggregate.sh cost` summarizes the same six shards and writes the cost and dataset verification receipts. Use the `accuracy` mode to merge completed accuracy components and create the accuracy tables.
 
+Render the original holdout heatmap from the saved summary. The figure script checks the suite and metric hashes against the verification file and uses the recorded platform aliases in the caption.
+
+```sh
+ci_run plot_holdout.py suites/holdout-frozen.json results/holdout-frozen/summary/metrics.csv \
+    .runs/holdout.pdf --verification results/holdout-frozen/verification.json
+```
+
+## Check a categorical replay
+
+Use the frozen manifest and shard indices for each mode. Save the original and revised raw outputs in separate directories and use the same host and backend versions for both. The comparator checks the complete schedules, paired input hashes, distinct source digests, and unchanged wUCI and asymptotic G² p-values. It records nominal and reference-matched decision changes for stratified permutation G². [Correction and measured changes](implementation.md#reproduced-errors-and-corrections) · [Recorded comparison files](../results/extension-categorical/)
+
+```sh
+ci_run -m extension.compare_categorical suites/extension-frozen.json \
+    .runs/archived-extension-accuracy .runs/revised-extension-accuracy \
+    .runs/categorical-accuracy-comparison.json --shards 3 4
+
+ci_run -m extension.compare_categorical suites/extension-cost.json \
+    .runs/archived-extension-cost .runs/revised-extension-cost \
+    .runs/categorical-cost-comparison.json --shards 2
+```
+
 ## Repeat tuning and discovery
 
-Run `ci_benchmark.tuning run-family` once for each of the three indices in [the tuning plan](../suites/tuning-plan.json), using one CPU per task and the same host. Give each task enough wall time for the internal tuning budget. Select after all tasks complete.
+Run `ci_benchmark.tuning run-family` once for each of the three indices in the tuning plan. Use Slurm with `--cpus-per-task=1 --mem=1024M` and the same host for all three tasks. Allow extra scheduler wall time for setup and the internal budget. Select after all tasks complete. [Tuning plan](../suites/tuning-plan.json) · [Selection criteria](protocol.md#development-selection)
 
 ```sh
 ci_run -m ci_benchmark.tuning run-family suites/tuning-plan.json "$task_index" .runs/tuning

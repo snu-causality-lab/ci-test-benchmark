@@ -1,0 +1,13 @@
+# Experiment manifests
+
+Manifests define the cases, seeds, method configurations, and scheduled calls. Start with the manifest for the workload you want to run.
+
+| Workload | Manifest |
+| --- | --- |
+| Quickstart and installation checks | [Quickstart](quickstart.json) · [Release smoke](release-smoke.json) · [Extension smoke](extension-smoke.json) |
+| Separate-generator accuracy evaluation | [Frozen holdout](holdout-frozen.json) |
+| Extension accuracy and single-CPU cost | [Extension accuracy](extension-frozen.json) · [Extension cost](extension-cost.json) |
+| Development selection and holdout freeze | [Tuning plan](tuning-plan.json) · [Holdout template](holdout-template.json) |
+| Published-design replays and sensitivity studies | [Paper replay](paper-replay.json) · [Scale stress](scale-stress.json) · [SplitKCI resolution](splitkci-resolution.json) |
+
+[Run commands](../docs/reproduction.md) · [Case-by-method matrix](../results/catalog/case-method-matrix.csv) · [Project overview](../README.md)

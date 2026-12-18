@@ -17,6 +17,8 @@ The precision-suite replay matched the 4,000 categorical null input hashes in th
 
 ## What the packages run
 
+The GFCM comparison calls the author's `unified_test` with its published default configuration and explicit binary flags. It uses the benchmark's per-query random seed and the author's fixed cross-fit partition seed. The FFCI comparison calls Tetrad's native `FfCi` at its defaults, including the continuous delegate for all-continuous inputs, and pins the same JAR used in the GFCM reproduction container. The adapter builds a fresh typed Tetrad dataset and charges conversion and setup on every PC-Stable query. The JVM can be reused within a worker. [GFCM source](https://github.com/averinpa/gfcm/tree/87ef91def09b683b52ab04ddf505f2b407f41e53) · [Ramsey's FFCI paper](https://arxiv.org/abs/2605.05743) · [Pinned environment](reproduction.md#run-the-gfcm-and-ffci-comparison)
+
 | Method | Source finding | Interpretation |
 | --- | --- | --- |
 | FastKCI | causal-learn 0.1.4.8 uses unnormalized within-partition traces and averages the spectral null draws elementwise. Section 4 of the manuscript specifies a normalized trace and a mixture CDF. | The measured arm is causal-learn FastKCI 0.1.4.8. The dense control uses gamma calibration and the FastKCI arm generates 5,000 spectral null draws. The single-CPU measurements include the cost of each implementation's calibration. [Manuscript §4](https://arxiv.org/html/2505.11085v2#S4) · [Versioned source](https://github.com/py-why/causal-learn/blob/0.1.4.8/causallearn/utils/FastKCI/FastKCI.py#L69-L82) |

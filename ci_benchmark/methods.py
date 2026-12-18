@@ -13,12 +13,14 @@ from scipy.spatial.distance import pdist, squareform
 
 from . import knn
 from .ciml_adapter import CIML_BACKEND, CIML_SETTINGS, run_ciml
+from .ffci_adapter import FFCI_BACKEND, FFCI_SETTINGS, run_ffci
 from .flexible_crt import (
     LOCAL_BINARY_SETTINGS,
     LOCAL_KDE_SETTINGS,
     fit_local_binary,
     fit_local_kde,
 )
+from .gfcm_adapter import GFCM_BACKEND, GFCM_SETTINGS, run_gfcm
 from .kernel_extensions import (
     BLITZ_BACKEND,
     BLITZ_SETTINGS,
@@ -81,6 +83,7 @@ class MethodSpec:
     oracle: bool = False
     optional: bool = False
     min_dz: int = 0
+    typed: bool = False
 
 
 def _standardize_columns(values):
@@ -663,17 +666,33 @@ _PROCEDURES = (
         ),
         run_cg_lrt,
     ),
+    (
+        MethodSpec(
+            "gfcm_author", "GFCM (author)", _ALL_TRACKS, GFCM_BACKEND, GFCM_SETTINGS,
+            optional=True, typed=True,
+        ),
+        run_gfcm,
+    ),
+    (
+        MethodSpec(
+            "ffci_tetrad", "FFCI (Tetrad)", _ALL_TRACKS, FFCI_BACKEND, FFCI_SETTINGS,
+            optional=True, typed=True,
+        ),
+        run_ffci,
+    ),
 )
 
 METHODS = {spec.method_id: spec for spec, _ in _PROCEDURES}
 _EXECUTE = {spec.method_id: procedure for spec, procedure in _PROCEDURES}
 
 
-def run(method_id, x, y, z, rng, *, truth=None) -> float:
+def run(method_id, x, y, z, rng, *, truth=None, binary=None) -> float:
     """Run a test on scalar X/Y, two-dimensional Z and a NumPy generator.
 
     Discrete categories use finite numeric codes. The oracle CRT also takes
     a mapping with ``sample_x_given_z(rng, z)`` for sampling a vector of X.
+    Typed procedures accept a ``binary`` flag for each column in X, Y, Z order.
+    Omitted flags describe an all-continuous query.
     """
     spec = METHODS[method_id]
     discrete_codes = method_id.startswith("g2_stratified_") or method_id == "wuci_author"
@@ -693,7 +712,17 @@ def run(method_id, x, y, z, rng, *, truth=None) -> float:
     ):
         raise ValueError("the test requires variation in X and Y")
 
-    pvalue = float(_EXECUTE[method_id](x, y, z, rng, truth))
+    kwargs = {}
+    if binary is not None:
+        if not spec.typed:
+            raise ValueError(f"{method_id} does not accept column type flags")
+        binary = np.asarray(binary)
+        if binary.dtype.kind != "b" or binary.shape != (z.shape[1] + 2,):
+            raise ValueError("expected a boolean type flag per column in X, Y, Z order")
+        if not np.isin(np.column_stack((x, y, z))[:, binary], (0, 1)).all():
+            raise ValueError("the declared binary columns must contain only zero or one")
+        kwargs["binary"] = binary.tolist()
+    pvalue = float(_EXECUTE[method_id](x, y, z, rng, truth, **kwargs))
     if not 0.0 <= pvalue <= 1.0:
         raise RuntimeError(f"{method_id} returned an invalid p-value: {pvalue}")
     return pvalue

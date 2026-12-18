@@ -1,0 +1,9 @@
+{
+  "shards": 1,
+  "execution_components": 1,
+  "logical_cpus": 1,
+  "host": "compute-2",
+  "platform": "Linux-6.8.0-35-generic-x86_64-with-glibc2.39",
+  "resource_groups_verified": 28,
+  "resource_quantiles_verified": 224
+}

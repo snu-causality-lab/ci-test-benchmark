@@ -1,0 +1,125 @@
+{
+  "seed": 2026121811,
+  "timeout_s": 60,
+  "replicates": {
+    "reference": 100,
+    "null": 160,
+    "alternative": 80
+  },
+  "methods": [
+    "gfcm_author",
+    "ffci_tetrad",
+    "fisher_z",
+    "gcm_krr",
+    "kci_causal_learn",
+    "rcot_causal_learn",
+    "crt_local_kde",
+    "g2_stratified_asymptotic",
+    "g2_stratified_perm"
+  ],
+  "cases": [
+    {
+      "id": "gfcm-ffci-copula",
+      "family": "gaussian_copula",
+      "n": 144,
+      "dz": 2,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ],
+        [
+          "sign_switch",
+          0.58
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "fisher_z",
+        "gcm_krr",
+        "kci_causal_learn"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-tails",
+      "family": "tail_coupling",
+      "n": 192,
+      "dz": 3,
+      "alternatives": [
+        [
+          "tail_agreement",
+          0.72
+        ],
+        [
+          "tail_switch",
+          0.76
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "rcot_causal_learn",
+        "gcm_krr",
+        "kci_causal_learn"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-mixed",
+      "family": "continuous_binary",
+      "n": 160,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ],
+        [
+          "symmetric",
+          0.7
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "crt_local_kde"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-discrete-dense",
+      "family": "categorical",
+      "n": 320,
+      "dz": 2,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-discrete-sparse",
+      "family": "categorical",
+      "n": 320,
+      "dz": 7,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ]
+    }
+  ]
+}

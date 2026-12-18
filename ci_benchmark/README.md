@@ -1,6 +1,6 @@
 # Benchmark source
 
-Start with [`methods.py`](methods.py) for the test interface and registry. Each configuration lists its supported data, backend, and effective settings. The [configuration catalog](../results/catalog/README.md) makes those settings easier to browse.
+Start with [`methods.py`](methods.py) for the test interface and registry. Each configuration lists its supported data, backend, and effective settings. [Configuration catalog](../results/gfcm-ffci/catalog/README.md)
 
 - [Cold runner](runner.py) and [reusable-worker runner](accuracy.py) execute paired calls. [Metrics](metrics.py), [calibration](calibration.py), and [paired bootstrap](bootstrap.py) summarize the output.
 - [Development generators](dgps.py), [holdout generators](holdout_dgps.py), and [published-design generators](paper_dgps.py) provide synthetic populations.

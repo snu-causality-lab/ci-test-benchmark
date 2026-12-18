@@ -1,6 +1,6 @@
 # Conditional independence testing literature
 
-Here `n` is the total sample size, `d` is the number of conditioning variables, and AUPC is the area under the empirical alternative p-value CDF. The [paper-replay manifest](../suites/paper-replay.json) specifies two published data-generating processes. The [configuration matrix](../results/catalog/case-method-matrix.csv) covers the common benchmark workloads, including the pinned WGCM and SDCIT implementations. See the [statistical and econometric journal matrix](journal-methods.md) for additional designs, including GCM, the distilled CRT, WGCM, and MMDCI.
+Here `n` is the total sample size, `d` is the number of conditioning variables, and AUPC is the area under the empirical alternative p-value CDF. The [paper-replay manifest](../suites/paper-replay.json) specifies two published data-generating processes. The [configuration matrix](../results/gfcm-ffci/catalog/case-method-matrix.csv) covers the common benchmark workloads, including the pinned WGCM and SDCIT implementations. See the [statistical and econometric journal matrix](journal-methods.md) for additional designs, including GCM, the distilled CRT, WGCM, and MMDCI.
 
 ## Papers, generators, and comparisons
 
@@ -20,6 +20,11 @@ Here `n` is the total sample size, `d` is the number of conditioning variables, 
 
 ## Closest comparisons
 
+- **Averin, Moysiadis & Katakis (2026), GFCM.** The experiments cover size, size-corrected power on mean, scale and skew alternatives, mixed endpoint types, single-query runtime, and PC skeleton recovery on random typed DAGs. Table 4 crosses the four continuous and categorical endpoint orders. Figures 5–6 report runtime and discovery separately. The authors compare with Tetrad FFCI at its defaults. [Paper, §5](https://arxiv.org/html/2608.15332v1#S5) · [Author code and configurations](https://github.com/averinpa/gfcm)
+- **Ramsey (2026), FFCI.** The Fourier feature test residualizes finite feature maps before testing cross-covariance. The paper compares FFCI and RCIT in PC-Max for graph recovery and runtime. The GFCM and FFCI comparison here adds the predeclared fixed queries and independent reference-null calibration. [Paper](https://arxiv.org/abs/2605.05743) · [Tetrad implementation](https://tetrad-manual.readthedocs.io/en/latest/tests-and-scores/ffci-test.html)
+- **Ankan & Textor (2022).** The binary and ordinal comparisons report calibration and discrimination, fixed queries with d-separation labels, PC-Stable recovery on simulated and reference networks, and binary-call runtime. [Paper, Figures 2–7 and 9](https://arxiv.org/abs/2206.04356)
+- **Raghu, Poon & Benos (2018).** The experiment substitutes four CI tests in conservative PC on mixed simulations with 50 or 100 variables. It reports adjacency and arrowhead recovery by edge type and runtime. The main recovery table uses test-specific thresholds selected using graph recovery. [Paper, §3.3 and Figures 3–4](https://proceedings.mlr.press/v92/raghu18a.html)
+- **Nguyen, Duong & Nguyen (2026), QRCIT.** The Structural Dependency Benchmark compares CI tests on context-local, tail-only, sign-reversing and other distributional alternatives. Its scenarios can extend the existing tail coupling and sign-changing comparisons to localized effects. [Paper, §IV](https://arxiv.org/html/2611.07165v1#S4) · [Author code](https://github.com/khoangdadk/qrcit)
 - **Li & Fan, WIREs e1489.** The review contains its own eight-test simulation comparing KCIT, CDIT, RCIT, RCoT, CCIT, KRESIT, CMIknn, and GCM on a post-nonlinear common-cause null and shared-noise alternative. It uses `n` = 50, 100, 200, 400, 700, 1,000 and `d` = 1, 5, 10, and reports KS distance, AUPC, CPU time, and Matthews correlation. CMIknn uses rank preprocessing. KRESIT uses a reduced iteration/shuffle configuration and appears only through `n` = 400 in the comparison. [Review, §4](https://wires.onlinelibrary.wiley.com/doi/full/10.1002/wics.1489).
 - **Biza, Triantafillou & Tsamardinos (2027 proceedings, online 2026), CIml.** §4.3 compares tests on queries extracted from Ecoli, ALARM, Sangiovese, and Mehra networks, stratified by `d` = 0–4, with synthetic samples from the networks and Type I/II errors at 0.10. §4.1 builds continuous, categorical, and mixed synthetic problems. [Paper, §4](https://link.springer.com/chapter/10.1007/978-3-032-30612-8_5).
 - **Averin, Moysiadis & Katakis (2026 preprint).** Tables 4–5 summarize assumptions, scalability, and library support. §10.5 proposes systematic test-level and graph-level comparisons across data types, sample sizes, conditioning depths, and graph densities. [Survey, §10.5](https://arxiv.org/html/2608.11156v1#S10.SS5).
@@ -38,7 +43,7 @@ Relative to the benchmark workloads, CIml provides network-derived query banks, 
 
 ## Follow-up comparisons
 
-The follow-ups extend the input ranges or configurations already evaluated and add procedures with other assumptions or decision rules. [Evaluated implementations](../results/catalog/implementations.csv) · [Six-method extension results](../results/extension-accuracy/)
+The follow-ups extend the input ranges or configurations already evaluated and add procedures with other assumptions or decision rules. [Evaluated implementations](../results/gfcm-ffci/catalog/implementations.csv) · [Six-method extension results](../results/extension-accuracy/)
 
 | Candidate | Benchmark comparison | Primary source and software |
 | --- | --- | --- |

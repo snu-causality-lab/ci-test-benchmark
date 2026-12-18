@@ -8,6 +8,7 @@ Open the workload matching your question. [Measurement and uncertainty](../docs/
 | --- | --- |
 | Original holdout with separate generators | [Frozen holdout](holdout-frozen/README.md) |
 | Expansion across existing generators | [Original extension run](extension-accuracy/README.md) · [Corrected categorical accuracy](extension-categorical/accuracy/README.md) |
+| GFCM and FFCI | [Paired accuracy, cold cost, and PC-Stable](gfcm-ffci/README.md) |
 | Single-CPU timing and memory | [Original cost profile](extension-cost/README.md) · [Corrected categorical cost](extension-categorical/cost/README.md) |
 | Direction of resampling | [Endpoint-order comparison](endpoint-order/README.md) |
 
@@ -19,4 +20,4 @@ Open the workload matching your question. [Measurement and uncertainty](../docs/
 
 ## Configurations and evidence
 
-[Configuration catalog](catalog/README.md) · [Tuning record](tuning-budget/README.md) · [Verification records](verification/README.md) · [Artifact checksums](checksums.sha256) · [Project overview](../README.md)
+[Configuration catalog](gfcm-ffci/catalog/README.md) · [Tuning record](tuning-budget/README.md) · [Verification records](verification/README.md) · [Original artifact checksums](checksums.sha256) · [Project overview](../README.md)

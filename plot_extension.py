@@ -175,7 +175,7 @@ def plot(output):
         column += count
 
     fig.text(
-        0.018, 0.974, "Conditional independence test accuracy",
+        0.018, 0.974, "Type I error and power of conditional independence tests",
         fontsize=20, weight="bold", va="top", color="#15222c",
     )
     fig.text(
@@ -183,11 +183,11 @@ def plot(output):
         fontsize=10.5, va="top", color="#314652",
     )
     for axis, title in zip(
-        axes, ("Nominal Type I error", "Attained Type I error", "Power after calibration")
+        axes, ("Type I error at nominal 5%", "Type I error after calibration", "Power after calibration")
     ):
         fig.text(
             axis.get_position().x0, 0.881, title,
-            fontsize=13.5, weight="semibold", color="#15222c",
+            fontsize=10.8, weight="semibold", color="#15222c",
         )
 
     first, second, third = [axis.get_position() for axis in axes]
@@ -203,12 +203,17 @@ def plot(output):
         bar.outline.set_visible(False)
         bar.ax.tick_params(length=2, labelsize=9, labelcolor="#15222c")
     fig.text(
-        0.018, 0.060,
+        0.018, 0.070,
         "Type I columns show sample size and conditioning dimension. Power columns show alternative strength.",
         fontsize=9, color="#314652",
     )
     fig.text(
-        0.018, 0.036,
+        0.018, 0.046,
+        "Calibration uses separate simulated null data. Read power alongside the Type I error after calibration.",
+        fontsize=9, color="#314652",
+    )
+    fig.text(
+        0.018, 0.022,
         "Blank gray = unscheduled. NA = estimate unavailable. * = incomplete calls. "
         "Dense and sparse categorical cells use the corrected replay.",
         fontsize=9, color="#314652",

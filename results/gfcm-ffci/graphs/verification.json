@@ -1,0 +1,99 @@
+{
+  "monotone": {
+    "raw_sha256": "22a1fa1c8d3221d687a3b84976c45133a40e2ebaad216cbff10a5b8c163881ba",
+    "settings": {
+      "observation": "monotone",
+      "n": 240,
+      "replicates": 20,
+      "seed": 2026121813,
+      "alpha": 0.05,
+      "max_order": 2,
+      "per_class": 4,
+      "methods": [
+        "fisher_z",
+        "gcm_krr",
+        "rcot_causal_learn",
+        "gfcm_author",
+        "ffci_tetrad"
+      ]
+    },
+    "fixed_queries_checked_by_d_separation": {
+      "fork_diamond": 24,
+      "chain_collider": 22
+    },
+    "paired_datasets": 40,
+    "statuses": {
+      "fixed/ok": 200,
+      "pc_stable/ok": 200
+    },
+    "fixed_calls": 4600,
+    "live_calls": 9767,
+    "summary_sha256": {
+      "graph-metrics.csv": "344b8bd11c9adfe8664910f3f5e954ace1227bc841d24b117c1f27aa9b169e99",
+      "graph-paired-differences.csv": "92cae2536fc227f8492610791cdde2d44494b8bc93f15bb44bfe2011dcedfa0a"
+    }
+  },
+  "binary": {
+    "raw_sha256": "8d58777992d18a508e8448e7c7b93281b379fd8b72bcd94fcf09ef6272066a6e",
+    "settings": {
+      "observation": "binary_cpt",
+      "n": 180,
+      "replicates": 32,
+      "seed": 2026121813,
+      "alpha": 0.05,
+      "max_order": 2,
+      "per_class": 3,
+      "methods": [
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm",
+        "gfcm_author",
+        "ffci_tetrad"
+      ]
+    },
+    "fixed_queries_checked_by_d_separation": {
+      "binary_fork": 16
+    },
+    "paired_datasets": 32,
+    "statuses": {
+      "fixed/ok": 128,
+      "pc_stable/ok": 128
+    },
+    "fixed_calls": 2048,
+    "live_calls": 5814,
+    "summary_sha256": {
+      "graph-metrics.csv": "fbf44f0289a5d19dd537e0d640364e9d84b184677170ffa11fc1e8c6f51cea5c",
+      "graph-paired-differences.csv": "6febf48a6c1688bb335db5f671d3dffb701f4fed8f129711fd1e51eaf3dab0e3"
+    }
+  },
+  "mixed": {
+    "raw_sha256": "7e7d4fa1b9f655c69028c58843fd58cf06b927569b83e9801b7fda3c34fe78f7",
+    "settings": {
+      "observation": "conditional_gaussian_leaves",
+      "n": 120,
+      "replicates": 32,
+      "seed": 2026121813,
+      "alpha": 0.05,
+      "max_order": 2,
+      "per_class": 3,
+      "methods": [
+        "crt_local_typed",
+        "gfcm_author",
+        "ffci_tetrad"
+      ]
+    },
+    "fixed_queries_checked_by_d_separation": {
+      "mixed_sinks": 14
+    },
+    "paired_datasets": 32,
+    "statuses": {
+      "fixed/ok": 96,
+      "pc_stable/ok": 96
+    },
+    "fixed_calls": 1344,
+    "live_calls": 4163,
+    "summary_sha256": {
+      "graph-metrics.csv": "3438c31f3aef92f756597a9692f56f1d1ca342f913ea91722c2750e4769fc466",
+      "graph-paired-differences.csv": "aa4be27cef8b3202813468ea7859b0efb0c9f6349a28ece10257f9244ae45064"
+    }
+  }
+}

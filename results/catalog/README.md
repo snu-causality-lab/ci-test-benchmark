@@ -1,6 +1,6 @@
 # Configuration catalog
 
-Open the [case-by-method matrix](case-method-matrix.csv) to see which configurations run in each case. The [implementation inventory](implementations.csv) gives the backend, settings, eligible data tracks, and oracle flag for each configuration.
+The [case-by-method matrix](case-method-matrix.csv) and [implementation inventory](implementations.csv) record the holdout and six-method extension. The [latest catalog](../gfcm-ffci/catalog/README.md) also includes GFCM and FFCI.
 
 The [source registry](../../ci_benchmark/methods.py) defines the current configurations. The [extension run catalog](../extension-accuracy/catalog/README.md) records the settings shipped with that run.
 

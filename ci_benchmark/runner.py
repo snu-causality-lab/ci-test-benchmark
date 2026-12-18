@@ -135,6 +135,7 @@ def installed_versions():
         "rpy2-robjects",
         "rpy2-rinterface",
         "xgboost-cpu",
+        "JPype1",
     )
     versions = {}
     for package in packages:
@@ -168,6 +169,25 @@ def dgp_spec(case):
     }
 
 
+def binary_columns(spec, swap_xy):
+    """Declared column types of a standalone generator in the submitted order."""
+    family, dz = spec["family"], spec["dz"]
+    track = ALL_FAMILIES[family]["track"]
+    if track == "continuous":
+        return None
+    if track == "discrete":
+        return (True,) * (dz + 2)
+    if family in {"mixed", "continuous_binary"}:
+        endpoints = (False, True)
+        conditions = tuple(i % 2 == 1 for i in range(dz))
+    elif family == "binary_dispersion":
+        endpoints = (True, False)
+        conditions = (False,) * dz
+    else:
+        raise ValueError(f"missing declared column types for generator {family!r}")
+    return (*(endpoints[::-1] if swap_xy else endpoints), *conditions)
+
+
 def data_digest(*arrays):
     digest = hashlib.sha256()
     for array in arrays:
@@ -182,12 +202,12 @@ def peak_rss_mib():
     return raw / (1024 ** (2 if platform.system() == "Darwin" else 1))
 
 
-def _worker(sender, method, x, y, z, seed, truth):
+def _worker(sender, method, x, y, z, seed, truth, *, binary=None):
     wall_start, cpu_start = time.perf_counter(), time.process_time()
     try:
         with warnings.catch_warnings(record=True) as notices:
             pvalue = float(
-                run(method, x, y, z, np.random.default_rng(seed), truth=truth)
+                run(method, x, y, z, np.random.default_rng(seed), truth=truth, binary=binary)
             )
         if not np.isfinite(pvalue) or not 0 <= pvalue <= 1:
             raise ValueError(f"invalid p-value: {pvalue!r}")
@@ -215,13 +235,13 @@ def _worker(sender, method, x, y, z, seed, truth):
         )
 
 
-def isolated_call(method, x, y, z, seed, truth, timeout_s):
+def isolated_call(method, x, y, z, seed, truth, timeout_s, *, binary=None):
     # Fork preserves the exact input and oracle callable without serialization.
     # Invoke from a single-threaded parent with one thread per BLAS.
     context = multiprocessing.get_context("fork")
     receiver, sender = context.Pipe(duplex=False)
     worker = context.Process(
-        target=_worker, args=(sender, method, x, y, z, seed, truth)
+        target=_worker, args=(sender, method, x, y, z, seed, truth), kwargs={"binary": binary}
     )
     start = time.perf_counter()
     worker.start()
@@ -253,6 +273,7 @@ def case_rows(suite, case):
     spec = dgp_spec(case)
     methods = eligible_methods(suite, case)
     swap_xy = case.get("swap_xy", False)
+    binary = binary_columns(spec, swap_xy) if any(METHODS[name].typed for name in methods) else None
     sampler_key = "sample_y_given_z" if swap_xy else "sample_x_given_z"
     for split, alternative, strength in variants(case):
         dgp = dict(spec, alternative=alternative, strength=strength)
@@ -271,9 +292,8 @@ def case_rows(suite, case):
                     if METHODS[name].oracle
                     else None
                 )
-                result = isolated_call(
-                    name, x, y, z, seed, information, suite["timeout_s"]
-                )
+                kwargs = {"binary": binary} if METHODS[name].typed else {}
+                result = isolated_call(name, x, y, z, seed, information, suite["timeout_s"], **kwargs)
                 yield {
                     "case": case["id"],
                     "split": split,

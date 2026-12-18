@@ -1,0 +1,89 @@
+{
+  "seed": 2026121812,
+  "timeout_s": 60,
+  "replicates": {
+    "reference": 1,
+    "null": 5,
+    "alternative": 5
+  },
+  "methods": [
+    "gfcm_author",
+    "ffci_tetrad",
+    "crt_local_kde",
+    "g2_stratified_perm",
+    "kci_causal_learn",
+    "rcot_causal_learn"
+  ],
+  "cases": [
+    {
+      "id": "gfcm-ffci-cold-mixed",
+      "family": "continuous_binary",
+      "n": 160,
+      "dz": 5,
+      "alternatives": [
+        [
+          "graded",
+          0.68
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "crt_local_kde"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-cold-discrete",
+      "family": "categorical",
+      "n": 320,
+      "dz": 7,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "g2_stratified_perm"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-scale-384",
+      "family": "gaussian_copula",
+      "n": 384,
+      "dz": 5,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "kci_causal_learn",
+        "rcot_causal_learn"
+      ]
+    },
+    {
+      "id": "gfcm-ffci-scale-1536",
+      "family": "gaussian_copula",
+      "n": 1536,
+      "dz": 5,
+      "alternatives": [
+        [
+          "directional",
+          0.48
+        ]
+      ],
+      "methods": [
+        "gfcm_author",
+        "ffci_tetrad",
+        "kci_causal_learn",
+        "rcot_causal_learn"
+      ]
+    }
+  ]
+}

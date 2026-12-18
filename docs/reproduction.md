@@ -117,6 +117,30 @@ ci_run plot_holdout.py suites/holdout-frozen.json results/holdout-frozen/summary
     .runs/holdout.pdf --verification results/holdout-frozen/verification.json
 ```
 
+## Run the GFCM and FFCI comparison
+
+Use the pinned release Python environment above. On a Linux x86-64 compute node, install the verified GFCM source, Tetrad JAR, Java runtime, and JPype overlay into a new directory. The launcher uses one allocated logical CPU. Independent Slurm tasks can run in parallel. [Backend settings](implementation.md#what-the-packages-run)
+
+```sh
+ci_python="$CI_BENCHMARK_RUNTIME/env/author-env/bin/python"
+ci_typed_runtime="$PWD/.runs/gfcm-ffci-runtime"
+ci_typed_results="$PWD/.runs/gfcm-ffci-results"
+bash environment/install-gfcm-ffci.sh "$ci_python" "$ci_typed_runtime"
+
+ci_typed() {
+    local workload="$1"
+    shift
+    bash extension/gfcm-ffci.sh "$workload" "$ci_python" "$ci_typed_runtime" "$ci_typed_results" "$@"
+}
+
+ci_typed accuracy 0       # Run all indices from 0 to 4 in separate tasks.
+ci_typed cost             # Run all four cold conditions on the same host.
+ci_typed graph 0          # Run indices 0, 1, and 2 for monotone, binary, and mixed graphs.
+ci_typed summarize        # Run after the accuracy and cost shards finish.
+```
+
+Run from the repository root. The launcher accepts Slurm's array index when the final argument is omitted. Graph runs use the existing fixed query generator and PC-Stable search and pass declared types per query. Accuracy uses reusable workers. The cold worker charges GFCM source verification and import, and FFCI JAR verification, JVM initialization, and data conversion. [Accuracy design](../suites/gfcm-ffci-accuracy.json) · [Cost design](../suites/gfcm-ffci-cost.json)
+
 ## Check a categorical replay
 
 Use the frozen manifest and shard indices for each mode. Save the original and revised raw outputs in separate directories and use the same host and backend versions for both. The comparator checks the complete schedules, paired input hashes, distinct source digests, and unchanged wUCI and asymptotic G² p-values. It records nominal and reference-matched decision changes for stratified permutation G². [Correction and measured changes](implementation.md#reproduced-errors-and-corrections) · [Recorded comparison files](../results/extension-categorical/)

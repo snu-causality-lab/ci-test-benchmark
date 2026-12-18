@@ -59,6 +59,7 @@ _CPTS = {
     ),
 }
 _GAUSSIAN_PARENTS = {"binary_fork": (), "mixed_sinks": (2, 3)}
+_TYPED_FOLLOWUP = ("gfcm_author", "ffci_tetrad")
 _METHODS_BY_MODEL = {
     "binary_fork": (
         "g2_stratified_asymptotic",
@@ -219,7 +220,8 @@ def _test_query(method, model, data, seed, i, j, given):
         pvalue = _crt(x, y, z, rng, None, fit_sampler=fit)
     else:
         truth = model.oracle(i, given) if METHODS[method].oracle else None
-        pvalue = run(method, x, y, z, rng, truth=truth)
+        binary = tuple(model.is_binary(node) for node in (i, j, *given)) if METHODS[method].typed else None
+        pvalue = run(method, x, y, z, rng, truth=truth, binary=binary)
     if not 0 <= pvalue <= 1:
         raise RuntimeError(f"{method} returned an invalid p-value: {pvalue}")
     return float(pvalue)
@@ -276,8 +278,9 @@ def main(argv=None):
         parser.error(
             "require positive replicate and per-class counts, a nonnegative seed, and alpha in (0, 1)"
         )
-    available = _METHODS_BY_MODEL[args.model]
-    methods = args.methods if args.methods is not None else available
+    defaults = _METHODS_BY_MODEL[args.model]
+    available = (*defaults, *_TYPED_FOLLOWUP)
+    methods = args.methods if args.methods is not None else defaults
     if len(methods) != len(set(methods)) or not set(methods) <= set(available):
         parser.error(f"require unique methods from {', '.join(available)}")
     if args.output.exists():

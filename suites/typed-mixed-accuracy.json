@@ -1,0 +1,190 @@
+{
+  "seed": 2026121911,
+  "timeout_s": 60,
+  "replicates": {
+    "reference": 100,
+    "null": 160,
+    "alternative": 80
+  },
+  "methods": [
+    "mxm_mm",
+    "dg_lrt_tetrad",
+    "bf_lrt_tetrad",
+    "mrcit_author",
+    "ffci_tetrad",
+    "gfcm_author",
+    "kci_rbf_delta",
+    "fisher_z",
+    "kci_rbf_median",
+    "g2_stratified_asymptotic",
+    "g2_stratified_perm",
+    "mixcit_analytic",
+    "crt_oracle",
+    "cmiknn_mixed"
+  ],
+  "cases": [
+    {
+      "id": "typed-gaussian",
+      "family": "linear_gaussian",
+      "n": 200,
+      "dz": 2,
+      "alternatives": [
+        [
+          "correlation",
+          0.25
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "fisher_z",
+        "kci_rbf_median"
+      ]
+    },
+    {
+      "id": "typed-discrete",
+      "family": "categorical",
+      "n": 320,
+      "dz": 2,
+      "alternatives": [
+        [
+          "correlation",
+          0.4
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ]
+    },
+    {
+      "id": "typed-cont-nominal",
+      "family": "mixed_cont_nominal",
+      "n": 160,
+      "dz": 2,
+      "alternatives": [
+        [
+          "quadratic",
+          0.8
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "mixcit_analytic",
+        "crt_oracle",
+        "cmiknn_mixed"
+      ]
+    },
+    {
+      "id": "typed-cont-nominal-rare",
+      "family": "mixed_cont_nominal_rare",
+      "n": 256,
+      "dz": 2,
+      "alternatives": [
+        [
+          "quadratic",
+          0.8
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "mixcit_analytic",
+        "crt_oracle"
+      ]
+    },
+    {
+      "id": "typed-nominal-nominal",
+      "family": "mixed_nominal_nominal",
+      "n": 192,
+      "dz": 2,
+      "alternatives": [
+        [
+          "categorical",
+          0.7
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "mixcit_analytic",
+        "crt_oracle",
+        "cmiknn_mixed"
+      ]
+    },
+    {
+      "id": "typed-cont-ordinal",
+      "family": "mixed_cont_ordinal",
+      "n": 240,
+      "dz": 2,
+      "alternatives": [
+        [
+          "dispersion",
+          0.75
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "mixcit_analytic",
+        "crt_oracle"
+      ]
+    },
+    {
+      "id": "typed-sawtooth",
+      "family": "mixcit_sawtooth",
+      "n": 1000,
+      "dz": 2,
+      "alternatives": [
+        [
+          "direct",
+          0.6
+        ]
+      ],
+      "methods": [
+        "mxm_mm",
+        "dg_lrt_tetrad",
+        "bf_lrt_tetrad",
+        "mrcit_author",
+        "ffci_tetrad",
+        "gfcm_author",
+        "kci_rbf_delta",
+        "mixcit_analytic",
+        "crt_oracle"
+      ]
+    }
+  ]
+}

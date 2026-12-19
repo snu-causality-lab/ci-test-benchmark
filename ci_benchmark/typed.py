@@ -7,6 +7,7 @@ import numpy as np
 from scipy.special import xlogy
 from scipy.stats import chi2, contingency
 
+from .column_types import encoded_columns
 from .knn import TIGRAMITE_VERSION
 
 
@@ -26,7 +27,8 @@ CMIKNN_MIXED_CORE_SETTINGS = (
     "global i.i.d. X shuffle if Z is empty, one worker, seeded by the caller's generator"
 )
 CMIKNN_MIXED_SETTINGS = (
-    "fixed schema: continuous X, binary Y, continuous/binary alternating Z columns starting continuous. "
+    "Uses declared observed types for multitype suites; legacy standalone schema is continuous X, binary Y, "
+    "and continuous/binary alternating Z starting continuous. "
     + CMIKNN_MIXED_CORE_SETTINGS
 )
 
@@ -92,13 +94,13 @@ def run_g2_asymptotic(x, y, z, rng=None, truth=None):
     return g2_diagnostics(x, y, z).pvalue
 
 
-def run_cmiknn_mixed(x, y, z, rng, truth=None):
+def run_cmiknn_mixed(x, y, z, rng, truth=None, *, column_types=None):
     """Apply Tigramite CMIknnMixed with the benchmark's declared mixed schema."""
-    return run_cmiknn_typed(x, y, z, rng)
+    return run_cmiknn_typed(x, y, z, rng, column_types=column_types)
 
 
-def run_cmiknn_typed(x, y, z, rng, *, binary=None):
-    """Apply the pinned CMIknnMixed settings with explicit binary column types."""
+def run_cmiknn_typed(x, y, z, rng, *, binary=None, column_types=None):
+    """Apply the pinned CMIknnMixed settings with declared column types."""
     x, y, z = _arrays(x, y, z)
     if len(x) < 4 or np.ptp(x) == 0 or np.ptp(y) == 0:
         raise ValueError(
@@ -108,13 +110,17 @@ def run_cmiknn_typed(x, y, z, rng, *, binary=None):
         raise ValueError(
             f"mixed local permutation requires more than {_MIXED_NEIGHBORS} rows"
         )
-    array = np.vstack((x, y, z.T)).astype(float, copy=False)
-    if binary is None:
-        # Standalone mixed suite uses a continuous X, binary Y and alternating Z.
-        binary = np.arange(array.shape[0]) % 2 == 1
-    binary = np.asarray(binary, dtype=bool)
-    if binary.shape != (array.shape[0],) or not np.isin(array[binary], (0, 1)).all():
-        raise ValueError("the declared binary columns must contain only zero or one")
+    if column_types is not None:
+        columns = tuple(encoded_columns(x, y, z, column_types))
+        array = np.vstack(tuple(values for values, _ in columns)).astype(float, copy=False)
+        categorical = np.array([levels is not None for _, levels in columns])
+    else:
+        array = np.vstack((x, y, z.T)).astype(float, copy=False)
+        if binary is None:
+            binary = np.arange(array.shape[0]) % 2 == 1
+        categorical = np.asarray(binary, dtype=bool)
+        if categorical.shape != (array.shape[0],) or not np.isin(array[categorical], (0, 1)).all():
+            raise ValueError("the declared binary columns must contain only zero or one")
 
     for package, expected in (
         ("tigramite", TIGRAMITE_VERSION),
@@ -144,7 +150,7 @@ def run_cmiknn_typed(x, y, z, rng, *, binary=None):
         seed=int(rng.integers(0, 2**32, dtype=np.uint64)),
     )
     xyz = np.array([0, 1] + [2] * z.shape[1], dtype=int)
-    variable_types = np.broadcast_to(binary[:, None], array.shape).astype(int)
+    variable_types = np.broadcast_to(categorical[:, None], array.shape).astype(int)
     statistic = tester.get_dependence_measure(array, xyz, data_type=variable_types)
     if not np.isfinite(statistic):
         raise RuntimeError("CMIknnMixed produced a nonfinite observed statistic")

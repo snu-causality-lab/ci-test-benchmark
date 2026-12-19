@@ -13,6 +13,7 @@ from scipy.spatial.distance import pdist, squareform
 
 from . import knn
 from .ciml_adapter import CIML_BACKEND, CIML_SETTINGS, run_ciml
+from .column_types import encoded_columns, validate_types
 from .ffci_adapter import FFCI_BACKEND, FFCI_SETTINGS, run_ffci
 from .flexible_crt import (
     LOCAL_BINARY_SETTINGS,
@@ -29,6 +30,11 @@ from .kernel_extensions import (
     run_blitz,
     run_fastkci,
 )
+from .mixed_backends import (
+    BF_BACKEND, BF_SETTINGS, DG_BACKEND, DG_SETTINGS, MRCIT_BACKEND, MRCIT_SETTINGS,
+    MXM_BACKEND, MXM_SETTINGS, run_bf, run_dg, run_mrcit, run_mxm,
+)
+from .mixcit import MIXCIT_BACKEND, MIXCIT_SETTINGS, run_mixcit
 from .r_extensions import (
     CDCSIS_BACKEND,
     CDCSIS_SETTINGS,
@@ -84,6 +90,7 @@ class MethodSpec:
     optional: bool = False
     min_dz: int = 0
     typed: bool = False
+    multitype: bool = False
 
 
 def _standardize_columns(values):
@@ -174,30 +181,55 @@ def _kci_rbf_median(x, y, z, _rng, _truth):
     # features is the elementwise product of the two residualized Gram matrices.
     scaled_z = _standardize_columns(z)
     joint_xz = _standardize_columns(np.column_stack((x, z)))
-    kernel_xz = _center_kernel(_rbf_kernel(joint_xz))
-    kernel_y = _center_kernel(_rbf_kernel(_standardize_columns(y[:, None])))
-    if z.shape[1] == 0:
+    return _kci_gamma(
+        _rbf_kernel(joint_xz), _rbf_kernel(_standardize_columns(y[:, None])),
+        _rbf_kernel(scaled_z) if z.shape[1] else None,
+    )
+
+
+def _kci_gamma(gram_xz, gram_y, gram_z):
+    kernel_xz, kernel_y = _center_kernel(gram_xz), _center_kernel(gram_y)
+    n = len(kernel_y)
+    if gram_z is None:
         statistic = np.einsum("ij,ij->", kernel_xz, kernel_y)
-        mean = kernel_xz.trace() * kernel_y.trace() / len(x)
+        mean = kernel_xz.trace() * kernel_y.trace() / n
         variance = (
             2.0
             * np.einsum("ij,ij->", kernel_xz, kernel_xz)
             * np.einsum("ij,ij->", kernel_y, kernel_y)
-            / len(x) ** 2
+            / n**2
         )
         return _gamma_tail(statistic, mean, variance)
 
-    kernel_z = _center_kernel(_rbf_kernel(scaled_z))
-    kernel_z.flat[:: len(z) + 1] += _KCI_RIDGE
+    kernel_z = _center_kernel(gram_z)
+    kernel_z.flat[:: n + 1] += _KCI_RIDGE
     factor = linalg.cho_factor(kernel_z, check_finite=False)
     residualizer = _KCI_RIDGE * linalg.cho_solve(
-        factor, np.eye(len(z)), check_finite=False
+        factor, np.eye(n), check_finite=False
     )
     residual_kernel_xz = residualizer @ kernel_xz @ residualizer
     residual_kernel_y = residualizer @ kernel_y @ residualizer
     product = residual_kernel_xz * residual_kernel_y
     return _gamma_tail(
         product.sum(), product.trace(), 2.0 * np.einsum("ij,ij->", product, product)
+    )
+
+
+def _mixed_gram(columns, n):
+    continuous = [values for values, levels in columns if levels is None]
+    kernel = _rbf_kernel(_standardize_columns(np.column_stack(continuous))) if continuous else np.ones((n, n))
+    for values, levels in columns:
+        if levels is not None:
+            kernel *= values[:, None] == values
+    return kernel
+
+
+def _kci_rbf_delta(x, y, z, _rng, _truth, *, column_types):
+    columns = tuple(encoded_columns(x, y, z, column_types))
+    n = len(y)
+    return _kci_gamma(
+        _mixed_gram(columns[:1] + columns[2:], n), _mixed_gram(columns[1:2], n),
+        _mixed_gram(columns[2:], n) if z.shape[1] else None,
     )
 
 
@@ -540,7 +572,7 @@ _PROCEDURES = (
             frozenset({"mixed"}),
             CMIKNN_MIXED_BACKEND,
             CMIKNN_MIXED_SETTINGS,
-            optional=True,
+            optional=True, multitype=True,
         ),
         run_cmiknn_mixed,
     ),
@@ -669,16 +701,47 @@ _PROCEDURES = (
     (
         MethodSpec(
             "gfcm_author", "GFCM (author)", _ALL_TRACKS, GFCM_BACKEND, GFCM_SETTINGS,
-            optional=True, typed=True,
+            optional=True, typed=True, multitype=True,
         ),
         run_gfcm,
     ),
     (
         MethodSpec(
             "ffci_tetrad", "FFCI (Tetrad)", _ALL_TRACKS, FFCI_BACKEND, FFCI_SETTINGS,
-            optional=True, typed=True,
+            optional=True, typed=True, multitype=True,
         ),
         run_ffci,
+    ),
+    (
+        MethodSpec("mxm_mm", "MXM symmetric mixed regressions", _ALL_TRACKS, MXM_BACKEND, MXM_SETTINGS,
+                   optional=True, multitype=True),
+        run_mxm,
+    ),
+    (
+        MethodSpec("dg_lrt_tetrad", "Degenerate Gaussian LRT (Tetrad)", _ALL_TRACKS, DG_BACKEND, DG_SETTINGS,
+                   optional=True, multitype=True),
+        run_dg,
+    ),
+    (
+        MethodSpec("bf_lrt_tetrad", "Basis function LRT, order 2 (Tetrad)", _ALL_TRACKS, BF_BACKEND, BF_SETTINGS,
+                   optional=True, multitype=True),
+        run_bf,
+    ),
+    (
+        MethodSpec("mrcit_author", "MRCIT (author)", _ALL_TRACKS, MRCIT_BACKEND, MRCIT_SETTINGS,
+                   optional=True, multitype=True),
+        run_mrcit,
+    ),
+    (
+        MethodSpec("mixcit_analytic", "MixCIT analytic (Section 4.2 reference)", _MIXED, MIXCIT_BACKEND, MIXCIT_SETTINGS,
+                   multitype=True),
+        run_mixcit,
+    ),
+    (
+        MethodSpec("kci_rbf_delta", "Dense KCI with RBF × equality kernels", _ALL_TRACKS, "NumPy/SciPy",
+                   "Same ridge, statistic and gamma reference as median RBF KCI; nominal and ordinal columns use equality.",
+                   multitype=True),
+        _kci_rbf_delta,
     ),
 )
 
@@ -686,17 +749,17 @@ METHODS = {spec.method_id: spec for spec, _ in _PROCEDURES}
 _EXECUTE = {spec.method_id: procedure for spec, procedure in _PROCEDURES}
 
 
-def run(method_id, x, y, z, rng, *, truth=None, binary=None) -> float:
+def run(method_id, x, y, z, rng, *, truth=None, binary=None, column_types=None) -> float:
     """Run a test on scalar X/Y, two-dimensional Z and a NumPy generator.
 
     Discrete categories use finite numeric codes. The oracle CRT also takes
     a mapping with ``sample_x_given_z(rng, z)`` for sampling a vector of X.
-    Typed procedures accept a ``binary`` flag for each column in X, Y, Z order.
-    Omitted flags describe an all-continuous query.
+    Typed procedures accept ``binary`` flags or declared ``column_types`` in
+    X, Y, Z order, according to their configuration.
     """
     spec = METHODS[method_id]
     discrete_codes = method_id.startswith("g2_stratified_") or method_id == "wuci_author"
-    dtype = None if discrete_codes else float
+    dtype = None if discrete_codes or column_types is not None else float
     x, y, z = (np.asarray(value, dtype=dtype) for value in (x, y, z))
     if x.ndim != 1 or y.shape != x.shape or z.ndim != 2 or len(z) != len(x):
         raise ValueError("X and Y must be one-dimensional and Z must have shape (n, d)")
@@ -713,6 +776,12 @@ def run(method_id, x, y, z, rng, *, truth=None, binary=None) -> float:
         raise ValueError("the test requires variation in X and Y")
 
     kwargs = {}
+    if column_types is not None:
+        if not spec.multitype or binary is not None:
+            raise ValueError(f"{method_id} cannot use the supplied column type declarations")
+        kwargs["column_types"] = validate_types(column_types, z.shape[1] + 2)
+    elif spec.multitype and not spec.typed and method_id != "cmiknn_mixed":
+        kwargs["column_types"] = ("continuous",) * (z.shape[1] + 2)
     if binary is not None:
         if not spec.typed:
             raise ValueError(f"{method_id} does not accept column type flags")

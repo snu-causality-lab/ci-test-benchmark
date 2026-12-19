@@ -1,0 +1,29 @@
+{
+  "suite_sha256": "69295456d62df00e97ed376684d48a3593b9f707769c223855ed65771d1b84da",
+  "datasets_verified": 33,
+  "raw_rows_verified": 308,
+  "datasets_by_case_and_split": {
+    "typed-gaussian": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "typed-discrete": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    },
+    "typed-cont-nominal": {
+      "reference": 1,
+      "null": 5,
+      "alternative": 5
+    }
+  },
+  "raw_shards": [
+    {
+      "index": 0,
+      "raw_sha256": "a3d21e6a9b34912d944c75bb70c40103a821564c8b1147072b84acfcd1bdba03",
+      "sidecar_sha256": "5500db948cb2ebbba002a36261ac8fb8b177a641d7d159ce80fffc3fa6b64d70"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .column_types import encoded_columns
+
 
 TETRAD_REVISION = "acd876e87223452709516bc9037a04087e92244b"
 TETRAD_SHA256 = "e2073ae80f6bb2fe33e531153575427e3570f2695dd71cbe558d4c086d8adc9e"
@@ -45,32 +47,45 @@ def _backend():
     return jpype, jpype.JPackage("edu.cmu.tetrad"), jpype.JPackage("java")
 
 
-def run_ffci(x, y, z, _rng, _truth, *, binary=None):
-    data = np.column_stack((x, y, z))
-    n, width = data.shape
-    if binary is None:
-        binary = (False,) * width
+def _dataset(x, y, z, *, binary=None, column_types=None):
+    n, width = len(x), z.shape[1] + 2
+    if column_types is not None:
+        columns = tuple(encoded_columns(x, y, z, column_types))
+    else:
+        flags = (False,) * width if binary is None else binary
+        columns = tuple(
+            (values.astype(np.int32) if is_binary else values, 2 if is_binary else None)
+            for values, is_binary in zip((x, y, *z.T), flags, strict=True)
+        )
     jpype, tetrad, java = _backend()
     variables = java.util.ArrayList()
-    for index, is_binary in enumerate(binary):
+    for index, (_, levels) in enumerate(columns):
         name = f"V{index}"
-        if is_binary:
-            variables.add(tetrad.data.DiscreteVariable(name, 2))
+        if levels is not None:
+            variables.add(tetrad.data.DiscreteVariable(name, levels))
         else:
             variables.add(tetrad.data.ContinuousVariable(name))
 
-    if any(binary):
+    if any(levels is not None for _, levels in columns):
         doubles = jpype.JArray(jpype.JDouble, 2)([None] * width)
         integers = jpype.JArray(jpype.JInt, 2)([None] * width)
-        for i, is_binary in enumerate(binary):
-            if is_binary:
-                integers[i] = jpype.JArray(jpype.JInt)(data[:, i].astype(np.int32))
+        for i, (values, levels) in enumerate(columns):
+            if levels is not None:
+                integers[i] = jpype.JArray(jpype.JInt)(values)
             else:
-                doubles[i] = jpype.JArray(jpype.JDouble)(data[:, i])
+                doubles[i] = jpype.JArray(jpype.JDouble)(values)
         box = tetrad.data.MixedDataBox(variables, n, doubles, integers)
     else:
+        data = np.column_stack(tuple(values for values, _ in columns))
         box = tetrad.data.DoubleDataBox(jpype.JArray(jpype.JDouble, 2)(data))
-    test = tetrad.search.test.FfCi(tetrad.data.BoxDataSet(box, variables))
-    conditioning = java.util.HashSet(variables.subList(2, width))
+    return tetrad, tetrad.data.BoxDataSet(box, variables), variables, java.util.HashSet(variables.subList(2, width))
+
+
+def _query_pvalue(test, variables, conditioning):
     result = test.checkIndependence(variables.get(0), variables.get(1), conditioning)
     return float(result.getPValue())
+
+
+def run_ffci(x, y, z, _rng, _truth, *, binary=None, column_types=None):
+    tetrad, dataset, variables, conditioning = _dataset(x, y, z, binary=binary, column_types=column_types)
+    return _query_pvalue(tetrad.search.test.FfCi(dataset), variables, conditioning)

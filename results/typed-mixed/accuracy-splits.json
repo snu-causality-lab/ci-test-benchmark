@@ -1,0 +1,79 @@
+{
+  "suite_sha256": "3f81e14da2f0f25af84530731953f93c32fd3923ed5757e7850a70680c4cb0e6",
+  "datasets_verified": 2380,
+  "raw_rows_verified": 22100,
+  "datasets_by_case_and_split": {
+    "typed-gaussian": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-discrete": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-cont-nominal": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-cont-nominal-rare": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-nominal-nominal": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-cont-ordinal": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    },
+    "typed-sawtooth": {
+      "reference": 100,
+      "null": 160,
+      "alternative": 80
+    }
+  },
+  "raw_shards": [
+    {
+      "index": 0,
+      "raw_sha256": "ba3d82a7be3052de7fb799d07e6c0c74b2a60d39f749908b2a2fa34c9efdcfb4",
+      "sidecar_sha256": "490c557ea1e0c799c20527eaa1f2db2657cfa8236dc0252b1383d410e541520f"
+    },
+    {
+      "index": 1,
+      "raw_sha256": "b8076626d4c398eb5ff4bc3c7f3109db53773ae7f4d3639a27e0fe00583aafe3",
+      "sidecar_sha256": "b45132e37c670f630d44d6bde50c7aa30644391494966d0401c8a0b93fc0255a"
+    },
+    {
+      "index": 2,
+      "raw_sha256": "aecf4af476e2a432580904eded85d4093538c49318db8ad2eb2e0e5e0a76ddaf",
+      "sidecar_sha256": "63a544d48946401ebad793cae1eca67e2b3babcc9603dd63fbcb6d90027cbef0"
+    },
+    {
+      "index": 3,
+      "raw_sha256": "b4c72cebe9a083bb0b19fd18a1277774e5b8f3081d1c5d5f5f8a910bdbaa894b",
+      "sidecar_sha256": "706be509c2fa80e87c55b7974b7b16aef5bbe408b5742753b13064e25054b13e"
+    },
+    {
+      "index": 4,
+      "raw_sha256": "3038fc1850d025db021832804b05c7761b235dd6c301a1e5043d49204314ae59",
+      "sidecar_sha256": "bdcbc670b8ba5001fd4f6499f8c1e1e04355682a3b0bd2ee7bd0a75dd1a5837d"
+    },
+    {
+      "index": 5,
+      "raw_sha256": "d31a308db7b66705b918e8700b23667d25252ab22bb184a520fd307e75dd3cc3",
+      "sidecar_sha256": "152faf9441080d6e183f4258d519e59b5b7bb3121eb07908c6fb0cce1f010e59"
+    },
+    {
+      "index": 6,
+      "raw_sha256": "28c8b52a8c5b4681c395fca6971497ab6e1dc769dcca2e60ffce8128b5a2daf8",
+      "sidecar_sha256": "f2299f1660d0c9e2e607cf60b327b3db62b9fdfd7b4a9246b305617e743ed22f"
+    }
+  ]
+}

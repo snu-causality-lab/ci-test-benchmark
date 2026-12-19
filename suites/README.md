@@ -8,6 +8,7 @@ Manifests define the cases, seeds, method configurations, and scheduled calls. S
 | Separate-generator accuracy evaluation | [Frozen holdout](holdout-frozen.json) |
 | Extension accuracy and single-CPU cost | [Extension accuracy](extension-frozen.json) · [Extension cost](extension-cost.json) |
 | GFCM and FFCI | [Accuracy](gfcm-ffci-accuracy.json) · [Single-CPU cost](gfcm-ffci-cost.json) |
+| Nominal, ordinal, and mixed queries | [Accuracy](typed-mixed-accuracy.json) · [Single-CPU cost](typed-mixed-cost.json) · [Generator provenance](../docs/data.md) |
 | Development selection and holdout freeze | [Tuning plan](tuning-plan.json) · [Holdout template](holdout-template.json) |
 | Published-design replays and sensitivity studies | [Paper replay](paper-replay.json) · [Scale stress](scale-stress.json) · [SplitKCI resolution](splitkci-resolution.json) |
 

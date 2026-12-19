@@ -18,16 +18,18 @@ import numpy as np
 
 from .dgps import FAMILIES, generate
 from .methods import METHODS, run
-from . import challenge_dgps, holdout_dgps, paper_dgps
+from . import challenge_dgps, holdout_dgps, mixed_dgps, paper_dgps
 
 ALL_FAMILIES = (
     FAMILIES | paper_dgps.FAMILIES | challenge_dgps.FAMILIES | holdout_dgps.FAMILIES
+    | mixed_dgps.FAMILIES
 )
 _GENERATORS = (
     dict.fromkeys(FAMILIES, generate)
     | dict.fromkeys(paper_dgps.FAMILIES, paper_dgps.generate)
     | dict.fromkeys(challenge_dgps.FAMILIES, challenge_dgps.generate)
     | dict.fromkeys(holdout_dgps.FAMILIES, holdout_dgps.generate)
+    | dict.fromkeys(mixed_dgps.FAMILIES, mixed_dgps.generate)
 )
 
 FIELDS = (
@@ -49,11 +51,13 @@ FIELDS = (
 
 
 def eligible_methods(suite, case):
-    track = ALL_FAMILIES[case["family"]]["track"]
+    metadata = ALL_FAMILIES[case["family"]]
+    track = metadata["track"]
     return [
         method
         for method in case.get("methods", suite["methods"])
         if track in METHODS[method].tracks and case["dz"] >= METHODS[method].min_dz
+        and ("column_types" not in metadata or METHODS[method].multitype or METHODS[method].oracle)
     ]
 
 
@@ -188,6 +192,25 @@ def binary_columns(spec, swap_xy):
     return (*(endpoints[::-1] if swap_xy else endpoints), *conditions)
 
 
+def column_arguments(method, spec, swap_xy):
+    metadata = ALL_FAMILIES[spec["family"]]
+    types = metadata.get("column_types")
+    if METHODS[method].multitype:
+        if types is None:
+            if method == "cmiknn_mixed":
+                return {}
+            flags = binary_columns(spec, swap_xy) or (False,) * (spec["dz"] + 2)
+            types = tuple("nominal" if flag else "continuous" for flag in flags)
+            if METHODS[method].typed:
+                return {"binary": flags if any(flags) else None}
+        elif swap_xy:
+            types = (types[1], types[0], *types[2:])
+        return {"column_types": types}
+    if METHODS[method].typed:
+        return {"binary": binary_columns(spec, swap_xy)}
+    return {}
+
+
 def data_digest(*arrays):
     digest = hashlib.sha256()
     for array in arrays:
@@ -202,12 +225,12 @@ def peak_rss_mib():
     return raw / (1024 ** (2 if platform.system() == "Darwin" else 1))
 
 
-def _worker(sender, method, x, y, z, seed, truth, *, binary=None):
+def _worker(sender, method, x, y, z, seed, truth, **column_kwargs):
     wall_start, cpu_start = time.perf_counter(), time.process_time()
     try:
         with warnings.catch_warnings(record=True) as notices:
             pvalue = float(
-                run(method, x, y, z, np.random.default_rng(seed), truth=truth, binary=binary)
+                run(method, x, y, z, np.random.default_rng(seed), truth=truth, **column_kwargs)
             )
         if not np.isfinite(pvalue) or not 0 <= pvalue <= 1:
             raise ValueError(f"invalid p-value: {pvalue!r}")
@@ -235,13 +258,13 @@ def _worker(sender, method, x, y, z, seed, truth, *, binary=None):
         )
 
 
-def isolated_call(method, x, y, z, seed, truth, timeout_s, *, binary=None):
+def isolated_call(method, x, y, z, seed, truth, timeout_s, **column_kwargs):
     # Fork preserves the exact input and oracle callable without serialization.
     # Invoke from a single-threaded parent with one thread per BLAS.
     context = multiprocessing.get_context("fork")
     receiver, sender = context.Pipe(duplex=False)
     worker = context.Process(
-        target=_worker, args=(sender, method, x, y, z, seed, truth), kwargs={"binary": binary}
+        target=_worker, args=(sender, method, x, y, z, seed, truth), kwargs=column_kwargs
     )
     start = time.perf_counter()
     worker.start()
@@ -273,7 +296,7 @@ def case_rows(suite, case):
     spec = dgp_spec(case)
     methods = eligible_methods(suite, case)
     swap_xy = case.get("swap_xy", False)
-    binary = binary_columns(spec, swap_xy) if any(METHODS[name].typed for name in methods) else None
+    column_kwargs = {name: column_arguments(name, spec, swap_xy) for name in methods}
     sampler_key = "sample_y_given_z" if swap_xy else "sample_x_given_z"
     for split, alternative, strength in variants(case):
         dgp = dict(spec, alternative=alternative, strength=strength)
@@ -292,8 +315,7 @@ def case_rows(suite, case):
                     if METHODS[name].oracle
                     else None
                 )
-                kwargs = {"binary": binary} if METHODS[name].typed else {}
-                result = isolated_call(name, x, y, z, seed, information, suite["timeout_s"], **kwargs)
+                result = isolated_call(name, x, y, z, seed, information, suite["timeout_s"], **column_kwargs[name])
                 yield {
                     "case": case["id"],
                     "split": split,

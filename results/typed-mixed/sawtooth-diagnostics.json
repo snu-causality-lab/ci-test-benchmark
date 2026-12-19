@@ -1,0 +1,107 @@
+{
+  "mrcit_ffci_exact_replays": [
+    {
+      "method": "ffci_tetrad",
+      "split": "null",
+      "replicate": 1,
+      "pvalue": 0.0,
+      "data_sha256": "1a46243f217e2c9aa38a926418f589653ac623f0edecae958de196fa41b74fe1"
+    },
+    {
+      "method": "mrcit_author",
+      "split": "null",
+      "replicate": 1,
+      "pvalue": 0.0037864560971178074,
+      "data_sha256": "1a46243f217e2c9aa38a926418f589653ac623f0edecae958de196fa41b74fe1"
+    },
+    {
+      "method": "ffci_tetrad",
+      "split": "alternative",
+      "replicate": 1,
+      "pvalue": 0.0,
+      "data_sha256": "9e9eaf0c0b64526ed68f6da4d83f266d9830f254d9f202ebb7ab3269998839a3"
+    },
+    {
+      "method": "mrcit_author",
+      "split": "alternative",
+      "replicate": 1,
+      "pvalue": 4.248354255291589e-18,
+      "data_sha256": "9e9eaf0c0b64526ed68f6da4d83f266d9830f254d9f202ebb7ab3269998839a3"
+    }
+  ],
+  "sawtooth_by_split": [
+    {
+      "method": "ffci_tetrad",
+      "split": "reference",
+      "calls": 100,
+      "minimum": 0.0,
+      "maximum": 1.1088425955207981e-08,
+      "distinct": 28,
+      "zero_or_native_floor": 67
+    },
+    {
+      "method": "ffci_tetrad",
+      "split": "null",
+      "calls": 160,
+      "minimum": 0.0,
+      "maximum": 2.468570459157604e-09,
+      "distinct": 44,
+      "zero_or_native_floor": 104
+    },
+    {
+      "method": "ffci_tetrad",
+      "split": "alternative",
+      "calls": 80,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "distinct": 1,
+      "zero_or_native_floor": 80
+    },
+    {
+      "method": "mrcit_author",
+      "split": "reference",
+      "calls": 100,
+      "minimum": 4.248354255291589e-18,
+      "maximum": 0.14808750560475903,
+      "distinct": 86,
+      "zero_or_native_floor": 14
+    },
+    {
+      "method": "mrcit_author",
+      "split": "null",
+      "calls": 160,
+      "minimum": 4.248354255291589e-18,
+      "maximum": 0.04826410482153054,
+      "distinct": 141,
+      "zero_or_native_floor": 15
+    },
+    {
+      "method": "mrcit_author",
+      "split": "alternative",
+      "calls": 80,
+      "minimum": 4.248354255291589e-18,
+      "maximum": 7.771561172376096e-16,
+      "distinct": 3,
+      "zero_or_native_floor": 75
+    }
+  ],
+  "accuracy_failures": [
+    {
+      "method": "mixcit_analytic",
+      "detail": "ValueError: MixCIT overlap variance is nonpositive or numerically zero",
+      "count": 65
+    },
+    {
+      "method": "mixcit_analytic",
+      "detail": "ValueError: MixCIT stratum has too few rows for the local polynomial",
+      "count": 83
+    }
+  ],
+  "cost_failures": [
+    {
+      "method": "mixcit_analytic",
+      "detail": "ValueError: MixCIT overlap variance is nonpositive or numerically zero",
+      "count": 2
+    }
+  ]
+}

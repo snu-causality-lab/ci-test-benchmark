@@ -33,14 +33,14 @@ CG_LRT_SETTINGS = (
 )
 
 
-def _r_export(package, symbol):
-    for bridge, pin in WGCM_DEPENDENCIES.items():
+def _r_package(package, pin):
+    for bridge, bridge_pin in WGCM_DEPENDENCIES.items():
         try:
             installed = version(bridge)
         except PackageNotFoundError as exc:
-            raise ImportError(f"install {bridge}=={pin} for {package}") from exc
-        if installed != pin:
-            raise ImportError(f"expected {bridge}=={pin}, found {installed}")
+            raise ImportError(f"install {bridge}=={bridge_pin} for {package}") from exc
+        if installed != bridge_pin:
+            raise ImportError(f"expected {bridge}=={bridge_pin}, found {installed}")
 
     from rpy2 import robjects
 
@@ -48,14 +48,18 @@ def _r_export(package, symbol):
     if not r["requireNamespace"](package, quietly=True)[0]:
         raise ImportError(f"cannot load R package {package} and its dependencies")
     installed = str(r["as.character"](r["packageVersion"](package))[0])
-    pin = R_EXTENSION_VERSIONS[package]
     if installed != pin:
         raise ImportError(f"expected R {package}=={pin}, found {installed}")
     if package == "UCI":
         commit = str(r["packageDescription"](package, fields="RemoteSha")[0])
         if commit != UCI_COMMIT:
             raise ImportError(f"install UCI at {UCI_COMMIT} with its RemoteSha recorded")
-    return robjects, r["getExportedValue"](package, symbol)
+    return robjects
+
+
+def _r_export(package, symbol):
+    robjects = _r_package(package, R_EXTENSION_VERSIONS[package])
+    return robjects, robjects.r["getExportedValue"](package, symbol)
 
 
 def _pvalue(statistic, pvalue, method):

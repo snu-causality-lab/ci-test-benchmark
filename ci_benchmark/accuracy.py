@@ -49,12 +49,12 @@ def _worker(connection, method, swap_xy):
                     if runner.METHODS[method].oracle
                     else None
                 )
-                binary = runner.binary_columns(spec, swap_xy) if runner.METHODS[method].typed else None
+                column_kwargs = runner.column_arguments(method, spec, swap_xy)
                 reply = _Reply(connection, runner.data_digest(x, y, z))
             except Exception as error:
                 connection.send({"dgp_error": f"{type(error).__name__}: {error}"})
                 return
-            runner._worker(reply, method, x, y, z, method_seed, sampler, binary=binary)
+            runner._worker(reply, method, x, y, z, method_seed, sampler, **column_kwargs)
 
 
 class _ReusableWorker:

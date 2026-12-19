@@ -23,3 +23,7 @@ The binary models enumerate population mass tables. For FCI, the truth bank cove
 The summary verifier independently recomputes rejection counts, paired intervals, and other summaries from raw results. [Summary verification](../verify_holdout.py)
 
 The release retains scientific tables, hashes, and software provenance. Exported runtime metadata uses stable host aliases and omits machine-specific paths. The tuning-selection manifest retains its recorded bytes to match the frozen digest. Original result files and full raw shards remain in the experiment archive.
+
+## Typed mixed-data comparison
+
+The same prespecified queries run for eligible configurations with paired sample hashes. Method identifiers and their settings are frozen before evaluation. Oracle CRT receives the generator’s conditional sampler. The balanced and rare-stratum cases differ in category probabilities and sample size, so their contrast combines both changes. Sawtooth compares a specified adaptation of the published equations. The experiments measure performance on the listed synthetic populations. [Typed manifests](../suites/README.md) · [Provenance](data.md) · [Oracle information and tuning](protocol.md#comparability)

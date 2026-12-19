@@ -175,3 +175,43 @@ ci_run -m ci_benchmark.typed_graph --model binary_fork --n 180 --replicates 32 -
     --alpha .05 --max-order 2 --per-class 3 --output .runs/binary-fork.json
 ci_run -m ci_benchmark.graph_metrics .runs/binary-fork.json .runs/binary-fork-summary
 ```
+
+## Run the typed mixed-data comparison
+
+Use the pinned release Python and the [GFCM/FFCI runtime](#run-the-gfcm-and-ffci-comparison). The separate R 4.5.3 environment uses `Rfast` 2.1.5.2 and `nnet` 7.3-21. Create it from the explicit package list and install `momentchi2` from its verified source archive. The Python overlay supplies the author code’s preprocessing dependencies.
+
+```sh
+typed_runtime="$PWD/.runs/typed-runtime"
+ci_python="$CI_BENCHMARK_RUNTIME/env/author-env/bin/python"
+ci_typed_runtime=${ci_typed_runtime:-"$PWD/.runs/gfcm-ffci-runtime"}
+mkdir -p "$typed_runtime"
+micromamba create --yes --prefix "$typed_runtime/r" --file results/typed-mixed/r-explicit.txt
+curl --fail --location https://cran.r-project.org/src/contrib/momentchi2_0.1.5.tar.gz \
+    -o "$typed_runtime/momentchi2_0.1.5.tar.gz"
+printf '%s  %s\n' 691a95c0788c2e89c5e74f46dda2e878339b84bc6e79a55ba2b312cd799560bb \
+    "$typed_runtime/momentchi2_0.1.5.tar.gz" | sha256sum --check -
+micromamba run --prefix "$typed_runtime/r" R CMD INSTALL "$typed_runtime/momentchi2_0.1.5.tar.gz"
+"$ci_python" -m pip install --target "$typed_runtime/python" --no-deps \
+    astropy==7.2.0 pyerfa==2.0.1.5 astropy-iers-data==0.2026.12.14.0.39.43 PyYAML==6.0.3
+
+export PATH="$typed_runtime/r/bin:$PATH" R_HOME="$typed_runtime/r/lib/R" RPY2_CFFI_MODE=ABI
+export LD_LIBRARY_PATH="$typed_runtime/r/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export PYTHONPATH="$typed_runtime/python:$ci_typed_runtime/python${PYTHONPATH:+:$PYTHONPATH}"
+export JAVA_HOME="$ci_typed_runtime/java" CI_BENCHMARK_FFCI_JAR="$ci_typed_runtime/tetrad.jar"
+export CI_BENCHMARK_MIXED_SOURCE="$PWD/.runs/mixed-source"
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+bash environment/install-mixed-source.sh "$CI_BENCHMARK_MIXED_SOURCE"
+ci_mixed_cpu=$("$ci_python" -c 'import os; print(min(os.sched_getaffinity(0)))')
+ci_mixed() { taskset --cpu-list "$ci_mixed_cpu" "$ci_python" "$@"; }
+```
+
+With pytest available, run `ci_mixed -m pytest -q tests/test_typed_mixed.py tests/test_gfcm_ffci.py`. Run accuracy once for each shard index 0 through 6 on separate one-CPU allocations, and run cold cost independently on one host. Accuracy reuses workers, and cold calls include initializing the runtime used by each method.
+
+```sh
+ci_mixed -m ci_benchmark.accuracy suites/typed-mixed-accuracy.json .runs/typed-accuracy \
+    --shard-index "$task_index" --shard-count 7
+ci_mixed -m ci_benchmark.runner suites/typed-mixed-cost.json .runs/typed-cost
+```
+
+Use `ci_mixed` with the existing [summary commands](#run-a-frozen-experiment), the typed manifests, and their shard paths. [Data provenance](data.md) · [Typed backend details](implementation.md#typed-numerical-nominal-and-ordinal-queries)

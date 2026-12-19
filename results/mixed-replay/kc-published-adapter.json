@@ -1,0 +1,8 @@
+{
+  "datasets": 500,
+  "benchmark_rejects": 40,
+  "published_adapter_rejects": 40,
+  "same_decision": 500,
+  "same_pvalue": 500,
+  "max_absolute_pvalue_difference": 1.3322676295501878e-15
+}

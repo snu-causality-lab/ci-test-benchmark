@@ -18,7 +18,7 @@ The figure shows nominal Type I error at 5%, then Type I error and power after c
 
 Compare methods within a data scenario. Parametric tests include Gaussian partial correlation, conditional and degenerate Gaussian likelihood ratios, and fixed-basis regression likelihood ratios. A prespecified nonlinear basis or logistic link can be parametric. Kernel and nearest-neighbor tests use different statistical assumptions and calibration procedures. Residual-moment and conditional randomization tests have their own targets and inputs. [Method assumptions and settings](docs/methods.md)
 
-The synthetic scenarios include benchmark designs, replays of published equations from Strobl et al. and Runge, and an adaptation of MixCIT’s sawtooth design. [Source and generator for each workload](docs/data.md)
+The synthetic scenarios include benchmark designs, replays of published equations from Strobl et al. and Runge, and the released GFCM and Popescu mixed-data generators. The sawtooth follow-up varies the nominal shift and the continuous quadratic term independently. [Source and generator for each workload](docs/data.md) · [Mixed generator replay](results/mixed-replay/README.md)
 
 [Experimental protocol](docs/protocol.md) · [Experiment independence checks](docs/experiment-checks.md) · [Implementation checks](docs/implementation.md)
 
@@ -32,6 +32,7 @@ The reproduction guide covers the pinned Python, R, and compiled backends. [Repr
 | Six-method accuracy extension | [Five scenarios and 11,700 completed calls](suites/extension-frozen.json) | [Original run](results/extension-accuracy/README.md) · [Corrected categorical results](results/extension-categorical/accuracy/README.md) |
 | GFCM and Tetrad FFCI | [Accuracy and cold cost with fresh seeds](suites/gfcm-ffci-accuracy.json) | [Standalone accuracy, resource use, and PC-Stable](results/gfcm-ffci/README.md) |
 | Typed mixed-data comparison | [Nominal and ordinal endpoints and mixed conditioning](suites/typed-mixed-accuracy.json) | [Accuracy, computation, and failure details](results/typed-mixed/README.md) |
+| Mixed generator replay | [GFCM, Popescu, and a paired sawtooth comparison](suites/mixed-replay.json) | [Type I error, power, and same-statistic oracle CRT](results/mixed-replay/README.md) |
 | Cold resource profile | [286 completed calls](suites/extension-cost.json) | [Timing and memory](results/extension-cost/README.md) · [Corrected categorical timings](results/extension-categorical/cost/README.md) |
 | Causal discovery | [Fixed queries and adaptive search on small graphs](results/verification/graph-configs.json) | [Binary PC-Stable](results/graph-binary/README.md) · [Mixed PC-Stable](results/graph-mixed/README.md) · [Latent FCI](results/fci-identity/README.md) |
 

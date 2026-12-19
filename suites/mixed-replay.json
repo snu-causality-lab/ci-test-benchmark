@@ -1,0 +1,27 @@
+{
+  "seed": 2026121913,
+  "alpha": 0.05,
+  "oracle": {"case": "sawtooth-both", "draws": 99, "chunk_size": 20},
+  "methods": {
+    "gfcm": ["ffci_tetrad", "mrcit_author", "gfcm_author", "mxm_mm"],
+    "popescu": ["ffci_tetrad", "mrcit_author", "gfcm_author", "kci_rbf_delta"],
+    "sawtooth": ["ffci_tetrad", "mrcit_author", "gfcm_author", "kci_rbf_delta"]
+  },
+  "replicates": {
+    "gfcm": {"reference": 100, "null": 500, "alternative": 500},
+    "popescu": {"reference": 100, "null": 100, "alternative": 100},
+    "sawtooth": {"reference": 100, "null": 160, "alternative": 80}
+  },
+  "cases": [
+    {"id": "gfcm-cc", "source": "gfcm", "n": 2000, "pairing": "CC", "evaluation_seed": 1000, "reference_seed": 1500},
+    {"id": "gfcm-ck", "source": "gfcm", "n": 2000, "pairing": "CK", "evaluation_seed": 1000, "reference_seed": 1500},
+    {"id": "gfcm-kc", "source": "gfcm", "n": 2000, "pairing": "KC", "evaluation_seed": 1000, "reference_seed": 1500},
+    {"id": "gfcm-kk", "source": "gfcm", "n": 2000, "pairing": "KK", "evaluation_seed": 1000, "reference_seed": 1500},
+    {"id": "popescu-three-level", "source": "popescu", "n": 1000, "binomial_trials": 2, "evaluation_seed": 0, "reference_seed": 100},
+    {"id": "popescu-four-level", "source": "popescu", "n": 1000, "binomial_trials": 3, "evaluation_seed": 0, "reference_seed": 100},
+    {"id": "sawtooth-neither", "source": "sawtooth", "n": 1000, "category_shift": 0.0, "quadratic": 0.0, "rho": 0.5},
+    {"id": "sawtooth-category", "source": "sawtooth", "n": 1000, "category_shift": 0.3, "quadratic": 0.0, "rho": 0.5},
+    {"id": "sawtooth-quadratic", "source": "sawtooth", "n": 1000, "category_shift": 0.0, "quadratic": 0.5, "rho": 0.5},
+    {"id": "sawtooth-both", "source": "sawtooth", "n": 1000, "category_shift": 0.3, "quadratic": 0.5, "rho": 0.5}
+  ]
+}

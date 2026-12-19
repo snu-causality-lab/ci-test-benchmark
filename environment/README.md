@@ -7,5 +7,6 @@ The [reproduction guide](../docs/reproduction.md) explains which environment to 
 - [R extension archive list](r-extension-archives.txt) records version and checksum pins used by the [extension build](../extension/build.sh).
 - [GFCM and FFCI installer](install-gfcm-ffci.sh) adds the pinned author GFCM source, Tetrad JAR, Java and JPype to the release Python environment.
 - [Typed test source installer](install-mixed-source.sh) fetches the checked MXM and MRCIT sources. The [typed comparison setup](../docs/reproduction.md#run-the-typed-mixed-data-comparison) specifies the R and Python dependencies.
+- [Replay generator installer](install-replay-generators.sh) adds the pinned GFCM and Popescu simulators and their Python dependencies to the typed comparison setup.
 
 [Project overview](../README.md)

@@ -215,3 +215,27 @@ ci_mixed -m ci_benchmark.runner suites/typed-mixed-cost.json .runs/typed-cost
 ```
 
 Use `ci_mixed` with the existing [summary commands](#run-a-frozen-experiment), the typed manifests, and their shard paths. [Data provenance](data.md) · [Typed backend details](implementation.md#typed-numerical-nominal-and-ordinal-queries)
+
+## Replay the mixed-data generators
+
+Set up `ci_mixed` with the typed environment above. Download the pinned generator sources and the Python packages they require. Give all shards the same raw output directory. Run native indices 0 through 9 and oracle indices 0 through 11, each in its own one-CPU allocation. The commands below show index 0 for each workload.
+
+```bash
+ci_replay_runtime="$PWD/.runs/replay-runtime"
+ci_replay_raw="$PWD/.runs/mixed-replay-raw"
+bash environment/install-replay-generators.sh "$ci_python" "$ci_replay_runtime"
+export CI_BENCHMARK_REPLAY_SOURCE="$ci_replay_runtime/author"
+export PYTHONPATH="$ci_replay_runtime/python${PYTHONPATH:+:$PYTHONPATH}"
+ci_mixed -m pytest -q tests/test_mixed_replay.py
+ci_mixed -m extension.mixed_replay suites/mixed-replay.json "$ci_replay_raw" native 0
+ci_mixed -m extension.mixed_replay suites/mixed-replay.json "$ci_replay_raw" oracle 0
+```
+
+Once all 22 shards finish, verify their schedules, pairing, provenance, checksums, and agreement between instrumented and uninstrumented native p-values. The summary directory must be new.
+
+```bash
+ci_mixed -m extension.summarize_mixed_replay suites/mixed-replay.json \
+    "$ci_replay_raw" "$PWD/.runs/mixed-replay-summary"
+```
+
+[Mixed-data replay results](../results/mixed-replay/README.md) · [Generator provenance](data.md) · [Statistic capture](implementation.md#replay-statistic-capture)

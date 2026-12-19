@@ -1,0 +1,135 @@
+{
+  "gfcm_published_adapter_checks": [
+    {
+      "case": "gfcm-cc",
+      "split": "null",
+      "replicate": 0,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "5b50b268330d6b6edeb47978cfd1327bb1aeb664ca7767a277b72dab024cd47e"
+    },
+    {
+      "case": "gfcm-cc",
+      "split": "null",
+      "replicate": 200,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "e615c43a46afe4eecd375096a9696e835d94485a236f0af094d488fc18b2f120"
+    },
+    {
+      "case": "gfcm-cc",
+      "split": "alternative",
+      "replicate": 0,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "1af691699b29303c2b9fa40f6c7ccf73805abdd89c8eaf3087d5a6e582029f88"
+    },
+    {
+      "case": "gfcm-cc",
+      "split": "alternative",
+      "replicate": 200,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "d88093406e128310bc71bf5489512515dc5dfb287032301eaf6dd550ebebb3a0"
+    },
+    {
+      "case": "gfcm-ck",
+      "split": "null",
+      "replicate": 0,
+      "native": 7.210058563522637e-07,
+      "published_adapter": 7.210058563522637e-07,
+      "data_sha256": "17aef3223c651a3606e1633840104848ff052e6a279f13375552e26fb2302699"
+    },
+    {
+      "case": "gfcm-ck",
+      "split": "null",
+      "replicate": 200,
+      "native": 7.783405956418576e-07,
+      "published_adapter": 7.783405956418576e-07,
+      "data_sha256": "d332a6d187dccaa72002f9fd8530225e82536a4a1743c176b1ec6da232f10867"
+    },
+    {
+      "case": "gfcm-ck",
+      "split": "alternative",
+      "replicate": 0,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "d6cdb05c593f0fed174b36d713fb1c3c60de7d94f9c3ba3196db843d75bb4532"
+    },
+    {
+      "case": "gfcm-ck",
+      "split": "alternative",
+      "replicate": 200,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "1f9951c0501d9e46ee636eeaf9802cb436dc78eb433d3fd4f5549a1797aef6b6"
+    },
+    {
+      "case": "gfcm-kc",
+      "split": "null",
+      "replicate": 0,
+      "native": 0.7467008868592937,
+      "published_adapter": 0.7467008868592938,
+      "data_sha256": "e113517fe47300af61eac152ccc02f20eae77ec2be15908e26bf5da42d96eefe"
+    },
+    {
+      "case": "gfcm-kc",
+      "split": "null",
+      "replicate": 200,
+      "native": 0.04004050842617812,
+      "published_adapter": 0.0400405084261779,
+      "data_sha256": "3a738bac8065087e3974e91296d8c19957d993be82f14ce125a08e531a6b79ae"
+    },
+    {
+      "case": "gfcm-kc",
+      "split": "alternative",
+      "replicate": 0,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "da371b14093cf6c756b74c103741dd5615e68784949ed7cb5d5b92b39f8205fa"
+    },
+    {
+      "case": "gfcm-kc",
+      "split": "alternative",
+      "replicate": 200,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "3966b9b5193ffa2e0e671d99b169a1d43f056661ff485d08c13afcd00e6026d3"
+    },
+    {
+      "case": "gfcm-kk",
+      "split": "null",
+      "replicate": 0,
+      "native": 0.6554588492628046,
+      "published_adapter": 0.6554588492628045,
+      "data_sha256": "fbdd4202d0ee0173b52d8d8b715418ed6c58d868e23f5821678a69ec67802c4b"
+    },
+    {
+      "case": "gfcm-kk",
+      "split": "null",
+      "replicate": 200,
+      "native": 0.108952277383909,
+      "published_adapter": 0.10895227738390911,
+      "data_sha256": "e9a93312eb245386c537d8e9fbf30bc0ee7e4a809ce649aeadb3763bcf07a21f"
+    },
+    {
+      "case": "gfcm-kk",
+      "split": "alternative",
+      "replicate": 0,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "90a02a5767c491ec1f59abdd4b015fc2bd00a05e03275672c3ad18045d9bd753"
+    },
+    {
+      "case": "gfcm-kk",
+      "split": "alternative",
+      "replicate": 200,
+      "native": 0.0,
+      "published_adapter": 0.0,
+      "data_sha256": "7799f042fbe74afec203091d3ee322bb99672996bfcbe241d308907d62b1ea10"
+    }
+  ],
+  "popescu_input_checks": 12,
+  "metrics_rows_recomputed": 164,
+  "full_crt_replays": 2
+}

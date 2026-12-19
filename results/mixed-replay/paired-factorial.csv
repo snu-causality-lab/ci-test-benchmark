@@ -1,0 +1,17 @@
+change,method,base,changed,paired,base_rejects,changed_rejects,difference,bootstrap_low,bootstrap_high
+category_without_quadratic,ffci_tetrad,sawtooth-neither,sawtooth-category,160,5,160,0.96875,0.9375,0.99375
+category_without_quadratic,mrcit_author,sawtooth-neither,sawtooth-category,160,13,157,0.9,0.85,0.94375
+category_without_quadratic,gfcm_author,sawtooth-neither,sawtooth-category,160,11,10,-0.00625,-0.01875,0.0
+category_without_quadratic,kci_rbf_delta,sawtooth-neither,sawtooth-category,160,7,7,0.0,0.0,0.0
+category_with_quadratic,ffci_tetrad,sawtooth-quadratic,sawtooth-both,160,13,160,0.91875,0.875,0.9625
+category_with_quadratic,mrcit_author,sawtooth-quadratic,sawtooth-both,160,13,160,0.91875,0.875,0.95625
+category_with_quadratic,gfcm_author,sawtooth-quadratic,sawtooth-both,160,6,5,-0.00625,-0.01875,0.0
+category_with_quadratic,kci_rbf_delta,sawtooth-quadratic,sawtooth-both,160,8,8,0.0,0.0,0.0
+quadratic_without_category,ffci_tetrad,sawtooth-neither,sawtooth-quadratic,160,5,13,0.05,0.00625,0.1
+quadratic_without_category,mrcit_author,sawtooth-neither,sawtooth-quadratic,160,13,13,0.0,-0.03125,0.03125
+quadratic_without_category,gfcm_author,sawtooth-neither,sawtooth-quadratic,160,11,6,-0.03125,-0.075,0.00625
+quadratic_without_category,kci_rbf_delta,sawtooth-neither,sawtooth-quadratic,160,7,8,0.00625,-0.0125,0.03125
+quadratic_with_category,ffci_tetrad,sawtooth-category,sawtooth-both,160,160,160,0.0,0.0,0.0
+quadratic_with_category,mrcit_author,sawtooth-category,sawtooth-both,160,157,160,0.01875,0.0,0.04375
+quadratic_with_category,gfcm_author,sawtooth-category,sawtooth-both,160,10,5,-0.03125,-0.06875,0.00625
+quadratic_with_category,kci_rbf_delta,sawtooth-category,sawtooth-both,160,7,8,0.00625,-0.0125,0.025

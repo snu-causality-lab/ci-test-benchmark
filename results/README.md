@@ -10,6 +10,7 @@ Open the workload matching your question. [Measurement and uncertainty](../docs/
 | Expansion across existing generators | [Original extension run](extension-accuracy/README.md) · [Corrected categorical accuracy](extension-categorical/accuracy/README.md) |
 | GFCM and FFCI | [Paired accuracy, cold cost, and PC-Stable](gfcm-ffci/README.md) |
 | Typed continuous, categorical, and mixed comparison | [Paired accuracy, cold cost, and method failures](typed-mixed/README.md) |
+| Published mixed generators and paired sawtooth | [Generator replay and same-statistic conditional randomization](mixed-replay/README.md) |
 | Single-CPU timing and memory | [Original cost profile](extension-cost/README.md) · [Corrected categorical cost](extension-categorical/cost/README.md) |
 | Direction of resampling | [Endpoint-order comparison](endpoint-order/README.md) |
 

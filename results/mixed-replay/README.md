@@ -15,7 +15,7 @@ The table reports null rejections with native p-values at nominal 5%. Each desig
 | Popescu, three-level conditioner | 1,000 | 3/100 | 4/100 |
 | Popescu, four-level conditioner | 1,000 | 3/100 | 6/100 |
 
-In GFCM CC, FFCI p-values tied at zero on every dataset. The [CC rank comparison](gfcm-cc-ffci-rank/README.md) shows how much of the spread alternative the raw statistic detects when ranked against independent simulated null datasets. For GFCM KC, the released FFCI adapter also rejected 40/500 nulls and agreed with all 500 benchmark decisions at this sample size. The manuscript describes size one for pairings with a continuous endpoint. [GFCM §5.7](https://arxiv.org/html/2608.15332v1#S5.SS7) · [KC adapter cross-check](kc-published-adapter.json)
+See the [GFCM CC rank comparison](gfcm-cc-ffci-rank/README.md) for native p-value and raw-statistic ranks. In the KC replay, the released FFCI adapter matched all 500 benchmark decisions. The manuscript describes size one for pairings with a continuous endpoint. [GFCM §5.7](https://arxiv.org/html/2608.15332v1#S5.SS7) · [KC adapter cross-check](kc-published-adapter.json)
 
 ## Paired sawtooth comparison
 
@@ -32,7 +32,7 @@ The nominal shift accounts for most of the observed increase for FFCI and MRCIT.
 
 ## Same-statistic oracle CRT
 
-For each dataset with both sawtooth terms active, the oracle draws 99 replacement X samples from the true law of X given Z, holding Y and Z fixed. It recalculates the native statistic, including X-dependent preprocessing, for each draw. MRCIT holds its feature seed fixed within each query. [Conditional randomization test](https://doi.org/10.1111/rssb.12265) · [Statistic capture and randomization](../../extension/replay_statistics.py)
+This comparison uses the sawtooth setting with both terms active. [Oracle procedure and statistic capture](../../docs/implementation.md#replay-statistic-capture)
 
 | Statistic | Native null / alternative | Independent reference rank null / alternative | Oracle CRT null / alternative | Oracle Type I 95% Wilson interval |
 | --- | ---: | ---: | ---: | ---: |

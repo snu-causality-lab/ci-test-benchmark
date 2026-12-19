@@ -218,7 +218,7 @@ Use `ci_mixed` with the existing [summary commands](#run-a-frozen-experiment), t
 
 ## Replay the mixed-data generators
 
-Set up `ci_mixed` with the typed environment above. Download the pinned generator sources and the Python packages they require. Give all shards the same raw output directory. Run native indices 0 through 9 and oracle indices 0 through 11, each in its own one-CPU allocation. The commands below show index 0 for each workload.
+Set up `ci_mixed` in the typed environment above and install the pinned generators and their dependencies. Run native indices 0 through 9 and oracle indices 0 through 11 into the same raw output directory, using one CPU per shard.
 
 ```bash
 ci_replay_runtime="$PWD/.runs/replay-runtime"
@@ -231,7 +231,7 @@ ci_mixed -m extension.mixed_replay suites/mixed-replay.json "$ci_replay_raw" nat
 ci_mixed -m extension.mixed_replay suites/mixed-replay.json "$ci_replay_raw" oracle 0
 ```
 
-Once all 22 shards finish, verify their schedules, pairing, provenance, checksums, and agreement between instrumented and uninstrumented native p-values. The summary directory must be new.
+After all shards finish, verify and summarize them in a fresh directory.
 
 ```bash
 ci_mixed -m extension.summarize_mixed_replay suites/mixed-replay.json \
@@ -242,7 +242,7 @@ ci_mixed -m extension.summarize_mixed_replay suites/mixed-replay.json \
 
 ### Compare FFCI ranks on GFCM CC
 
-Use the replay environment above, the native index 0 shard `native-000.csv`, and its JSON sidecar. The command checks the FFCI input hashes and native p-values as it captures the scores, then computes both ranks from the same reference split. Use a fresh output directory.
+Use the replay environment and native index 0 shard `native-000.csv` with its JSON sidecar. Choose a fresh output directory.
 
 ```bash
 ci_mixed -m extension.ffci_score_rank suites/gfcm-cc-ffci-rank.json \

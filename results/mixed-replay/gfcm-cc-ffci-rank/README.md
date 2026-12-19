@@ -9,6 +9,6 @@ The two ranks use the same 100 independent reference nulls. The p-value rank cou
 | Native p-value | 0/500, 0% [0%, 0.76%] | 0/500, 0% [0%, 0.76%] |
 | Raw statistic | 30/500, 6.0% [4.23%, 8.44%] | 500/500, 100% [99.24%, 100%] |
 
-The 95% Wilson intervals quantify evaluation-sample uncertainty for the fixed reference set. The score retains power on this specified pair of generating laws. The cause of native p-value saturation remains open.
+The 95% Wilson intervals quantify evaluation-sample uncertainty for the fixed reference set. The cause of native p-value saturation remains open.
 
-All 1,100 data hashes and native p-values match the archived calls. A separate scalar calculation reproduced the four rejection counts and Wilson intervals. [Metrics](metrics.csv) · [Execution verification](verification.json) · [Independent check](independent-check.json) · [Reproduction](../../../docs/reproduction.md#compare-ffci-ranks-on-gfcm-cc)
+All data hashes and native p-values match the archived calls. A separate scalar calculation reproduced the four rejection counts and Wilson intervals. [Metrics](metrics.csv) · [Execution verification](verification.json) · [Independent check](independent-check.json) · [Reproduction](../../../docs/reproduction.md#compare-ffci-ranks-on-gfcm-cc)

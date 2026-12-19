@@ -6,8 +6,8 @@ The [measurement protocol](../docs/protocol.md#measurement-and-uncertainty) defi
 
 | Workload | Results |
 | --- | --- |
-| Holdout with distinct generators | [Five scenarios and 69,440 completed calls](holdout-frozen/README.md) |
-| Six-method extension | [Five scenarios and 11,700 completed calls](extension-accuracy/README.md) · [Corrected categorical accuracy](extension-categorical/accuracy/README.md) |
+| Holdout with distinct generators | [Accuracy results](holdout-frozen/README.md) · [Run verification](holdout-frozen/verification.json) |
+| Six-method extension | [Accuracy results](extension-accuracy/README.md) · [Run verification](extension-accuracy/verification.json) · [Corrected categorical accuracy](extension-categorical/accuracy/README.md) |
 | GFCM and Tetrad FFCI | [Paired accuracy and cold cost](gfcm-ffci/README.md) |
 | Typed continuous, categorical, and mixed data | [Accuracy, cold cost, and failures](typed-mixed/README.md) |
 | Single-CPU time and memory | [Cold resource profiles](extension-cost/README.md) · [Categorical permutation cost](extension-categorical/cost/README.md) |

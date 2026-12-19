@@ -8,15 +8,15 @@ Compare conditional independence (CI) tests on shared datasets with known ground
 
 [![Heatmap of nominal and attained Type I error and calibrated power, grouped by data type and test construction](docs/figures/typed-mixed.png)](docs/figures/typed-mixed.png)
 
-The heatmap covers 14 configurations in the typed suite. It shows Type I error at nominal 5%, then Type I error and power after calibration on independent simulated nulls. Read power alongside the corresponding Type I error. [Typed results](results/typed-mixed/README.md) · [Figure guide](docs/figures/README.md)
+The typed heatmap shows Type I error at nominal 5%, then Type I error and power after calibration on independent simulated nulls. Read power alongside the corresponding Type I error. [Typed results](results/typed-mixed/README.md) · [Figure guide](docs/figures/README.md)
 
 | Data | Result |
 | --- | --- |
 | Continuous | When conditional correlation changes sign across Z, Fisher Z and causal-learn’s RBF KCI rejected 7/80 and 63/80 alternatives after null calibration. They rejected 5/160 and 7/160 evaluation nulls, respectively. [Continuous results](results/extension-accuracy/README.md) |
 | Categorical | In sparse binary strata, asymptotic G² rejected 159/160 nulls at nominal 5%. Within-stratum permutation G² rejected 9/160. [Categorical results](results/extension-categorical/README.md) |
-| Mixed | In GFCM's spread design with mixed conditioning, all FFCI p-values tied at zero. Ranking the raw statistic against simulated nulls yielded 6% Type I error and 100% power. [FFCI rank comparison](results/mixed-replay/gfcm-cc-ffci-rank/README.md) |
+| Mixed | [FFCI p-value and statistic ranks on GFCM's spread design with mixed conditioning](results/mixed-replay/gfcm-cc-ffci-rank/README.md) |
 
-The [mixed-data results](results/mixed-replay/README.md) also include the Popescu Confounder design and a sawtooth experiment that varies the nominal shift and quadratic term independently. In sawtooth, conditional randomization uses the known law of X given Z to calibrate the same FFCI and MRCIT statistics.
+[Popescu Confounder and paired sawtooth results](results/mixed-replay/README.md)
 
 ## Run or inspect the benchmark
 

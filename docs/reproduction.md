@@ -242,7 +242,7 @@ ci_mixed -m extension.summarize_mixed_replay suites/mixed-replay.json \
 
 ### Compare FFCI ranks on GFCM CC
 
-Use the replay environment above and the native index 0 shard, `native-000.csv`, with its JSON sidecar. Only that native shard is needed for this check. The command verifies its provenance, regenerates its FFCI inputs, checks their hashes and native p-values, and computes both ranks from the same reference split. Use a fresh output directory.
+Use the replay environment above, the native index 0 shard `native-000.csv`, and its JSON sidecar. The command checks the FFCI input hashes and native p-values as it captures the scores, then computes both ranks from the same reference split. Use a fresh output directory.
 
 ```bash
 ci_mixed -m extension.ffci_score_rank suites/gfcm-cc-ffci-rank.json \

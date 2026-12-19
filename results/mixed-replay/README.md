@@ -19,6 +19,8 @@ The GFCM run covers the moderate sample size in §5.7. The Popescu run covers th
 
 FFCI returned zero on all 500 CC nulls and all 500 CC alternatives. Ranking its native p-values against an independent null reference rejected 0/500 in each split. In KC, the GFCM manuscript describes FFCI size of one for pairings with a continuous endpoint. At `n = 2,000` the released generator and FFCI adapter yielded 40/500 rejections, matching the benchmark's decision on every KC null. [GFCM §5.7](https://arxiv.org/html/2608.15332v1#S5.SS7) · [KC adapter cross-check](kc-published-adapter.json)
 
+The [CC follow-up](gfcm-cc-ffci-rank/README.md) compares ranks of the FFCI raw statistic and native p-value on those same datasets, using the original independent reference split.
+
 ## Paired sawtooth comparison
 
 Each cell uses the same 160 evaluation-null draws of the covariates and Gaussian innovations at `n = 1,000`. The category stays in the conditioning set in all four cells, including when its shift is zero.

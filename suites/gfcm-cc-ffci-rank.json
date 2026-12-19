@@ -1,0 +1,5 @@
+{
+  "replay_manifest": "mixed-replay.json",
+  "case": "gfcm-cc",
+  "method": "ffci_tetrad"
+}

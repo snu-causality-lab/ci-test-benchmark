@@ -1,0 +1,25 @@
+{
+  "metrics_rows": 4,
+  "exact_pair_count": 1100,
+  "fifth_largest_reference_statistic": 779.766756955194,
+  "statistic_ranges": {
+    "reference": {
+      "minimum": 441.8597307714878,
+      "median": 618.0390512632039,
+      "maximum": 794.8551429943224,
+      "distinct": 100
+    },
+    "null": {
+      "minimum": 401.77360947324763,
+      "median": 623.8048074196829,
+      "maximum": 946.9985361304381,
+      "distinct": 500
+    },
+    "alternative": {
+      "minimum": 848.4701828964371,
+      "median": 1148.251095019968,
+      "maximum": 1579.4976351729051,
+      "distinct": 500
+    }
+  }
+}

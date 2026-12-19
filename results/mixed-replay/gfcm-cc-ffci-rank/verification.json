@@ -1,0 +1,43 @@
+{
+  "frozen_manifest_sha256": "c802e0f549fd2b3ad5f2a23dccb0cdefb8066e42f3d680ba0ab0ad6c0f3a56a2",
+  "original_replay": {
+    "manifest_sha256": "1999c650f6c873c209481bd5f0048ea2eb60fe7e90fd3fff2cf421737bcf2b42",
+    "code_sha256": "333604a8f3595cb2c9b336244578e2b2fcad555b1668670e3588c784f1132f40",
+    "author_source_sha256": {
+      "gfcm": "d2b3a25563a1679a8714dbfde3dbecb7c49996493acdb206f9dc0422635d84be",
+      "popescu": "431c2c2e17a52246ceca83f0bc43e716921599a5b11e37491acf126dee2570da"
+    },
+    "backend_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "scikit-learn": "1.8.0",
+      "causal-learn": "0.1.4.8",
+      "momentchi2": "0.1.8",
+      "tigramite": "5.2.10.1",
+      "numba": "0.63.1",
+      "SDCIT": "2.0.0",
+      "rpy2-robjects": "3.6.6",
+      "rpy2-rinterface": "3.6.7",
+      "xgboost-cpu": null,
+      "JPype1": "1.6.0"
+    },
+    "dagsampler": "0.4.0",
+    "networkx": "3.4.2"
+  },
+  "rank_runner_sha256": "e8ab1ca74f429521fe43a7419cb1e24eb40112b25541a5979128ce04fe94700d",
+  "archived_native_sha256": "400491eda6a6550fc7944038c00025f93027c677d711ae2a45518c22fdca79e7",
+  "archived_native_receipt_sha256": "c028541a7bb256c85ce62a5e4a8b345e28714cc3c35686800352207c66ff2dd0",
+  "raw_scores_sha256": "5539e6e655c2dd82d4ef6a8b6a1651e0789c919b7fd6f4f56092de65e6922a1c",
+  "tetrad_jar_sha256": "e2073ae80f6bb2fe33e531153575427e3570f2695dd71cbe558d4c086d8adc9e",
+  "attempted": 1100,
+  "paired_exact": 1100,
+  "cpu_affinity": [
+    8
+  ],
+  "slurm_job": "994979",
+  "native_pvalue_zeros": {
+    "reference": 100,
+    "null": 500,
+    "alternative": 500
+  }
+}

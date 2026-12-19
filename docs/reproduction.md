@@ -239,3 +239,14 @@ ci_mixed -m extension.summarize_mixed_replay suites/mixed-replay.json \
 ```
 
 [Mixed-data replay results](../results/mixed-replay/README.md) · [Generator provenance](data.md) · [Statistic capture](implementation.md#replay-statistic-capture)
+
+### Compare FFCI ranks on GFCM CC
+
+Use the replay environment above and the native index 0 shard, `native-000.csv`, with its JSON sidecar. Only that native shard is needed for this check. The command verifies its provenance, regenerates its FFCI inputs, checks their hashes and native p-values, and computes both ranks from the same reference split. Use a fresh output directory.
+
+```bash
+ci_mixed -m extension.ffci_score_rank suites/gfcm-cc-ffci-rank.json \
+    "$ci_replay_raw/native-000.csv" "$PWD/.runs/gfcm-cc-ffci-rank"
+```
+
+[Rank comparison results](../results/mixed-replay/gfcm-cc-ffci-rank/README.md)

@@ -1,0 +1,5 @@
+split,calibration,reference,alpha,attempted,completed,rejected,rejection_rate,wilson_low,wilson_high
+null,native_pvalue_rank,100,0.05,500,500,0,0.0,4.336808689942018e-19,0.007624340461552241
+null,raw_statistic_rank,100,0.05,500,500,30,0.06,0.0423483564809462,0.08436106312521979
+alternative,native_pvalue_rank,100,0.05,500,500,0,0.0,4.336808689942018e-19,0.007624340461552241
+alternative,raw_statistic_rank,100,0.05,500,500,500,1.0,0.9923756595384479,1.0

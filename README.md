@@ -21,3 +21,9 @@ Compare conditional independence (CI) tests on shared synthetic datasets for con
 The heatmap shows four of the seven typed scenarios. Calibration uses separate reference nulls for each configuration and scenario. The resulting cutoff is applied to both evaluation nulls and alternatives. [Full heatmap and figure guide](docs/figures/README.md) · [38 configurations, including variants of the same test](results/typed-mixed/catalog/README.md)
 
 [All results](results/README.md) · [Data generators](docs/data.md) · [Experimental protocol](docs/protocol.md) · [Reproduction and installed backends](docs/reproduction.md) · [Literature](docs/literature.md)
+
+## License
+
+The benchmark's code and documentation are available under the MIT License. [License text](LICENSE)
+
+The optional `--with-sdcit` installation downloads Blossom V 2.05 separately. Its upstream license limits use to evaluation and noncommercial research and prohibits public redistribution of the code or its derivatives. [Blossom V distribution and license](https://pub.ista.ac.at/~vnk/software.html)

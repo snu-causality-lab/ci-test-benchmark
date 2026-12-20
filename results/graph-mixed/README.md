@@ -1,5 +1,13 @@
-# Mixed PC-Stable
+# PC-Stable with mixed variables
 
-Open [graph metrics](graph-metrics.csv) for fixed-query and adaptive scores on the mixed sinks graph with conditional Gaussian leaves. [Paired differences](graph-paired-differences.csv) compare typed and oracle configurations on shared datasets. The [recorded settings](../verification/graph-configs.json) identify which configuration knows the resampling law.
+On the mixed sinks graph with conditional Gaussian leaves, 16 datasets of n = 120 are shared across configurations. Fixed CI queries measure Type I error and power by conditioning order. The adaptive PC-Stable runs measure skeleton and unshielded collider recovery as well as the queries the search actually makes.
 
-[Results index](../README.md)
+The table shows mean adaptive results. The oracle CRT uses the true conditional law. The full metrics give fixed-query scores, skeleton structural Hamming distance, collider precision with its inclusion counts, and elapsed time.
+
+| Configuration | Skeleton precision | Skeleton recall | Collider recall | CI queries |
+| --- | ---: | ---: | ---: | ---: |
+| Typed CMIknnMixed | 95.1% | 57.3% | 0.0% | 41.69 |
+| Typed local CRT | 97.9% | 54.2% | 0.0% | 35.81 |
+| Oracle CRT | 100.0% | 55.2% | 0.0% | 35.69 |
+
+[Fixed queries and adaptive results](graph-metrics.csv) · [Paired differences](graph-paired-differences.csv) · [Graph settings](../verification/graph-configs.json) · [Other PC-Stable runs](../README.md#pc-stable)

@@ -29,20 +29,20 @@ METHOD_GROUPS = {
     },
 }
 CASE_LABELS = {
-    "typed-gaussian": "Gaussian\n",
-    "typed-discrete": "Binary\n",
-    "typed-cont-nominal": "Cont. to\nnominal",
-    "typed-cont-nominal-rare": "Rare Z\n",
-    "typed-nominal-nominal": "Nominal\npair",
-    "typed-cont-ordinal": "Cont. to\nordinal",
-    "typed-sawtooth": "Sawtooth\n",
+    "typed-gaussian": "Continuous Gaussian",
+    "typed-discrete": "Binary data",
+    "typed-cont-nominal": "Continuous–nominal",
+    "typed-cont-nominal-rare": "Rare categories in Z",
+    "typed-nominal-nominal": "Nominal pair",
+    "typed-cont-ordinal": "Continuous–ordinal",
+    "typed-sawtooth": "Sawtooth",
 }
+OVERVIEW_CASES = ("typed-gaussian", "typed-discrete", "typed-cont-nominal", "typed-sawtooth")
 
 
-def plot(output):
+def plot(output, *, overview=False):
     manifest = (ROOT / "suites" / "typed-mixed-accuracy.json").read_bytes()
     suite = json.loads(manifest)
-    groups = [list(group) for group in METHOD_GROUPS.values()]
     labels = {method: label for group in METHOD_GROUPS.values() for method, label in group.items()}
     if suite["methods"] and set(suite["methods"]) != labels.keys():
         raise ValueError("Update plot labels for the manifest's method configurations")
@@ -51,55 +51,69 @@ def plot(output):
         suite, hashlib.sha256(manifest).hexdigest(), ROOT / "results" / "typed-mixed",
         "accuracy-verification.json",
     )
+    if overview:
+        suite["cases"] = [case for case in suite["cases"] if case["id"] in OVERVIEW_CASES]
 
-    def label(case):
-        return CASE_LABELS[case["id"]] + f"\nn={case['n']}"
+    def case_id(case):
+        return case["id"]
 
-    nominal = _matrix(suite, index, "nominal", case_label=label)
-    attained = _matrix(suite, index, "matched", case_label=label)
-    power = _matrix(suite, index, "matched", power=True, case_label=label)
-
-    figure = plt.figure(figsize=(16, 7.2), facecolor="white")
-    axes = figure.add_gridspec(1, 3, left=0.215, right=0.985, bottom=0.192, top=0.755, wspace=0.055).subplots()
     size_norm = TwoSlopeNorm(vmin=0, vcenter=0.05, vmax=0.20)
-    xticks = [label(case) for case in suite["cases"]]
-    size_image = _panel(axes[0], nominal, size_norm, "RdBu_r", xticks, list(labels.values()))
-    _panel(axes[1], attained, size_norm, "RdBu_r", xticks)
-    power_image = _panel(axes[2], power, Normalize(0, 1), "viridis", xticks)
+    panels = (
+        ("Nom.", _matrix(suite, index, "nominal", case_label=case_id), size_norm, "RdBu_r"),
+        ("Cal.", _matrix(suite, index, "matched", case_label=case_id), size_norm, "RdBu_r"),
+        ("Power", _matrix(suite, index, "matched", power=True, case_label=case_id), Normalize(0, 1), "viridis"),
+    )
+    figure = plt.figure(figsize=(11.8 if overview else 16, 6.8), facecolor="white")
+    cells = figure.add_gridspec(
+        1, len(suite["cases"]), left=.245 if overview else .185, right=.985, bottom=.163, top=.745, wspace=.14,
+    )
+    boundaries = []
+    for methods in list(METHOD_GROUPS.values())[:-1]:
+        boundaries.append((boundaries[-1] if boundaries else 0) + len(methods))
 
-    for axis, title in zip(axes, ("Nominal Type I error", "Attained Type I error", "Calibrated power"), strict=True):
-        figure.text(axis.get_position().x0, 0.882, title, fontsize=13, weight="bold", color="#15222c")
-        for label_text, column in (("Continuous", 0), ("Discrete", 1), ("Mixed", 4)):
-            axis.text(column, 1.17, label_text, transform=axis.get_xaxis_transform(), ha="center",
-                      fontsize=6.6, weight="semibold", color="#314652")
-        for boundary in (0.5, 1.5):
-            axis.axvline(boundary, color="white", lw=2.5)
-        start = 0
-        for group in groups[:-1]:
-            start += len(group)
-            axis.axhline(start-0.5, color="white", lw=2.5)
+    images = {}
+    for column, case in enumerate(suite["cases"]):
+        case_axes = cells[0, column].subgridspec(1, 3, wspace=.04).subplots()
+        for offset, (axis, (caption, matrix, norm, cmap)) in enumerate(zip(case_axes, panels, strict=True)):
+            values, annotations, _ = matrix
+            shown = {(row, 0): annotations.get((row, column), "–") for row in range(len(labels))}
+            methods = list(labels.values()) if column == offset == 0 else None
+            images[caption] = _panel(axis, (values[:, column:column+1], shown, None), norm, cmap, [caption], methods)
+            for row in boundaries:
+                axis.axhline(row-.5, color="white", lw=2)
+        middle = case_axes[1].get_position()
+        figure.text(
+            (middle.x0 + middle.x1) / 2, .81,
+            f"{CASE_LABELS[case['id']]}\n$n$ = {case['n']:,}",
+            ha="center", va="bottom", fontsize=9.5, weight="semibold", color="#15222c",
+        )
 
-    start = 0
-    for group, methods in METHOD_GROUPS.items():
-        figure_y = 0.755 - (start + len(methods) / 2) * (0.755 - 0.192) / len(labels)
-        figure.text(0.012, figure_y, group, va="center", fontsize=9.2, weight="semibold", color="#314652")
-        start += len(methods)
-
-    for image, left, right, ticks, extend in (
-        (size_image, axes[0].get_position().x0, axes[1].get_position().x1, [0, .05, .10, .20], "max"),
-        (power_image, axes[2].get_position().x0, axes[2].get_position().x1, [0, .25, .50, .75, 1], "neither"),
+    for image, left, ticks, extend in (
+        (images["Nom."], .27, [0, .05, .10, .20], "max"),
+        (images["Power"], .64, [0, .25, .50, .75, 1], "neither"),
     ):
-        colorbar = figure.colorbar(image, cax=figure.add_axes((left, .123, right-left, .017)), orientation="horizontal",
-                                  format=PercentFormatter(1), ticks=ticks, extend=extend)
-        colorbar.outline.set_visible(False)
+        bar = figure.colorbar(
+            image, cax=figure.add_axes((left, .108, .29, .018)), orientation="horizontal",
+            format=PercentFormatter(1), ticks=ticks, extend=extend,
+        )
+        bar.outline.set_visible(False)
 
-    figure.text(0.012, .965, "Conditional independence tests across data types", fontsize=21, weight="bold", va="top", color="#15222c")
-    figure.text(.012, .073, "Target α = 5%. Compare power with the attained Type I error estimated on a separate null sample.", fontsize=9, color="#314652")
-    figure.text(.012, .047, "Blank = unscheduled. NA = unavailable. * = incomplete calls. Oracle CRT uses the true conditional law of X.", fontsize=9, color="#314652")
-    figure.text(.012, .021, "Sawtooth adapts MixCIT’s published mechanism. The remaining populations are benchmark designs.", fontsize=9, color="#314652")
+    figure.text(.021, .966, "Type I error and power on typed data", fontsize=19, weight="bold", va="top", color="#15222c")
+    figure.text(
+        .021, .899,
+        "Nom.  Type I error at nominal 5%     Cal.  Type I error after calibration     Power  After calibration",
+        fontsize=9.2, color="#314652",
+    )
+    figure.text(
+        .021, .042,
+        "–  Not scheduled     NA  No estimate     *  Incomplete calls     Oracle CRT  Uses the true conditional law",
+        fontsize=8.8, color="#314652",
+    )
     figure.savefig(output, dpi=155)
     plt.close(figure)
 
 
 if __name__ == "__main__":
-    plot(ROOT / "docs" / "figures" / "typed-mixed.png")
+    directory = ROOT / "docs" / "figures"
+    plot(directory / "typed-mixed.png")
+    plot(directory / "typed-overview.png", overview=True)

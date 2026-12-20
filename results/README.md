@@ -1,29 +1,46 @@
 # Results
 
-The [measurement protocol](../docs/protocol.md#measurement-and-uncertainty) defines error rates, uncertainty, time, memory, and failure reporting.
+[Standalone accuracy](#test-accuracy-and-cost) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 
 ## Test accuracy and cost
 
-| Workload | Results |
+| What you want to compare | Evidence |
 | --- | --- |
-| Holdout with distinct generators | [Accuracy results](holdout-frozen/README.md) · [Run verification](holdout-frozen/verification.json) |
-| Six-method extension | [Accuracy results](extension-accuracy/README.md) · [Run verification](extension-accuracy/verification.json) · [Corrected categorical accuracy](extension-categorical/accuracy/README.md) |
-| GFCM and Tetrad FFCI | [Paired accuracy and cold cost](gfcm-ffci/README.md) |
-| Typed continuous, categorical, and mixed data | [Accuracy, cold cost, and failures](typed-mixed/README.md) |
-| Single-CPU time and memory | [Cold resource profiles](extension-cost/README.md) · [Categorical permutation cost](extension-categorical/cost/README.md) |
+| Continuous and approximately Gaussian | [Gaussian baseline](typed-mixed/accuracy/README.md#continuous-gaussian) |
+| Continuous with nonlinear association or tail dependence | [Sign-changing association](extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
+| Dense or sparse categorical strata | [Dense binary strata](extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse binary strata](extension-categorical/accuracy/README.md#sparse-binary-strata). The replay supplies the corrected permutation G² results for these cases. |
+| Mixed endpoint and conditioning types | [Continuous–nominal](typed-mixed/accuracy/README.md#continuous-and-nominal-endpoints) · [Continuous–ordinal](typed-mixed/accuracy/README.md#continuous-and-ordinal-endpoints) · [Nominal pair](typed-mixed/accuracy/README.md#nominal-endpoints) · [Continuous endpoints with mixed Z](typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning) |
+
+[Holdout with distinct generators](holdout-frozen/README.md) · [Extension run record](extension-accuracy/README.md) · [GFCM and FFCI comparison](gfcm-ffci/README.md) · [Measurement and uncertainty](../docs/protocol.md#measurement-and-uncertainty)
+
+### Time and memory
+
+- [Typed cold profiles](typed-mixed/cost/README.md) cover continuous Gaussian, binary, and continuous–nominal inputs.
+- [Extension cold profiles](extension-cost/cost/README.md) cover continuous, categorical, and mixed cases, plus a continuous scaling comparison at three measured sample sizes. [Corrected permutation G² timing](extension-categorical/cost/README.md)
+- [GFCM and FFCI cold profiles](gfcm-ffci/cost/README.md) report resource measurements for those backends.
+
+The cold tables use fresh workers and record isolation wall time, including process setup and cleanup. For latency in reusable workers, use the timing columns in the corresponding accuracy tables. [Resource measurement](../docs/protocol.md#measurement-and-uncertainty)
 
 ## Calibration
 
 | Question | Results |
 | --- | --- |
-| How do mixed-data tests behave on published generators and sawtooth? | [GFCM and Popescu replays, sawtooth factorial, and oracle conditional randomization](mixed-replay/README.md) |
+| How do mixed-data tests behave on published generators and sawtooth? | [GFCM and Popescu replays, sawtooth factorial, and oracle CRT](mixed-replay/README.md) |
 | How much power remains in the FFCI statistic when native p-values tie? | [Independent null ranks on the GFCM spread alternative](mixed-replay/gfcm-cc-ffci-rank/README.md) |
 | Does the choice of resampled endpoint affect results? | [Endpoint-order comparison](endpoint-order/README.md) |
 
 ## Causal discovery
 
-- PC-Stable on [Gaussian](graph-gaussian/README.md), [matched Gaussian](graph-gaussian-matched/README.md), and [monotone-transformed](graph-monotone/README.md) data.
-- PC-Stable on [binary](graph-binary/README.md) and [mixed](graph-mixed/README.md) data. [Binary permutation G² replay](extension-categorical/binary-corrected/README.md) · [GFCM and FFCI comparisons](gfcm-ffci/graphs/README.md)
-- FCI on latent models under [identity](fci-identity/README.md) and [monotone](fci-monotone/README.md) observations.
+Fixed queries compare Type I error and power at specified conditioning orders. Adaptive runs show the recovered graph and the queries reached by each algorithm.
+
+### PC-Stable
+
+- Continuous observations on [Gaussian data](graph-gaussian/README.md) and [Gaussian data matched to the monotone run](graph-gaussian-matched/README.md), with the [monotone-transformed comparison](graph-monotone/README.md).
+- [Binary](graph-binary/README.md) and [mixed](graph-mixed/README.md) data. [Binary permutation G² replay](extension-categorical/binary-corrected/README.md)
+- [GFCM and FFCI comparisons on monotone, binary, and mixed inputs](gfcm-ffci/graphs/README.md)
+
+### FCI with latent variables
+
+Compare adjacency, arrowhead and other endpoint marks, and exact partial ancestral graph (PAG) recovery under [untransformed observations](fci-identity/README.md) or [monotone transformations](fci-monotone/README.md).
 
 [Configuration catalog](typed-mixed/catalog/README.md) · [Tuning results](tuning-budget/README.md) · [Verification records](verification/README.md) · [Artifact checksums](checksums.sha256) · [Project overview](../README.md)

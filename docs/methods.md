@@ -1,4 +1,32 @@
-# Comparing CI test configurations
+# Choosing a conditional independence test
+
+## Choose a CI test
+
+For a query $X \perp Y \mid Z$, start with the types of X and Y and the types and number of columns in Z. Choose evidence near your sample size and the kind of dependence you want to detect. Within that setting, compare Type I error and completion before interpreting power, then compare resources within the same execution mode.
+
+| Your query or priority | Configurations to compare | Evidence |
+| --- | --- | --- |
+| Continuous X, Y and Z with a plausible joint Gaussian model | Fisher Z as a partial-correlation baseline, with dense RBF KCI as a kernel comparison | [Continuous Gaussian control](../results/typed-mixed/accuracy/README.md#continuous-gaussian) |
+| Continuous inputs and interest in nonlinear association | Fisher Z and kernel or random-feature tests in the sign-changing scenario. In the tail scenario, compare the recorded kernel, neighbor and residual-moment tests. | [Sign-changing association](../results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](../results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
+| Categorical X, Y and Z | Stratified asymptotic and permutation G² in the corresponding dense or sparse strata | [Dense strata](../results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse strata](../results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
+| At least one continuous and one categorical variable in the query | Choose by the roles of those variables below | [Mixed data](#mixed-data) |
+| PC-Stable or FCI | Compare CI decisions on fixed queries and graph recovery in the adaptive search | [PC-Stable and FCI results](../results/README.md#causal-discovery) |
+| Time or memory is the binding constraint | Compare matching input types, sample sizes and worker modes within the measured profiles | [Time and memory](../results/README.md#time-and-memory) |
+
+### Mixed data
+
+All of the typed mixed scenarios below use one continuous and one nominal conditioning variable. X and Y need their own type labels, including which endpoint is ordinal.
+
+| X and Y | Examples in the measured comparisons | Where to look |
+| --- | --- | --- |
+| Continuous and nominal | MXM MM, MRCIT, GFCM, dense RBF × equality KCI | [Balanced and rare conditioning strata](../results/typed-mixed/accuracy/README.md#continuous-and-nominal-endpoints) |
+| Continuous and ordinal | MXM MM uses an ordered regression for the ordinal response. The listed FFCI, MRCIT, GFCM and mixed KCI configurations treat ordinal inputs as categorical. | [Ordinal response with a dispersion alternative](../results/typed-mixed/accuracy/README.md#continuous-and-ordinal-endpoints) |
+| Both nominal | MXM MM, CMIknnMixed, GFCM, dense RBF × equality KCI | [Nominal endpoints](../results/typed-mixed/accuracy/README.md#nominal-endpoints) |
+| Both continuous | GFCM, FFCI, MRCIT and dense RBF × equality KCI in the sawtooth design. The published replay also covers spread and shared-noise alternatives. | [Continuous endpoints with mixed conditioning](../results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning) · [Published generators](../results/mixed-replay/README.md#published-generators) |
+
+Check the [configuration catalog](../results/typed-mixed/catalog/README.md) for backend, preprocessing, tuning, and calibration. The case matrix records scheduled configurations. Result tables report which calls completed. An oracle CRT uses the true conditional distribution from the simulation. A fitted CRT estimates a conditional distribution and has its own results. [Oracle information and tuning](protocol.md#comparability)
+
+## Method classes
 
 **Data type describes a query. Method class describes its assumptions and statistic.** A mixed query can have continuous endpoints and categorical covariates. A model-based test can fit a nonlinear response and a kernel test can use a Gaussian RBF without assuming Gaussian data. Check both the data type and the method settings before comparing results.
 

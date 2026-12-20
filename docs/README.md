@@ -8,7 +8,7 @@ Start with the [experimental protocol](protocol.md) to understand the designs, c
 | Population labels and independent evaluation streams | [Experiment checks](experiment-checks.md) |
 | Scenario and data provenance | [Data generators](data.md) |
 | Backend behavior and implementation corrections | [Implementation checks](implementation.md) |
-| Method assumptions and applicability | [Comparing configurations](methods.md) |
+| Test selection, assumptions, and applicability | [Choose a CI test](methods.md#choose-a-ci-test) |
 | Published designs, journal methods, and benchmark candidates | [Literature map](literature.md) · [Journal methods](journal-methods.md) |
 | Figures and how to regenerate them | [Figure guide](figures/README.md) |
 

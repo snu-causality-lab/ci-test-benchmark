@@ -1,5 +1,14 @@
-# Typed cold cost
+# Time and memory for typed queries
 
-Each case uses five evaluation nulls, five alternatives, and one reference null. Each CI call has a fresh worker on one logical CPU. Worker wall time includes loading the backend and converting data. Isolation wall time also includes process setup. Peak RSS is for the worker process. The timing distributions in the accuracy table come from reusable workers.
+Each typed cost condition has five evaluation nulls, five alternatives, and one reference null. A call starts a cold worker on one logical CPU. Configuration wall time includes backend loading and conversion. Isolation wall time includes process setup as well. Peak RSS is for the worker. Accuracy-table timings use reusable workers.
 
-[Wall time, CPU time, RSS, and completion](metrics.csv) · [Resource verification](../cost-verification.json) · [Input hash verification](../cost-splits.json) · [Manifest](../../../suites/typed-mixed-cost.json) · [Comparison overview](../README.md)
+The example uses the five mixed evaluation nulls, with continuous X, nominal Y and one continuous and one nominal covariate. The full table also covers the Gaussian case at n = 200 and binary case at n = 320. Timings summarize completed calls.
+
+| Configuration | n | Median wall (s) | 95th pct. wall (s) | Median peak RSS (MiB) | Completed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GFCM | 160 | 0.514 | 0.532 | 108.5 | 5/5 |
+| Tetrad FFCI | 160 | 1.443 | 1.471 | 150.9 | 5/5 |
+| MRCIT | 160 | 1.661 | 1.728 | 175.6 | 5/5 |
+| MixCIT §4.2 analytic reference | 160 | 0.026 | 0.026 | 56.5 | 3/5 |
+
+[Full wall time, CPU time, RSS, and completion](metrics.csv) · [Resource verification](../cost-verification.json) · [Input hash verification](../cost-splits.json) · [Frozen cost settings](../../../suites/typed-mixed-cost.json) · [Typed comparison](../README.md)

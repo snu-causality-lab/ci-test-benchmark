@@ -2,6 +2,8 @@
 
 Compare conditional independence (CI) tests on shared synthetic datasets for continuous, categorical, and mixed inputs. The results cover standalone Type I error, power, runtime, memory, and completion, as well as graph recovery in PC-Stable and FCI.
 
+The SNU Causality Lab led this project and used an AI-driven workflow to develop the benchmark, run experiments, and check implementations. [Implementation checks](docs/implementation.md) · [Reproduction guide](docs/reproduction.md)
+
 [Choose a CI test](docs/methods.md#choose-a-ci-test) · [PC-Stable and FCI results](results/README.md#causal-discovery) · [Run a quickstart](docs/reproduction.md#quickstart)
 
 ## Find results for your data

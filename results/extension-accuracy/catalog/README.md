@@ -1,5 +1,5 @@
 # Extension run catalog
 
-Open the [case-by-method matrix](case-method-matrix.csv) to read the scheduled configurations for this run. The [implementation inventory](implementations.csv) records the backend and settings for the configurations in the run snapshot. Use the [main catalog](../../catalog/README.md) to browse the current repository.
+The [case-by-method matrix](case-method-matrix.csv) lists the scheduled configurations. The [implementation inventory](implementations.csv) records their backends and settings at the time of the run. [Expanded configuration catalog](../../typed-mixed/catalog/README.md)
 
 [Extension accuracy](../README.md)

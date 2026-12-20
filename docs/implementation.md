@@ -1,5 +1,11 @@
 # CI benchmark implementation checks
 
+## Numerical conformance
+
+The local fixtures compare Fisher Z, stratified G², GCM, dense KCI, and Gaussian and oracle CRT with independently calculated statistics or ranks. For SplitKCI, the fixed-split Gram calculation matches the authors' statistic on a recorded fixture. A scalar rank calculation checks both the 199- and 1,999-draw configurations. [Numerical fixtures](../tests/test_legacy_conformance.py) · [SplitKCI fixtures](../tests/test_splitkci.py) · [SplitKCI paper](https://arxiv.org/abs/2402.13196v2)
+
+Direct backend calls match the adapters on fixed inputs with the same settings and seeds. The checks cover causal-learn KCI 0.1.3.8 and 0.1.4.8, RCIT and RCoT, Tigramite CMIknn and CMIknnMixed, WGCM, conditional distance covariance, wUCI, the `micd` likelihood-ratio test, SDCIT, BLITZ, CIml, and the causal-learn FastKCI port. Conditional and empty-Z paths are checked where the fixtures exercise both. The [results](../results/README.md) report finite-sample calibration and power separately. [Legacy fixtures](../tests/test_legacy_conformance.py) · [Optional backend fixtures](../tests/test_native_conformance.py)
+
 ## Reproduced errors and corrections
 
 | Scope | Observation | Correction and evidence |

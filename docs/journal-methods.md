@@ -1,6 +1,6 @@
 # Conditional independence methods in statistical journals
 
-Statistical and econometric journals offer direct competitors for the benchmark's continuous, categorical, and mixed-data tracks. The tables identify the test statistic, null reference, and an experiment to inspect or reproduce. Years follow journal issues where available. The inventory records publication and software evidence. Its entries are separate from the methods executed in the [benchmark](literature.md).
+These statistical and econometric journal papers cover continuous, categorical, and mixed-data tests. For each paper, the tables give the statistic, null reference, and a published design or implementation where available. Years follow the journal issue when available. The [configuration catalog](../results/typed-mixed/catalog/README.md) lists benchmark implementations.
 
 ## Distribution-function, characteristic-function, and copula tests
 

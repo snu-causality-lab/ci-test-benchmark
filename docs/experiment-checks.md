@@ -2,7 +2,7 @@
 
 ## Original holdout and extension
 
-The original holdout has a separate set of generator implementations and a separate seed from tuning. The prescribed size screen selected none of the six development candidates, so its comparisons concern the listed defaults and sensitivity settings. The freeze records the template and selection hashes. It checks separation by generator identifier and seed. This evidence documents the design and run order. A dated external commitment would be needed to establish that the design was inaccessible during method selection. [Frozen suite](../suites/holdout-frozen.json) · [Case template](../suites/holdout-cases.json) · [Selection](../results/tuning-budget/selection.json)
+The original holdout uses generator implementations and a seed distinct from tuning. None of the six development candidates passed the size screen, so the holdout compares defaults and sensitivity settings. The freeze records template and selection hashes and checks generator identifiers and seeds. An external dated commitment would be needed to establish that the holdout design was inaccessible during selection. [Frozen suite](../suites/holdout-frozen.json) · [Case template](../suites/holdout-cases.json) · [Selection](../results/tuning-budget/selection.json)
 
 The six-method extension draws new samples from existing generator laws. Its short copula and tail cases retain the corresponding holdout dimensions and effects, the mixed case changes sample size, and its two categorical cases use a development law. The cost suite changes the seed again. Interpret these as procedure and sample-size comparisons on specified populations. The identity and monotone observation models in the graph comparison use paired latent draws to test sensitivity to the observation scale. [Extension suite](../suites/extension-frozen.json) · [Cost suite](../suites/extension-cost.json)
 
@@ -12,8 +12,6 @@ The reference, null evaluation, and alternative keys enter seed derivation befor
 
 The checks verified 5,600 original holdout datasets, 1,940 extension accuracy datasets, and 66 cold profile datasets. The digest sets are disjoint across the three suites. [Cross-suite check](../results/verification/cross-suite-reuse.json)
 
-These checks cover the separation required by the [reference-matched calibration](protocol.md#measurement-and-uncertainty).
-
 ## Population labels and aggregation
 
 For the standalone experiments, the CI labels follow from the [conditional construction](protocol.md#data-and-population-truth). The runner's split-label assertion verifies that each result is filed under the expected label.
@@ -22,7 +20,7 @@ The binary models enumerate population mass tables. For FCI, the truth bank cove
 
 The summary verifier independently recomputes rejection counts, paired intervals, and other summaries from raw results. [Summary verification](../verify_holdout.py)
 
-The release retains scientific tables, hashes, and software provenance. Exported runtime metadata uses stable host aliases and omits machine-specific paths. The tuning-selection manifest retains its recorded bytes to match the frozen digest. Original result files and full raw shards remain in the experiment archive.
+The repository includes summary tables, hashes, and software provenance. The original holdout uses host aliases in its exported metadata. The tuning selection retains its recorded bytes for digest verification. Full raw shards remain in the experiment archive.
 
 ## Typed mixed-data comparison
 

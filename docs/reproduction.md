@@ -2,7 +2,7 @@
 
 ## Quickstart
 
-Use Linux x86-64 and Python 3.11 from the repository root. The quickstart uses only NumPy and SciPy. Its two synthetic cases exercise Gaussian and categorical CI with 24 calls per execution mode. See how the modes account for resources in the [measurement protocol](protocol.md#measurement-and-uncertainty).
+From the repository root on Linux x86-64, use Python 3.11, NumPy, and SciPy. The quickstart makes 24 calls per execution mode across Gaussian and categorical cases. [Resource measurement](protocol.md#measurement-and-uncertainty)
 
 ```sh
 python3.11 -m venv .venv
@@ -19,11 +19,11 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
-Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. A runner will record backend or timeout failures in the CSV and may still exit successfully. The smoke checker requires successful rows, and the full summary requires the complete scheduled workload. If you rerun a command, give it a fresh output directory.
+Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
 
 ## Install the recorded backends
 
-The full installation targets Linux x86-64 with Bash, micromamba, Git, GCC and standard utilities including `curl`, `tar`, `unzip`, `sha256sum` and `taskset`. The pinned CPU XGBoost wheel for CIml requires glibc 2.28 or later. Use a writable compute filesystem with space for the environment. The locks record Python 3.11.18, R 4.5.3, and the native libraries. Start with a fresh checkout when rebuilding the runtime and its R overlays. The SDCIT adapter compiles the authors' code and Blossom V 2.05. Review the upstream terms before including it in a run. [XGBoost wheel](https://pypi.org/project/xgboost-cpu/3.1.3/#files) · [Blossom V terms](https://pub.ista.ac.at/~vnk/software.html)
+The full installation targets Linux x86-64 with Bash, micromamba, Git, GCC, and utilities including `curl`, `tar`, `unzip`, `sha256sum`, and `taskset`. The pinned CIml XGBoost wheel requires glibc 2.28 or later. The locks specify Python 3.11.18, R 4.5.3, and the native libraries. Rebuild from a fresh checkout on a writable compute filesystem. The optional `--with-sdcit` flag builds the authors' code with Blossom V 2.05, which the upstream distributor licenses for research use. The full release smoke includes SDCIT. [XGBoost wheel](https://pypi.org/project/xgboost-cpu/3.1.3/#files) · [Blossom V terms](https://pub.ista.ac.at/~vnk/software.html)
 
 ```sh
 bash environment/install-release.sh .runs/runtime --with-sdcit
@@ -51,7 +51,7 @@ ci_run -m extension.check_smoke .runs/extension-smoke/part-000.csv
 
 The release and extension smokes schedule 57 and 78 calls, respectively. Run the extension smoke on a compute node because CIml executes its original model-selection and resampling workload. Reproduce on a different host to compare data digests, p-values, decisions and failure status. Floating-point results and timings depend on the host and libraries.
 
-A fresh Linux x86-64 installation reproduced all 135 smoke input hashes and p-values on the recorded host. All 68 repository tests passed in that environment. [Installation check](../results/verification/fresh-install.json)
+A fresh Linux x86-64 installation reproduced all 135 smoke input hashes and p-values on the recorded host. The 68 tests in that source snapshot passed. [Installation check](../results/verification/fresh-install.json)
 
 ## Run a frozen experiment
 

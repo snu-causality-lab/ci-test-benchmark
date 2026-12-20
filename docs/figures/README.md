@@ -1,6 +1,6 @@
 # Benchmark figures
 
-The [README heatmap](typed-overview.png) shows four typed scenarios. The [full heatmap](typed-mixed.png) adds rare nominal conditioning strata, a nominal endpoint pair, and an ordinal response. Each scenario places Type I error at nominal 5%, Type I error after calibration, and power after calibration next to each other. One reference set determines the cutoffs. Independent evaluation datasets estimate the two rates at each cutoff. [Typed estimates, intervals, and failure counts](../../results/typed-mixed/accuracy/README.md)
+The [README heatmap](typed-overview.png) shows four typed scenarios. The [full heatmap](typed-mixed.png) adds rare nominal conditioning strata, a nominal endpoint pair, and an ordinal response. Each scenario shows nominal Type I error at 5%, calibrated Type I error, and calibrated power. The last two columns use the same test-specific cutoff, determined from reference nulls and applied to separate evaluation datasets. [Typed estimates, intervals, and failure counts](../../results/typed-mixed/accuracy/README.md)
 
 Rows follow [method classes](../methods.md#method-classes). A dash marks an unscheduled call, `NA` marks an unavailable estimate, and an asterisk marks incomplete calls. The oracle CRT uses the true conditional law. Sawtooth uses an adaptation of the MixCIT design. [Data provenance](../data.md)
 

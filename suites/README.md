@@ -1,6 +1,6 @@
 # Experiment manifests
 
-Manifests define the cases, seeds, method configurations, and scheduled calls. Start with the manifest for the workload you want to run.
+Each manifest specifies its scenarios, seeds, method configurations, and scheduled calls.
 
 | Workload | Manifest |
 | --- | --- |

@@ -20,7 +20,7 @@ These ranks require a known null generator. The [95% Wilson intervals](gamma-met
 
 ## What the numerical change explains
 
-The direct tails ranged from 2.66 × 10⁻⁵² to 6.54 × 10⁻¹⁸. They all fit in binary64, but even the largest was below 2⁻⁵⁴, half the spacing immediately below one. Subtracting the rounded CDF from one therefore lost the entire tail. On evaluation nulls, the median statistic was 623.8 and the median fitted Gamma mean was 34.1. The cause of the mismatch between the null statistics and their fitted distributions remains open.
+The direct tails ranged from 2.66 × 10⁻⁵² to 6.54 × 10⁻¹⁸. They all fit in binary64, but even the largest was below 2⁻⁵⁴, half the spacing immediately below one. Subtracting the rounded CDF from one therefore lost the entire tail. On evaluation nulls, the median statistic was 623.8 and the median fitted Gamma mean was 34.1. A [paired comparison of residual regression and the reference distribution](../gfcm-cc-ffci-factors/README.md) examines why null rejection remained high.
 
 With fixed Gamma parameters, ranking upper tails gives the same ordering by extremeness as ranking the raw statistic. FFCI estimates the parameters separately for each dataset. Median scale was 7.80 under the evaluation null and 11.84 under the alternative. The two rank rules disagreed on 15 nulls and 283 alternatives. The fifth-largest reference statistic was 779.77, below the smallest alternative statistic of 848.47.
 

@@ -272,3 +272,30 @@ Rscript --vanilla extension/check_ffci_gamma.R "$tail_run" "$tail_run/analysis"
 The [observer](../extension/CaptureFfciGamma.java) reads the statistic and fitted moments in `QuadraticFormPValues.gammaSatterthwaiteP` at bytecode offset 132 in the [pinned JAR](https://github.com/cmu-phil/py-tetrad/blob/acd876e87223452709516bc9037a04087e92244b/pytetrad/resources/tetrad-current.jar). Offsets 132–143 compute and clamp `1 − CDF`. To inspect the method, run `"$observer_bin/javap" -classpath "$CI_BENCHMARK_FFCI_JAR" -p -c -l edu.cmu.tetrad.search.test.QuadraticFormPValues`.
 
 The [analysis](../extension/ffci_gamma_tail.py) requires a byte-for-byte match to the archived score file. A different host or numerical library can break that check. For statistic T, shape k and scale θ, the script compares the original calculation with [Commons Math Gamma Q](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/special/Gamma.html) at (k, T/θ) and the [regularized upper incomplete Gamma integral](https://mpmath.org/doc/1.3.0/functions/expintegrals.html) at two precisions. The [R check](../extension/check_ffci_gamma.R) recomputes log tails with `pgamma` and counts reference extremes directly. Inspect `analysis/summary/` for the [reported counts and numerical checks](../results/mixed-replay/gfcm-cc-ffci-rank/README.md).
+
+### Separate FFCI regression and reference distribution effects
+
+Start from [the Gamma tail replay](#inspect-ffci-gamma-tails) with its `analysis/tails.csv`, the same `ci_mixed` environment and the R compiler toolchain. Install [CompQuadForm 1.4.4](https://cran.r-project.org/package=CompQuadForm) into a separate library. Each of the ten shards uses one CPU. The loop below runs them in sequence. Separate allocations can run distinct shard indices in parallel.
+
+```bash
+factors="$PWD/.runs/gfcm-cc-ffci-factors"
+manifest=suites/gfcm-cc-ffci-factors.json
+mkdir "$factors"
+export R_LIBS_USER="$factors/r-library"
+mkdir "$R_LIBS_USER"
+curl -fLsS https://cran.r-project.org/src/contrib/CompQuadForm_1.4.4.tar.gz -o "$factors/quad.tar.gz"
+echo "84af2087bf7cd6dfb7aa9468fd88939267559f46c0dc7bea9d010314f42fa143  $factors/quad.tar.gz" | sha256sum -c -
+R CMD INSTALL --library="$R_LIBS_USER" "$factors/quad.tar.gz"
+ci_mixed -m pytest -q tests/test_ffci_factors.py
+for shard in {0..9}; do
+    ci_mixed -m extension.ffci_factors "$manifest" "$tail_run/analysis/tails.csv" "$factors/raw" "$shard"
+done
+ci_mixed -m extension.summarize_ffci_factors "$manifest" "$factors/raw" "$factors/results"
+Rscript --vanilla extension/check_ffci_factors.R "$factors/raw" "$factors/results"
+```
+
+The [runner](../extension/ffci_factors.py) reads Tetrad’s cached feature matrices. For the native conditioning matrix Z with d columns, both designs use the penalty multiplier times `max(1, trace(ZᵀZ)/d)`. The statistic is n times the squared Frobenius norm of the sample cross-covariance between centered residuals. The reference weights are eigenvalues above `1e-12` of the uncentered second moment of row-wise residual products, with divisor n − 1. The [tests](../tests/test_ffci_factors.py) check the interaction fit by augmented least squares in a different basis and the X control by Gauss–Hermite integration of Tetrad’s own feature map.
+
+The [summary](../extension/summarize_ffci_factors.py) checks the shard hashes, schedule and data pairing. The [spectral calculation](../extension/ffci_spectrum.R) checks Gamma tails in R and compares Davies with Imhof at the first replicate of each cell, near 5% and on all discordant decisions. Numerical integration can return values near zero within its absolute tolerance. Use these outputs for the 5% decision only. The [independent count check](../extension/check_ffci_factors.R) pairs decisions by dataset hash.
+
+In [paired.csv](../results/mixed-replay/gfcm-cc-ffci-factors/paired.csv), differences are the second rejection rate minus the first. Percentile intervals resample whole datasets 10,000 times within each seed range and hypothesis. A constant observed difference has a degenerate bootstrap interval. [Results and limitations](../results/mixed-replay/gfcm-cc-ffci-factors/README.md)

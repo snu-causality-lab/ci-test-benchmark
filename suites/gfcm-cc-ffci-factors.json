@@ -1,0 +1,17 @@
+{
+  "replay_manifest": "mixed-replay.json",
+  "tail_receipt": "../results/mixed-replay/gfcm-cc-ffci-rank/gamma-verification.json",
+  "case": "gfcm-cc",
+  "fresh_evaluation_seed": 5000,
+  "ridge_multipliers": [1.0, 0.0001],
+  "conditional_designs": ["additive", "interaction"],
+  "x_control": "frozen_map_gaussian",
+  "eigenvalue_cutoff": 1e-12,
+  "shards": 10,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2026122301,
+  "compquadform_version": "1.4.4",
+  "davies_accuracy": 1e-8,
+  "davies_limit": 100000,
+  "imhof_check_radius": 0.001
+}

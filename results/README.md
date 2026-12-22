@@ -27,6 +27,7 @@ The cold tables use fresh workers and record isolation wall time, including proc
 | --- | --- |
 | How do mixed-data tests behave on published generators and sawtooth? | [GFCM and Popescu replays, sawtooth factorial, and oracle CRT](mixed-replay/README.md) |
 | How much power remains in the FFCI statistic when native p-values tie? | [Independent null ranks on the GFCM spread alternative](mixed-replay/gfcm-cc-ffci-rank/README.md) |
+| Why did FFCI reject every null on GFCM CC? | [Residual regression, ridge strength and the Gamma approximation](mixed-replay/gfcm-cc-ffci-factors/README.md) |
 | Does the choice of resampled endpoint affect results? | [Endpoint-order comparison](endpoint-order/README.md) |
 
 ## Causal discovery

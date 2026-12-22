@@ -1,0 +1,57 @@
+{
+  "manifest_sha256": "9f219b3054609d21aa6936325464cdbc1eb60a76b7d0d4170b65765a0c1ed747",
+  "runner_sha256": "1d469c4a162b4673fe972c6f57b29fbf81b278df6b306bf84c3d97f8f13a77ef",
+  "summary_sha256": "8b4efdb584bd095e5b0fb0c5357dfef32ebabe8fa172374ea4020776b3961eac",
+  "tetrad_jar_sha256": "e2073ae80f6bb2fe33e531153575427e3570f2695dd71cbe558d4c086d8adc9e",
+  "spectral_script_sha256": "6b2c8a1edc33b75e71f5378351350d78ed961afbd0e494655b84d9fc2ff99672",
+  "count_script_sha256": "43182921b9828bf3a2cc0b029141232794731c43b952ae224acda0a66665c25a",
+  "archive_sha256": "5003962021a1b6b22e28659c8bfb6c459cdcf13085455e7462504d60942d38ec",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "JPype1": "1.6.0",
+    "dagsampler": "0.4.0",
+    "networkx": "3.4.2"
+  },
+  "compquadform": "1.4.4",
+  "r_version": "4.5.3",
+  "fit_jobs": [
+    "1006532"
+  ],
+  "summary_job": "1006597",
+  "fit_sha256": [
+    "966ddd1c604af4121c99ca855c5dc139c017edef1b3a6bf9f64358f6563f7a10",
+    "4c0200dfc2be3ab72ec95acf9dcd6b965bb68f45c324d8f6ec22749ba7bc1598",
+    "749511250c5cf5fe2936d42f1360cc184f1ac6a082b0c288d3dd9d66645f325f",
+    "860476d3cfcf1c2a685301ee7837289d05dcda95a232dbb705b5fd3b21b62e21",
+    "5e100635b9f8b83289f793a10eac738b1f29434fce7a9c6e7cdafaa6512d6549",
+    "904218e4e263c89dd94b557a60473d52b8b4a277153bea596059eecbdf10eca2",
+    "2c9e66906924bc9a334d8d6497ff5e47a73cd49d8050a30312ed750e592fac81",
+    "b17548267f238ec2ebb233a11798e318c430c5708889e9094d545f9145042a8e",
+    "75233c64722b86bfc6165eea7711d6ebc0085fc9ae5c1dbdda28c50ab6c328ed",
+    "b0ebd9eef4f5255241b11391cb3006f051e9477ad62f9b636e35fc7381ea9c9f"
+  ],
+  "spectral_sha256": [
+    "8b567e7f9f6c0a8b76b5d9f8b6619e47e51683a50ba786dfb423030f2362d1e7",
+    "7dc4edc3d1c4bb98ade267e7997f17c4ec8a008b2bd8b62e57888a3e9ebf4e60",
+    "d1343eed857158108d4dd12365dd5e364244aa8bf76c3b9f1bfa52bb77a32f15",
+    "b4f07d2c93bb2e25760e0abdb6649ad4fa5ecf8d35ae353a54f2f47f60b6a8fa",
+    "7dcdc30528adb158ff6652527c22cc5eaa92bd0d3464f1205c9d42a1ac977b43",
+    "1171767a48f3efe5609229607056aa7a9a53acfb6dd9ff6c20f39e8b6bd922a8",
+    "4a162af913e56a14b45b63db3985abac7ed44592d43fd8e1e3dfae125af2dc6b",
+    "7c05fe3da943e925a4a57037d8747b68c9058386252dfba7dcb305ab088c8c7c",
+    "5754f39a5e6d57b4f0fcc2fec8c867afecb1670fa810b837cd46c9c77940f885",
+    "c3365047e04cc5938b221a2c305c7e7825118101c1c3860981ce1994ead2bd92"
+  ],
+  "unique_datasets": 2000,
+  "archived_exact": 1000,
+  "paired_fits": 10000,
+  "native_low_ridge_checks": 40,
+  "max_native_stat_error": 2.4215296434704214e-11,
+  "max_x_feature_error": 1.1226575225009583e-12,
+  "max_gamma_error": 1.55431223447522e-15,
+  "imhof_checks": 24,
+  "max_imhof_difference": 2.41878594930967e-09,
+  "negative_imhof_within_error": 7,
+  "min_davies_distance_to_alpha": 0.0001686382241744
+}

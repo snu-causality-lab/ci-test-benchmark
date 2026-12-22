@@ -250,3 +250,25 @@ ci_mixed -m extension.ffci_score_rank suites/gfcm-cc-ffci-rank.json \
 ```
 
 [Rank comparison results](../results/mixed-replay/gfcm-cc-ffci-rank/README.md)
+
+### Inspect FFCI Gamma tails
+
+Use the same replay environment, native index 0 shard and JSON sidecar. Set `observer_bin` to the directory containing `java` and `javac` from a full JDK with the Java Debug Interface. The recorded run used JDK 25 for the observer and the pinned Java 21 runtime for FFCI. Keep `JAVA_HOME` set to the latter. The observer connects to the replay over the loopback interface. Use a fresh output directory.
+
+```bash
+tail_run="$PWD/.runs/gfcm-cc-ffci-tail"
+mkdir "$tail_run"
+"$ci_python" -m pip install --no-deps --target "$tail_run/python" mpmath==1.3.0
+export PYTHONPATH="$tail_run/python:$PYTHONPATH"
+"$observer_bin/javac" --release 21 --add-modules jdk.jdi -d "$tail_run" extension/CaptureFfciGamma.java
+taskset --cpu-list "$ci_mixed_cpu" "$observer_bin/java" -XX:ActiveProcessorCount=1 -Xmx256m \
+    --add-modules jdk.jdi -cp "$tail_run" CaptureFfciGamma "$tail_run/moments.csv" \
+    "$ci_python" -m extension.ffci_score_rank suites/gfcm-cc-ffci-rank.json \
+    "$ci_replay_raw/native-000.csv" "$tail_run/rank"
+ci_mixed -m extension.ffci_gamma_tail suites/gfcm-cc-ffci-tail.json "$tail_run" "$tail_run/analysis"
+Rscript --vanilla extension/check_ffci_gamma.R "$tail_run" "$tail_run/analysis"
+```
+
+The [observer](../extension/CaptureFfciGamma.java) reads the statistic and fitted moments in `QuadraticFormPValues.gammaSatterthwaiteP` at bytecode offset 132 in the [pinned JAR](https://github.com/cmu-phil/py-tetrad/blob/acd876e87223452709516bc9037a04087e92244b/pytetrad/resources/tetrad-current.jar). Offsets 132–143 compute and clamp `1 − CDF`. To inspect the method, run `"$observer_bin/javap" -classpath "$CI_BENCHMARK_FFCI_JAR" -p -c -l edu.cmu.tetrad.search.test.QuadraticFormPValues`.
+
+The [analysis](../extension/ffci_gamma_tail.py) requires a byte-for-byte match to the archived score file. A different host or numerical library can break that check. For statistic T, shape k and scale θ, the script compares the original calculation with [Commons Math Gamma Q](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/special/Gamma.html) at (k, T/θ) and the [regularized upper incomplete Gamma integral](https://mpmath.org/doc/1.3.0/functions/expintegrals.html) at two precisions. The [R check](../extension/check_ffci_gamma.R) recomputes log tails with `pgamma` and counts reference extremes directly. Inspect `analysis/summary/` for the [reported counts and numerical checks](../results/mixed-replay/gfcm-cc-ffci-rank/README.md).

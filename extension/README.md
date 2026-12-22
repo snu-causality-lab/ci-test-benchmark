@@ -6,6 +6,7 @@ Start with the [reproduction guide](../docs/reproduction.md#run-a-frozen-experim
 - [Run shards](task.sh) and [aggregate shards](aggregate.sh) support the Slurm workflow.
 - [GFCM and FFCI launcher](gfcm-ffci.sh) runs paired accuracy, cold cost, and fixed-query and PC-Stable comparisons.
 - [Mixed generator replay](mixed_replay.py) runs the native tests and same-statistic oracle CRT. The [replay summary](summarize_mixed_replay.py) verifies shards and computes the comparison tables.
+- [FFCI score replay](ffci_score_rank.py) compares independent null ranks on GFCM CC. The [Java observer](CaptureFfciGamma.java), [Gamma tail analysis](ffci_gamma_tail.py) and [R check](check_ffci_gamma.R) isolate the effect of rounding. [Run instructions](../docs/reproduction.md#inspect-ffci-gamma-tails)
 - [Verify resource summaries](verify_runtime.py) checks aggregate quantiles against recorded calls. [Compare categorical replays](compare_categorical.py) verifies the original and corrected categorical snapshots on matched inputs.
 
 [Extension accuracy results](../results/extension-accuracy/README.md) · [Project overview](../README.md)

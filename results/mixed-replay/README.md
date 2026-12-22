@@ -15,7 +15,7 @@ The table reports null rejections with native p-values at nominal 5%. Each desig
 | Popescu, three-level conditioner | 1,000 | 3/100 | 4/100 |
 | Popescu, four-level conditioner | 1,000 | 3/100 | 6/100 |
 
-See the [GFCM CC rank comparison](gfcm-cc-ffci-rank/README.md) for native p-value and raw-statistic ranks. In the KC replay, the released FFCI adapter matched all 500 benchmark decisions. The manuscript describes size one for pairings with a continuous endpoint. [GFCM §5.7](https://arxiv.org/html/2608.15332v1#S5.SS7) · [KC adapter cross-check](kc-published-adapter.json)
+The [GFCM CC analysis](gfcm-cc-ffci-rank/README.md) explains why FFCI returned zero on every query and compares ranks of native p-values, directly computed Gamma tails and raw statistics. In the KC replay, the released FFCI adapter matched all 500 benchmark decisions. The manuscript describes size one for pairings with a continuous endpoint. [GFCM §5.7](https://arxiv.org/html/2608.15332v1#S5.SS7) · [KC adapter cross-check](kc-published-adapter.json)
 
 ## Paired sawtooth comparison
 

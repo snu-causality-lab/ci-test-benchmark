@@ -1,0 +1,6 @@
+{
+  "rank_manifest": "gfcm-cc-ffci-rank.json",
+  "baseline_receipt": "../results/mixed-replay/gfcm-cc-ffci-rank/verification.json",
+  "decimal_digits": 80,
+  "check_digits": 120
+}

@@ -1,0 +1,81 @@
+{
+  "design": "External fitted-network benchmark with fixed population queries and PC-Stable on ancestral subsets.",
+  "seed": 2026122319,
+  "alpha": 0.05,
+  "max_order": 2,
+  "max_queries": 3696,
+  "wall_seconds": 240,
+  "n": [
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "replicates": 48,
+  "block": 12,
+  "bootstrap": 2000,
+  "panels": {
+    "continuous": [
+      "rcot_causal_learn",
+      "gfcm_author",
+      "fisher_z",
+      "gcm_linear"
+    ],
+    "categorical": [
+      "ffci_tetrad",
+      "gfcm_author",
+      "dg_lrt_tetrad",
+      "mxm_mm",
+      "g2_stratified_asymptotic"
+    ],
+    "mixed": [
+      "ffci_tetrad",
+      "gfcm_author",
+      "dg_lrt_tetrad",
+      "mxm_mm",
+      "bf_lrt_tetrad"
+    ]
+  },
+  "cases": [
+    {
+      "id": "ecoli70",
+      "panel": "continuous"
+    },
+    {
+      "id": "magic-niab",
+      "panel": "continuous"
+    },
+    {
+      "id": "arth150",
+      "panel": "continuous"
+    },
+    {
+      "id": "child",
+      "panel": "categorical"
+    },
+    {
+      "id": "alarm",
+      "panel": "categorical"
+    },
+    {
+      "id": "insurance",
+      "panel": "categorical"
+    },
+    {
+      "id": "healthcare",
+      "panel": "mixed"
+    },
+    {
+      "id": "sangiovese",
+      "panel": "mixed"
+    },
+    {
+      "id": "mehra",
+      "panel": "mixed"
+    }
+  ],
+  "source_matrices_sha256": "7761dfd596d99adee9bd6923f17dd872be5a6f78e370d5170b08c0defb904ccc",
+  "dev_methods_sha256": "b1377d47415f72387bb234286cc9fe42c1179f172a3ed83cebb3d20a64dc1a08",
+  "dev_group_sha256": "6224290890757b8a686b82ce700f7ced6748e033c7472e1c4177853bb949abbb"
+}

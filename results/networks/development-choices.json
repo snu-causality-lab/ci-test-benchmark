@@ -1,0 +1,449 @@
+{
+  "plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "source_methods_sha256": "b1377d47415f72387bb234286cc9fe42c1179f172a3ed83cebb3d20a64dc1a08",
+  "source_groups_sha256": "6224290890757b8a686b82ce700f7ced6748e033c7472e1c4177853bb949abbb",
+  "choices": [
+    {
+      "panel": "continuous",
+      "n": 100,
+      "rule": "fixed",
+      "winners": [
+        "gcm_linear"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.7510127314814814,
+        "gfcm_author": 0.7743055555555556,
+        "fisher_z": 0.8197337962962963,
+        "gcm_linear": 0.8216145833333334
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 100,
+      "rule": "pilot",
+      "winners": [
+        "gcm_linear"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.6513251505439006,
+        "gfcm_author": 0.7301700036075036,
+        "fisher_z": 0.8111361371471666,
+        "gcm_linear": 0.820007418031315
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 250,
+      "rule": "fixed",
+      "winners": [
+        "gcm_linear"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.8294270833333334,
+        "gfcm_author": 0.8537326388888888,
+        "fisher_z": 0.8557581018518519,
+        "gcm_linear": 0.8561921296296295
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 250,
+      "rule": "pilot",
+      "winners": [
+        "fisher_z"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.8209255256589816,
+        "gfcm_author": 0.8549914597249157,
+        "fisher_z": 0.8767020697167756,
+        "gcm_linear": 0.8728297862948597
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 500,
+      "rule": "fixed",
+      "winners": [
+        "gfcm_author"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.8875868055555556,
+        "gfcm_author": 0.8956886574074074,
+        "fisher_z": 0.8935185185185186,
+        "gcm_linear": 0.8920717592592593
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 500,
+      "rule": "pilot",
+      "winners": [
+        "gfcm_author"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.881454884304149,
+        "gfcm_author": 0.8972059309835045,
+        "fisher_z": 0.8932912474200208,
+        "gcm_linear": 0.8955709596310408
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 1000,
+      "rule": "fixed",
+      "winners": [
+        "gfcm_author"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.9127604166666665,
+        "gfcm_author": 0.9285300925925926,
+        "fisher_z": 0.9240451388888888,
+        "gcm_linear": 0.9243344907407407
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 1000,
+      "rule": "pilot",
+      "winners": [
+        "rcot_causal_learn"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.9138271280734516,
+        "gfcm_author": 0.9132346670393303,
+        "fisher_z": 0.9036650552033678,
+        "gcm_linear": 0.9046414545350304
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 2000,
+      "rule": "fixed",
+      "winners": [
+        "rcot_causal_learn"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.9223090277777777,
+        "gfcm_author": 0.9192708333333333,
+        "fisher_z": 0.9173900462962963,
+        "gcm_linear": 0.9208622685185186
+      }
+    },
+    {
+      "panel": "continuous",
+      "n": 2000,
+      "rule": "pilot",
+      "winners": [
+        "rcot_causal_learn"
+      ],
+      "scores": {
+        "rcot_causal_learn": 0.9250262477066848,
+        "gfcm_author": 0.9246270675667929,
+        "fisher_z": 0.8936493859239603,
+        "gcm_linear": 0.8991387271282782
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 100,
+      "rule": "fixed",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8185763888888888,
+        "gfcm_author": 0.8411458333333334,
+        "dg_lrt_tetrad": 0.8151041666666667,
+        "mxm_mm": 0.84375,
+        "g2_stratified_asymptotic": 0.8194444444444444
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 100,
+      "rule": "pilot",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8478700697450698,
+        "gfcm_author": 0.8790509259259259,
+        "dg_lrt_tetrad": 0.8535428691678691,
+        "mxm_mm": 0.895722101972102,
+        "g2_stratified_asymptotic": 0.8585137085137085
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 250,
+      "rule": "fixed",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8906249999999999,
+        "gfcm_author": 0.8967013888888888,
+        "dg_lrt_tetrad": 0.8680555555555556,
+        "mxm_mm": 0.8984375,
+        "g2_stratified_asymptotic": 0.8880208333333335
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 250,
+      "rule": "pilot",
+      "winners": [
+        "gfcm_author"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9582521645021644,
+        "gfcm_author": 0.9748607873607873,
+        "dg_lrt_tetrad": 0.9713480963480963,
+        "mxm_mm": 0.9688956876456876,
+        "g2_stratified_asymptotic": 0.9582521645021644
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 500,
+      "rule": "fixed",
+      "winners": [
+        "ffci_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9314236111111112,
+        "gfcm_author": 0.9253472222222221,
+        "dg_lrt_tetrad": 0.9097222222222223,
+        "mxm_mm": 0.9270833333333333,
+        "g2_stratified_asymptotic": 0.9296875
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 500,
+      "rule": "pilot",
+      "winners": [
+        "dg_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9879807692307692,
+        "gfcm_author": 0.990295584045584,
+        "dg_lrt_tetrad": 0.9926103988603988,
+        "mxm_mm": 0.990295584045584,
+        "g2_stratified_asymptotic": 0.9879807692307692
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 1000,
+      "rule": "fixed",
+      "winners": [
+        "ffci_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9470486111111112,
+        "gfcm_author": 0.9366319444444444,
+        "dg_lrt_tetrad": 0.9340277777777777,
+        "mxm_mm": 0.9427083333333333,
+        "g2_stratified_asymptotic": 0.9461805555555556
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 1000,
+      "rule": "pilot",
+      "winners": [
+        "ffci_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9921652421652423,
+        "gfcm_author": 0.9795389795389795,
+        "dg_lrt_tetrad": 0.9827279202279202,
+        "mxm_mm": 0.9824786324786325,
+        "g2_stratified_asymptotic": 0.9882478632478633
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 2000,
+      "rule": "fixed",
+      "winners": [
+        "ffci_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9626736111111112,
+        "gfcm_author": 0.9505208333333333,
+        "dg_lrt_tetrad": 0.939236111111111,
+        "mxm_mm": 0.947048611111111,
+        "g2_stratified_asymptotic": 0.9609375
+      }
+    },
+    {
+      "panel": "categorical",
+      "n": 2000,
+      "rule": "pilot",
+      "winners": [
+        "g2_stratified_asymptotic"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.983440170940171,
+        "gfcm_author": 0.9734686609686611,
+        "dg_lrt_tetrad": 0.9764957264957266,
+        "mxm_mm": 0.971866096866097,
+        "g2_stratified_asymptotic": 0.9836691086691087
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 100,
+      "rule": "fixed",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8168402777777777,
+        "gfcm_author": 0.8055555555555555,
+        "dg_lrt_tetrad": 0.8177083333333335,
+        "mxm_mm": 0.8350694444444444,
+        "bf_lrt_tetrad": 0.7769097222222221
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 100,
+      "rule": "pilot",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8686763468013468,
+        "gfcm_author": 0.8887626262626264,
+        "dg_lrt_tetrad": 0.8566994348244348,
+        "mxm_mm": 0.8971230158730159,
+        "bf_lrt_tetrad": 0.8467615717615717
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 250,
+      "rule": "fixed",
+      "winners": [
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8880208333333334,
+        "gfcm_author": 0.8758680555555556,
+        "dg_lrt_tetrad": 0.8967013888888888,
+        "mxm_mm": 0.8975694444444444,
+        "bf_lrt_tetrad": 0.8723958333333334
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 250,
+      "rule": "pilot",
+      "winners": [
+        "bf_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9261088448588448,
+        "gfcm_author": 0.9344291125541127,
+        "dg_lrt_tetrad": 0.9483164983164982,
+        "mxm_mm": 0.9357323232323234,
+        "bf_lrt_tetrad": 0.9484743265993267
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 500,
+      "rule": "fixed",
+      "winners": [
+        "bf_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9001736111111112,
+        "gfcm_author": 0.9140625,
+        "dg_lrt_tetrad": 0.9201388888888888,
+        "mxm_mm": 0.9175347222222221,
+        "bf_lrt_tetrad": 0.9236111111111112
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 500,
+      "rule": "pilot",
+      "winners": [
+        "bf_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.9354869667369667,
+        "gfcm_author": 0.9502395752395753,
+        "dg_lrt_tetrad": 0.9425019425019425,
+        "mxm_mm": 0.9406322843822843,
+        "bf_lrt_tetrad": 0.9518907018907019
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 1000,
+      "rule": "fixed",
+      "winners": [
+        "bf_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8489583333333333,
+        "gfcm_author": 0.9366319444444444,
+        "dg_lrt_tetrad": 0.9374999999999999,
+        "mxm_mm": 0.9322916666666667,
+        "bf_lrt_tetrad": 0.9444444444444444
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 1000,
+      "rule": "pilot",
+      "winners": [
+        "gfcm_author"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8698717948717949,
+        "gfcm_author": 0.9581228956228957,
+        "dg_lrt_tetrad": 0.9473031598031597,
+        "mxm_mm": 0.9454335016835016,
+        "bf_lrt_tetrad": 0.9558080808080809
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 2000,
+      "rule": "fixed",
+      "winners": [
+        "gfcm_author",
+        "dg_lrt_tetrad",
+        "mxm_mm"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.7951388888888891,
+        "gfcm_author": 0.9557291666666667,
+        "dg_lrt_tetrad": 0.9557291666666665,
+        "mxm_mm": 0.9557291666666665,
+        "bf_lrt_tetrad": 0.9479166666666666
+      }
+    },
+    {
+      "panel": "mixed",
+      "n": 2000,
+      "rule": "pilot",
+      "winners": [
+        "bf_lrt_tetrad"
+      ],
+      "scores": {
+        "ffci_tetrad": 0.8234585879806466,
+        "gfcm_author": 0.9690737503237503,
+        "dg_lrt_tetrad": 0.9722002534502534,
+        "mxm_mm": 0.9665808728308729,
+        "bf_lrt_tetrad": 0.9779872904872904
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+case,panel,nodes,graph_edges,oracle_edges,adj_f1,precision,recall,shd,oracle_kind,oracle_queries
+ecoli70,continuous,12,14,14,1.0,1.0,1.0,0,graph d-separation,293
+magic-niab,continuous,12,10,10,1.0,1.0,1.0,0,graph d-separation,136
+arth150,continuous,12,11,11,1.0,1.0,1.0,0,graph d-separation,490
+child,categorical,12,15,15,1.0,1.0,1.0,0,graph d-separation,930
+alarm,categorical,12,9,9,1.0,1.0,1.0,0,graph d-separation,182
+insurance,categorical,12,21,21,1.0,1.0,1.0,0,graph d-separation,1958
+healthcare,mixed,7,9,9,1.0,1.0,1.0,0,graph d-separation,198
+sangiovese,mixed,12,30,50,0.75,0.6,1.0,20,graph d-separation,3078
+mehra,mixed,12,14,19,0.8484848484848485,0.7368421052631579,1.0,5,graph d-separation,393

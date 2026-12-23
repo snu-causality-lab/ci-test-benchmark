@@ -1,0 +1,27 @@
+{
+  "case": "mehra",
+  "n": 2000,
+  "replicate": 3,
+  "query": [
+    "Zone",
+    "Year",
+    [
+      "Hour"
+    ]
+  ],
+  "fits": [
+    {
+      "max_nnet_weights": 1000,
+      "status": "error",
+      "error": "Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : \n  too many (1364) weights",
+      "wall_s": 0.010040206019766629
+    },
+    {
+      "max_nnet_weights": 5000,
+      "status": "ok",
+      "p": 0.020839400224840484,
+      "statistic": 1284.587011174699,
+      "wall_s": 4.81523535400629
+    }
+  ]
+}

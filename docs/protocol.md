@@ -1,7 +1,5 @@
 # Experimental protocol
 
-The benchmark measures conditional independence (CI) for scalar endpoints in i.i.d. observational data. A configuration specifies the statistic, backend version, preprocessing, nuisance fit, bandwidth or regularization, null approximation, and resampling budget. Results apply to the populations, sample sizes, and settings in the manifests. Unrestricted continuous CI admits no distribution-free guarantee with nontrivial power across the full alternative class. [Shah and Peters](https://doi.org/10.1214/19-AOS1857)
-
 ## Data and population truth
 
 | Evaluation | Design and evidence |
@@ -133,3 +131,27 @@ We report two paired bootstrap summaries from 4,000 resamples. Each resample kee
 The main mean weights each of the 50 scenario and sample-size cells equally. In `equal_streams`, average the views within each search, panel, target stream and sample size first, giving 40 equal contributions. Group summaries weight their cells equally. We pool each bootstrap draw before taking percentiles. Positive, tied and negative counts always refer to individual cells. These dependent counts do not support binomial inference. The intervals have no multiplicity adjustment.
 
 Each panel offers only one other source. The two Gaussian DAG rules share initial seeded colliders. Sample sizes, observation laws, graph structure and graph size can affect performance, and some changes occur together. These results are conditional on the chosen simulations and cannot establish generalization to independent networks.
+
+## External fitted networks
+
+The [external suite](../suites/networks.json) compares the discovery panel's default configurations on simulated draws from nine fitted Bayesian networks. Each data type has three sources. We pair every method on all 48 draws at each of five sample sizes per source and keep all replicates of each network together when selecting a test. [Network provenance and sample generation](../extension/networks-data/README.md)
+
+### Fixed conditional independence queries
+
+We select up to four nulls and four verified alternatives at each represented conditioning order from zero through two. We use d-separation for nulls. For alternatives, we also check that the fitted distribution has a numerical dependence witness of magnitude at least \(10^{-7}\). The witness is an absolute partial correlation in Gaussian networks, a conditional probability residual after variable elimination in categorical networks, or a conditional correlation between numeric variables or category indicators in a Gaussian mixture. These effect magnitudes have different interpretations. The candidate search prefers distinct endpoints and variable types. CHILD, HEALTHCARE and SANGIOVESE have fewer represented orders. [Query and population calculations](../extension/network_truth.py)
+
+Each method receives identical observations and declared column types where supported. For all methods, a constant endpoint in the sample returns a shared \(p=1\) without a backend call. We drop sample-constant conditioning columns and report these cases separately. Declared factor levels remain in the input metadata, including levels unobserved in a specific draw. All configurations use their nominal cutoff \(\alpha=.05\). We report rejections among valid answers and the bounds obtained by treating failed queries as rejections or nonrejections. Balanced accuracy for selection gives a failed query zero credit in its truth class. [Execution and failures](../extension/networks.py)
+
+The calibration comparison uses the pooled null p-values from one parity half of each network, sample size and method. The cutoff and fractional rejection at the boundary target 5% rejection among valid answers in the reference half. We evaluate expected rejection rates on the other half, reverse the roles and pool the two held-out halves. This diagnostic requires labeled data from the same network and summarizes the particular mixture of null queries in the bank. The test selection rules use the nominal cutoff above. [Calibration calculation](../extension/calibrate_networks.py)
+
+### PC-Stable and test selection
+
+For each network we choose at most 12 ancestral variables by topological order, prioritizing more parents, then more children and the upstream node order. PC-Stable uses the same cutoff and allows up to two conditioning variables. We compare the estimated skeleton with the generating skeleton and with PC-Stable's result under a d-separation oracle at the same depth. The oracle comparison identifies errors due to the depth limit and the search ordering under graph CI labels. We assign failed searches zero utility for selection and report completed-search scores and failures separately.
+
+We compare two selection rules, balanced accuracy on fixed queries and adjacency F1 on pilot graph searches. We lock choices from the earlier synthetic experiments before evaluating any external network, giving equal weight to each development stream in a panel. In a second analysis, each external network is held out while the two other networks in its panel select a test at the same sample size. We use even replicates for selection and odd replicates for evaluation, and report the reversed split. Ties give all winning configurations equal weight. The comparisons include uniform choice, a data-type default and GFCM. Uncertainty uses 2,000 paired resamples of draws within each network and sample size, both with choices held fixed and with selection repeated for the external-network splits. Results condition on the nine selected models.
+
+### Resource measurements
+
+Each worker and its descendants are bound to one logical CPU. Fixed queries and graph search have independent caches. We alternate their order by replicate, identify warm runs by a previous completed track in the same worker and measure wall and CPU time separately. The maximum recorded RSS is the worker's lifetime high-water mark and can include the previous track. Each track has a 240-second limit and each backend call a 60-second limit. The supervisor records completed answers and elapsed wall time on a deadline, with CPU and RSS unavailable for tracks interrupted by a deadline. Slurm parallelizes independent shards.
+
+The benchmark measures conditional independence (CI) for scalar endpoints in i.i.d. observational data. A configuration specifies the statistic, backend version, preprocessing, nuisance fit, bandwidth or regularization, null approximation, and resampling budget. Results apply to the populations, sample sizes, and settings in the manifests. Unrestricted continuous CI admits no distribution-free guarantee with nontrivial power across the full alternative class. [Shah and Peters](https://doi.org/10.1214/19-AOS1857)

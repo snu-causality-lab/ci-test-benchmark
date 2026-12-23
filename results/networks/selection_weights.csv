@@ -1,0 +1,1261 @@
+split,case,n,panel,peers,rule,method,weight,bootstrap_weight
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.00475
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.01616666666666667
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,fixed,fisher_z,1.0,0.7646666666666667
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,fixed,gcm_linear,0.0,0.21441666666666667
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,pilot,fisher_z,1.0,0.9985
+even_to_odd,ecoli70,100,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.0015
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.0
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.0
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.146
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.854
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,pilot,fisher_z,1.0,0.749
+even_to_odd,ecoli70,250,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.251
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.00175
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.0
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,fixed,fisher_z,1.0,0.718
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,fixed,gcm_linear,0.0,0.28025
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,pilot,fisher_z,1.0,0.9225
+even_to_odd,ecoli70,500,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.0775
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.03508333333333333
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.011916666666666666
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,fixed,fisher_z,1.0,0.60125
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,fixed,gcm_linear,0.0,0.35175
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.322
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,pilot,fisher_z,0.0,0.0795
+even_to_odd,ecoli70,1000,continuous,magic-niab|arth150,pilot,gcm_linear,1.0,0.5985
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.07958333333333333
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.00275
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.11583333333333334
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.8018333333333333
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.123
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,pilot,gfcm_author,1.0,0.87
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,pilot,fisher_z,0.0,0.0025
+even_to_odd,ecoli70,2000,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.0045
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.06016666666666667
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.0105
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,fixed,fisher_z,1.0,0.7171666666666667
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,fixed,gcm_linear,0.0,0.2121666666666667
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,pilot,fisher_z,1.0,0.937
+even_to_odd,magic-niab,100,continuous,ecoli70|arth150,pilot,gcm_linear,0.0,0.063
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.0
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.0
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.1095
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.8905
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,pilot,fisher_z,1.0,0.524
+even_to_odd,magic-niab,250,continuous,ecoli70|arth150,pilot,gcm_linear,0.0,0.476
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.00575
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.0
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,fixed,fisher_z,0.5,0.49175
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,fixed,gcm_linear,0.5,0.5025
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.39175
+even_to_odd,magic-niab,500,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.60825
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.015
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.013166666666666667
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,fixed,fisher_z,1.0,0.7154166666666667
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,fixed,gcm_linear,0.0,0.2564166666666666
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0375
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.00725
+even_to_odd,magic-niab,1000,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.95525
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.011416666666666665
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.020916666666666663
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.29683333333333334
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.6708333333333334
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0005
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,pilot,gfcm_author,1.0,0.5285
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.395
+even_to_odd,magic-niab,2000,continuous,ecoli70|arth150,pilot,gcm_linear,0.0,0.076
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.31175
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.0
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,fixed,fisher_z,0.0,0.19649999999999995
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,fixed,gcm_linear,1.0,0.4917500000000001
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,pilot,fisher_z,1.0,0.99
+even_to_odd,arth150,100,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.01
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.0005
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,fixed,fisher_z,1.0,0.63075
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,fixed,gcm_linear,0.0,0.36875
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,pilot,fisher_z,1.0,0.815
+even_to_odd,arth150,250,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.185
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.0
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,fixed,fisher_z,0.0,0.17
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,fixed,gcm_linear,1.0,0.83
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,pilot,fisher_z,1.0,0.7355
+even_to_odd,arth150,500,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.2645
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0006666666666666666
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.007500000000000001
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,fixed,fisher_z,1.0,0.62825
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,fixed,gcm_linear,0.0,0.3635833333333333
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,pilot,gfcm_author,1.0,0.655
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,pilot,fisher_z,0.0,0.04475
+even_to_odd,arth150,1000,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.30025
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0015
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.005416666666666666
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,fixed,fisher_z,0.0,0.20041666666666666
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,fixed,gcm_linear,1.0,0.7926666666666666
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.058
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,pilot,gfcm_author,1.0,0.942
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,pilot,fisher_z,0.0,0.0
+even_to_odd,arth150,2000,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.0
+even_to_odd,child,100,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.00825
+even_to_odd,child,100,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,child,100,categorical,alarm|insurance,fixed,dg_lrt_tetrad,1.0,0.6541666666666668
+even_to_odd,child,100,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.3099166666666667
+even_to_odd,child,100,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.027666666666666666
+even_to_odd,child,100,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,child,100,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,child,100,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.1715
+even_to_odd,child,100,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.815
+even_to_odd,child,100,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.0135
+even_to_odd,child,250,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,child,250,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0005
+even_to_odd,child,250,categorical,alarm|insurance,fixed,dg_lrt_tetrad,0.0,0.19075
+even_to_odd,child,250,categorical,alarm|insurance,fixed,mxm_mm,1.0,0.807
+even_to_odd,child,250,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.00175
+even_to_odd,child,250,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,child,250,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,child,250,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.2725
+even_to_odd,child,250,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.7275
+even_to_odd,child,250,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,fixed,dg_lrt_tetrad,1.0,0.607
+even_to_odd,child,500,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.393
+even_to_odd,child,500,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,child,500,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.4075
+even_to_odd,child,500,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.582
+even_to_odd,child,500,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.0105
+even_to_odd,child,1000,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.004416666666666666
+even_to_odd,child,1000,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,child,1000,categorical,alarm|insurance,fixed,dg_lrt_tetrad,0.0,0.111
+even_to_odd,child,1000,categorical,alarm|insurance,fixed,mxm_mm,1.0,0.87275
+even_to_odd,child,1000,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.011833333333333335
+even_to_odd,child,1000,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,child,1000,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,child,1000,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,child,1000,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.7105
+even_to_odd,child,1000,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.2895
+even_to_odd,child,2000,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.033
+even_to_odd,child,2000,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,child,2000,categorical,alarm|insurance,fixed,dg_lrt_tetrad,1.0,0.94925
+even_to_odd,child,2000,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.0145
+even_to_odd,child,2000,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.00325
+even_to_odd,child,2000,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.004
+even_to_odd,child,2000,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,child,2000,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,child,2000,categorical,alarm|insurance,pilot,mxm_mm,0.0,0.0105
+even_to_odd,child,2000,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,1.0,0.9855
+even_to_odd,alarm,100,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,100,categorical,child|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,alarm,100,categorical,child|insurance,fixed,dg_lrt_tetrad,0.0,0.34175
+even_to_odd,alarm,100,categorical,child|insurance,fixed,mxm_mm,1.0,0.65775
+even_to_odd,alarm,100,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.0005
+even_to_odd,alarm,100,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,100,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,alarm,100,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.001
+even_to_odd,alarm,100,categorical,child|insurance,pilot,mxm_mm,1.0,0.999
+even_to_odd,alarm,100,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,alarm,250,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.0035
+even_to_odd,alarm,250,categorical,child|insurance,fixed,gfcm_author,1.0,0.614
+even_to_odd,alarm,250,categorical,child|insurance,fixed,dg_lrt_tetrad,0.0,0.052666666666666674
+even_to_odd,alarm,250,categorical,child|insurance,fixed,mxm_mm,0.0,0.30175
+even_to_odd,alarm,250,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.028083333333333335
+even_to_odd,alarm,250,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,250,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,alarm,250,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,alarm,250,categorical,child|insurance,pilot,mxm_mm,1.0,1.0
+even_to_odd,alarm,250,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,alarm,500,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,500,categorical,child|insurance,fixed,gfcm_author,0.0,0.0
+even_to_odd,alarm,500,categorical,child|insurance,fixed,dg_lrt_tetrad,1.0,0.53925
+even_to_odd,alarm,500,categorical,child|insurance,fixed,mxm_mm,0.0,0.46075
+even_to_odd,alarm,500,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,alarm,500,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,500,categorical,child|insurance,pilot,gfcm_author,0.0,0.123
+even_to_odd,alarm,500,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0005
+even_to_odd,alarm,500,categorical,child|insurance,pilot,mxm_mm,1.0,0.8765
+even_to_odd,alarm,500,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,alarm,1000,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.0005
+even_to_odd,alarm,1000,categorical,child|insurance,fixed,gfcm_author,0.0,0.01075
+even_to_odd,alarm,1000,categorical,child|insurance,fixed,dg_lrt_tetrad,0.0,0.01225
+even_to_odd,alarm,1000,categorical,child|insurance,fixed,mxm_mm,1.0,0.9755
+even_to_odd,alarm,1000,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.001
+even_to_odd,alarm,1000,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,alarm,1000,categorical,child|insurance,pilot,gfcm_author,0.0,0.0005
+even_to_odd,alarm,1000,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,alarm,1000,categorical,child|insurance,pilot,mxm_mm,1.0,0.999
+even_to_odd,alarm,1000,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0005
+even_to_odd,alarm,2000,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.014666666666666666
+even_to_odd,alarm,2000,categorical,child|insurance,fixed,gfcm_author,0.0,0.1015
+even_to_odd,alarm,2000,categorical,child|insurance,fixed,dg_lrt_tetrad,1.0,0.48341666666666666
+even_to_odd,alarm,2000,categorical,child|insurance,fixed,mxm_mm,0.0,0.3974166666666667
+even_to_odd,alarm,2000,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.003
+even_to_odd,alarm,2000,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0035
+even_to_odd,alarm,2000,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+even_to_odd,alarm,2000,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,alarm,2000,categorical,child|insurance,pilot,mxm_mm,0.0,0.0185
+even_to_odd,alarm,2000,categorical,child|insurance,pilot,g2_stratified_asymptotic,1.0,0.978
+even_to_odd,insurance,100,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,100,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+even_to_odd,insurance,100,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.8035
+even_to_odd,insurance,100,categorical,child|alarm,fixed,mxm_mm,0.0,0.1895
+even_to_odd,insurance,100,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.007
+even_to_odd,insurance,100,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,100,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+even_to_odd,insurance,100,categorical,child|alarm,pilot,dg_lrt_tetrad,1.0,0.993
+even_to_odd,insurance,100,categorical,child|alarm,pilot,mxm_mm,0.0,0.007
+even_to_odd,insurance,100,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,insurance,250,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,250,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+even_to_odd,insurance,250,categorical,child|alarm,fixed,dg_lrt_tetrad,0.0,0.1749166666666667
+even_to_odd,insurance,250,categorical,child|alarm,fixed,mxm_mm,1.0,0.6424166666666667
+even_to_odd,insurance,250,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.1826666666666667
+even_to_odd,insurance,250,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,250,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+even_to_odd,insurance,250,categorical,child|alarm,pilot,dg_lrt_tetrad,1.0,0.9865
+even_to_odd,insurance,250,categorical,child|alarm,pilot,mxm_mm,0.0,0.0135
+even_to_odd,insurance,250,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.0
+even_to_odd,insurance,500,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.037
+even_to_odd,insurance,500,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+even_to_odd,insurance,500,categorical,child|alarm,fixed,dg_lrt_tetrad,0.0,0.37725
+even_to_odd,insurance,500,categorical,child|alarm,fixed,mxm_mm,1.0,0.58025
+even_to_odd,insurance,500,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.0055
+even_to_odd,insurance,500,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,500,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+even_to_odd,insurance,500,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.1225
+even_to_odd,insurance,500,categorical,child|alarm,pilot,mxm_mm,1.0,0.8705
+even_to_odd,insurance,500,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.007
+even_to_odd,insurance,1000,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0005
+even_to_odd,insurance,1000,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+even_to_odd,insurance,1000,categorical,child|alarm,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,insurance,1000,categorical,child|alarm,fixed,mxm_mm,1.0,0.995
+even_to_odd,insurance,1000,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.0045
+even_to_odd,insurance,1000,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,insurance,1000,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+even_to_odd,insurance,1000,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.0355
+even_to_odd,insurance,1000,categorical,child|alarm,pilot,mxm_mm,1.0,0.616
+even_to_odd,insurance,1000,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.3485
+even_to_odd,insurance,2000,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0945
+even_to_odd,insurance,2000,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+even_to_odd,insurance,2000,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.8413333333333334
+even_to_odd,insurance,2000,categorical,child|alarm,fixed,mxm_mm,0.0,0.04658333333333334
+even_to_odd,insurance,2000,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.017583333333333336
+even_to_odd,insurance,2000,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.004
+even_to_odd,insurance,2000,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+even_to_odd,insurance,2000,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,insurance,2000,categorical,child|alarm,pilot,mxm_mm,0.0,0.0
+even_to_odd,insurance,2000,categorical,child|alarm,pilot,g2_stratified_asymptotic,1.0,0.996
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,fixed,ffci_tetrad,0.0,0.20375
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.0005
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,fixed,mxm_mm,1.0,0.79525
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0005
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,1.0
+even_to_odd,healthcare,100,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,0.99875
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.00125
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,1.0
+even_to_odd,healthcare,250,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,1.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,1.0
+even_to_odd,healthcare,500,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,0.748
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.20025
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.01275
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.039
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,pilot,mxm_mm,0.0,0.127
+even_to_odd,healthcare,1000,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,1.0,0.873
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,fixed,gfcm_author,1.0,0.6080833333333333
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.07658333333333332
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.31533333333333335
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0005
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,pilot,mxm_mm,0.0,0.0
+even_to_odd,healthcare,2000,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,1.0,0.9995
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.8045
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.0
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.01175
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.1455
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.03825
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,pilot,mxm_mm,1.0,1.0
+even_to_odd,sangiovese,100,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.983
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.015
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.002
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,pilot,gfcm_author,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,pilot,mxm_mm,1.0,1.0
+even_to_odd,sangiovese,250,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.997
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.003
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,pilot,gfcm_author,1.0,0.633
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.36
+even_to_odd,sangiovese,500,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.007
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,fixed,ffci_tetrad,0.0,0.006
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.021
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,1.0,0.96575
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.00025
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.007
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,pilot,gfcm_author,1.0,0.9865
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.0
+even_to_odd,sangiovese,1000,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0135
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.21816666666666665
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,1.0,0.7629166666666666
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.004666666666666667
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.01425
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,pilot,gfcm_author,0.0,0.1635
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.0
+even_to_odd,sangiovese,2000,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,1.0,0.8365
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,fixed,ffci_tetrad,1.0,0.47441666666666676
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.0
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,0.0,0.39483333333333337
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.06816666666666665
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.06258333333333332
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,pilot,gfcm_author,0.0,0.0
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,pilot,mxm_mm,1.0,1.0
+even_to_odd,mehra,100,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.001
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.0
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,1.0,0.88625
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.0
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.11275
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,pilot,gfcm_author,0.0,0.0025
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.003
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,pilot,mxm_mm,1.0,0.9945
+even_to_odd,mehra,250,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.06733333333333333
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,0.5,0.42533333333333334
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,fixed,mxm_mm,0.5,0.43516666666666665
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.07216666666666666
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,0.933
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.0175
+even_to_odd,mehra,500,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0495
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,fixed,gfcm_author,1.0,0.6107500000000001
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,0.0,0.3444999999999999
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.044750000000000005
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,1.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.0
+even_to_odd,mehra,1000,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.00125
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,1.0,0.55975
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.439
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,1.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.0
+even_to_odd,mehra,2000,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.07375
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.00825
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.3875
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.5305
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,pilot,fisher_z,1.0,0.905
+odd_to_even,ecoli70,100,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.095
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.013416666666666667
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.020166666666666663
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.4000833333333333
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.5663333333333332
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,pilot,fisher_z,1.0,0.9725
+odd_to_even,ecoli70,250,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.0275
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.0
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.003
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.0035
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.9935
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,pilot,fisher_z,0.0,0.2965
+odd_to_even,ecoli70,500,continuous,magic-niab|arth150,pilot,gcm_linear,1.0,0.7035
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.016333333333333335
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.021833333333333333
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,fixed,fisher_z,0.0,0.33675000000000005
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,fixed,gcm_linear,1.0,0.6250833333333333
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,pilot,gfcm_author,0.0,0.398
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,pilot,fisher_z,0.0,0.25075
+odd_to_even,ecoli70,1000,continuous,magic-niab|arth150,pilot,gcm_linear,1.0,0.35125
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,fixed,rcot_causal_learn,0.0,0.00125
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,fixed,gfcm_author,0.0,0.005166666666666667
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,fixed,fisher_z,0.5,0.5081666666666667
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,fixed,gcm_linear,0.5,0.4854166666666666
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,pilot,rcot_causal_learn,0.0,0.3995
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,pilot,gfcm_author,1.0,0.5795
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,pilot,fisher_z,0.0,0.005
+odd_to_even,ecoli70,2000,continuous,magic-niab|arth150,pilot,gcm_linear,0.0,0.016
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.23025
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.16358333333333333
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.16583333333333333
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.4403333333333333
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.409
+odd_to_even,magic-niab,100,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.591
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.023791666666666666
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.10054166666666667
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.17170833333333335
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.7039583333333334
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,pilot,fisher_z,1.0,0.8995
+odd_to_even,magic-niab,250,continuous,ecoli70|arth150,pilot,gcm_linear,0.0,0.1005
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.0005
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.019583333333333335
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.3358333333333334
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.6440833333333332
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.0
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.4015
+odd_to_even,magic-niab,500,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.5985
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.13833333333333334
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.0005
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,fixed,fisher_z,0.0,0.2760833333333333
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,fixed,gcm_linear,1.0,0.5850833333333334
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.025
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.39
+odd_to_even,magic-niab,1000,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.585
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,fixed,rcot_causal_learn,0.0,0.13075000000000003
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,fixed,gfcm_author,0.0,0.00175
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,fixed,fisher_z,1.0,0.534
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,fixed,gcm_linear,0.0,0.3335
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,pilot,rcot_causal_learn,0.0,0.001
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,pilot,gfcm_author,0.0,0.062
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,pilot,fisher_z,0.0,0.05875
+odd_to_even,magic-niab,2000,continuous,ecoli70|arth150,pilot,gcm_linear,1.0,0.87825
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.2789166666666667
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.08166666666666667
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,fixed,fisher_z,1.0,0.4270833333333333
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,fixed,gcm_linear,0.0,0.21233333333333337
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,pilot,fisher_z,1.0,0.7965
+odd_to_even,arth150,100,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.2035
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.02383333333333333
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.011083333333333334
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,fixed,fisher_z,0.0,0.4166666666666667
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,fixed,gcm_linear,1.0,0.5484166666666668
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,pilot,fisher_z,1.0,0.946
+odd_to_even,arth150,250,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.054
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.00125
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,fixed,fisher_z,0.0,0.01075
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,fixed,gcm_linear,1.0,0.988
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.0
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,pilot,fisher_z,0.0,0.3115
+odd_to_even,arth150,500,continuous,ecoli70|magic-niab,pilot,gcm_linear,1.0,0.6885
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.0125
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.0
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,fixed,fisher_z,1.0,0.7655
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,fixed,gcm_linear,0.0,0.222
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,0.0,0.0
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,pilot,gfcm_author,1.0,0.864
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,pilot,fisher_z,0.0,0.05825
+odd_to_even,arth150,1000,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.07775
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,fixed,rcot_causal_learn,0.0,0.00175
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,fixed,gfcm_author,0.0,0.001
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,fixed,fisher_z,1.0,0.68075
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,fixed,gcm_linear,0.0,0.3165
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,pilot,rcot_causal_learn,1.0,0.6795
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,pilot,gfcm_author,0.0,0.3205
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,pilot,fisher_z,0.0,0.0
+odd_to_even,arth150,2000,continuous,ecoli70|magic-niab,pilot,gcm_linear,0.0,0.0
+odd_to_even,child,100,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.004
+odd_to_even,child,100,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+odd_to_even,child,100,categorical,alarm|insurance,fixed,dg_lrt_tetrad,1.0,0.8845
+odd_to_even,child,100,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.1075
+odd_to_even,child,100,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.004
+odd_to_even,child,100,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,child,100,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,child,100,categorical,alarm|insurance,pilot,dg_lrt_tetrad,1.0,0.7685
+odd_to_even,child,100,categorical,alarm|insurance,pilot,mxm_mm,0.0,0.145
+odd_to_even,child,100,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.0865
+odd_to_even,child,250,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,child,250,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+odd_to_even,child,250,categorical,alarm|insurance,fixed,dg_lrt_tetrad,0.0,0.00075
+odd_to_even,child,250,categorical,alarm|insurance,fixed,mxm_mm,1.0,0.99925
+odd_to_even,child,250,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,child,250,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,child,250,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,child,250,categorical,alarm|insurance,pilot,dg_lrt_tetrad,1.0,0.808
+odd_to_even,child,250,categorical,alarm|insurance,pilot,mxm_mm,0.0,0.192
+odd_to_even,child,250,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,child,500,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,child,500,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.001
+odd_to_even,child,500,categorical,alarm|insurance,fixed,dg_lrt_tetrad,1.0,0.6635
+odd_to_even,child,500,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.33475
+odd_to_even,child,500,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.00075
+odd_to_even,child,500,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,child,500,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,child,500,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.139
+odd_to_even,child,500,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.793
+odd_to_even,child,500,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.068
+odd_to_even,child,1000,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.10075
+odd_to_even,child,1000,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+odd_to_even,child,1000,categorical,alarm|insurance,fixed,dg_lrt_tetrad,0.0,0.18033333333333335
+odd_to_even,child,1000,categorical,alarm|insurance,fixed,mxm_mm,1.0,0.64625
+odd_to_even,child,1000,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,0.0,0.07266666666666667
+odd_to_even,child,1000,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,child,1000,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,child,1000,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,child,1000,categorical,alarm|insurance,pilot,mxm_mm,1.0,0.5725
+odd_to_even,child,1000,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,0.0,0.4275
+odd_to_even,child,2000,categorical,alarm|insurance,fixed,ffci_tetrad,0.0,0.035416666666666666
+odd_to_even,child,2000,categorical,alarm|insurance,fixed,gfcm_author,0.0,0.0
+odd_to_even,child,2000,categorical,alarm|insurance,fixed,dg_lrt_tetrad,0.0,0.15291666666666665
+odd_to_even,child,2000,categorical,alarm|insurance,fixed,mxm_mm,0.0,0.08675
+odd_to_even,child,2000,categorical,alarm|insurance,fixed,g2_stratified_asymptotic,1.0,0.7249166666666667
+odd_to_even,child,2000,categorical,alarm|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,child,2000,categorical,alarm|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,child,2000,categorical,alarm|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,child,2000,categorical,alarm|insurance,pilot,mxm_mm,0.0,0.0095
+odd_to_even,child,2000,categorical,alarm|insurance,pilot,g2_stratified_asymptotic,1.0,0.9905
+odd_to_even,alarm,100,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.00575
+odd_to_even,alarm,100,categorical,child|insurance,fixed,gfcm_author,0.0,0.0
+odd_to_even,alarm,100,categorical,child|insurance,fixed,dg_lrt_tetrad,1.0,0.62775
+odd_to_even,alarm,100,categorical,child|insurance,fixed,mxm_mm,0.0,0.363
+odd_to_even,alarm,100,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.0035
+odd_to_even,alarm,100,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,alarm,100,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,alarm,100,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,alarm,100,categorical,child|insurance,pilot,mxm_mm,1.0,0.999
+odd_to_even,alarm,100,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.001
+odd_to_even,alarm,250,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.002
+odd_to_even,alarm,250,categorical,child|insurance,fixed,gfcm_author,0.0,0.1045
+odd_to_even,alarm,250,categorical,child|insurance,fixed,dg_lrt_tetrad,0.0,0.004
+odd_to_even,alarm,250,categorical,child|insurance,fixed,mxm_mm,1.0,0.88525
+odd_to_even,alarm,250,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.00425
+odd_to_even,alarm,250,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,alarm,250,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,alarm,250,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,alarm,250,categorical,child|insurance,pilot,mxm_mm,1.0,1.0
+odd_to_even,alarm,250,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,alarm,500,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,alarm,500,categorical,child|insurance,fixed,gfcm_author,0.0,0.3370833333333333
+odd_to_even,alarm,500,categorical,child|insurance,fixed,dg_lrt_tetrad,1.0,0.4563333333333333
+odd_to_even,alarm,500,categorical,child|insurance,fixed,mxm_mm,0.0,0.20608333333333334
+odd_to_even,alarm,500,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.0005
+odd_to_even,alarm,500,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,alarm,500,categorical,child|insurance,pilot,gfcm_author,0.0,0.012
+odd_to_even,alarm,500,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,alarm,500,categorical,child|insurance,pilot,mxm_mm,1.0,0.988
+odd_to_even,alarm,500,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,alarm,1000,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.00225
+odd_to_even,alarm,1000,categorical,child|insurance,fixed,gfcm_author,0.0,0.0045
+odd_to_even,alarm,1000,categorical,child|insurance,fixed,dg_lrt_tetrad,0.0,0.09225
+odd_to_even,alarm,1000,categorical,child|insurance,fixed,mxm_mm,1.0,0.901
+odd_to_even,alarm,1000,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,alarm,1000,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,alarm,1000,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,alarm,1000,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,alarm,1000,categorical,child|insurance,pilot,mxm_mm,1.0,0.9915
+odd_to_even,alarm,1000,categorical,child|insurance,pilot,g2_stratified_asymptotic,0.0,0.0085
+odd_to_even,alarm,2000,categorical,child|insurance,fixed,ffci_tetrad,0.0,0.13858333333333334
+odd_to_even,alarm,2000,categorical,child|insurance,fixed,gfcm_author,0.0,0.04633333333333334
+odd_to_even,alarm,2000,categorical,child|insurance,fixed,dg_lrt_tetrad,0.5,0.36975
+odd_to_even,alarm,2000,categorical,child|insurance,fixed,mxm_mm,0.5,0.33133333333333337
+odd_to_even,alarm,2000,categorical,child|insurance,fixed,g2_stratified_asymptotic,0.0,0.11400000000000002
+odd_to_even,alarm,2000,categorical,child|insurance,pilot,ffci_tetrad,0.0,0.2065
+odd_to_even,alarm,2000,categorical,child|insurance,pilot,gfcm_author,0.0,0.0
+odd_to_even,alarm,2000,categorical,child|insurance,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,alarm,2000,categorical,child|insurance,pilot,mxm_mm,0.0,0.3095
+odd_to_even,alarm,2000,categorical,child|insurance,pilot,g2_stratified_asymptotic,1.0,0.484
+odd_to_even,insurance,100,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,100,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+odd_to_even,insurance,100,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.85975
+odd_to_even,insurance,100,categorical,child|alarm,fixed,mxm_mm,0.0,0.112
+odd_to_even,insurance,100,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.02825
+odd_to_even,insurance,100,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,100,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+odd_to_even,insurance,100,categorical,child|alarm,pilot,dg_lrt_tetrad,1.0,0.494
+odd_to_even,insurance,100,categorical,child|alarm,pilot,mxm_mm,0.0,0.503
+odd_to_even,insurance,100,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.003
+odd_to_even,insurance,250,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.00525
+odd_to_even,insurance,250,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+odd_to_even,insurance,250,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.5444166666666668
+odd_to_even,insurance,250,categorical,child|alarm,fixed,mxm_mm,0.0,0.2751666666666666
+odd_to_even,insurance,250,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.1751666666666667
+odd_to_even,insurance,250,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,250,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+odd_to_even,insurance,250,categorical,child|alarm,pilot,dg_lrt_tetrad,1.0,0.97
+odd_to_even,insurance,250,categorical,child|alarm,pilot,mxm_mm,0.0,0.03
+odd_to_even,insurance,250,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.0
+odd_to_even,insurance,500,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,500,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+odd_to_even,insurance,500,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.989
+odd_to_even,insurance,500,categorical,child|alarm,fixed,mxm_mm,0.0,0.001
+odd_to_even,insurance,500,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.01
+odd_to_even,insurance,500,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,500,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+odd_to_even,insurance,500,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.124
+odd_to_even,insurance,500,categorical,child|alarm,pilot,mxm_mm,1.0,0.8305
+odd_to_even,insurance,500,categorical,child|alarm,pilot,g2_stratified_asymptotic,0.0,0.0455
+odd_to_even,insurance,1000,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.0865
+odd_to_even,insurance,1000,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+odd_to_even,insurance,1000,categorical,child|alarm,fixed,dg_lrt_tetrad,0.0,0.00475
+odd_to_even,insurance,1000,categorical,child|alarm,fixed,mxm_mm,1.0,0.904
+odd_to_even,insurance,1000,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.00475
+odd_to_even,insurance,1000,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,1000,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+odd_to_even,insurance,1000,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.041
+odd_to_even,insurance,1000,categorical,child|alarm,pilot,mxm_mm,0.0,0.389
+odd_to_even,insurance,1000,categorical,child|alarm,pilot,g2_stratified_asymptotic,1.0,0.57
+odd_to_even,insurance,2000,categorical,child|alarm,fixed,ffci_tetrad,0.0,0.11066666666666668
+odd_to_even,insurance,2000,categorical,child|alarm,fixed,gfcm_author,0.0,0.0
+odd_to_even,insurance,2000,categorical,child|alarm,fixed,dg_lrt_tetrad,1.0,0.3728333333333333
+odd_to_even,insurance,2000,categorical,child|alarm,fixed,mxm_mm,0.0,0.19866666666666666
+odd_to_even,insurance,2000,categorical,child|alarm,fixed,g2_stratified_asymptotic,0.0,0.3178333333333333
+odd_to_even,insurance,2000,categorical,child|alarm,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,insurance,2000,categorical,child|alarm,pilot,gfcm_author,0.0,0.0
+odd_to_even,insurance,2000,categorical,child|alarm,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,insurance,2000,categorical,child|alarm,pilot,mxm_mm,0.0,0.0
+odd_to_even,insurance,2000,categorical,child|alarm,pilot,g2_stratified_asymptotic,1.0,1.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,fixed,ffci_tetrad,0.5,0.49925
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.00425
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,fixed,mxm_mm,0.5,0.4965
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,1.0
+odd_to_even,healthcare,100,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,1.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,1.0
+odd_to_even,healthcare,250,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,1.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0045
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,pilot,mxm_mm,1.0,0.7285
+odd_to_even,healthcare,500,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,0.0,0.267
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,fixed,ffci_tetrad,1.0,0.88275
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,fixed,gfcm_author,0.0,0.1125
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.0
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.00475
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0005
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.1745
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,pilot,mxm_mm,0.0,0.0035
+odd_to_even,healthcare,1000,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,1.0,0.8215
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,fixed,gfcm_author,1.0,0.72425
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,fixed,mxm_mm,0.0,0.02225
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,fixed,bf_lrt_tetrad,0.0,0.2535
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,pilot,gfcm_author,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,pilot,mxm_mm,0.0,0.0
+odd_to_even,healthcare,2000,mixed,sangiovese|mehra,pilot,bf_lrt_tetrad,1.0,1.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.968
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.01925
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.01275
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,pilot,gfcm_author,0.0,0.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,pilot,mxm_mm,1.0,1.0
+odd_to_even,sangiovese,100,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.999
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.0005
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0005
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,pilot,gfcm_author,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,pilot,mxm_mm,1.0,1.0
+odd_to_even,sangiovese,250,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,fixed,ffci_tetrad,1.0,0.9915
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.0075
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.001
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.0
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,pilot,gfcm_author,1.0,0.6075
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.157
+odd_to_even,sangiovese,500,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.2355
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.001
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,1.0,0.996
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.003
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,pilot,gfcm_author,1.0,1.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.0
+odd_to_even,sangiovese,1000,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,fixed,gfcm_author,0.0,0.10525
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,fixed,dg_lrt_tetrad,0.0,0.39625
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,fixed,mxm_mm,0.0,0.0005
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,fixed,bf_lrt_tetrad,1.0,0.498
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,pilot,gfcm_author,1.0,0.9805
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,pilot,mxm_mm,0.0,0.0
+odd_to_even,sangiovese,2000,mixed,healthcare|mehra,pilot,bf_lrt_tetrad,0.0,0.0195
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,fixed,ffci_tetrad,1.0,0.7330833333333333
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.0
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,0.0,0.15683333333333335
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.10933333333333334
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.00075
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,pilot,gfcm_author,0.0,0.0
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,pilot,mxm_mm,1.0,1.0
+odd_to_even,mehra,100,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.09941666666666667
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.00425
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,0.0,0.25416666666666665
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.0
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,1.0,0.6421666666666667
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0005
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,pilot,gfcm_author,0.0,0.0
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0065
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,pilot,mxm_mm,1.0,0.993
+odd_to_even,mehra,250,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0005
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.28683333333333333
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,1.0,0.6910833333333333
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.0035
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.018083333333333337
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,0.5765
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.1115
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.288
+odd_to_even,mehra,500,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.024
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.0415
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,1.0,0.9585
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,1.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.0
+odd_to_even,mehra,1000,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,fixed,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,fixed,gfcm_author,0.0,0.008166666666666668
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,fixed,dg_lrt_tetrad,1.0,0.9274166666666667
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,fixed,mxm_mm,0.0,0.06441666666666666
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,fixed,bf_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,pilot,ffci_tetrad,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,pilot,gfcm_author,1.0,1.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,pilot,dg_lrt_tetrad,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,pilot,mxm_mm,0.0,0.0
+odd_to_even,mehra,2000,mixed,healthcare|sangiovese,pilot,bf_lrt_tetrad,0.0,0.0
+development,ecoli70,100,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,ecoli70,100,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,ecoli70,100,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,ecoli70,100,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,ecoli70,100,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,ecoli70,100,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,ecoli70,100,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,ecoli70,100,continuous,development generators,pilot,gcm_linear,1.0,1.0
+development,ecoli70,250,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,ecoli70,250,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,ecoli70,250,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,ecoli70,250,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,ecoli70,250,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,ecoli70,250,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,ecoli70,250,continuous,development generators,pilot,fisher_z,1.0,1.0
+development,ecoli70,250,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,ecoli70,500,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,ecoli70,500,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,ecoli70,500,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,ecoli70,500,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,ecoli70,500,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,ecoli70,500,continuous,development generators,pilot,gfcm_author,1.0,1.0
+development,ecoli70,500,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,ecoli70,500,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,ecoli70,1000,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,ecoli70,1000,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,ecoli70,1000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,ecoli70,1000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,ecoli70,1000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,ecoli70,1000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,ecoli70,1000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,ecoli70,1000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,ecoli70,2000,continuous,development generators,fixed,rcot_causal_learn,1.0,1.0
+development,ecoli70,2000,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,ecoli70,2000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,ecoli70,2000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,ecoli70,2000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,ecoli70,2000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,ecoli70,2000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,ecoli70,2000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,magic-niab,100,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,magic-niab,100,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,magic-niab,100,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,magic-niab,100,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,magic-niab,100,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,magic-niab,100,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,magic-niab,100,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,magic-niab,100,continuous,development generators,pilot,gcm_linear,1.0,1.0
+development,magic-niab,250,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,magic-niab,250,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,magic-niab,250,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,magic-niab,250,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,magic-niab,250,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,magic-niab,250,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,magic-niab,250,continuous,development generators,pilot,fisher_z,1.0,1.0
+development,magic-niab,250,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,magic-niab,500,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,magic-niab,500,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,magic-niab,500,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,magic-niab,500,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,magic-niab,500,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,magic-niab,500,continuous,development generators,pilot,gfcm_author,1.0,1.0
+development,magic-niab,500,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,magic-niab,500,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,magic-niab,1000,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,magic-niab,1000,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,magic-niab,1000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,magic-niab,1000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,magic-niab,1000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,magic-niab,1000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,magic-niab,1000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,magic-niab,1000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,magic-niab,2000,continuous,development generators,fixed,rcot_causal_learn,1.0,1.0
+development,magic-niab,2000,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,magic-niab,2000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,magic-niab,2000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,magic-niab,2000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,magic-niab,2000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,magic-niab,2000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,magic-niab,2000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,arth150,100,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,arth150,100,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,arth150,100,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,arth150,100,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,arth150,100,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,arth150,100,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,arth150,100,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,arth150,100,continuous,development generators,pilot,gcm_linear,1.0,1.0
+development,arth150,250,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,arth150,250,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,arth150,250,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,arth150,250,continuous,development generators,fixed,gcm_linear,1.0,1.0
+development,arth150,250,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,arth150,250,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,arth150,250,continuous,development generators,pilot,fisher_z,1.0,1.0
+development,arth150,250,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,arth150,500,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,arth150,500,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,arth150,500,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,arth150,500,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,arth150,500,continuous,development generators,pilot,rcot_causal_learn,0.0,0.0
+development,arth150,500,continuous,development generators,pilot,gfcm_author,1.0,1.0
+development,arth150,500,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,arth150,500,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,arth150,1000,continuous,development generators,fixed,rcot_causal_learn,0.0,0.0
+development,arth150,1000,continuous,development generators,fixed,gfcm_author,1.0,1.0
+development,arth150,1000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,arth150,1000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,arth150,1000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,arth150,1000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,arth150,1000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,arth150,1000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,arth150,2000,continuous,development generators,fixed,rcot_causal_learn,1.0,1.0
+development,arth150,2000,continuous,development generators,fixed,gfcm_author,0.0,0.0
+development,arth150,2000,continuous,development generators,fixed,fisher_z,0.0,0.0
+development,arth150,2000,continuous,development generators,fixed,gcm_linear,0.0,0.0
+development,arth150,2000,continuous,development generators,pilot,rcot_causal_learn,1.0,1.0
+development,arth150,2000,continuous,development generators,pilot,gfcm_author,0.0,0.0
+development,arth150,2000,continuous,development generators,pilot,fisher_z,0.0,0.0
+development,arth150,2000,continuous,development generators,pilot,gcm_linear,0.0,0.0
+development,child,100,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,child,100,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,child,100,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,child,100,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,child,100,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,child,100,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,child,100,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,child,100,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,child,100,categorical,development generators,pilot,mxm_mm,1.0,1.0
+development,child,100,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,child,250,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,child,250,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,child,250,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,child,250,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,child,250,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,child,250,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,child,250,categorical,development generators,pilot,gfcm_author,1.0,1.0
+development,child,250,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,child,250,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,child,250,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,child,500,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,child,500,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,child,500,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,child,500,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,child,500,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,child,500,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,child,500,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,child,500,categorical,development generators,pilot,dg_lrt_tetrad,1.0,1.0
+development,child,500,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,child,500,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,child,1000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,child,1000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,child,1000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,child,1000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,child,1000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,child,1000,categorical,development generators,pilot,ffci_tetrad,1.0,1.0
+development,child,1000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,child,1000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,child,1000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,child,1000,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,child,2000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,child,2000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,child,2000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,child,2000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,child,2000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,child,2000,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,child,2000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,child,2000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,child,2000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,child,2000,categorical,development generators,pilot,g2_stratified_asymptotic,1.0,1.0
+development,alarm,100,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,alarm,100,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,alarm,100,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,alarm,100,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,alarm,100,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,alarm,100,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,alarm,100,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,alarm,100,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,alarm,100,categorical,development generators,pilot,mxm_mm,1.0,1.0
+development,alarm,100,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,alarm,250,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,alarm,250,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,alarm,250,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,alarm,250,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,alarm,250,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,alarm,250,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,alarm,250,categorical,development generators,pilot,gfcm_author,1.0,1.0
+development,alarm,250,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,alarm,250,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,alarm,250,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,alarm,500,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,alarm,500,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,alarm,500,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,alarm,500,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,alarm,500,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,alarm,500,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,alarm,500,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,alarm,500,categorical,development generators,pilot,dg_lrt_tetrad,1.0,1.0
+development,alarm,500,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,alarm,500,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,alarm,1000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,alarm,1000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,alarm,1000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,alarm,1000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,alarm,1000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,alarm,1000,categorical,development generators,pilot,ffci_tetrad,1.0,1.0
+development,alarm,1000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,alarm,1000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,alarm,1000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,alarm,1000,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,alarm,2000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,alarm,2000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,alarm,2000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,alarm,2000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,alarm,2000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,alarm,2000,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,alarm,2000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,alarm,2000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,alarm,2000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,alarm,2000,categorical,development generators,pilot,g2_stratified_asymptotic,1.0,1.0
+development,insurance,100,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,insurance,100,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,insurance,100,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,insurance,100,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,insurance,100,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,insurance,100,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,insurance,100,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,insurance,100,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,insurance,100,categorical,development generators,pilot,mxm_mm,1.0,1.0
+development,insurance,100,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,insurance,250,categorical,development generators,fixed,ffci_tetrad,0.0,0.0
+development,insurance,250,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,insurance,250,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,insurance,250,categorical,development generators,fixed,mxm_mm,1.0,1.0
+development,insurance,250,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,insurance,250,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,insurance,250,categorical,development generators,pilot,gfcm_author,1.0,1.0
+development,insurance,250,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,insurance,250,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,insurance,250,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,insurance,500,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,insurance,500,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,insurance,500,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,insurance,500,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,insurance,500,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,insurance,500,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,insurance,500,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,insurance,500,categorical,development generators,pilot,dg_lrt_tetrad,1.0,1.0
+development,insurance,500,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,insurance,500,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,insurance,1000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,insurance,1000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,insurance,1000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,insurance,1000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,insurance,1000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,insurance,1000,categorical,development generators,pilot,ffci_tetrad,1.0,1.0
+development,insurance,1000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,insurance,1000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,insurance,1000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,insurance,1000,categorical,development generators,pilot,g2_stratified_asymptotic,0.0,0.0
+development,insurance,2000,categorical,development generators,fixed,ffci_tetrad,1.0,1.0
+development,insurance,2000,categorical,development generators,fixed,gfcm_author,0.0,0.0
+development,insurance,2000,categorical,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,insurance,2000,categorical,development generators,fixed,mxm_mm,0.0,0.0
+development,insurance,2000,categorical,development generators,fixed,g2_stratified_asymptotic,0.0,0.0
+development,insurance,2000,categorical,development generators,pilot,ffci_tetrad,0.0,0.0
+development,insurance,2000,categorical,development generators,pilot,gfcm_author,0.0,0.0
+development,insurance,2000,categorical,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,insurance,2000,categorical,development generators,pilot,mxm_mm,0.0,0.0
+development,insurance,2000,categorical,development generators,pilot,g2_stratified_asymptotic,1.0,1.0
+development,healthcare,100,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,healthcare,100,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,healthcare,100,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,healthcare,100,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,healthcare,100,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,healthcare,100,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,healthcare,100,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,healthcare,100,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,healthcare,100,mixed,development generators,pilot,mxm_mm,1.0,1.0
+development,healthcare,100,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,healthcare,250,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,healthcare,250,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,healthcare,250,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,healthcare,250,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,healthcare,250,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,healthcare,500,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,healthcare,500,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,healthcare,500,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,healthcare,500,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,healthcare,500,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,healthcare,500,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,healthcare,500,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,healthcare,500,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,healthcare,500,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,healthcare,500,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,healthcare,1000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,healthcare,1000,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,healthcare,1000,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,healthcare,1000,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,healthcare,1000,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,healthcare,1000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,healthcare,1000,mixed,development generators,pilot,gfcm_author,1.0,1.0
+development,healthcare,1000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,healthcare,1000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,healthcare,1000,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,healthcare,2000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,healthcare,2000,mixed,development generators,fixed,gfcm_author,0.3333333333333333,0.33333333333333626
+development,healthcare,2000,mixed,development generators,fixed,dg_lrt_tetrad,0.3333333333333333,0.33333333333333626
+development,healthcare,2000,mixed,development generators,fixed,mxm_mm,0.3333333333333333,0.33333333333333626
+development,healthcare,2000,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,healthcare,2000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,healthcare,2000,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,healthcare,2000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,healthcare,2000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,healthcare,2000,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,sangiovese,100,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,sangiovese,100,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,sangiovese,100,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,100,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,sangiovese,100,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,sangiovese,100,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,sangiovese,100,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,sangiovese,100,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,100,mixed,development generators,pilot,mxm_mm,1.0,1.0
+development,sangiovese,100,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,sangiovese,250,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,sangiovese,250,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,sangiovese,250,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,250,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,sangiovese,250,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,sangiovese,500,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,sangiovese,500,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,sangiovese,500,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,500,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,sangiovese,500,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,sangiovese,500,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,sangiovese,500,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,sangiovese,500,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,500,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,sangiovese,500,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,sangiovese,1000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,sangiovese,1000,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,sangiovese,1000,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,1000,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,sangiovese,1000,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,sangiovese,1000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,sangiovese,1000,mixed,development generators,pilot,gfcm_author,1.0,1.0
+development,sangiovese,1000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,1000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,sangiovese,1000,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,sangiovese,2000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,sangiovese,2000,mixed,development generators,fixed,gfcm_author,0.3333333333333333,0.33333333333333626
+development,sangiovese,2000,mixed,development generators,fixed,dg_lrt_tetrad,0.3333333333333333,0.33333333333333626
+development,sangiovese,2000,mixed,development generators,fixed,mxm_mm,0.3333333333333333,0.33333333333333626
+development,sangiovese,2000,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,sangiovese,2000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,sangiovese,2000,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,sangiovese,2000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,sangiovese,2000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,sangiovese,2000,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,mehra,100,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,mehra,100,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,mehra,100,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,mehra,100,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,mehra,100,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,mehra,100,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,mehra,100,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,mehra,100,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,mehra,100,mixed,development generators,pilot,mxm_mm,1.0,1.0
+development,mehra,100,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,mehra,250,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,fixed,mxm_mm,1.0,1.0
+development,mehra,250,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,mehra,250,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,mehra,250,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,mehra,250,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,mehra,500,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,mehra,500,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,mehra,500,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,mehra,500,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,mehra,500,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,mehra,500,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,mehra,500,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,mehra,500,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,mehra,500,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,mehra,500,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0
+development,mehra,1000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,mehra,1000,mixed,development generators,fixed,gfcm_author,0.0,0.0
+development,mehra,1000,mixed,development generators,fixed,dg_lrt_tetrad,0.0,0.0
+development,mehra,1000,mixed,development generators,fixed,mxm_mm,0.0,0.0
+development,mehra,1000,mixed,development generators,fixed,bf_lrt_tetrad,1.0,1.0
+development,mehra,1000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,mehra,1000,mixed,development generators,pilot,gfcm_author,1.0,1.0
+development,mehra,1000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,mehra,1000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,mehra,1000,mixed,development generators,pilot,bf_lrt_tetrad,0.0,0.0
+development,mehra,2000,mixed,development generators,fixed,ffci_tetrad,0.0,0.0
+development,mehra,2000,mixed,development generators,fixed,gfcm_author,0.3333333333333333,0.33333333333333626
+development,mehra,2000,mixed,development generators,fixed,dg_lrt_tetrad,0.3333333333333333,0.33333333333333626
+development,mehra,2000,mixed,development generators,fixed,mxm_mm,0.3333333333333333,0.33333333333333626
+development,mehra,2000,mixed,development generators,fixed,bf_lrt_tetrad,0.0,0.0
+development,mehra,2000,mixed,development generators,pilot,ffci_tetrad,0.0,0.0
+development,mehra,2000,mixed,development generators,pilot,gfcm_author,0.0,0.0
+development,mehra,2000,mixed,development generators,pilot,dg_lrt_tetrad,0.0,0.0
+development,mehra,2000,mixed,development generators,pilot,mxm_mm,0.0,0.0
+development,mehra,2000,mixed,development generators,pilot,bf_lrt_tetrad,1.0,1.0

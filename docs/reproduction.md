@@ -394,3 +394,40 @@ The [runner](../extension/ffci_factors.py) reads Tetrad’s cached feature matri
 The [summary](../extension/summarize_ffci_factors.py) checks the shard hashes, schedule and data pairing. The [spectral calculation](../extension/ffci_spectrum.R) checks Gamma tails in R and compares Davies with Imhof at the first replicate of each cell, near 5% and on all discordant decisions. Numerical integration can return values near zero within its absolute tolerance. Use these outputs for the 5% decision only. The [independent count check](../extension/check_ffci_factors.R) pairs decisions by dataset hash.
 
 In [paired.csv](../results/mixed-replay/gfcm-cc-ffci-factors/paired.csv), differences are the second rejection rate minus the first. Percentile intervals resample whole datasets 10,000 times within each seed range and hypothesis. A constant observed difference has a degenerate bootstrap interval. [Results and limitations](../results/mixed-replay/gfcm-cc-ffci-factors/README.md)
+
+## External fitted networks
+
+Generate the 2,160 R data frames using the [pinned fitted models and R scripts](../extension/networks-data/README.md). The example assumes the raw models and data are under `$work`, a writable directory on your compute host. Run from the repository root with the recorded Python backend environment active and R 4.5.3 on your path.
+
+```bash
+Rscript --vanilla extension/network_export.R "$work/draws" "$work/data"
+Rscript --vanilla extension/network_truth.R "$work/raw" "$work/models"
+python -m extension.network_truth "$work/models" "$work/truth"
+python -m extension.network_dev_choices "$work/development-choices.json"
+python -m extension.networks suites/networks.json "$work/truth" "$work/data" "$work/shards"
+```
+
+The final command prints the shard count. Run each index from 0 through 839 with one logical CPU per process. For example, within a Slurm array with one CPU requested per task, use the following. Set the BLAS and OpenMP thread limits to 1 in the job environment.
+
+```bash
+python extension/one_cpu.py -m extension.networks suites/networks.json \
+  "$work/truth" "$work/data" "$work/shards" "$SLURM_ARRAY_TASK_ID"
+```
+
+Reproduce the tables in a fresh output directory.
+
+```bash
+python -m extension.summarize_networks suites/networks.json "$work/truth" \
+  "$work/shards" "$work/summary" --development "$work/development-choices.json"
+python -m extension.calibrate_networks suites/networks.json "$work/truth" \
+  "$work/shards" "$work/calibrated"
+python -m extension.network_selection_cost suites/networks.json "$work/truth" \
+  "$work/shards" "$work/selection-cost"
+python -m extension.check_networks suites/networks.json "$work/truth" \
+  "$work/shards" "$work/summary" --development "$work/development-choices.json" \
+  --data "$work/data"
+python -m extension.plot_networks suites/networks.json \
+  "$work/summary/transfer.csv" "$work/summary/selection.png"
+```
+
+The summary verifies that every scheduled trial is present and checks input identity across methods. Compare the truth and table digests with the result receipt. Timing and RSS depend on the compute environment. [Protocol and measurement details](protocol.md#external-fitted-networks)

@@ -1,0 +1,10 @@
+id,source,panel,nodes,arcs,max_parents,reference,object
+1,ecoli70,continuous,46,70,4,gaussian-medium,ecoli70/ecoli70.rds
+2,magic-niab,continuous,44,66,9,gaussian-medium,magic-niab/magic-niab.rds
+3,arth150,continuous,107,150,6,gaussian-verylarge,arth150/arth150.rds
+4,child,categorical,20,25,2,discrete-medium,child/child.rds
+5,alarm,categorical,37,46,4,discrete-medium,alarm/alarm.rds
+6,insurance,categorical,27,52,3,discrete-medium,insurance/insurance.rds
+7,healthcare,mixed,7,9,2,clgaussian-small,healthcare/healthcare.rds
+8,sangiovese,mixed,15,55,9,clgaussian-small,sangiovese/sangiovese.rds
+9,mehra,mixed,24,71,13,clgaussian-medium,mehra/mehra-complete.rds

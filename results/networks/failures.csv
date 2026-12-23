@@ -1,0 +1,50 @@
+case,n,method,phase,status,error,count
+alarm,100,ffci_tetrad,fixed,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,32
+alarm,100,ffci_tetrad,search,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,33
+alarm,250,ffci_tetrad,fixed,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,13
+alarm,250,ffci_tetrad,search,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,31
+alarm,500,ffci_tetrad,search,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,11
+alarm,1000,ffci_tetrad,search,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,1
+insurance,100,ffci_tetrad,fixed,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,4
+insurance,100,ffci_tetrad,search,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,2
+insurance,250,ffci_tetrad,fixed,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,2
+insurance,500,ffci_tetrad,fixed,error,RuntimeError: ffci_tetrad returned an invalid p-value: nan,1
+mehra,100,mxm_mm,fixed,error,"RRuntimeError: Error in (function (ind1, ind2, cs = NULL, dat, type, rob = FALSE, R = 1)  : 
+  object 'dof2' not found
+",1
+mehra,250,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1395) weights
+",1
+mehra,500,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1023) weights
+",3
+mehra,500,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1080) weights
+",1
+mehra,1000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1023) weights
+",4
+mehra,1000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1054) weights
+",1
+mehra,1000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1116) weights
+",1
+mehra,1000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1364) weights
+",5
+mehra,2000,ffci_tetrad,search,wall_budget,track deadline reached,3
+mehra,2000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1023) weights
+",3
+mehra,2000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1116) weights
+",3
+mehra,2000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1240) weights
+",1
+mehra,2000,mxm_mm,search,error,"RRuntimeError: Error in nnet.default(X, Y, w, mask = mask, size = 0, skip = TRUE, softmax = TRUE,  : 
+  too many (1364) weights
+",22
+mehra,2000,mxm_mm,search,wall_budget,track deadline reached,1
+sangiovese,2000,ffci_tetrad,search,wall_budget,track deadline reached,7

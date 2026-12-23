@@ -4,6 +4,8 @@ Start with the [reproduction guide](../docs/reproduction.md#run-a-frozen-experim
 
 - [Build](build.sh) prepares the extension backends. [Runtime](runtime.sh) sets up the recorded environment and [CPU pinning](one_cpu.py) binds a worker to an allocated CPU.
 - [Run shards](task.sh) and [aggregate shards](aggregate.sh) support the Slurm workflow.
+- [Discovery trials](discovery.py) use [population-checked models](discovery_models.py). [Replay search decisions](check_discovery.py), [repeat backend calls](repeat_discovery.py), [summarize paired results](summarize_discovery.py) and [plot the mixed graph](plot_discovery.py). [Reproduction steps](../docs/reproduction.md#repeat-discovery-across-sample-sizes)
+- [Diagnose earlier collider losses](diagnose_mixed_colliders.py) checks the two archived graphs against their published hashes.
 - [GFCM and FFCI launcher](gfcm-ffci.sh) runs paired accuracy, cold cost, and fixed-query and PC-Stable comparisons.
 - [Mixed generator replay](mixed_replay.py) runs the native tests and same-statistic oracle CRT. The [replay summary](summarize_mixed_replay.py) verifies shards and computes the comparison tables.
 - [FFCI score replay](ffci_score_rank.py) compares independent null ranks on GFCM CC. The [Java observer](CaptureFfciGamma.java), [Gamma tail analysis](ffci_gamma_tail.py) and [R check](check_ffci_gamma.R) isolate the effect of rounding. [Run instructions](../docs/reproduction.md#inspect-ffci-gamma-tails)

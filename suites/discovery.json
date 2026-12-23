@@ -1,0 +1,29 @@
+{
+  "seed": 2026122307,
+  "alpha": 0.05,
+  "max_order": 2,
+  "n": [2000, 1000, 500, 250, 100],
+  "replicates": 48,
+  "block": 12,
+  "graph_seeds": [1901, 1902, 1903, 1904, 1905, 1906],
+  "per_order_and_truth": 4,
+  "bootstrap": 2000,
+  "predictor": "even fixed balanced accuracy, odd adaptive adjacency F1, paired complete cells",
+  "panels": {
+    "continuous": ["rcot_causal_learn", "gfcm_author", "fisher_z", "gcm_linear"],
+    "categorical": ["ffci_tetrad", "gfcm_author", "dg_lrt_tetrad", "mxm_mm", "g2_stratified_asymptotic"],
+    "mixed": ["ffci_tetrad", "gfcm_author", "dg_lrt_tetrad", "mxm_mm", "bf_lrt_tetrad"]
+  },
+  "cases": [
+    {"id": "mixed_sinks", "panel": "mixed", "stream": 1},
+    {"id": "mixed_collider", "panel": "mixed", "stream": 2},
+    {"id": "ordinal_collider", "panel": "categorical", "stream": 2},
+    {"id": "binary_fork", "panel": "categorical", "stream": 3},
+    {"id": "random_order", "panel": "continuous", "stream": 4, "random_graph": true},
+    {"id": "preferential_attachment", "panel": "continuous", "stream": 5, "random_graph": true},
+    {"id": "random_monotone", "model": "random_order", "panel": "continuous", "stream": 4, "random_graph": true, "monotone": true},
+    {"id": "latent_double_collider", "panel": "continuous", "stream": 6, "fci": true},
+    {"id": "latent_noncollider_chain", "panel": "continuous", "stream": 7, "fci": true},
+    {"id": "latent_monotone", "model": "latent_double_collider", "panel": "continuous", "stream": 6, "fci": true, "monotone": true}
+  ]
+}

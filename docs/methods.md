@@ -10,7 +10,7 @@ For a query $X \perp Y \mid Z$, start with the types of X and Y and the types an
 | Continuous inputs and interest in nonlinear association | Fisher Z and kernel or random-feature tests in the sign-changing scenario. In the tail scenario, compare the recorded kernel, neighbor and residual-moment tests. | [Sign-changing association](../results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](../results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
 | Categorical X, Y and Z | Stratified asymptotic and permutation G² in the corresponding dense or sparse strata | [Dense strata](../results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse strata](../results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
 | At least one continuous and one categorical variable in the query | Choose by the roles of those variables below | [Mixed data](#mixed-data) |
-| PC-Stable or FCI | Compare CI decisions on fixed queries and graph recovery in the adaptive search | [PC-Stable and FCI results](../results/README.md#causal-discovery) |
+| PC-Stable or FCI | Check adjacency F1 alongside collider recall or PAG recovery at your sample size | [Five sample sizes](../results/discovery/README.md) · [Other discovery runs](../results/README.md#causal-discovery) |
 | Time or memory is the binding constraint | Compare matching input types, sample sizes and worker modes within the measured profiles | [Time and memory](../results/README.md#time-and-memory) |
 
 ### Mixed data

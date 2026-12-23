@@ -1,0 +1,53 @@
+run,method,pair,order,given,count
+followup,crt_local_typed,0-1,0,,32
+followup,crt_local_typed,0-2,0,,1
+followup,crt_local_typed,0-2,1,1,1
+followup,crt_local_typed,0-2,1,3,2
+followup,crt_local_typed,0-2,1,4,11
+followup,crt_local_typed,0-2,1,5,1
+followup,crt_local_typed,0-2,2,3 4,1
+followup,crt_local_typed,1-2,0,,14
+followup,crt_local_typed,1-2,1,0,5
+followup,crt_local_typed,1-2,1,3,11
+followup,crt_local_typed,1-2,1,4,2
+followup,ffci_tetrad,0-1,0,,30
+followup,ffci_tetrad,0-1,1,3,1
+followup,ffci_tetrad,0-2,1,4,7
+followup,ffci_tetrad,1-2,0,,2
+followup,ffci_tetrad,1-2,1,0,1
+followup,ffci_tetrad,1-2,1,3,26
+followup,ffci_tetrad,1-2,1,4,2
+followup,gfcm_author,0-1,0,,30
+followup,gfcm_author,0-1,1,2,1
+followup,gfcm_author,0-2,1,4,4
+followup,gfcm_author,0-2,2,3 4,1
+followup,gfcm_author,1-2,0,,2
+followup,gfcm_author,1-2,1,3,25
+followup,gfcm_author,1-2,1,4,3
+followup,gfcm_author,1-2,2,3 4,1
+original,cmiknn_mixed_typed,0-1,0,,15
+original,cmiknn_mixed_typed,0-1,1,2,1
+original,cmiknn_mixed_typed,0-2,1,1,1
+original,cmiknn_mixed_typed,0-2,1,4,4
+original,cmiknn_mixed_typed,1-2,0,,2
+original,cmiknn_mixed_typed,1-2,1,0,3
+original,cmiknn_mixed_typed,1-2,1,3,11
+original,crt_local_typed,0-1,0,,15
+original,crt_local_typed,0-1,1,2,1
+original,crt_local_typed,0-2,1,1,1
+original,crt_local_typed,0-2,1,3,3
+original,crt_local_typed,0-2,1,4,4
+original,crt_local_typed,0-2,1,5,1
+original,crt_local_typed,0-2,2,3 4,1
+original,crt_local_typed,1-2,0,,7
+original,crt_local_typed,1-2,1,0,1
+original,crt_local_typed,1-2,1,3,7
+original,crt_local_typed,1-2,1,4,1
+original,crt_oracle,0-1,0,,14
+original,crt_oracle,0-1,1,2,2
+original,crt_oracle,0-2,0,,2
+original,crt_oracle,0-2,1,4,8
+original,crt_oracle,1-2,0,,7
+original,crt_oracle,1-2,1,0,2
+original,crt_oracle,1-2,1,3,5
+original,crt_oracle,1-2,1,4,2

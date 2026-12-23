@@ -216,6 +216,33 @@ ci_mixed -m ci_benchmark.runner suites/typed-mixed-cost.json .runs/typed-cost
 
 Use `ci_mixed` with the existing [summary commands](#run-a-frozen-experiment), the typed manifests, and their shard paths. [Data provenance](data.md) · [Typed backend details](implementation.md#typed-numerical-nominal-and-ordinal-queries)
 
+## Repeat discovery across sample sizes
+
+Use the [typed runtime](#run-the-typed-mixed-data-comparison) and its `ci_mixed` function. The recorded run had NetworkX 3.4.2 on the Python path. The population check also supports the 3.2.1 release pin. To match the recorded version, install `networkx==3.4.2` in a fresh overlay and prepend it to `PYTHONPATH`. The [manifest](../suites/discovery.json) and [design](protocol.md#discovery-across-sample-sizes) describe the paired simulation.
+
+Run the following from the repository root. Use a fresh process per block and assign one logical CPU to that process and its descendants. The first command prints 880. Submit indices 0 through 879 as separate tasks, setting `task_index` in each allocation. Run the summary and plot once after all blocks finish.
+
+```sh
+out="$PWD/.runs/discovery"
+ci_mixed -m extension.discovery
+ci_mixed -m extension.discovery "$out/raw" "$task_index"
+
+ci_mixed -m extension.summarize_discovery "$out/raw" "$out/results"
+ci_mixed -m extension.plot_discovery "$out/results/mixed-sinks.csv" "$out/results/mixed-sinks.png"
+```
+
+The summary reconstructs each dataset, checks the source and schedule, verifies CI labels by d-separation, and replays successful searches from their p-values. Every completed block has one JSONL header and 12 records. The raw digest covers block hashes in index order and includes timing. Compare the scientific output separately when repeating a run on different hardware.
+
+For the fresh-call check, run the first command below on indices 0 through 43, then the second once. It repeats draws 0 and 1 at n = 250 for every eligible method and scenario. It compares the entire record except wall time, CPU time and peak memory.
+
+```sh
+ci_mixed -m extension.repeat_discovery "$out/raw" "$out/repeat" "$task_index"
+ci_mixed -m extension.repeat_discovery "$out/repeat" "$out/results/repeat.json"
+ci_mixed -m pytest -q tests/test_discovery.py tests/test_discovery_analysis.py
+```
+
+The [earlier collider diagnosis](../results/discovery/old/README.md) is separate. With the original archived files, run `ci_mixed -m extension.diagnose_mixed_colliders "$original" "$followup" "$out/old"`. Both files must match the published hashes. These raw archives are outside the repository. A fresh simulation has different timing fields and cannot substitute for either hashed input.
+
 ## Replay the mixed-data generators
 
 Set up `ci_mixed` in the typed environment above and install the pinned generators and their dependencies. Run native indices 0 through 9 and oracle indices 0 through 11 into the same raw output directory, using one CPU per shard.

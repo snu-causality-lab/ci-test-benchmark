@@ -4,6 +4,8 @@ On the mixed sinks graph with conditional Gaussian leaves, 16 datasets of n = 12
 
 The table shows mean adaptive results. The oracle CRT uses the true conditional law. The full metrics give fixed-query scores, skeleton structural Hamming distance, collider precision with its inclusion counts, and elapsed time.
 
+The [separating sets](../discovery/old/README.md) explain the zero collider recall. The [sample-size comparison](../discovery/README.md#why-did-pc-stable-miss-the-collider) follows the same graph with five other configurations.
+
 | Configuration | Skeleton precision | Skeleton recall | Collider recall | CI queries |
 | --- | ---: | ---: | ---: | ---: |
 | Typed CMIknnMixed | 95.1% | 57.3% | 0.0% | 41.69 |

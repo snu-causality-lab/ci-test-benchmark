@@ -1,0 +1,11 @@
+{
+  "n": 250,
+  "replicates": [
+    0,
+    1
+  ],
+  "method_scenario_pairs": 44,
+  "repeated_searches": 88,
+  "unique_answers": 5630,
+  "ordered_scientific_digests_sha256": "cfb4e594b90a8ac064eef0173e720fa7e2ca4eb64f6a67dc71a0338ec7e46077"
+}

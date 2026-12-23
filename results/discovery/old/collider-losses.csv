@@ -1,0 +1,7 @@
+run,method,datasets,recovered,missing_0_2_only,missing_1_2_only,missing_both,shielded,sepset_includes_2
+followup,crt_local_typed,32,0,0,15,17,0,0
+followup,ffci_tetrad,32,0,1,25,6,0,0
+followup,gfcm_author,32,0,1,27,4,0,0
+original,cmiknn_mixed_typed,16,0,0,11,5,0,0
+original,crt_local_typed,16,0,0,6,10,0,0
+original,crt_oracle,16,0,0,6,10,0,0

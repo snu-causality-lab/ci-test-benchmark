@@ -14,6 +14,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow to develop
 | Nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
 | Categorical inputs | [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) · [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) |
 | Mixed or ordinal inputs | [Choose by X, Y, and Z](docs/methods.md#mixed-data) · [Mixed and ordinal results](results/typed-mixed/accuracy/README.md) |
+| Causal discovery | [Does standalone accuracy predict graph recovery?](results/discovery/README.md) · [Why PC-Stable missed a mixed-data collider](results/discovery/README.md#why-did-pc-stable-miss-the-collider) |
 | Time or memory limit | [Single-CPU resource profiles](results/README.md#time-and-memory) |
 
 ## Results at a glance

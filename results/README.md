@@ -32,6 +32,8 @@ The cold tables use fresh workers and record isolation wall time, including proc
 
 ## Causal discovery
 
+Start with the [comparison across five sample sizes](discovery/README.md). It covers 10,560 PC-Stable and FCI searches, including paired predictions of graph recovery and a [mixed-data collider diagnostic](discovery/README.md#why-did-pc-stable-miss-the-collider).
+
 Fixed queries compare Type I error and power at specified conditioning orders. Adaptive runs show the recovered graph and the queries reached by each algorithm.
 
 ### PC-Stable

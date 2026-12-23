@@ -1,0 +1,32 @@
+{
+  "blocks": 880,
+  "datasets": 2400,
+  "source_sha256": "149dd3256d3bda3b0a011dd161b4c032df34a212ad51f9e8b9556c0c8531b1e8",
+  "manifest_sha256": "4bb05f6345bc4b7094b20f499c6ef4addaf060f4ca3a63d7491e1769c882700a",
+  "ordered_block_digests_sha256": "210fb24a80cbd766cd7d3e07c9324bcaeab6be9bb31871a00a1051d1c31a6b73",
+  "runtime_blocks": {
+    "3.11.18/1.26.4/x86_64": 880
+  },
+  "graph_instances": 18,
+  "independently_checked_labels": 4550,
+  "networkx": "3.4.2",
+  "errors": {},
+  "counts": {
+    "scheduled": 10560,
+    "live_ok": 10560,
+    "fixed_ok": 10560,
+    "first_replays": 7308,
+    "target_replays": 598,
+    "unique_live_calls_completed_searches": 579256,
+    "requests_completed_searches": 607199
+  },
+  "tables": {
+    "by-order.csv": "d3454cc1cbe9603191225d56f2a38a11d778097574cdd54dd7cc684cd6142ad5",
+    "edge-paths.csv": "8e3402d4973e7d9311f2c0315df26a0c1925deed65216bf683f06baa368a9aad",
+    "first-error.csv": "8c391d100f9eecebfb6ab318c2bdcf7082dbf9819ceebb287afed793f3feacb8",
+    "mixed-sinks.csv": "18565453edac4c49d7c804464d233fa3db310003230ac4ab23e5987cdd81b703",
+    "paired.csv": "9528d9348def0dcd4fc5bbc15efed0d96ca1cec3371cc19b2e6d5442cddc8f91",
+    "prediction.csv": "0ffbc24e43a2584eee8e35635dc0fd3e6b1b944ce807fccac899cbb928e37669",
+    "recovery.csv": "9e2e279f397339f54af3ceee2dd4bfa4e4f6fc1fe81ec3b2cc39610b2628bfac"
+  }
+}

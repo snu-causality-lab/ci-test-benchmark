@@ -1,0 +1,8 @@
+{
+  "revision": "7a7fb2be17ca6d8c657c750d435032824d1111a9",
+  "runtime": "R version 4.5.3 (2026-03-11)\nmomentchi2 0.1.5",
+  "source_sha256": "d84ffdd13bf46115aeb3da53b689df0ee12f2b76c987ef10e8714924d2017c99",
+  "ordered_block_digests_sha256": "939d305cd80329879017913d92101980cd5d4f61a05c63324205901b6e5533f0",
+  "table_sha256": "b6a7e2832d1fe80bbaf4a4539b06891d3b2c54f9c2c0deda6589b6e463385296",
+  "paired_calls": 18000
+}

@@ -1,0 +1,30 @@
+{
+  "seed": 2026122308,
+  "alpha": 0.05,
+  "block": 20,
+  "replicates": {"reference": 400, "null": 400, "alternative": 200},
+  "bootstrap": 2000,
+  "primary": {"case": "copula-288-7", "alternative": "sign_switch"},
+  "sources": {
+    "copula7": {"family": "gaussian_copula", "n": 288, "dz": 7, "alternatives": [["directional", 0.36], ["sign_switch", 0.56]]},
+    "copula2": {"family": "gaussian_copula", "n": 288, "dz": 2, "alternatives": [["directional", 0.36], ["sign_switch", 0.56]]},
+    "tails3": {"family": "tail_coupling", "n": 192, "dz": 3, "alternatives": [["tail_agreement", 0.72], ["tail_switch", 0.76]]}
+  },
+  "cases": [
+    {"id": "copula-288-7", "source": "copula7", "n": 288},
+    {"id": "copula-288-2", "source": "copula2", "n": 288},
+    {"id": "copula-200-7", "source": "copula7", "n": 200, "boundary": true},
+    {"id": "copula-199-7", "source": "copula7", "n": 199, "boundary": true},
+    {"id": "tails-192-3", "source": "tails3", "n": 192},
+    {"id": "copula-144-7", "source": "copula7", "n": 144},
+    {"id": "copula-144-2", "source": "copula2", "n": 144}
+  ],
+  "grid": {
+    "kci": ["empirical", "median", "median_xy", "median_z", "gp"],
+    "rcot": [25, 50, 100, 200],
+    "rcit": [25, 50, 100, 200],
+    "gcm_krr": [0.00001, 0.0001, 0.001, 0.01, 0.1]
+  },
+  "baseline": {"kci": "empirical", "rcot": 100, "rcit": 100, "gcm_krr": 0.001},
+  "boundary_rules": ["fixed_12", "fixed_07"]
+}

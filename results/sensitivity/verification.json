@@ -1,0 +1,30 @@
+{
+  "source_sha256": "1fad4003f381b58f3419bbf33482d1849a04a0c62fa40dee15b17328a015192f",
+  "manifest_sha256": "178c584d7146c260a5b85049de0e5bc8353ec24ade1ec93a99b0b35c53655a3b",
+  "ordered_block_digests_sha256": "00a38e2d67a7d2e2101d11e462b59eaf2f009d0e1d75d8d1cc0ce04500e711f9",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "scikit-learn": "1.8.0",
+    "causal-learn": "0.1.4.8",
+    "momentchi2": "0.1.8"
+  },
+  "blocks": 840,
+  "dataset_views": 8400,
+  "attempted": 156000,
+  "failures": {},
+  "failed": 0,
+  "max_worker_rss_mib": {
+    "gp": 199.6796875,
+    "grid": 136.43359375
+  },
+  "boundary_paired_pvalues": 2400,
+  "max_abs_boundary_difference": 6.441513988875158e-13,
+  "tables": {
+    "rates.csv": "4a3bbb11af39daa6baf36c417673d614044da134ebed75671e8056cd0ca8f2b1",
+    "paired.csv": "f83f8a42765fd10ec22cd0987a13b83f179438ede0784b3fa1038568c786e277",
+    "boundary.csv": "474df6807d9a5eaf3d0a15c697dde0228b7d201457500d675c7cb338a9a1519a",
+    "kci-rcot.csv": "4bedd3526b3cc97539fa7fbe53376dfe21441a3483050c5c7ac0a5afca91e360",
+    "resources.csv": "eb9c8a240a8a8d531ed15f7da669a76556b03554193f7651d47c0a09c1d6636c"
+  }
+}

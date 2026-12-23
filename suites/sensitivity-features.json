@@ -1,0 +1,14 @@
+{
+  "seed": 2026122309,
+  "n": 1000,
+  "methods": ["rcot", "rcit"],
+  "settings_from": "sensitivity.json",
+  "null": 1000,
+  "alternative": 500,
+  "block": 25,
+  "cases": [
+    {"id": "strobl-1000-1", "family": "strobl2019_post_nonlinear", "dz": 1, "alternative": "shared_noise", "strength": 0.25},
+    {"id": "strobl-1000-7", "family": "strobl2019_post_nonlinear", "dz": 7, "alternative": "shared_noise", "strength": 0.25},
+    {"id": "copula-1000-7", "family": "gaussian_copula", "dz": 7, "alternative": "sign_switch", "strength": 0.56}
+  ]
+}

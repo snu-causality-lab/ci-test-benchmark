@@ -243,6 +243,48 @@ ci_mixed -m pytest -q tests/test_discovery.py tests/test_discovery_analysis.py
 
 The [earlier collider diagnosis](../results/discovery/old/README.md) is separate. With the original archived files, run `ci_mixed -m extension.diagnose_mixed_colliders "$original" "$followup" "$out/old"`. Both files must match the published hashes. These raw archives are outside the repository. A fresh simulation has different timing fields and cannot substitute for either hashed input.
 
+## Repeat the hyperparameter study
+
+Use the [typed runtime](#run-the-typed-mixed-data-comparison) with Python 3.11, causal-learn 0.1.4.8, momentchi2 0.1.8 for Python and momentchi2 0.1.5 for R. Run inside a one-CPU allocation with numerical thread limits. Use an empty output root. For each block command, set `task_index` once per allocation and run all the stated indices. The commands that summarize a directory run once after the corresponding blocks finish.
+
+```sh
+hp="$PWD/.runs/sensitivity"
+ci_mixed -m extension.sensitivity  # prints 840
+# Run indices 0 through 839.
+ci_mixed -m extension.sensitivity "$hp/raw" "$task_index"
+
+ci_mixed -m extension.summarize_sensitivity "$hp/raw" "$hp/summary"
+ci_mixed -m extension.check_sensitivity "$hp/raw" "$hp/summary"
+ci_mixed -m extension.plot_sensitivity "$hp/summary" "$hp/summary/primary.png"
+ci_mixed -m pytest -q tests/test_sensitivity.py
+```
+
+Each main block contains 20 datasets. Even indices run the GP fit in a separate worker. Odd indices evaluate the other settings in randomized order. The summary requires both records for every dataset. The independent checker verifies the published complete run and stops on an incomplete call.
+
+For the [large-sample follow-up](../results/sensitivity/README.md#random-features-at-1000-observations), run the Python block on indices 0 through 179. Preserve these records for the R comparison.
+
+```sh
+ci_mixed -m extension.feature_sensitivity "$hp/features" --index "$task_index"
+ci_mixed -m extension.feature_sensitivity "$hp/features" --summary "$hp/feature-summary"
+```
+
+Download the six upstream R files once outside the source tree. The [authors' package](https://github.com/ericstrobl/RCIT/tree/7a7fb2be17ca6d8c657c750d435032824d1111a9) specifies CC BY-NC 4.0. The benchmark verifies each file by SHA-256 and runs the original conditional paths for nonempty Z. Keep the original line endings. The [driver](../extension/feature_port.R) writes transient binary data in the configured temporary directory and requires `Rscript` on the inherited path.
+
+```sh
+rev=7a7fb2be17ca6d8c657c750d435032824d1111a9
+mkdir -p "$hp/author"
+for f in matrix2 repmat normalize random_fourier_features RCoT RCIT; do
+    curl -fsSL "https://raw.githubusercontent.com/ericstrobl/RCIT/$rev/R/$f.R" \
+        -o "$hp/author/$f.R"
+done
+# Run indices 0 through 179 after the matching Python tasks.
+ci_mixed -m extension.check_feature_port "$hp/r-raw" --index "$task_index" \
+    --author "$hp/author" --python-raw "$hp/features"
+ci_mixed -m extension.check_feature_port "$hp/r-raw" --summary "$hp/r-summary"
+```
+
+Compare the rate and paired-difference columns, plus the completed counts in each summary. Full raw checksums include timing measurements or source metadata. [Study design](protocol.md#hyperparameter-sensitivity) · [Results](../results/sensitivity/README.md)
+
 ## Replay the mixed-data generators
 
 Set up `ci_mixed` in the typed environment above and install the pinned generators and their dependencies. Run native indices 0 through 9 and oracle indices 0 through 11 into the same raw output directory, using one CPU per shard.

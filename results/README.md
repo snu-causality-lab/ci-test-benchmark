@@ -13,6 +13,10 @@
 
 [Holdout with distinct generators](holdout-frozen/README.md) · [Extension run record](extension-accuracy/README.md) · [GFCM and FFCI comparison](gfcm-ffci/README.md) · [Measurement and uncertainty](../docs/protocol.md#measurement-and-uncertainty)
 
+### Sensitivity to hyperparameters
+
+The [paired sensitivity study](sensitivity/README.md) compares kernel widths, GP fitting, random-feature counts and ridge penalties. The [large-sample check](sensitivity/README.md#random-features-at-1000-observations) compares the authors' R code with the Python port on shared data. The [earlier tuning study](tuning-budget/README.md) evaluated a separate rule for choosing a configuration on development data.
+
 ### Time and memory
 
 - [Typed cold profiles](typed-mixed/cost/README.md) cover continuous Gaussian, binary, and continuous–nominal inputs.

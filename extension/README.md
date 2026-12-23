@@ -4,6 +4,7 @@ Start with the [reproduction guide](../docs/reproduction.md#run-a-frozen-experim
 
 - [Build](build.sh) prepares the extension backends. [Runtime](runtime.sh) sets up the recorded environment and [CPU pinning](one_cpu.py) binds a worker to an allocated CPU.
 - [Run shards](task.sh) and [aggregate shards](aggregate.sh) support the Slurm workflow.
+- [Sensitivity trials](sensitivity.py), [paired summary](summarize_sensitivity.py), [independent checks](check_sensitivity.py) and [heatmap](plot_sensitivity.py) cover four continuous tests. The [large-sample follow-up](feature_sensitivity.py) and [port comparison](check_feature_port.py) use the [R driver](feature_port.R). [Run instructions](../docs/reproduction.md#repeat-the-hyperparameter-study)
 - [Discovery trials](discovery.py) use [population-checked models](discovery_models.py). [Replay search decisions](check_discovery.py), [repeat backend calls](repeat_discovery.py), [summarize paired results](summarize_discovery.py) and [plot the mixed graph](plot_discovery.py). [Reproduction steps](../docs/reproduction.md#repeat-discovery-across-sample-sizes)
 - [Diagnose earlier collider losses](diagnose_mixed_colliders.py) checks the two archived graphs against their published hashes.
 - [GFCM and FFCI launcher](gfcm-ffci.sh) runs paired accuracy, cold cost, and fixed-query and PC-Stable comparisons.

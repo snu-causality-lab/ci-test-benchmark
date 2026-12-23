@@ -1,0 +1,8 @@
+{
+  "source_sha256": "1d1a64a58c4065f3c65c4ec86d7f4be54365a32c3528eb1c2c14492c26d8c446",
+  "ordered_block_digests_sha256": "ef9466c94eac8ea39cde1e7876d4e39fad7f61a1c17aa1cd88c0da209d7ba130",
+  "table_sha256": "7ccf6fa9e41197ceb4c61c9dc3d8a655227e219de980760fd941d9235d60ba34",
+  "datasets": 4500,
+  "scheduled": 36000,
+  "completed": 36000
+}

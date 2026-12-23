@@ -13,6 +13,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 | Published mixed generators and sawtooth calibration | [Replay and oracle CRT](mixed-replay.json) · [Generator provenance](../docs/data.md) |
 | FFCI on GFCM CC | [P-value and statistic ranks](gfcm-cc-ffci-rank.json) · [Gamma upper tails](gfcm-cc-ffci-tail.json) · [Regression and reference distributions](gfcm-cc-ffci-factors.json) · [Results](../results/mixed-replay/gfcm-cc-ffci-factors/README.md) |
 | Development selection and holdout freeze | [Tuning plan](tuning-plan.json) · [Holdout template](holdout-template.json) |
+| Sensitivity of four continuous CI tests | [Paired settings](sensitivity.json) · [Large-sample feature counts](sensitivity-features.json) · [Results](../results/sensitivity/README.md) |
 | Published-design replays and sensitivity studies | [Paper replay](paper-replay.json) · [Scale stress](scale-stress.json) · [SplitKCI resolution](splitkci-resolution.json) |
 
 [Run commands](../docs/reproduction.md) · [Case-by-method matrix](../results/gfcm-ffci/catalog/case-method-matrix.csv) · [Project overview](../README.md)

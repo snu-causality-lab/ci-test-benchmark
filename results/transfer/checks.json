@@ -1,0 +1,21 @@
+{
+  "targets": 50,
+  "method_cells": 220,
+  "discovery_pairs": 380,
+  "primary_choices": 300,
+  "reversed_choices": 300,
+  "primary_contrasts": 350,
+  "reversed_contrasts": 350,
+  "aggregate_rows": 84,
+  "summary_rows": 120,
+  "bootstrap_check": "interval bounds and weight sums only",
+  "tables": {
+    "aggregate.csv": "2ce1efc4f22c3aac701e1e41bdd1bcd216b98aceda0e7cbfb540d43f2f2660cb",
+    "choices.csv": "7582334b6f2eae8d7cf66d4ef9b510959c4268fea93c21503b17bf886f1a3d4c",
+    "comparisons.csv": "f8cf0b906790381eb1accb3903d5a61dc574e179a0773b202533195f90322dec",
+    "methods.csv": "b1377d47415f72387bb234286cc9fe42c1179f172a3ed83cebb3d20a64dc1a08",
+    "reversed.csv": "0730a8602aee730da237458a2984fcfc146899cc7e6493e012b7574f8af61f64",
+    "reversed_choices.csv": "17e63fe0b1f391c047a8d86b2048db525c680e998eb00819a948a1cb1b31ed9e",
+    "summary.csv": "320dcb8dce14faaf2a1fd3afbf991fc8ec7b32ad686d626f228aa0de4d6c0b72"
+  }
+}

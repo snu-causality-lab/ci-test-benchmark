@@ -21,6 +21,8 @@ For a particular data type, filter [recovery.csv](recovery.csv) by `case` and `n
 
 ## Can a fixed bank guide selection?
 
+For the cost of choosing **one test** on a different population, see [selection across generators](../transfer/README.md). The comparison below concerns pairwise rankings on new data from the same graphs.
+
 We compared every eligible method pair within each scenario and sample size. Both predictors used the same 24 even-numbered datasets. The first ranked methods by mean fixed-query balanced accuracy, (1 − Type I error + power) / 2. The second ranked them by mean adjacency F1 from actual searches. We checked both rankings against mean adjacency F1 on the other 24 datasets.
 
 | Predictor | Correct | Incorrect | Tie in predictor or outcome | Correct when all three rankings are strict |

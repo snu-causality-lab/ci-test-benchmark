@@ -22,6 +22,12 @@ The [sample-size comparison](protocol.md#discovery-across-sample-sizes) checks a
 
 The summary verifier independently recomputes rejection counts, paired intervals, and other summaries from raw results. [Summary verification](../verify_holdout.py)
 
+## Test selection across generators
+
+The [transfer analysis](protocol.md#choosing-a-test-across-generators) reuses the discovery samples. The [table checker](../extension/check_transfer.py) derives the source views from the discovery manifest, compares all 380 archived method pairs and checks the selected methods by comparing each candidate with every rival. Both splits cover 600 choices and 700 contrasts in total. [Table checks](../results/transfer/checks.json)
+
+The [bootstrap replay](../extension/replay_transfer.py) separately reconstructs outcomes from the recorded graphs and fixed-query decisions. It reuses the graph definitions and query bank. An alternative implementation of the same resampling design checked 1,568 contrast intervals across settings and pooled summaries. The maximum absolute numerical difference was below 10⁻¹⁵. This checks reproducibility conditional on the recorded samples. It supplies no external validation of the selection rules. [Replay result](../results/transfer/replay.json)
+
 The repository includes summary tables, hashes, and software provenance. The original holdout uses host aliases in its exported metadata. The tuning selection retains its recorded bytes for digest verification. Full raw shards remain in the experiment archive.
 
 ## Typed mixed-data comparison

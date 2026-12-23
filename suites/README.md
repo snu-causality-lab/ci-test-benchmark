@@ -10,6 +10,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 | GFCM and FFCI | [Accuracy](gfcm-ffci-accuracy.json) · [Single-CPU cost](gfcm-ffci-cost.json) |
 | Nominal, ordinal, and mixed queries | [Accuracy](typed-mixed-accuracy.json) · [Single-CPU cost](typed-mixed-cost.json) · [Generator provenance](../docs/data.md) |
 | PC-Stable and FCI across sample sizes | [Discovery schedule and prediction split](discovery.json) · [Graph designs](../docs/protocol.md#discovery-across-sample-sizes) |
+| Test selection across generators | [Source groups and resampling plan](transfer.json) · [Retrospective design](../docs/protocol.md#choosing-a-test-across-generators) |
 | Published mixed generators and sawtooth calibration | [Replay and oracle CRT](mixed-replay.json) · [Generator provenance](../docs/data.md) |
 | FFCI on GFCM CC | [P-value and statistic ranks](gfcm-cc-ffci-rank.json) · [Gamma upper tails](gfcm-cc-ffci-tail.json) · [Regression and reference distributions](gfcm-cc-ffci-factors.json) · [Results](../results/mixed-replay/gfcm-cc-ffci-factors/README.md) |
 | Development selection and holdout freeze | [Tuning plan](tuning-plan.json) · [Holdout template](holdout-template.json) |

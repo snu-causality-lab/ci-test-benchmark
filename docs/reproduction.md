@@ -243,6 +243,32 @@ ci_mixed -m pytest -q tests/test_discovery.py tests/test_discovery_analysis.py
 
 The [earlier collider diagnosis](../results/discovery/old/README.md) is separate. With the original archived files, run `ci_mixed -m extension.diagnose_mixed_colliders "$original" "$followup" "$out/old"`. Both files must match the published hashes. These raw archives are outside the repository. A fresh simulation has different timing fields and cannot substitute for either hashed input.
 
+## Check test selection across generators
+
+The [published transfer tables](../results/transfer/README.md) support a standard-library check without access to the raw trials. Run these commands from the repository root in a fresh output directory. The checker uses full-precision half-sample means to reconstruct the choices, compares them with the archived discovery summaries and checks both splits, pooled differences and file hashes.
+
+```sh
+out="$PWD/.runs/transfer"
+mkdir -p "$out"
+python -m extension.check_transfer results/transfer results/discovery "$out/checks.json"
+cmp results/transfer/checks.json "$out/checks.json"
+```
+
+To rebuild from raw trials, use the [discovery environment and archive](#repeat-discovery-across-sample-sizes). Set `raw` to the directory containing the 880 JSONL blocks. Set `ref` to the matching summary directory. The default reference is the published discovery run. A new simulation must supply its own summary because the input hashes include the timing records.
+
+```sh
+raw="$PWD/.runs/discovery/raw"
+ref="$PWD/.runs/discovery/results"
+dst="$PWD/.runs/transfer/rebuilt"
+ci_mixed -m extension.transfer "$raw" "$dst" --reference "$ref"
+ci_mixed -m extension.check_transfer "$dst" "$ref" "$dst/checks.json"
+ci_mixed -m extension.replay_transfer "$raw" "$dst"
+ci_mixed -m extension.plot_transfer "$dst/comparisons.csv" "$dst/transfer.png"
+ci_mixed -m pytest -q tests/test_transfer.py
+```
+
+The analysis replays decisions from saved p-values. It stops if the input is incomplete or mismatched. The [second implementation](../extension/replay_transfer.py) computes F1 from edge differences and balanced accuracy from correct decisions, then uses replicate counts to check all contrast intervals. It shares the original graph definitions, query bank and resampling seeds. [Design and limitations](protocol.md#choosing-a-test-across-generators)
+
 ## Repeat the hyperparameter study
 
 Use the [typed runtime](#run-the-typed-mixed-data-comparison) with Python 3.11, causal-learn 0.1.4.8, momentchi2 0.1.8 for Python and momentchi2 0.1.5 for R. Run inside a one-CPU allocation with numerical thread limits. Use an empty output root. For each block command, set `task_index` once per allocation and run all the stated indices. The commands that summarize a directory run once after the corresponding blocks finish.

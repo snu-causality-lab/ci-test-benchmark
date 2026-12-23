@@ -1,0 +1,17 @@
+{
+  "design": "Retrospective choice of one CI test across the frozen discovery generators",
+  "discovery_receipt_sha256": "5b87183c1c840ec6fa394098b0543878b1dd568c268fb4aca41f64b0b033b007",
+  "primary_training_parity": 0,
+  "reverse_training_parity": 1,
+  "bootstrap_seed": 2026122311,
+  "resamples": 4000,
+  "tie_tolerance": 1e-12,
+  "fixed_reference": "gfcm_author",
+  "primary_contrast": "fixed_minus_pilot",
+  "groups": {
+    "PC-continuous": [["random_order", "random_monotone"], ["preferential_attachment"]],
+    "PC-categorical": [["ordinal_collider"], ["binary_fork"]],
+    "PC-mixed": [["mixed_sinks"], ["mixed_collider"]],
+    "FCI-continuous": [["latent_double_collider", "latent_monotone"], ["latent_noncollider_chain"]]
+  }
+}

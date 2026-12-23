@@ -1,0 +1,35 @@
+{
+  "blocks": 880,
+  "datasets": 2400,
+  "source_sha256": "149dd3256d3bda3b0a011dd161b4c032df34a212ad51f9e8b9556c0c8531b1e8",
+  "manifest_sha256": "4bb05f6345bc4b7094b20f499c6ef4addaf060f4ca3a63d7491e1769c882700a",
+  "ordered_block_digests_sha256": "210fb24a80cbd766cd7d3e07c9324bcaeab6be9bb31871a00a1051d1c31a6b73",
+  "runtime_blocks": {
+    "3.11.18/1.26.4/x86_64": 880
+  },
+  "graph_instances": 18,
+  "independently_checked_labels": 4550,
+  "networkx": "3.4.2",
+  "discovery_receipt_sha256": "5b87183c1c840ec6fa394098b0543878b1dd568c268fb4aca41f64b0b033b007",
+  "archived_input": true,
+  "transfer_sha256": "6224290890757b8a686b82ce700f7ced6748e033c7472e1c4177853bb949abbb",
+  "resamples": 4000,
+  "scheduled": 10560,
+  "targets": 50,
+  "source_choices": 40,
+  "code": {
+    "transfer.py": "eef0494485343f88c3205167cf1900f62291d80dfb6aa542f69f15bc40e586aa",
+    "check_discovery.py": "e4bc1bf8692e922b220ddef7104384070b96423a8f5c59c8af4c52b4bf19536b",
+    "check_transfer.py": "b6c674c44f7532762131055c8975cea284b41ad14aa9c07d4d0268930701ec90",
+    "plot_transfer.py": "e16bad18d1e418542ab86136d75e8e0342d3de407d7e2edbca6026f12764716d"
+  },
+  "tables": {
+    "aggregate.csv": "2ce1efc4f22c3aac701e1e41bdd1bcd216b98aceda0e7cbfb540d43f2f2660cb",
+    "choices.csv": "7582334b6f2eae8d7cf66d4ef9b510959c4268fea93c21503b17bf886f1a3d4c",
+    "comparisons.csv": "f8cf0b906790381eb1accb3903d5a61dc574e179a0773b202533195f90322dec",
+    "methods.csv": "b1377d47415f72387bb234286cc9fe42c1179f172a3ed83cebb3d20a64dc1a08",
+    "reversed.csv": "0730a8602aee730da237458a2984fcfc146899cc7e6493e012b7574f8af61f64",
+    "reversed_choices.csv": "17e63fe0b1f391c047a8d86b2048db525c680e998eb00819a948a1cb1b31ed9e",
+    "summary.csv": "320dcb8dce14faaf2a1fd3afbf991fc8ec7b32ad686d626f228aa0de4d6c0b72"
+  }
+}

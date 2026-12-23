@@ -89,3 +89,47 @@ The runner measures the original adaptive search first. A query has one answer p
 Pointwise 95% percentile intervals use 2,000 resamples of whole datasets, paired across methods within each graph and parity. The intervals condition on the chosen graphs and query banks. The leave-one-DAG-out column counts how many of the six omissions preserve the fixed-query agreement verdict. F1 is undefined if both sets are empty. Precision and recall require a nonempty predicted and true set, respectively. The tables retain the number of defined values and successful runs. Skeleton SHD counts added and missing adjacencies. FCI endpoint F1 counts a shared edge with a different mark as one missing and one extra endpoint mark.
 
 **Resources.** Each process handles 12 draws of a single method, scenario and size on one logical CPU. Wall and process CPU times include the original adaptive search and its CI calls. Data generation, population checks, fixed queries and replays are outside the timer. The first draw includes any lazy backend initialization during the search. Warm summaries omit the first draw of each process. Peak RSS is the largest process high-water reading after a measured search and can include prior diagnostics in the same process. Allocation hosts and concurrent workloads varied. [Results and limitations](../results/discovery/README.md)
+
+## Choosing a test across generators
+
+This [retrospective analysis](../results/transfer/README.md) asks how much graph recovery changes when a researcher chooses a CI test using labelled simulations from a different generator. We specified the [transfer comparison](../suites/transfer.json) after inspecting the [discovery results](../results/discovery/README.md). It uses the archived nominal decisions at 5% with no additional CI calls. Neither the cutoff nor the candidate list depends on target performance.
+
+### Source and target
+
+The search algorithm, input panel, candidate configurations and sample size stay fixed. For each row below, take either side as the source and evaluate each scenario on the other side as a target. Multiple source views receive equal weight. An original dataset and its transformed view always stay on the same side.
+
+| Search and panel | First source | Second source |
+| --- | --- | --- |
+| PC-Stable, continuous | Random order and its monotone view | Preferential attachment |
+| PC-Stable, categorical | Ordinal collider | Binary fork |
+| PC-Stable, mixed | Mixed sinks | Mixed collider |
+| FCI, continuous | Latent double collider and its monotone view | Latent noncollider chain |
+
+At each sample size there are eight directions and ten target scenarios. Every rule uses the same four continuous or five categorical or mixed candidates from the [discovery manifest](../suites/discovery.json). Some are intentionally model-restricted controls. Each transferred rule chooses on 24 even-numbered datasets per source view. Hold that choice fixed across the 24 odd-numbered target datasets. The reversed split exchanges even and odd throughout. Both splits reuse the same archive.
+
+### Rules and outcomes
+
+| CSV rule | Selection criterion |
+| --- | --- |
+| `fixed` | Highest mean balanced accuracy on the source fixed queries |
+| `pilot` | Highest mean adjacency F1 in source searches |
+| `uniform` | Expected outcome if each eligible test is equally likely, without simulation labels |
+| `local_fixed`, `local_pilot` | Corresponding source criterion applied to the training half of the target scenario |
+| `oracle` | Highest mean F1 on the evaluation half itself, an optimistic hindsight reference |
+
+The two source rules need labels for the source only. The local rules assume access to labelled simulations of the same graphs. We also compare both source rules with always using GFCM, the only configuration shared by all three panels. This common reference was chosen for the retrospective comparison. All candidates within 10⁻¹² of the maximum unrounded score share equal weight. For ties and uniform selection we average the individual outcomes without combining graphs or p-values. A missing trial or failed call stops this complete-archive comparison. No method is dropped to obtain a complete panel.
+
+The primary contrast is the target mean adjacency F1 of `fixed` minus that of `pilot`. Regret is the best observed target mean minus the selected mean. The best observed mean can overstate attainable performance. The `minus_local` columns subtract the corresponding same-scenario control, so a negative value indicates a loss from transferring. Fixed-query Type I error and power average the native rejection fractions equally over represented orders within each truth class and then over datasets. They are evaluation outcomes only. No target size screen or generator-specific calibration enters selection.
+
+Target costs are means of the original warm searches, excluding the first replicate in each block of 12. All 24 odd draws and 20 of 24 even draws are warm. Peak RSS is the largest recorded worker high-water mark among eligible winners on that half, including earlier activity in the process. The measurements exclude the cost of choosing a method. Worker hosts varied. The orientation columns contain mean collider recall only when defined throughout the cell, and FCI additionally reports mean endpoint F1 and exact PAG recovery.
+
+### Uncertainty and weighting
+
+We report two paired bootstrap summaries from 4,000 resamples. Each resample keeps all methods together on each dataset, preserves graph and split membership, and uses common draws for linked views. A random stream is keyed by data stream, sample size, graph seed and parity. This also preserves shared discrete observations across the ordinal and mixed views.
+
+- The 2.5th and 97.5th percentiles in `_lo` and `_hi` hold the observed training choices fixed and resample evaluation datasets. These are pointwise 95% intervals conditional on the observed choices, graphs and query banks.
+- The `_reselect_lo` and `_reselect_hi` percentiles also resample the training data and repeat the selection in every draw. These ranges describe sensitivity to choosing among close scores. Selection is discontinuous near ties, so the ranges carry no nominal coverage claim. Method selection weights average over training resamples with ties divided equally.
+
+The main mean weights each of the 50 scenario and sample-size cells equally. In `equal_streams`, average the views within each search, panel, target stream and sample size first, giving 40 equal contributions. Group summaries weight their cells equally. We pool each bootstrap draw before taking percentiles. Positive, tied and negative counts always refer to individual cells. These dependent counts do not support binomial inference. The intervals have no multiplicity adjustment.
+
+Each panel offers only one other source. The two Gaussian DAG rules share initial seeded colliders. Sample sizes, observation laws, graph structure and graph size can affect performance, and some changes occur together. These results are conditional on the chosen simulations and cannot establish generalization to independent networks.

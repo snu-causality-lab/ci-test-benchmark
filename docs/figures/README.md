@@ -16,4 +16,6 @@ Regenerate the PNG from the repository root with NumPy and Matplotlib installed.
 python3 plot_extension.py
 ```
 
-See also the [original holdout figure](../../results/holdout-frozen/holdout.pdf) and the [cold runtime scaling figure](../../results/extension-cost/timing.pdf).
+The [external network heatmap](../../results/networks/selection.png) shows differences in adjacency F1 when CI tests are chosen using fixed queries, pilot PC-Stable searches, or uniform choice. Its rows distinguish development simulations from selection on other external networks. [Interpret the selection results](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
+
+See also the [holdout figure](../../results/holdout-frozen/holdout.pdf) and the [cold runtime scaling figure](../../results/extension-cost/timing.pdf).

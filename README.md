@@ -1,40 +1,38 @@
 # Conditional independence test benchmark
 
-Compare conditional independence (CI) tests on shared synthetic datasets for continuous, categorical, and mixed inputs. The results cover standalone Type I error, power, runtime, memory, and completion, as well as graph recovery in PC-Stable and FCI.
+Compare conditional independence (CI) tests on shared continuous, categorical, and mixed datasets. The benchmark measures standalone Type I error, power, completion, time, and memory. Discovery results cover PC-Stable and FCI on designed graphs and PC-Stable on simulated draws from nine published fitted networks.
 
-The SNU Causality Lab led this project and used an AI-driven workflow to develop the benchmark, run experiments, and check implementations. [Implementation checks](docs/implementation.md) · [Reproduction guide](docs/reproduction.md)
+[Choose a test by data type](docs/methods.md#choose-a-ci-test) · [Results on nine external networks](results/networks/README.md) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-[Choose a CI test](docs/methods.md#choose-a-ci-test) · [PC-Stable and FCI results](results/README.md#causal-discovery) · [Run a quickstart](docs/reproduction.md#quickstart)
-
-## Find results for your data
-
-| What you need | Where to start |
-| --- | --- |
-| Continuous Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
-| Nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
-| Categorical inputs | [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) · [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) |
-| Mixed or ordinal inputs | [Choose by X, Y, and Z](docs/methods.md#mixed-data) · [Mixed and ordinal results](results/typed-mixed/accuracy/README.md) |
-| Sensitivity to hyperparameters | [KCI bandwidths, RCIT and RCoT features, and GCM-KRR penalties](results/sensitivity/README.md) · [Heatmap](results/sensitivity/primary.png) |
-| Choosing a test for a different population | [How well do test choices transfer?](results/transfer/README.md) · [50 target comparisons](results/transfer/transfer.png) |
-| External benchmark networks | [Nine fitted networks across three data types](results/networks/README.md) · [Selection results](results/networks/selection.png) |
-| Causal discovery | [Does standalone accuracy predict graph recovery?](results/discovery/README.md) · [Why PC-Stable missed a mixed-data collider](results/discovery/README.md#why-did-pc-stable-miss-the-collider) |
-| Time or memory limit | [Single-CPU resource profiles](results/README.md#time-and-memory) |
+For a standalone test with continuous endpoints and mixed covariates, start with the [mixed-conditioning comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). Check Type I error and completion before comparing power and cost. For graph discovery, start with [PC-Stable and FCI recovery](results/README.md#causal-discovery).
 
 ## Results at a glance
 
-[![Selected typed-suite scenarios. For each test, adjacent cells show Type I error at nominal 5%, Type I error after calibration, and power after calibration.](docs/figures/typed-overview.png)](docs/figures/typed-mixed.png)
+[![Selected typed-suite scenarios showing Type I error at nominal 5%, Type I error after calibration, and power after calibration](docs/figures/typed-overview.png)](docs/figures/typed-mixed.png)
 
-The heatmap shows four of the seven typed scenarios. Calibration uses separate reference nulls for each configuration and scenario. The resulting cutoff is applied to both evaluation nulls and alternatives. [Full heatmap and figure guide](docs/figures/README.md) · [38 configurations, including variants of the same test](results/typed-mixed/catalog/README.md)
+The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
 
-### Does a good choice carry over to another population?
+## Find results for your data
 
-We chose a CI test on one simulated population and evaluated it in PC-Stable or FCI on another. Ranking tests by fixed-query balanced accuracy improved mean adjacency F1 by **0.99 points** on a 0–100 scale over uniform choice. Ranking them by pilot graph recovery improved it by **1.09 points**. Both rules lost to uniform choice in some settings, and their order changed when we swapped the sample halves. [Selection errors, costs and uncertainty](results/transfer/README.md)
+| Inputs or priority | Where to look |
+| --- | --- |
+| Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
+| Continuous with nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
+| Categorical | [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
+| Mixed or ordinal | [Choose by the types of X, Y, and the conditioning variables](docs/methods.md#mixed-data) · [Type I error and power](results/typed-mixed/accuracy/README.md) |
+| Runtime, memory, or hyperparameters | [Single-CPU profiles](results/README.md#time-and-memory) · [Sensitivity to kernel width, feature count, and ridge](results/sensitivity/README.md) |
 
-[![Differences in graph recovery for tests selected on another population, by target scenario and sample size](results/transfer/transfer.png)](results/transfer/README.md)
+## Causal discovery and test selection
 
-On nine external fitted networks, pilot search improved mean adjacency F1 by 2.44 points over fixed-query selection when both learned from other networks of the same data type. It used 10.5 times the summed training worker time. Choices fixed on the development simulations differed by 0.06 points. [External network results and heatmap](results/networks/README.md)
+| What you want to know | Results |
+| --- | --- |
+| How do tests perform on published networks? | [Nine fitted networks and 2,160 simulated datasets](results/networks/README.md) · [Per-test error, power, time, and memory](results/networks/methods.csv) |
+| Does a test choice work on a different network? | When both rules learned from other networks of the same data type, pilot search gained 2.44 mean adjacency F1 points over fixed queries and used 10.5× the summed training worker time. [External network study](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) · [Heatmap](results/networks/selection.png) · [Transfer across designed simulations](results/transfer/README.md) |
+| How do the tests affect PC-Stable and FCI? | [Graph recovery across five sample sizes](results/discovery/README.md) · [Other PC-Stable and FCI studies](results/README.md#causal-discovery) |
 
-[All results](results/README.md) · [Data generators](docs/data.md) · [Experimental protocol](docs/protocol.md) · [Reproduction and installed backends](docs/reproduction.md) · [Literature](docs/literature.md)
+[Data generators](docs/data.md) · [Experimental protocol](docs/protocol.md) · [Implementation checks](docs/implementation.md) · [Reproduction guide](docs/reproduction.md) · [Literature](docs/literature.md)
+
+The SNU Causality Lab led this project and used an AI-driven workflow for development, experiments, and implementation checks.
 
 ## License
 

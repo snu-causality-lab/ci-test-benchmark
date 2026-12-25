@@ -1,5 +1,7 @@
 # Choosing a conditional independence test
 
+[Compare configurations](ci-tests/README.md) for evaluated Type I error, calibrated power, tuning sensitivity, and method-specific use cases.
+
 ## Choose a CI test
 
 For a query $X \perp Y \mid Z$, start with the types of X and Y and the types and number of columns in Z. Choose evidence near your sample size and the kind of dependence you want to detect. Within that setting, compare Type I error and completion before interpreting power, then compare resources within the same execution mode.

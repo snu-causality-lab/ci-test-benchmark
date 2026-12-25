@@ -1,0 +1,37 @@
+# FastKCI
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Consider the recorded implementation if dense KCI memory is the bottleneck. Compare its timing and calibration at the intended sample size and partition settings.
+
+**Working model or statistic.** Partitioned kernel computations with a spectral reference in the measured causal-learn port.
+
+## Evidence from the benchmark
+
+**Strengths.** On five cold null calls at n = 1,536, measured FastKCI used 155.5 MiB median peak RSS compared with 317.0 MiB for dense causal-learn RBF KCI.
+
+**Limitations.** On the same calls, FastKCI took 10.03 s median wall time and dense causal-learn RBF KCI took 5.41 s. On the n = 144 sign-switch alternative, FastKCI had 12.5% calibrated power at 6.2% attained Type I error.
+
+[Single-CPU scaling and memory](../../results/extension-cost/cost/README.md) · [Independent-null calibrated sign-switch results](../../results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Measured port and manuscript differences](../../docs/implementation.md#what-the-packages-run)
+
+**Tuning.** The benchmark profile uses the causal-learn 0.1.4.8 partition defaults throughout.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+<a name="fastkci-author"></a>
+
+### FastKCI (author)
+
+`fastkci_author` · causal-learn==0.1.4.8 + joblib==1.3.2 · Minimum conditioning variables 0.
+
+author package defaults: 10 mixture components, 8 partition draws, Dirichlet concentration 500 per component, empirical Gaussian widths, conditioning ridge 0.001, 5000 spectral null draws with a strict upper-tail count, no GP width tuning, and GP likelihoods for partition weights. Conditional blocks below six rows are skipped by the package. Empty Z uses FastKCI_UInd. The adapter sequences joblib tasks on one thread and supplies a legacy NumPy seed.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [2] | 19.4–32.5% | Weak [2] | 13.1% | -38.7 |
+
+**Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

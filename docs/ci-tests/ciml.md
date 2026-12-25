@@ -1,0 +1,38 @@
+# CIml
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Consider it as a prediction-based comparison for continuous or mixed inputs when a costly model-selection procedure is feasible. Check native Type I error and the alternatives resembling your application.
+
+**Working model or statistic.** Cross-validated machine-learning predictions with prediction swaps and directional p-value combination.
+
+## Evidence from the benchmark
+
+**Strengths.** On the extension continuous–binary design at n = 160, the graded alternative had 65.0% power after independent null calibration, with an attained Type I error of 7.5%. All 320 evaluation calls completed across the null and both alternatives.
+
+**Limitations.** In the same design, calibrated power was 5.0% for the symmetric alternative, and median warm runtime on the null was 54.93 seconds per call. Native Type I error on the extension copula at n = 144 was 1.25%.
+
+[Extension accuracy and warm per-call timing](../../results/extension-accuracy/accuracy/metrics.csv) · [Native symmetry and p-value merging](../../docs/implementation.md#what-the-packages-run) · [Measured fresh-worker cost](../../results/extension-cost/cost/README.md)
+
+**Tuning.** The benchmark uses the pinned symmetric procedure and does not sweep the model grid, fold count, or swap count.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+<a name="ciml-author"></a>
+
+### CIml symmetric (author)
+
+`ciml_author` · CIml author source at ba122c170cad21b097e1f8695dc4231beea04cc7 + xgboost-cpu==3.1.3 · Minimum conditioning variables 0.
+
+Author CIml_sym, default model and preprocessing grid and 1,000 prediction swaps. Ten folds through n=1,000 and five thereafter, native categorical type inference, both endpoint directions with the authors' p-value combination. One joblib worker, one XGBoost thread, and seeded NumPy legacy RNG.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | △ [2] | 1.2% | Standard [2] | 4.4% | +1.2 |
+| Mixed | △ [1] | 8.1% | Strong [2] | 35.0% | +10.3 |
+
+**Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

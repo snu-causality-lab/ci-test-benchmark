@@ -1,0 +1,67 @@
+# Generalised covariance measure (GCM)
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Compare OLS GCM when both conditional means are plausibly linear. For smooth nonlinear means and a directional residual association, try the KRR fits and check their null rates at the relevant conditioning dimension.
+
+**Working model or statistic.** Studentized residual covariance with conditional mean fits.
+
+## Evidence from the benchmark
+
+**Strengths.** OLS GCM gave adjacency F1 of 96.7 out of 100 on ECOLI70 at n = 500, with 48 of 48 searches complete. At n = 288 with seven conditioners, the 0.0001 KRR ridge gave 96.5% calibrated power for the directional copula alternative.
+
+**Limitations.** Median-RBF GCM-KRR with ridge 0.001 had calibrated power of 2.5% on each of the two n = 192 tail alternatives, which have zero conditional covariance.
+
+[ECOLI70 per-method results](../../results/networks/methods.csv) · [Kernel-ridge sensitivity study](../../results/sensitivity/README.md) · [Tail-dependence comparison](../../results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) · [GCM and its assumptions](../../docs/journal-methods.md)
+
+**Tuning.** At n = 288 with seven conditioners, changing KRR ridge from 0.001 to 0.01 moved native Type I error from 8.5% to 91.25% in the copula design. The OLS configuration has no ridge or bandwidth.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+[`gcm_linear`](#gcm-linear) · [`gcm_krr`](#gcm-krr) · [`gcm_krr_low_ridge`](#gcm-krr-low-ridge)
+
+<a name="gcm-linear"></a>
+
+### GCM with OLS
+
+`gcm_linear` · NumPy/SciPy · Minimum conditioning variables 0.
+
+in-sample conditional means using OLS, studentized residual covariance, normal reference.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | ○ [15] | 3.8–7.3% | Standard [15] | 33.7% | +1.6 |
+
+Native Type I error on designed-graph fixed queries was 1.7–28.7% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
+**Measured time and memory.** [External warm query and search phases](../../results/networks/methods.csv)
+
+The ridge sensitivity evidence on this page concerns kernel-ridge nuisance fits. The OLS configuration has no ridge or bandwidth.
+
+<a name="gcm-krr"></a>
+
+### GCM with Gaussian kernel ridge
+
+`gcm_krr` · NumPy/SciPy · Minimum conditioning variables 0.
+
+in-sample conditional means, centered RBF on standardized Z, nonzero median distance width, ridge 0.001 in the average-loss objective, normal reference.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [8] | 3.8–11.8% | Variable [10] | 3.8% | -0.4 |
+
+<a name="gcm-krr-low-ridge"></a>
+
+### GCM with Gaussian kernel ridge, lower penalty
+
+`gcm_krr_low_ridge` · NumPy/SciPy · Minimum conditioning variables 0.
+
+GCM-KRR with average-loss ridge 0.0001. otherwise identical to gcm_krr.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [4] | 5.2–10.5% | Variable [8] | 5.5% | -0.9 |

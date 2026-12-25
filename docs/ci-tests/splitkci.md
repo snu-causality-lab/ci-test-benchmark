@@ -1,0 +1,49 @@
+# SplitKCI
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Consider for continuous triples with nonempty Z when evaluating sample-split kernel methods. Allow enough rows for the nuisance folds and verify native Type I error for the target conditioning dimension.
+
+**Working model or statistic.** Sample-split kernel conditional mean embeddings and a wild-bootstrap reference.
+
+## Evidence from the benchmark
+
+**Strengths.** The 199-draw configuration completed all 800 short copula holdout evaluation calls across the null and two alternatives. Median warm time on its sign-switch alternative was 8.3 ms.
+
+**Limitations.** The 199-draw configuration rejected 17.5% of short copula nulls and all 400 wide copula nulls at nominal 5%. Its independently calibrated sign-switch power was 16.5% in the short case and 0.0% in the wide case, where the calibrated rule also rejected no evaluation nulls.
+
+[Frozen short and wide copula holdout values](../../results/holdout-frozen/summary/metrics.csv) · [SplitKCI resolution study design](../../suites/splitkci-resolution.json) · [Fixed-split implementation checks](../../docs/implementation.md)
+
+**Tuning.** The resolution manifest varies the wild-draw count within the fixed-half-split configuration. The public holdout table reports the 199-draw arm.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+[`splitkci_fixed`](#splitkci-fixed) · [`splitkci_fixed_1999`](#splitkci-fixed-1999)
+
+<a name="splitkci-fixed"></a>
+
+### SplitKCI fixed holdout
+
+`splitkci_fixed` · NumPy/SciPy fixed-holdout implementation of Pogodin et al. (arXiv:2402.13196v2) · Minimum conditioning variables 1.
+
+Random fixed half holdout with two equal training folds, both endpoint CMEs split, author Gaussian precision grid and LOO ridge search in each fold, unbiased statistic, inclusive add-one Rademacher wild bootstrap with 199 draws, no auxiliary data. The conditioning statistic uses the precision of the first Y fit.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [4] | 10.8–100.0% | Weak [4] | 7.8% | -12.9 |
+
+<a name="splitkci-fixed-1999"></a>
+
+### SplitKCI fixed holdout with 1999 wild draws
+
+`splitkci_fixed_1999` · NumPy/SciPy fixed-holdout implementation of Pogodin et al. (arXiv:2402.13196v2) · Minimum conditioning variables 1.
+
+Random fixed half holdout with two equal training folds, both endpoint CMEs split, author Gaussian precision grid and LOO ridge search in each fold, unbiased statistic, inclusive add-one Rademacher wild bootstrap with 1999 draws, no auxiliary data. The conditioning statistic uses the precision of the first Y fit.
+
+The rating sources have no comparable rows for this configuration.
+
+The [resolution suite manifest](../../suites/splitkci-resolution.json) records the larger wild-bootstrap budget.

@@ -1,0 +1,37 @@
+# Conditional distance covariance
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Use this comparison for continuous queries with nonempty Z when kernel smoothing in the conditioning space is plausible and all-pairs computation is affordable.
+
+**Working model or statistic.** Distance-covariance V-statistic with kernel smoothing in continuous Z and a local bootstrap.
+
+## Evidence from the benchmark
+
+**Strengths.** In the extension copula at n = 144 with two conditioning variables, native Type I error was 5.6%. The sign-switch alternative had 31.2% power at the native cutoff and after independent null calibration.
+
+**Limitations.** In the extension tail design at n = 192 with three conditioning variables, native Type I error was 18.1%. Independent calibration yielded 1.25% evaluation Type I error, 2.5% tail-agreement power and 0% tail-switch power. The warm median null call took 12.06 seconds.
+
+[Copula and tail rates and timing](../../results/extension-accuracy/accuracy/metrics.csv) · [Pinned V-statistic and bootstrap](../../docs/implementation.md#what-the-packages-run) · [Extension sample sizes and conditioning dimensions](../../suites/extension-frozen.json)
+
+**Tuning.** The extension varies the generating design and Z dimension with the native bandwidth rule in place, so it does not isolate bandwidth sensitivity.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+<a name="cdcsis-author"></a>
+
+### Conditional distance covariance
+
+`cdcsis_author` · embedded R cdcsis==2.0.5 · Minimum conditioning variables 1.
+
+cdcov.test package V-statistic with 99 local bootstrap draws and a Gaussian conditioning kernel. Uses the package bandwidth (bw.nrd0 as the kernel variance for d=1, diag(ks::Hpi.diag) for d=2 or 3, coordinate-wise bw.nrd for d>=4). Euclidean distances, serial native bootstrap, inclusive add-one p-value.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [2] | 5.6–18.1% | Weak [2] | 25.6% | -26.2 |
+
+**Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

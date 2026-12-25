@@ -1,0 +1,35 @@
+# Randomized Conditional Independence Test (RCIT)
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Consider for repeated continuous CI queries when random features and short per-query times are useful. Check Type I error across the conditioning dimensions you expect to reach.
+
+**Working model or statistic.** Random Fourier features for a kernel CI statistic with residualization.
+
+## Evidence from the benchmark
+
+**Strengths.** The 100-feature Python port had 54.0% calibrated sign-switch power and 3.75% attained Type I error in the n = 144 short copula holdout. Median warm time for that alternative was 7.5 ms.
+
+**Limitations.** At n = 1,000 with seven conditioners in the transformed-copula null, the 100-feature Python port still rejected 22.7% at nominal 5%. The authors' R version rejected 24.7% on the same draws.
+
+[Short-copula holdout estimates and warm timing](../../results/holdout-frozen/summary/metrics.csv) · [25 to 200 Fourier features](../../results/sensitivity/rates.csv) · [Paired R and Python null results at n = 1,000](../../results/sensitivity/README.md#random-features-at-1000-observations)
+
+**Tuning.** At n = 288 and seven conditioners, increasing Z features from 25 to 100 raised calibrated sign-switch power from 6.0% to 49.0% in the sensitivity grid.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+<a name="rcit-causal-learn"></a>
+
+### RCIT (causal-learn Python port)
+
+`rcit_causal_learn` · causal-learn==0.1.4.8 + momentchi2==0.1.8 · Minimum conditioning variables 0.
+
+causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [4] | 6.5–21.8% | Standard [8] | 25.5% | -0.7 |

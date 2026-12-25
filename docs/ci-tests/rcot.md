@@ -1,0 +1,53 @@
+# Randomized Conditional Correlation Test (RCoT)
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Consider for repeated continuous CI queries when dense KCI is expensive. Check the noise model and Type I error as conditioning sets grow, especially before using a small feature budget.
+
+**Working model or statistic.** Conditional correlation of finite Fourier feature maps.
+
+## Evidence from the benchmark
+
+**Strengths.** The 100-feature configuration reached 57.5% calibrated power at 2.5% attained Type I error in the n = 144 sign-switch extension scenario. Median warm time for the alternative was 11.2 ms.
+
+**Limitations.** At n = 1,000 with seven conditioners, Python RCoT with 25 features rejected 5.6% of Strobl post-nonlinear nulls and 99.8% of transformed-copula nulls at nominal 5%. The 100-feature port rejected 55.7% of the latter nulls.
+
+[Short sign-switch calibrated results](../../results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Per-query time](../../results/extension-accuracy/accuracy/metrics.csv) · [Feature-count sensitivity and author R comparison](../../results/sensitivity/README.md#random-features-at-1000-observations) · [Main feature-count grid](../../results/sensitivity/rates.csv)
+
+**Tuning.** At n = 288 with seven conditioners, calibrated sign-switch power rose from 8.0% at 25 features to 63.0% at 100 and fell to 42.0% at 200 in the sensitivity grid.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+[`rcot_causal_learn`](#rcot-causal-learn) · [`rcot_causal_learn_rff25`](#rcot-causal-learn-rff25)
+
+<a name="rcot-causal-learn"></a>
+
+### RCoT (causal-learn Python port)
+
+`rcot_causal_learn` · causal-learn==0.1.4.8 + momentchi2==0.1.8 · Minimum conditioning variables 0.
+
+causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [22] | 4.2–27.0% | Variable [29] | 28.3% | -0.3 |
+
+Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
+**Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)
+
+<a name="rcot-causal-learn-rff25"></a>
+
+### RCoT with 25 conditioning features (causal-learn Python port)
+
+`rcot_causal_learn_rff25` · causal-learn==0.1.4.8 + momentchi2==0.1.8 · Minimum conditioning variables 0.
+
+causal-learn Python port, standardized Gaussian random Fourier features (25 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [4] | 7.5–95.2% | Standard [6] | 7.3% | -2.1 |

@@ -1,0 +1,40 @@
+import pytest
+
+from extension.build_method_profiles import Cell, power_grade, reference_differences, render
+
+
+def cell(method, outcome, rate, completed=100):
+    return Cell("test", "", "Continuous", "fixture", 200, method, outcome, "",
+                "calibrated", 100, completed, rate, None, None)
+
+
+def test_power_compares_families_and_excludes_failed_or_oracle_rows():
+    rates = {"a1": .8, "a2": .9, "b": .2, "c": .5, "failed": .9, "oracle": .95}
+    families = {"a1": "a", "a2": "a", "b": "b", "c": "c", "failed": "d", "oracle": "e"}
+    nulls = [cell(method, "null", .05) for method in rates]
+    alts = [cell(method, "dependence", value, 99 if method == "failed" else 100)
+            for method, value in rates.items()]
+    differences = reference_differences(nulls + alts, families, {"oracle"})
+    assert len(differences) == 4
+    assert differences[alts[0].key] == pytest.approx(.30)
+    assert differences[alts[2].key] == pytest.approx(-.30)
+    assert differences[alts[3].key] == 0
+
+
+def test_inclusive_power_boundaries_and_minimum_coverage():
+    margin = .7 - .6
+    assert power_grade([margin, margin]) == "Strong"
+    assert power_grade([-margin, -margin]) == "Weak"
+    assert power_grade([-margin, margin]) == "Variable"
+    assert power_grade([margin]) == "—"
+
+
+def test_all_profiles_rebuild_byte_for_byte(tmp_path):
+    from extension.build_method_profiles import GUIDE
+
+    configs, profiles, evidence = render(tmp_path)
+    assert configs > profiles > 0 and evidence > configs
+    expected = {p.name for p in GUIDE.iterdir() if p.suffix in {".md", ".csv"}}
+    assert {p.name for p in tmp_path.iterdir()} == expected
+    for name in expected:
+        assert (tmp_path / name).read_bytes() == (GUIDE / name).read_bytes()

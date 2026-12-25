@@ -1,0 +1,41 @@
+# GFCM
+
+[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+
+## When to try it
+
+Try GFCM when a mixed query may involve conditional scale or category-probability changes. Check native Type I error and search time on a comparable setting.
+
+**Working model or statistic.** Typed residual features and cross-fitted conditional models.
+
+## Evidence from the benchmark
+
+**Strengths.** On the continuous–nominal quadratic alternative with rare conditioning categories, native power reached 93.8% with Type I error of 6.9%.
+
+**Limitations.** On ALARM at n = 500, fixed-query Type I error was 28.3% and median warm PC-Stable wall time was 2.82 seconds. These results use the original author defaults.
+
+[Rare conditioning categories](../../results/typed-mixed/accuracy/README.md#rare-categories-in-z) · [External-network methods and timings](../../results/networks/methods.csv) · [Implementation and pinned source](../../docs/implementation.md#what-the-packages-run)
+
+**Tuning.** The GFCM benchmark arm fixes the published settings. The FFCI residualization and calibration replay does not vary the GFCM defaults.
+
+## Results by configuration and input type
+
+The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+
+<a name="gfcm-author"></a>
+
+### GFCM (author)
+
+`gfcm_author` · GFCM author Python source at 87ef91def09b683b52ab04ddf505f2b407f41e53 · Minimum conditioning variables 0.
+
+Published unified_test defaults: five-fold spline nuisance fit, rank-transformed Z, absolute scale residuals, quantiles .1/.5/.9, chi-square block calibration and p3 combination. declared column types and per-query seed.
+
+| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| --- | --- | --- | --- | --- | --- |
+| Continuous | × [18] | 4.9–14.4% | Standard [18] | 29.2% | -1.9 |
+| Categorical | × [18] | 4.7–28.3% | Standard [17] | 57.3% | -1.6 |
+| Mixed | × [21] | 5.9–20.7% | Variable [18] | 50.8% | +0.0 |
+
+Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
+**Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

@@ -1,0 +1,773 @@
+{
+  "families": [
+    {
+      "slug": "fisher-z",
+      "title": "Fisher Z",
+      "ids": [
+        "fisher_z"
+      ],
+      "structure": "Partial correlation under joint Gaussianity",
+      "settings": "No tuning in this configuration",
+      "sensitivity": "No tuning",
+      "sensitivity_note": "The registered test fits OLS with an intercept and has no bandwidth, feature count, or resampling budget to choose.",
+      "fit": "Start here for continuous data when joint Gaussianity is plausible and you need a fast sensitivity-analysis baseline for graph search.",
+      "strengths": "In the continuous Gaussian control at n = 200, native Type I error was 2.5%, power was 95.0%, and all 240 calls completed.",
+      "limitations": "On the monotone-transformed continuous discovery design at n = 2,000, Type I error reached 30.4% on the fixed CI queries. Calibrated power for the sign-changing copula at n = 144 was 8.8%.",
+      "evidence": [
+        {
+          "label": "Gaussian control",
+          "path": "results/typed-mixed/accuracy/README.md#continuous-gaussian"
+        },
+        {
+          "label": "Monotone-transformed discovery results",
+          "path": "results/discovery/recovery.csv"
+        },
+        {
+          "label": "Sign-changing copula",
+          "path": "results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association"
+        }
+      ]
+    },
+    {
+      "slug": "gcm",
+      "title": "Generalised covariance measure (GCM)",
+      "ids": [
+        "gcm_linear",
+        "gcm_krr",
+        "gcm_krr_low_ridge"
+      ],
+      "structure": "Studentized residual covariance with conditional mean fits",
+      "settings": "OLS or median-RBF kernel ridge at 0.001 or 0.0001",
+      "sensitivity": "Sensitive",
+      "sensitivity_note": "At n = 288 with seven conditioners, changing KRR ridge from 0.001 to 0.01 moved native Type I error from 8.5% to 91.25% in the copula design. The OLS configuration has no ridge or bandwidth.",
+      "fit": "Compare OLS GCM when both conditional means are plausibly linear. For smooth nonlinear means and a directional residual association, try the KRR fits and check their null rates at the relevant conditioning dimension.",
+      "strengths": "OLS GCM gave adjacency F1 of 96.7 out of 100 on ECOLI70 at n = 500, with 48 of 48 searches complete. At n = 288 with seven conditioners, the 0.0001 KRR ridge gave 96.5% calibrated power for the directional copula alternative.",
+      "limitations": "Median-RBF GCM-KRR with ridge 0.001 had calibrated power of 2.5% on each of the two n = 192 tail alternatives, which have zero conditional covariance.",
+      "evidence": [
+        {
+          "label": "ECOLI70 per-method results",
+          "path": "results/networks/methods.csv"
+        },
+        {
+          "label": "Kernel-ridge sensitivity study",
+          "path": "results/sensitivity/README.md"
+        },
+        {
+          "label": "Tail-dependence comparison",
+          "path": "results/extension-accuracy/accuracy/README.md#continuous-tail-dependence"
+        },
+        {
+          "label": "GCM and its assumptions",
+          "path": "docs/journal-methods.md"
+        }
+      ],
+      "configuration_sensitivity": {
+        "gcm_linear": "No tuning"
+      },
+      "configuration_settings": {
+        "gcm_linear": "None for OLS",
+        "gcm_krr": "Median width, ridge 0.001",
+        "gcm_krr_low_ridge": "Median width, ridge 0.0001"
+      }
+    },
+    {
+      "slug": "wgcm",
+      "title": "Weighted generalised covariance measure (WGCM)",
+      "ids": [
+        "wgcm_gam_author"
+      ],
+      "structure": "Weighted cross-moments after GAM conditional mean fits",
+      "settings": "Fixed sign weights and 499 null simulations",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark used the authors' fixed weights and one nuisance-fitting configuration.",
+      "fit": "Consider WGCM for continuous endpoints and smooth additive conditional means when the residual association may switch sign with the covariates.",
+      "strengths": "WGCM had 93.5% calibrated power for the sign-switching copula at n = 144 with two conditioners and 100.0% at n = 288 with seven.",
+      "limitations": "Calibrated power on the four tail-dependence alternatives ranged from 3.0% to 5.0%. The measured configuration requires nonempty continuous Z.",
+      "evidence": [
+        {
+          "label": "Holdout rejection rates and runtime",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "Holdout designs and sample sizes",
+          "path": "suites/holdout-frozen.json"
+        },
+        {
+          "label": "WGCM method and source paper",
+          "path": "docs/journal-methods.md"
+        }
+      ]
+    },
+    {
+      "slug": "gfcm",
+      "title": "GFCM",
+      "ids": [
+        "gfcm_author"
+      ],
+      "structure": "Typed residual features and cross-fitted conditional models",
+      "settings": "Published spline, feature, and block-calibration defaults",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The GFCM benchmark arm fixes the published settings. The FFCI residualization and calibration replay does not vary the GFCM defaults.",
+      "fit": "Try GFCM when a mixed query may involve conditional scale or category-probability changes. Check native Type I error and search time on a comparable setting.",
+      "strengths": "On the continuous–nominal quadratic alternative with rare conditioning categories, native power reached 93.8% with Type I error of 6.9%.",
+      "limitations": "On ALARM at n = 500, fixed-query Type I error was 28.3% and median warm PC-Stable wall time was 2.82 seconds. These results use the original author defaults.",
+      "evidence": [
+        {
+          "label": "Rare conditioning categories",
+          "path": "results/typed-mixed/accuracy/README.md#rare-categories-in-z"
+        },
+        {
+          "label": "External-network methods and timings",
+          "path": "results/networks/methods.csv"
+        },
+        {
+          "label": "Implementation and pinned source",
+          "path": "docs/implementation.md#what-the-packages-run"
+        }
+      ]
+    },
+    {
+      "slug": "g2",
+      "title": "Stratified likelihood-ratio G²",
+      "ids": [
+        "g2_stratified_asymptotic",
+        "g2_stratified_perm"
+      ],
+      "structure": "Categorical contingency tables within exact Z strata",
+      "settings": "Chi-square reference or 199 within-stratum permutations",
+      "sensitivity": "Limited comparison",
+      "sensitivity_note": "Changing the reference from chi-square to permutations changed sparse-stratum Type I error from 99.4% to 5.6%. The number of permutations was fixed.",
+      "fit": "Use the chi-square arm as a baseline for well-populated categorical strata. Include the permutation arm when many strata have small counts and within-stratum exchangeability is appropriate.",
+      "strengths": "For two binary conditioning variables at n = 320, both references gave at least 95.0% native power, no more than 4.4% Type I error, and 240 of 240 complete calls.",
+      "limitations": "With seven binary conditioners at the same n, the chi-square arm rejected 159 of 160 nulls and its 100% alternative rejection rate is hard to interpret. Permutation G² rejected 9 of 160 nulls and 24 of 80 alternatives.",
+      "evidence": [
+        {
+          "label": "Dense binary strata",
+          "path": "results/extension-categorical/accuracy/README.md#dense-binary-strata"
+        },
+        {
+          "label": "Sparse binary strata",
+          "path": "results/extension-categorical/accuracy/README.md#sparse-binary-strata"
+        }
+      ],
+      "configuration_sensitivity": {
+        "g2_stratified_asymptotic": "No tuning"
+      },
+      "configuration_settings": {
+        "g2_stratified_asymptotic": "Chi-square reference",
+        "g2_stratified_perm": "199 within-stratum permutations"
+      }
+    },
+    {
+      "slug": "wuci",
+      "title": "Weighted U-statistic CI (wUCI)",
+      "ids": [
+        "wuci_author"
+      ],
+      "structure": "Fixed-margin resampling of weighted categorical U-statistics",
+      "settings": "Author weights and 199 Monte Carlo tables",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark used the pinned author's weighted test and one fixed-margin resampling budget.",
+      "fit": "Include this test for categorical X, Y and Z when a fixed-margin reference within exact strata is suitable. Check sparse cases separately as the conditioning support grows.",
+      "strengths": "In the dense binary case at n = 320, native Type I error was 3.1% and power was 96.2%. All 240 calls completed.",
+      "limitations": "With seven binary conditioners at the same sample size, Type I error was 6.2% and power fell to 9 of 80 alternatives. A pinned-package fixture also records a floating-point tie that changes under a relabeling.",
+      "evidence": [
+        {
+          "label": "Dense and sparse categorical results",
+          "path": "results/extension-categorical/accuracy/README.md"
+        },
+        {
+          "label": "Fixed-margin implementation check and numerical tie",
+          "path": "docs/implementation.md"
+        }
+      ]
+    },
+    {
+      "slug": "cg-lrt",
+      "title": "Conditional Gaussian likelihood-ratio test (micd)",
+      "ids": [
+        "cg_lrt_micd"
+      ],
+      "structure": "Conditional Gaussian likelihood ratio with chi-square reference",
+      "settings": "Native small-stratum covariance fallback",
+      "sensitivity": "No tuning",
+      "sensitivity_note": "The adapter fixes the native reference and small-stratum rule. The measured comparison does not vary the covariance estimator.",
+      "fit": "Use as a model-based comparison when Gaussian continuous variables within categorical strata are plausible. The measured adapter uses continuous X, binary Y and alternating continuous and binary Z.",
+      "strengths": "In the continuous–binary extension with five conditioners at n = 160, all 320 evaluation calls completed, and the median null call took about 17 ms in a reusable worker.",
+      "limitations": "Native Type I error was 13.8% in that case. Independent calibration gave 7.5% Type I error with 18.8% power for the graded alternative and 13.8% for the symmetric alternative.",
+      "evidence": [
+        {
+          "label": "Continuous–binary accuracy and runtime",
+          "path": "results/extension-accuracy/accuracy/metrics.csv"
+        },
+        {
+          "label": "Extension design",
+          "path": "suites/extension-frozen.json"
+        },
+        {
+          "label": "Native small-stratum rule",
+          "path": "docs/implementation.md"
+        }
+      ]
+    },
+    {
+      "slug": "mxm",
+      "title": "MXM symmetric mixed regressions",
+      "ids": [
+        "mxm_mm"
+      ],
+      "structure": "Response-type-specific regressions and a two-direction likelihood-ratio merge",
+      "settings": "Native regression by response type, backend fit limits",
+      "sensitivity": "Limited comparison",
+      "sensitivity_note": "One MEHRA replay succeeded after raising the multinomial weight cap from 1,000 to 5,000. This tested feasibility on one query, and coverage of fitting choices remains limited.",
+      "fit": "Try this model-based comparison for nominal or ordinal endpoints when the native regressions are credible. Check completion if a nominal variable has many levels.",
+      "strengths": "In the continuous–ordinal dispersion design at n = 240, native Type I error was 5.6% and power was 97.5%, with 240 of 240 complete calls.",
+      "limitations": "In the continuous–nominal quadratic design at n = 160, MXM had zero rejections on 80 alternatives. On MEHRA at n = 2,000, 18 of 48 PC-Stable searches completed, and the recorded failures include the native multinomial weight cap.",
+      "evidence": [
+        {
+          "label": "Ordinal and nominal endpoint contrasts",
+          "path": "results/typed-mixed/accuracy/README.md"
+        },
+        {
+          "label": "MEHRA search completion",
+          "path": "results/networks/methods.csv"
+        },
+        {
+          "label": "Multinomial weight-limit replay",
+          "path": "results/networks/README.md#a-resource-limit-in-mxm"
+        }
+      ]
+    },
+    {
+      "slug": "dg-lrt",
+      "title": "Degenerate Gaussian likelihood-ratio test (DG-LRT)",
+      "ids": [
+        "dg_lrt_tetrad"
+      ],
+      "structure": "Gaussian likelihood ratios on numeric and indicator columns",
+      "settings": "Tetrad's native indicator expansion and reference",
+      "sensitivity": "No tuning",
+      "sensitivity_note": "The registered comparison uses Tetrad's native likelihood-ratio test without a fitted kernel, resamples, or basis truncation.",
+      "fit": "Use as a fast model-based comparison for mixed or categorical discovery. Check whether the Gaussian reference controls Type I error for the indicators and continuous covariates in your setting.",
+      "strengths": "In the mixed sawtooth design at n = 1,000, native Type I error was 4.4% and all 80 direct-dependence alternatives were detected. At n = 500 on ALARM, adjacency F1 was 95.4 out of 100 with every search complete.",
+      "limitations": "On HEALTHCARE at n = 500, Type I error on fixed CI queries was 21.4%. On the continuous–nominal quadratic design at n = 160, only 1 of 80 alternatives was rejected with native p-values.",
+      "evidence": [
+        {
+          "label": "Mixed sawtooth, quadratic and Gaussian controls",
+          "path": "results/typed-mixed/accuracy/README.md"
+        },
+        {
+          "label": "ALARM and HEALTHCARE per-method results",
+          "path": "results/networks/methods.csv"
+        },
+        {
+          "label": "Tetrad adapter and primary references",
+          "path": "docs/implementation.md"
+        }
+      ]
+    },
+    {
+      "slug": "bf-lrt",
+      "title": "Basis-function likelihood-ratio test (BF-LRT)",
+      "ids": [
+        "bf_lrt_tetrad"
+      ],
+      "structure": "Gaussian likelihood-ratio reference after basis expansion",
+      "settings": "Basis truncation 2 and ridge 1e-6",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark fixed the truncation and ridge. The comparison with DG-LRT changes the model and does not isolate either setting.",
+      "fit": "Include BF-LRT in a mixed-data comparison when a small nonlinear basis is plausible and you can check native calibration on similar data.",
+      "strengths": "In the continuous–ordinal dispersion design at n = 240, native power was 90.0% at 3.8% Type I error. On MEHRA at n = 2,000, PC-Stable recovered adjacency F1 of 74.6 out of 100 with 48 of 48 searches complete.",
+      "limitations": "Native Type I error was 37.5% in the mixed sawtooth design at n = 1,000. Power of 100% there accompanied substantial overrejection with the native reference.",
+      "evidence": [
+        {
+          "label": "Ordinal dispersion and sawtooth cases",
+          "path": "results/typed-mixed/accuracy/metrics.csv"
+        },
+        {
+          "label": "MEHRA graph recovery",
+          "path": "results/networks/methods.csv"
+        },
+        {
+          "label": "Basis settings and source paper",
+          "path": "docs/implementation.md"
+        }
+      ]
+    },
+    {
+      "slug": "kci",
+      "title": "Kernel Conditional Independence (KCI)",
+      "ids": [
+        "kci_rbf_median",
+        "kci_causal_learn",
+        "kci_causal_learn_0138",
+        "kci_causal_learn_median",
+        "kci_causal_learn_gp",
+        "kci_rbf_delta"
+      ],
+      "structure": "Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns.",
+      "settings": "Empirical or median kernel widths, ridge, or Gaussian-process fitting",
+      "sensitivity": "Sensitive",
+      "sensitivity_note": "In causal-learn 0.1.4.8 at n = 288 with seven conditioners, changing only the conditioning bandwidth rule from empirical to median raised calibrated sign-switch power from 10.0% to 85.0%.",
+      "fit": "Use as a kernel comparison when nonlinear conditional dependence is plausible and dense Gram matrices are affordable. For categorical columns, compare the RBF × equality configuration on a matched typed case.",
+      "strengths": "On sign-changing association at n = 144, empirical causal-learn 0.1.4.8 KCI reached 78.8% calibrated power at 4.4% attained Type I error. On the typed ordinal-response alternative at n = 240, dense RBF × equality KCI reached 95.0% native power at 8.1% Type I error.",
+      "limitations": "In the continuous tail study at n = 192, empirical causal-learn 0.1.4.8 KCI reached 0.0% and 3.8% calibrated power for tail agreement and switching. The GP configuration took a median warm 10.03 s in the seven-conditioner sign-switch study. The older 0.1.3.8 configuration appears in the Gaussian graph comparison.",
+      "evidence": [
+        {
+          "label": "Bandwidth and Gaussian-process sensitivity",
+          "path": "results/sensitivity/README.md#which-kci-bandwidth-mattered"
+        },
+        {
+          "label": "Sign-changing association and tail dependence",
+          "path": "results/extension-accuracy/accuracy/README.md"
+        },
+        {
+          "label": "Continuous and ordinal endpoints",
+          "path": "results/typed-mixed/accuracy/README.md#continuous-and-ordinal-endpoints"
+        },
+        {
+          "label": "Earlier causal-learn version in Gaussian graph runs",
+          "path": "results/graph-gaussian/README.md"
+        }
+      ],
+      "configuration_sensitivity": {
+        "kci_rbf_median": "Unmeasured",
+        "kci_rbf_delta": "Unmeasured",
+        "kci_causal_learn_0138": "Unmeasured"
+      },
+      "configuration_settings": {
+        "kci_rbf_median": "Median widths, Gram ridge 0.001",
+        "kci_causal_learn": "Empirical width rule",
+        "kci_causal_learn_0138": "Empirical width rule",
+        "kci_causal_learn_median": "Median width rule",
+        "kci_causal_learn_gp": "GP-fitted conditioning width and ridge",
+        "kci_rbf_delta": "Median RBF widths, equality on categories, ridge 0.001"
+      }
+    },
+    {
+      "slug": "splitkci",
+      "title": "SplitKCI",
+      "ids": [
+        "splitkci_fixed",
+        "splitkci_fixed_1999"
+      ],
+      "structure": "Sample-split kernel conditional mean embeddings and a wild-bootstrap reference.",
+      "settings": "Fixed half holdout, fold-specific precision and ridge search, 199 or 1,999 wild draws",
+      "sensitivity": "Limited comparison",
+      "sensitivity_note": "The resolution manifest varies the wild-draw count within the fixed-half-split configuration. The public holdout table reports the 199-draw arm.",
+      "fit": "Consider for continuous triples with nonempty Z when evaluating sample-split kernel methods. Allow enough rows for the nuisance folds and verify native Type I error for the target conditioning dimension.",
+      "strengths": "The 199-draw configuration completed all 800 short copula holdout evaluation calls across the null and two alternatives. Median warm time on its sign-switch alternative was 8.3 ms.",
+      "limitations": "The 199-draw configuration rejected 17.5% of short copula nulls and all 400 wide copula nulls at nominal 5%. Its independently calibrated sign-switch power was 16.5% in the short case and 0.0% in the wide case, where the calibrated rule also rejected no evaluation nulls.",
+      "evidence": [
+        {
+          "label": "Frozen short and wide copula holdout values",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "SplitKCI resolution study design",
+          "path": "suites/splitkci-resolution.json"
+        },
+        {
+          "label": "Fixed-split implementation checks",
+          "path": "docs/implementation.md"
+        }
+      ],
+      "configuration_settings": {
+        "splitkci_fixed": "Held-out half, fitted nuisance settings, 199 wild draws",
+        "splitkci_fixed_1999": "Held-out half, fitted nuisance settings, 1,999 wild draws"
+      }
+    },
+    {
+      "slug": "fastkci",
+      "title": "FastKCI",
+      "ids": [
+        "fastkci_author"
+      ],
+      "structure": "Partitioned kernel computations with a spectral reference in the measured causal-learn port.",
+      "settings": "Mixture size, partition draws, empirical kernel widths, ridge, spectral draw count",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark profile uses the causal-learn 0.1.4.8 partition defaults throughout.",
+      "fit": "Consider the recorded implementation if dense KCI memory is the bottleneck. Compare its timing and calibration at the intended sample size and partition settings.",
+      "strengths": "On five cold null calls at n = 1,536, measured FastKCI used 155.5 MiB median peak RSS compared with 317.0 MiB for dense causal-learn RBF KCI.",
+      "limitations": "On the same calls, FastKCI took 10.03 s median wall time and dense causal-learn RBF KCI took 5.41 s. On the n = 144 sign-switch alternative, FastKCI had 12.5% calibrated power at 6.2% attained Type I error.",
+      "evidence": [
+        {
+          "label": "Single-CPU scaling and memory",
+          "path": "results/extension-cost/cost/README.md"
+        },
+        {
+          "label": "Independent-null calibrated sign-switch results",
+          "path": "results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association"
+        },
+        {
+          "label": "Measured port and manuscript differences",
+          "path": "docs/implementation.md#what-the-packages-run"
+        }
+      ]
+    },
+    {
+      "slug": "sdcit",
+      "title": "Self-Discrepancy Conditional Independence Test (SDCIT)",
+      "ids": [
+        "sdcit_author"
+      ],
+      "structure": "Kernel self-discrepancy, with conditioning-based matching and permutation-error adjustment.",
+      "settings": "Median RBF widths, 1,000 half-sample null draws, optional Blossom V backend",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark accuracy runs keep the author median-kernel settings and the null-draw count fixed.",
+      "fit": "Use as a continuous kernel matching comparison with nonempty Z if the optional Blossom V dependency is available for your use. The measured configuration requires at least eight rows and n divisible by four.",
+      "strengths": "The author configuration had 3.25% native Type I error on the n = 144 short copula and 4.0% on the n = 192 short tail design. Short-copula sign-switch power was 42.0% after independent null calibration at 3.5% attained Type I error.",
+      "limitations": "On the n = 288 wide copula, native Type I error was 61.0%, and the independent reference rank yielded zero rejections on evaluation nulls and either alternative. Median warm sign-switch time in that case was 1.26 s.",
+      "evidence": [
+        {
+          "label": "Short and wide copula and tail holdout values",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "Adapter requirements",
+          "path": "ci_benchmark/sdcit_adapter.py"
+        },
+        {
+          "label": "Optional installation and Blossom V terms",
+          "path": "docs/reproduction.md#install-the-recorded-backends"
+        }
+      ]
+    },
+    {
+      "slug": "rcit",
+      "title": "Randomized Conditional Independence Test (RCIT)",
+      "ids": [
+        "rcit_causal_learn"
+      ],
+      "structure": "Random Fourier features for a kernel CI statistic with residualization.",
+      "settings": "Median Gaussian widths, 100 Z features in the registered port, ridge and LPB4/HBE",
+      "sensitivity": "Sensitive",
+      "sensitivity_note": "At n = 288 and seven conditioners, increasing Z features from 25 to 100 raised calibrated sign-switch power from 6.0% to 49.0% in the sensitivity grid.",
+      "fit": "Consider for repeated continuous CI queries when random features and short per-query times are useful. Check Type I error across the conditioning dimensions you expect to reach.",
+      "strengths": "The 100-feature Python port had 54.0% calibrated sign-switch power and 3.75% attained Type I error in the n = 144 short copula holdout. Median warm time for that alternative was 7.5 ms.",
+      "limitations": "At n = 1,000 with seven conditioners in the transformed-copula null, the 100-feature Python port still rejected 22.7% at nominal 5%. The authors' R version rejected 24.7% on the same draws.",
+      "evidence": [
+        {
+          "label": "Short-copula holdout estimates and warm timing",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "25 to 200 Fourier features",
+          "path": "results/sensitivity/rates.csv"
+        },
+        {
+          "label": "Paired R and Python null results at n = 1,000",
+          "path": "results/sensitivity/README.md#random-features-at-1000-observations"
+        }
+      ]
+    },
+    {
+      "slug": "rcot",
+      "title": "Randomized Conditional Correlation Test (RCoT)",
+      "ids": [
+        "rcot_causal_learn",
+        "rcot_causal_learn_rff25"
+      ],
+      "structure": "Conditional correlation of finite Fourier feature maps.",
+      "settings": "Median Gaussian widths, 25 or 100 recorded Z features, ridge and LPB4/HBE",
+      "sensitivity": "Sensitive",
+      "sensitivity_note": "At n = 288 with seven conditioners, calibrated sign-switch power rose from 8.0% at 25 features to 63.0% at 100 and fell to 42.0% at 200 in the sensitivity grid.",
+      "fit": "Consider for repeated continuous CI queries when dense KCI is expensive. Check the noise model and Type I error as conditioning sets grow, especially before using a small feature budget.",
+      "strengths": "The 100-feature configuration reached 57.5% calibrated power at 2.5% attained Type I error in the n = 144 sign-switch extension scenario. Median warm time for the alternative was 11.2 ms.",
+      "limitations": "At n = 1,000 with seven conditioners, Python RCoT with 25 features rejected 5.6% of Strobl post-nonlinear nulls and 99.8% of transformed-copula nulls at nominal 5%. The 100-feature port rejected 55.7% of the latter nulls.",
+      "evidence": [
+        {
+          "label": "Short sign-switch calibrated results",
+          "path": "results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association"
+        },
+        {
+          "label": "Per-query time",
+          "path": "results/extension-accuracy/accuracy/metrics.csv"
+        },
+        {
+          "label": "Feature-count sensitivity and author R comparison",
+          "path": "results/sensitivity/README.md#random-features-at-1000-observations"
+        },
+        {
+          "label": "Main feature-count grid",
+          "path": "results/sensitivity/rates.csv"
+        }
+      ],
+      "configuration_settings": {
+        "rcot_causal_learn": "Median width rule, 100 Z features",
+        "rcot_causal_learn_rff25": "Median width rule, 25 Z features"
+      }
+    },
+    {
+      "slug": "ffci",
+      "title": "Fourier Feature Conditional Independence (FFCI)",
+      "ids": [
+        "ffci_tetrad"
+      ],
+      "structure": "Fourier feature residual cross-covariance with a Gamma reference. Tetrad uses a continuous delegate for all-continuous queries.",
+      "settings": "Tetrad defaults with 10 XY and 100 Z features, ridge multiplier 1, categorical indicators",
+      "sensitivity": "Limited comparison",
+      "sensitivity_note": "On fresh GFCM CC draws, adding stratum-specific slopes and reducing the ridge multiplier together lowered native null rejection from 100% to 5.4%. Each change alone left it at 100%.",
+      "fit": "Compare as a Tetrad candidate for typed queries, especially when categories are present. Include matched null and failure checks for continuous endpoints given mixed Z.",
+      "strengths": "On the typed nominal-endpoint pair with mixed Z at n = 192, native Type I error was 5.6% and power was 91.2%. All 240 calls completed.",
+      "limitations": "The typed sawtooth run rejected 160 of 160 nulls at nominal 5%. On ALARM at n = 500, the default FFCI search completed 37 of 48 runs.",
+      "evidence": [
+        {
+          "label": "Typed nominal endpoints and sawtooth",
+          "path": "results/typed-mixed/accuracy/README.md"
+        },
+        {
+          "label": "ALARM completion and other network results",
+          "path": "results/networks/README.md"
+        },
+        {
+          "label": "Regression and ridge diagnostic on fresh GFCM CC draws",
+          "path": "results/mixed-replay/gfcm-cc-ffci-factors/README.md"
+        }
+      ]
+    },
+    {
+      "slug": "mrcit",
+      "title": "Mixed Randomized Conditional Independence Test (MRCIT)",
+      "ids": [
+        "mrcit_author"
+      ],
+      "structure": "Fourier-feature residualization with native biweight preprocessing, one-hot encoding, and LPB4/HBE.",
+      "settings": "Author settings with 100 Z features and 10 XY features, no downsampling",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The sawtooth experiment varied the data generator while keeping the tested implementation settings fixed.",
+      "fit": "Consider for mixed endpoint and conditioning types when you can check calibration on a similar data-generating model. Give special attention to nominal shifts in Z.",
+      "strengths": "On the typed continuous–nominal quadratic alternative at n = 160, native Type I error was 4.4%, power was 32.5%, and all 240 calls completed. On the nominal–nominal typed alternative at n = 192, native power was 82.5% at 5.6% Type I error.",
+      "limitations": "In the n = 1,000 sawtooth comparison, introducing the nominal shift with the quadratic coefficient still zero raised native null rejections from 13 of 160 to 157 of 160. Both terms active yielded 160 of 160.",
+      "evidence": [
+        {
+          "label": "Typed metrics and completion",
+          "path": "results/typed-mixed/accuracy/metrics.csv"
+        },
+        {
+          "label": "Paired sawtooth null comparison",
+          "path": "results/mixed-replay/README.md#paired-sawtooth-comparison"
+        },
+        {
+          "label": "Typed adapter and pinned implementation",
+          "path": "docs/implementation.md#typed-numerical-nominal-and-ordinal-queries"
+        }
+      ]
+    },
+    {
+      "slug": "mixcit",
+      "title": "MixCIT analytic reference",
+      "ids": [
+        "mixcit_analytic"
+      ],
+      "structure": "Local polynomial fits with exact nominal matching and an analytic overlap-variance reference.",
+      "settings": "Automatic neighborhood size and polynomial degree, RBF or equality outcome kernel",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The typed benchmark evaluates the fixed Section 4.2 analytic reference with its neighborhood and polynomial rules.",
+      "fit": "Consider for a mixed query with a continuous X or Z and enough observations in each nominal stratum to estimate local fits. Treat these results as specific to the benchmark's analytic reference.",
+      "strengths": "In the n = 1,000 sawtooth scenario all 240 calls completed. Independent null calibration gave 5.6% attained Type I error and 100% power on the direct alternative.",
+      "limitations": "In the typed rare-category design at n = 256, 172 of 240 evaluation calls completed. Native Type I error was 13.2% among valid null calls and power was 44.8% among valid alternative calls.",
+      "evidence": [
+        {
+          "label": "Sawtooth native and calibrated results, including completion",
+          "path": "results/typed-mixed/accuracy/metrics.csv"
+        },
+        {
+          "label": "Rare conditioning categories",
+          "path": "results/typed-mixed/accuracy/README.md#rare-categories-in-z"
+        },
+        {
+          "label": "Analytic reference and paper implementation differences",
+          "path": "docs/implementation.md#typed-numerical-nominal-and-ordinal-queries"
+        }
+      ]
+    },
+    {
+      "slug": "blitz",
+      "title": "BLITZ",
+      "ids": [
+        "blitz_author"
+      ],
+      "structure": "Polynomial residualization and shallow tree features with an LPB4/HBE reference.",
+      "settings": "Author defaults with internal out-of-bag node-size selection",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark runs the pinned author configuration without an external tree or residualization sweep.",
+      "fit": "Consider as a continuous nonlinear comparison when the author R backend is available. Include a sign-changing alternative if that behavior matters to your use case.",
+      "strengths": "On the directional continuous copula alternative at n = 144, BLITZ reached 62.5% calibrated power at 3.1% attained Type I error. Native Type I error was 5.0% in that scenario.",
+      "limitations": "Calibrated power was 5.0% under sign switching on the same copula panel, with median warm time about 0.32 s per alternative call. The n = 192 tail-agreement and tail-switch rates were 2.5% and 5.0%.",
+      "evidence": [
+        {
+          "label": "Directional, sign-switch and tail estimates",
+          "path": "results/extension-accuracy/accuracy/metrics.csv"
+        },
+        {
+          "label": "Fresh-worker resource profiles",
+          "path": "results/extension-cost/cost/metrics.csv"
+        },
+        {
+          "label": "Pinned author implementation",
+          "path": "docs/implementation.md#what-the-packages-run"
+        }
+      ]
+    },
+    {
+      "slug": "cmiknn",
+      "title": "CMIknn",
+      "ids": [
+        "cmiknn_tigramite"
+      ],
+      "structure": "Rank-based nearest-neighbor conditional mutual information with local permutations",
+      "settings": "Estimation fraction 0.2, five shuffle neighbors, 199 permutations",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark uses one Tigramite configuration and does not vary the estimation or shuffle neighborhood size.",
+      "fit": "Consider this continuous-data comparison when nearby observations in Z are informative and you want to test dependence beyond residual covariance. Check the Type I error for a similar conditioning dimension before interpreting power.",
+      "strengths": "For the short tail-coupling holdout at n = 192, tail-agreement power was 15.5% with 6.25% Type I error after calibration on independent nulls. All 800 evaluation calls completed across the null and both alternatives.",
+      "limitations": "In the short copula holdout at n = 144, native Type I error was 10.5%, and directional power was 0.5% both at the native cutoff and after independent null calibration. On the extension tail design at n = 192, median warm null-call time was 1.39 seconds.",
+      "evidence": [
+        {
+          "label": "Holdout Type I error, power, and completion",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "Extension tail comparison and timing data",
+          "path": "results/extension-accuracy/accuracy/README.md#continuous-tail-dependence"
+        }
+      ]
+    },
+    {
+      "slug": "cmiknnmixed",
+      "title": "CMIknnMixed",
+      "ids": [
+        "cmiknn_mixed"
+      ],
+      "structure": "Nearest-neighbor conditional mutual information with mixed-type distances and local permutations",
+      "settings": "MSinf, estimation fraction 0.2, five shuffle neighbors, 199 permutations",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark pins the mixed estimator and neighborhood parameters without sweeping them.",
+      "fit": "Try this nonparametric comparison when your query mixes continuous and categorical variables and you can declare their types. Use the study that matches the roles of the variables and the dependence of interest.",
+      "strengths": "In the continuous–binary holdout at n = 360, independently calibrated power was 80.5% for graded dependence at an attained Type I error of 5.75%. In the typed nominal–nominal case at n = 192, native Type I error was 5.6% and all 240 evaluation calls completed.",
+      "limitations": "On the same continuous–binary holdout, calibrated power for the symmetric alternative was 2.5%. In the typed nominal–nominal case, native power was 31.2%, and on the mixed-sinks PC-Stable fixture it recovered no colliders in 16 draws at n = 120.",
+      "evidence": [
+        {
+          "label": "Paired continuous–binary holdout results",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "Nominal endpoints with mixed conditioning",
+          "path": "results/typed-mixed/accuracy/README.md#nominal-endpoints"
+        },
+        {
+          "label": "Mixed-sinks PC-Stable results",
+          "path": "results/graph-mixed/README.md"
+        }
+      ]
+    },
+    {
+      "slug": "conditional-distance-covariance",
+      "title": "Conditional distance covariance",
+      "ids": [
+        "cdcsis_author"
+      ],
+      "structure": "Distance-covariance V-statistic with kernel smoothing in continuous Z and a local bootstrap",
+      "settings": "Package Gaussian bandwidth rule and 99 bootstrap draws",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The extension varies the generating design and Z dimension with the native bandwidth rule in place, so it does not isolate bandwidth sensitivity.",
+      "fit": "Use this comparison for continuous queries with nonempty Z when kernel smoothing in the conditioning space is plausible and all-pairs computation is affordable.",
+      "strengths": "In the extension copula at n = 144 with two conditioning variables, native Type I error was 5.6%. The sign-switch alternative had 31.2% power at the native cutoff and after independent null calibration.",
+      "limitations": "In the extension tail design at n = 192 with three conditioning variables, native Type I error was 18.1%. Independent calibration yielded 1.25% evaluation Type I error, 2.5% tail-agreement power and 0% tail-switch power. The warm median null call took 12.06 seconds.",
+      "evidence": [
+        {
+          "label": "Copula and tail rates and timing",
+          "path": "results/extension-accuracy/accuracy/metrics.csv"
+        },
+        {
+          "label": "Pinned V-statistic and bootstrap",
+          "path": "docs/implementation.md#what-the-packages-run"
+        },
+        {
+          "label": "Extension sample sizes and conditioning dimensions",
+          "path": "suites/extension-frozen.json"
+        }
+      ]
+    },
+    {
+      "slug": "crt",
+      "title": "Conditional randomization test",
+      "ids": [
+        "crt_gaussian",
+        "crt_local_kde",
+        "crt_local_binary",
+        "crt_oracle"
+      ],
+      "structure": "Resample X from its conditional law given Z, with known or fitted conditional samplers",
+      "settings": "Half-split fit and 199 draws, with Gaussian, local residual KDE, or local Bernoulli samplers",
+      "sensitivity": "Limited comparison",
+      "sensitivity_note": "The endpoint-order study changes both the resampled endpoint and its fitted conditional model without independently varying neighborhood size or bandwidth.",
+      "fit": "Use the oracle only when the conditional law of the resampled endpoint is known, as in a benchmark simulation or a known assignment mechanism. For empirical data, consider a fitted variant when you can justify or validate the linear Gaussian, local continuous, or local binary conditional model.",
+      "strengths": "In the short copula holdout at n = 144, the fitted linear Gaussian variant had 4.25% native Type I error and 50.5% native directional power. On the paired binary-dispersion design at n = 240, fitted binary and continuous local variants had native Type I errors of 4.7% and 5.9% and powers of 18.7% and 25.2%, respectively.",
+      "limitations": "For the short tail-coupling null at n = 192, native Type I error was 10.75% for the Gaussian fit and 12.0% for local KDE, compared with 6.25% for the known-law oracle. The power of each variant also depends on the chosen statistic, including with a known conditional law.",
+      "evidence": [
+        {
+          "label": "Fitted and known-law holdout comparisons",
+          "path": "results/holdout-frozen/summary/metrics.csv"
+        },
+        {
+          "label": "Paired change of resampled endpoint",
+          "path": "results/endpoint-order/summary.csv"
+        },
+        {
+          "label": "Binary-dispersion design and assumptions",
+          "path": "results/endpoint-order/manifest.json"
+        },
+        {
+          "label": "Conditional sampler and statistic",
+          "path": "ci_benchmark/flexible_crt.py"
+        }
+      ],
+      "configuration_sensitivity": {
+        "crt_oracle": "Unmeasured"
+      },
+      "configuration_settings": {
+        "crt_gaussian": "Half-split Gaussian fit, 199 draws",
+        "crt_local_kde": "Half-split local KDE, 199 draws",
+        "crt_local_binary": "Half-split local Bernoulli fit, 199 draws",
+        "crt_oracle": "Known conditional law, 199 draws"
+      }
+    },
+    {
+      "slug": "ciml",
+      "title": "CIml",
+      "ids": [
+        "ciml_author"
+      ],
+      "structure": "Cross-validated machine-learning predictions with prediction swaps and directional p-value combination",
+      "settings": "Author model and preprocessing grid, 1,000 swaps per fold, 10 folds through n = 1,000",
+      "sensitivity": "Unmeasured",
+      "sensitivity_note": "The benchmark uses the pinned symmetric procedure and does not sweep the model grid, fold count, or swap count.",
+      "fit": "Consider it as a prediction-based comparison for continuous or mixed inputs when a costly model-selection procedure is feasible. Check native Type I error and the alternatives resembling your application.",
+      "strengths": "On the extension continuous–binary design at n = 160, the graded alternative had 65.0% power after independent null calibration, with an attained Type I error of 7.5%. All 320 evaluation calls completed across the null and both alternatives.",
+      "limitations": "In the same design, calibrated power was 5.0% for the symmetric alternative, and median warm runtime on the null was 54.93 seconds per call. Native Type I error on the extension copula at n = 144 was 1.25%.",
+      "evidence": [
+        {
+          "label": "Extension accuracy and warm per-call timing",
+          "path": "results/extension-accuracy/accuracy/metrics.csv"
+        },
+        {
+          "label": "Native symmetry and p-value merging",
+          "path": "docs/implementation.md#what-the-packages-run"
+        },
+        {
+          "label": "Measured fresh-worker cost",
+          "path": "results/extension-cost/cost/README.md"
+        }
+      ]
+    }
+  ],
+  "configuration_notes": {
+    "gcm_linear": "The ridge sensitivity evidence on this page concerns kernel-ridge nuisance fits. The OLS configuration has no ridge or bandwidth.",
+    "kci_causal_learn_gp": "The [bandwidth sensitivity experiment](../../results/sensitivity/README.md#which-kci-bandwidth-mattered) reports the GP path separately from the rating sources.",
+    "kci_causal_learn_0138": "The [Gaussian PC-Stable results](../../results/graph-gaussian/README.md) include the older causal-learn implementation.",
+    "splitkci_fixed_1999": "The [resolution suite manifest](../../suites/splitkci-resolution.json) records the larger wild-bootstrap budget.",
+    "crt_local_binary": "See the [paired endpoint-order comparison](../../results/endpoint-order/README.md) for this fitted binary resampling law."
+  }
+}

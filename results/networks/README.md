@@ -12,7 +12,7 @@ Compare conditional independence (CI) tests on 2,160 datasets simulated from pub
 | Categorical | CHILD, ALARM, INSURANCE | 20–37 | 5 |
 | Mixed | HEALTHCARE, SANGIOVESE, MEHRA | 7–24 | 5 |
 
-In the [per-test results](methods.csv), filter to one `case` and `n` (for example, `alarm` and `500`) and compare the rows for each `method`. Rates and F1 are fractions in the CSVs.
+In the [per-test results](methods.csv), filter to one `case` and `n` (for example, `alarm` and `500`) and compare the rows for each `method`. Rates and F1 are fractions in the CSVs. The [method profiles](../../docs/ci-tests/README.md) explain the settings and working assumptions behind each configuration.
 
 | What to compare | Columns in the per-test results |
 | --- | --- |

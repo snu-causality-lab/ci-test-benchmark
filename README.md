@@ -2,7 +2,9 @@
 
 Compare conditional independence (CI) tests on shared continuous, categorical, and mixed datasets. The benchmark measures standalone Type I error, power, completion, time, and memory. Discovery results cover PC-Stable and FCI on designed graphs and PC-Stable on simulated draws from nine published fitted networks.
 
-[Choose a test by data type](docs/methods.md#choose-a-ci-test) · [Results on nine external networks](results/networks/README.md) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
+[Compare 38 test configurations](docs/ci-tests/README.md) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [Results on nine external networks](results/networks/README.md) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
+
+The [method pages](docs/ci-tests/README.md#compare-configurations) show when to try each test, its assumptions, observed strengths and limitations, and the settings that matter.
 
 For a standalone test with continuous endpoints and mixed covariates, start with the [mixed-conditioning comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). Check Type I error and completion before comparing power and cost. For graph discovery, start with [PC-Stable and FCI recovery](results/README.md#causal-discovery).
 

@@ -30,7 +30,7 @@ Both rules select a CI test using labeled training simulations. The fixed-query 
 
 [Selected tests by target and sample size](choices.csv) · [Paired F1 differences](transfer.csv) · [Means by data type](transfer_overview.csv) · [Training costs](selection-cost.csv)
 
-With the other networks as training sources, pilot selection gained **2.44 mean adjacency F1 points** over fixed-query selection and used **10.5 times the summed training worker time**. The gain was 2.16 points with the halves swapped. Mixed networks accounted for the largest difference, 5.44 points in the primary split and 6.50 in the reverse split. With choices from earlier development simulations, the two rules differed by 0.06 points.
+With the full archived training split from the other networks, pilot selection gained **2.44 mean adjacency F1 points** over fixed-query selection and used **10.5 times the summed training worker time**. The gain was 2.16 points with the halves swapped. Mixed networks accounted for the largest difference, 5.44 points in the primary split and 6.50 in the reverse split. With choices from earlier development simulations, the two rules differed by 0.06 points.
 
 | Selection source | Fixed queries | Pilot search | Uniform choice | Type-specific default | Pilot minus fixed |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -47,6 +47,22 @@ The 10.5× ratio uses total worker seconds across all 45 target settings in the 
 The top row uses choices from the development simulations. The bottom row uses choices from the other external networks in the primary split. Blue cells favor the first rule in each comparison and red cells favor the second.
 
 At n = 100 on MEHRA, fixed queries selected FFCI and pilot searches selected MXM MM. Their F1 scores were 7.12 and 30.11 points, respectively, with all evaluation searches completing. On ALARM at n = 500, choices locked on the development simulations selected FFCI and DG-LRT, respectively. Their F1 scores were 71.37 and 95.37. FFCI completed 37 of 48 searches in that cell. These examples were selected after examining the results. [Cell-level choices](choices.csv)
+
+### Selection with a shared recorded training-time limit
+
+We replayed selection at the fixed-query rule's recorded training-time ceiling within each target and split. The capped pilot averaged **+1.45 / +2.03** adjacency F1 points over fixed queries in the primary and reverse splits, respectively. Its differences from the type-specific default were **+0.35 / +1.07**. The primary conditional interval for the default contrast was [−0.03, +0.71]. On the seven networks where the depth-two oracle recovers the generating skeleton, the capped pilot averaged **−1.17 / −0.84** points relative to the default. [Replay protocol, costs, and outcomes](budget-replay/README.md)
+
+### Sensitivity to the graph target
+
+The pilot's gain over fixed queries was concentrated in two networks where the depth-two oracle retains extra edges relative to the generating skeleton. Holding the selected methods fixed, we regrouped the archived contrasts by whether the oracle recovered that skeleton. Each network contributes five sample sizes.
+
+| Network group | Networks | Pilot − fixed queries | Pilot − type-specific default |
+| --- | ---: | ---: | ---: |
+| All fitted networks | 9 | +2.44 / +2.16 | +1.34 / +1.20 |
+| Oracle recovers the generating skeleton | 7 | +1.08 / +0.65 | −0.60 / −0.68 |
+| Oracle retains extra edges | 2 | +7.19 / +7.42 | +8.13 / +7.77 |
+
+Each cell gives adjacency F1 points for the primary and reverse split, respectively. Scoring against the depth-two oracle skeleton across all nine networks also favors the pilot by 2.00 / 1.70 points over fixed queries and 1.03 / 0.91 points over the default. The seven-network group includes all six continuous and categorical networks, plus HEALTHCARE. The strata therefore vary in composition as well as oracle recovery. [Cell-level contrasts](transfer.csv) · [Choice scores against both targets](choices.csv) · [Oracle results](oracle.csv)
 
 ## Calibration, failures, and search depth
 

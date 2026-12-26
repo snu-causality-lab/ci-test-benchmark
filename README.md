@@ -14,6 +14,8 @@ For a standalone test with continuous endpoints and mixed covariates, start with
 
 The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
 
+Two controlled comparisons show why the configuration matters. In a sign-switching design, changing only KCI's conditioning bandwidth raised calibrated power from 10.0% to 85.0%. On 500 fresh mixed-conditioning nulls, FFCI rejected all 500 at its default settings. Allowing category-specific slopes and reducing the ridge penalty together cut that count to 27. Each change alone still gave 500 rejections. [KCI bandwidth comparison](results/sensitivity/README.md#which-kci-bandwidth-mattered) · [FFCI regression experiment](results/mixed-replay/gfcm-cc-ffci-factors/README.md)
+
 ## Find results for your data
 
 | Inputs or priority | Where to look |
@@ -29,7 +31,7 @@ The three columns per scenario show Type I error at nominal 5%, Type I error aft
 | What you want to know | Results |
 | --- | --- |
 | How do tests perform on published networks? | [Nine fitted networks and 2,160 simulated datasets](results/networks/README.md) · [Per-test error, power, time, and memory](results/networks/methods.csv) |
-| Does a test choice work on a different network? | When both rules learned from other networks of the same data type, pilot search gained 2.44 mean adjacency F1 points over fixed queries and used 10.5× the summed training worker time. [External network study](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) · [Heatmap](results/networks/selection.png) · [Transfer across designed simulations](results/transfer/README.md) |
+| Does a test choice work on a different network? | [Compare at a shared recorded training-time limit](results/networks/budget-replay/README.md) · [Original external-network results](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) · [Transfer across designed simulations](results/transfer/README.md) |
 | How do the tests affect PC-Stable and FCI? | [Graph recovery across five sample sizes](results/discovery/README.md) · [Other PC-Stable and FCI studies](results/README.md#causal-discovery) |
 
 [Data generators](docs/data.md) · [Experimental protocol](docs/protocol.md) · [Implementation checks](docs/implementation.md) · [Reproduction guide](docs/reproduction.md) · [Literature](docs/literature.md)

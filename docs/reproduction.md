@@ -431,3 +431,24 @@ python -m extension.plot_networks suites/networks.json \
 ```
 
 The summary verifies that every scheduled trial is present and checks input identity across methods. Compare the truth and table digests with the result receipt. Timing and RSS depend on the compute environment. [Protocol and measurement details](protocol.md#external-fitted-networks)
+
+### Replay selection with a shared training-time limit
+
+Use the archived shards, their truth files, and the corresponding summary receipt. The shipped receipt pins the historical timing archive. For a new benchmark run, use its own generated `summary.json`. The replay refits no tests.
+
+```bash
+python -m extension.network_budget_replay suites/networks.json "$work/truth" \
+  "$work/shards" "$work/budget-replay" --archive-receipt "$work/summary/summary.json"
+```
+
+[Replay results and time accounting](../results/networks/budget-replay/README.md)
+
+## Compare calibrated power on common conditions
+
+This analysis reads the published guide evidence and suite manifests from the checkout. Its manifest checks their digests and fixes the candidate panels. Use a fresh output directory.
+
+```bash
+python -m extension.common_panel_power "$work/common-panel-power"
+```
+
+[Panel coverage and power comparisons](../results/common-panel-power/README.md)

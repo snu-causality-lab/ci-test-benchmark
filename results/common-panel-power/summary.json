@@ -1,0 +1,26 @@
+{
+  "manifest_sha256": "5d087a7c6e4ea68227b734fadc5ac95d09f5fd1d50fef264834a6ae481f1e3f7",
+  "inputs_sha256": {
+    "docs/ci-tests/evidence.csv": "e34dc562e2bb8eabfcdb7d3699b952748822212e9f6f146b71e4978d0b4aa877",
+    "docs/ci-tests/profiles.json": "a36a6e97f12cc06a9bc6dba3455ffb5ef09bd3fa6626f1bdbb1bf1ed7b440683",
+    "suites/networks.json": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+    "suites/holdout-frozen.json": "d14f3068dd133b0f46ce88ec7ffac735e14f3165da89111e667ca08b6dcf98d4",
+    "suites/extension-frozen.json": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+    "suites/typed-mixed-accuracy.json": "3f81e14da2f0f25af84530731953f93c32fd3923ed5757e7850a70680c4cb0e6"
+  },
+  "code_sha256": "edec657573b8f72afe3f1df2b64bb63877f3b241ec2b40dabaa82c5dff8831a6",
+  "rating_helper_sha256": "c2084db263a463af40b6805e633918aebf7ac6c3ab0c9fffd01c6ee94d63aa7c",
+  "tables_sha256": {
+    "coverage.csv": "c6205ca5a583a4269922cb484d300b1663d480569594f518120cf9fd2850ce27",
+    "conditions.csv": "65c5ce3130d7719d10816e3da172d74d5783d8c517c5b3458b43b7c340693c8f",
+    "method_cells.csv": "a718e2b84ede85466b64050393766a462f6f93843d898b7de1a4f1fc2a0bd7f7",
+    "power.csv": "5d3b6a35a4c99d9d081a1d678c9cb0d6518d0d748ab8ca88570e33eea189f7b0"
+  },
+  "panel_count": 7,
+  "attained_type_i_band": [
+    0.025,
+    0.075
+  ],
+  "population_weighting": "Equal weight across networks or generator groups and equal weight across retained conditions within each group.",
+  "rating_scope": "Ratings keep the existing unweighted condition-level thresholds. The guide rating restricts the original scores to the jointly scheduled conditions. The available-panel rating uses eligible candidates from the fixed roster. The common-panel rating uses only conditions where all candidates are eligible."
+}

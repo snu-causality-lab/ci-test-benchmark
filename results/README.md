@@ -32,6 +32,7 @@ The cold tables use fresh workers and record isolation wall time, including proc
 | Question | Results |
 | --- | --- |
 | How does calibration change Type I error and power on external networks? | [Held-out estimates by data type](networks/README.md#calibration-failures-and-search-depth) · [Per-test calibration results](networks/calibration.csv) |
+| How much coverage remains when methods share the same conditions? | [Common-panel power comparison and excluded conditions](common-panel-power/README.md) |
 | How do mixed-data tests behave on published generators and sawtooth? | [GFCM and Popescu replays, sawtooth factorial, and oracle CRT](mixed-replay/README.md) |
 | How much power remains in the FFCI statistic when native p-values tie? | [Independent null ranks on the GFCM spread alternative](mixed-replay/gfcm-cc-ffci-rank/README.md) |
 | Why did FFCI reject every null on GFCM CC? | [Residual regression, ridge strength and the Gamma approximation](mixed-replay/gfcm-cc-ffci-factors/README.md) |
@@ -42,7 +43,7 @@ The cold tables use fresh workers and record isolation wall time, including proc
 | Comparison | Evidence |
 | --- | --- |
 | PC-Stable on nine published fitted networks | [Per-test recovery, accuracy, and cost](networks/methods.csv) · [Fitted graph and depth-two oracle](networks/oracle.csv) |
-| Choose a CI test for another external network | [Fixed queries and pilot searches](networks/README.md#test-selection-for-pc-stable-on-held-out-networks) · [Differences by network and sample size](networks/selection.png) |
+| Choose a CI test for another external network | [Shared training-time limit](networks/budget-replay/README.md) · [Original fixed-query and pilot comparison](networks/README.md#test-selection-for-pc-stable-on-held-out-networks) · [Differences by network and sample size](networks/selection.png) |
 | Choose a CI test across designed simulations | [Selection accuracy, costs, and uncertainty](transfer/README.md) · [Differences by scenario and sample size](transfer/transfer.png) |
 | Compare PC-Stable and FCI recovery on designed graphs | [Five sample sizes and 10,560 searches](discovery/README.md) · [Missed collider in mixed data](discovery/README.md#why-did-pc-stable-miss-the-collider) |
 

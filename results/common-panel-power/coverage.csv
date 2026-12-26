@@ -1,0 +1,8 @@
+panel,input_type,candidates,method_family_count,in_scope_conditions,jointly_scheduled_conditions,retained_conditions,jointly_scheduled_populations,retained_populations
+external-continuous,Continuous,rcot_causal_learn|gfcm_author|fisher_z|gcm_linear,4,15,15,15,3,3
+external-categorical,Categorical,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|g2_stratified_asymptotic,5,15,15,10,3,3
+external-mixed,Mixed,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|bf_lrt_tetrad,5,15,15,13,3,3
+standalone-continuous,Continuous,fisher_z|kci_causal_learn|rcot_causal_learn|gcm_krr,4,12,10,6,2,2
+standalone-categorical,Categorical,g2_stratified_asymptotic|g2_stratified_perm|wuci_author,2,2,2,1,1,1
+standalone-mixed-typed,Mixed,ffci_tetrad|gfcm_author|mxm_mm|dg_lrt_tetrad|bf_lrt_tetrad,5,5,5,1,4,1
+standalone-mixed-continuous-binary,Mixed,cg_lrt_micd|ciml_author|cmiknn_mixed|crt_gaussian|crt_local_kde,4,2,2,0,1,0

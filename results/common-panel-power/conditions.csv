@@ -1,0 +1,67 @@
+panel,input_type,suite,case,n,alternative,strength,population,status,unscheduled_methods,ineligible_methods
+external-continuous,Continuous,External networks,ecoli70,100,fixed query bank,,ecoli70,retained,,
+external-continuous,Continuous,External networks,ecoli70,250,fixed query bank,,ecoli70,retained,,
+external-continuous,Continuous,External networks,ecoli70,500,fixed query bank,,ecoli70,retained,,
+external-continuous,Continuous,External networks,ecoli70,1000,fixed query bank,,ecoli70,retained,,
+external-continuous,Continuous,External networks,ecoli70,2000,fixed query bank,,ecoli70,retained,,
+external-continuous,Continuous,External networks,magic-niab,100,fixed query bank,,magic-niab,retained,,
+external-continuous,Continuous,External networks,magic-niab,250,fixed query bank,,magic-niab,retained,,
+external-continuous,Continuous,External networks,magic-niab,500,fixed query bank,,magic-niab,retained,,
+external-continuous,Continuous,External networks,magic-niab,1000,fixed query bank,,magic-niab,retained,,
+external-continuous,Continuous,External networks,magic-niab,2000,fixed query bank,,magic-niab,retained,,
+external-continuous,Continuous,External networks,arth150,100,fixed query bank,,arth150,retained,,
+external-continuous,Continuous,External networks,arth150,250,fixed query bank,,arth150,retained,,
+external-continuous,Continuous,External networks,arth150,500,fixed query bank,,arth150,retained,,
+external-continuous,Continuous,External networks,arth150,1000,fixed query bank,,arth150,retained,,
+external-continuous,Continuous,External networks,arth150,2000,fixed query bank,,arth150,retained,,
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,retained,,
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,retained,,
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,retained,,
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,retained,,
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,retained,,
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,excluded,,ffci_tetrad
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,excluded,,ffci_tetrad
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,retained,,
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,retained,,
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,retained,,
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,excluded,,ffci_tetrad
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,excluded,,ffci_tetrad
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,excluded,,ffci_tetrad
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,retained,,
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,retained,,
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,retained,,
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,retained,,
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,retained,,
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,retained,,
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,retained,,
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,retained,,
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,retained,,
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,retained,,
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,excluded,,mxm_mm
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,retained,,
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,excluded,,mxm_mm
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,retained,,
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,retained,,
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,retained,,
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,retained,,
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,directional,0.48,gaussian_copula,retained,,
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,sign_switch,0.58,gaussian_copula,retained,,
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,directional,0.36,gaussian_copula,retained,,
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,sign_switch,0.56,gaussian_copula,retained,,
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_agreement,0.72,tail_coupling,retained,,
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_switch,0.76,tail_coupling,retained,,
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_agreement,0.59,tail_coupling,excluded,,gcm_krr
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_switch,0.72,tail_coupling,excluded,,gcm_krr
+standalone-continuous,Continuous,Extension,extension-copula,144,directional,0.48,gaussian_copula,excluded,,gcm_krr
+standalone-continuous,Continuous,Extension,extension-copula,144,sign_switch,0.58,gaussian_copula,excluded,,gcm_krr
+standalone-continuous,Continuous,Extension,extension-tails,192,tail_agreement,0.72,tail_coupling,unscheduled,fisher_z,
+standalone-continuous,Continuous,Extension,extension-tails,192,tail_switch,0.76,tail_coupling,unscheduled,fisher_z,
+standalone-categorical,Categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,categorical,retained,,
+standalone-categorical,Categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,categorical,excluded,,g2_stratified_asymptotic
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,excluded,,ffci_tetrad|mxm_mm|dg_lrt_tetrad
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,excluded,,ffci_tetrad|mxm_mm|dg_lrt_tetrad
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,retained,,
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,excluded,,gfcm_author|mxm_mm|bf_lrt_tetrad
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,excluded,,ffci_tetrad|gfcm_author
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,excluded,,cmiknn_mixed
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,excluded,,cmiknn_mixed

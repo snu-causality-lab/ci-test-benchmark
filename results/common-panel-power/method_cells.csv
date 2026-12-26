@@ -1,0 +1,292 @@
+panel,input_type,suite,case,n,alternative,strength,population,method,retained,eligible,excluded_by,null_attempted,null_completed,alt_attempted,alt_completed,attained_type_i,calibrated_power
+external-continuous,Continuous,External networks,ecoli70,100,fixed query bank,,ecoli70,rcot_causal_learn,True,True,,576,576,576,576,0.046875,0.3541666666666667
+external-continuous,Continuous,External networks,ecoli70,100,fixed query bank,,ecoli70,gfcm_author,True,True,,576,576,576,576,0.046875,0.3229166666666667
+external-continuous,Continuous,External networks,ecoli70,100,fixed query bank,,ecoli70,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.34375
+external-continuous,Continuous,External networks,ecoli70,100,fixed query bank,,ecoli70,gcm_linear,True,True,,576,576,576,576,0.050347222222222224,0.3454861111111111
+external-continuous,Continuous,External networks,ecoli70,250,fixed query bank,,ecoli70,rcot_causal_learn,True,True,,576,576,576,576,0.050347222222222224,0.4045138888888889
+external-continuous,Continuous,External networks,ecoli70,250,fixed query bank,,ecoli70,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.40625
+external-continuous,Continuous,External networks,ecoli70,250,fixed query bank,,ecoli70,fisher_z,True,True,,576,576,576,576,0.04861111111111111,0.4600694444444444
+external-continuous,Continuous,External networks,ecoli70,250,fixed query bank,,ecoli70,gcm_linear,True,True,,576,576,576,576,0.04513888888888889,0.4618055555555556
+external-continuous,Continuous,External networks,ecoli70,500,fixed query bank,,ecoli70,rcot_causal_learn,True,True,,576,576,576,576,0.05555555555555555,0.46875
+external-continuous,Continuous,External networks,ecoli70,500,fixed query bank,,ecoli70,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.4895833333333333
+external-continuous,Continuous,External networks,ecoli70,500,fixed query bank,,ecoli70,fisher_z,True,True,,576,576,576,576,0.043402777777777776,0.5295138888888888
+external-continuous,Continuous,External networks,ecoli70,500,fixed query bank,,ecoli70,gcm_linear,True,True,,576,576,576,576,0.04513888888888889,0.5260416666666666
+external-continuous,Continuous,External networks,ecoli70,1000,fixed query bank,,ecoli70,rcot_causal_learn,True,True,,576,576,576,576,0.04513888888888889,0.5451388888888888
+external-continuous,Continuous,External networks,ecoli70,1000,fixed query bank,,ecoli70,gfcm_author,True,True,,576,576,576,576,0.05381944444444445,0.5329861111111112
+external-continuous,Continuous,External networks,ecoli70,1000,fixed query bank,,ecoli70,fisher_z,True,True,,576,576,576,576,0.04861111111111111,0.5746527777777778
+external-continuous,Continuous,External networks,ecoli70,1000,fixed query bank,,ecoli70,gcm_linear,True,True,,576,576,576,576,0.050347222222222224,0.5729166666666666
+external-continuous,Continuous,External networks,ecoli70,2000,fixed query bank,,ecoli70,rcot_causal_learn,True,True,,576,576,576,576,0.050347222222222224,0.5798611111111112
+external-continuous,Continuous,External networks,ecoli70,2000,fixed query bank,,ecoli70,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.5868055555555556
+external-continuous,Continuous,External networks,ecoli70,2000,fixed query bank,,ecoli70,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.6284722222222222
+external-continuous,Continuous,External networks,ecoli70,2000,fixed query bank,,ecoli70,gcm_linear,True,True,,576,576,576,576,0.052083333333333336,0.6215277777777778
+external-continuous,Continuous,External networks,magic-niab,100,fixed query bank,,magic-niab,rcot_causal_learn,True,True,,576,576,576,576,0.052083333333333336,0.06944444444444445
+external-continuous,Continuous,External networks,magic-niab,100,fixed query bank,,magic-niab,gfcm_author,True,True,,576,576,576,576,0.0625,0.06944444444444445
+external-continuous,Continuous,External networks,magic-niab,100,fixed query bank,,magic-niab,fisher_z,True,True,,576,576,576,576,0.04513888888888889,0.09722222222222222
+external-continuous,Continuous,External networks,magic-niab,100,fixed query bank,,magic-niab,gcm_linear,True,True,,576,576,576,576,0.05381944444444445,0.09895833333333333
+external-continuous,Continuous,External networks,magic-niab,250,fixed query bank,,magic-niab,rcot_causal_learn,True,True,,576,576,576,576,0.043402777777777776,0.10243055555555555
+external-continuous,Continuous,External networks,magic-niab,250,fixed query bank,,magic-niab,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.10243055555555555
+external-continuous,Continuous,External networks,magic-niab,250,fixed query bank,,magic-niab,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.14583333333333334
+external-continuous,Continuous,External networks,magic-niab,250,fixed query bank,,magic-niab,gcm_linear,True,True,,576,576,576,576,0.04861111111111111,0.1423611111111111
+external-continuous,Continuous,External networks,magic-niab,500,fixed query bank,,magic-niab,rcot_causal_learn,True,True,,576,576,576,576,0.057291666666666664,0.19618055555555555
+external-continuous,Continuous,External networks,magic-niab,500,fixed query bank,,magic-niab,gfcm_author,True,True,,576,576,576,576,0.05555555555555555,0.2204861111111111
+external-continuous,Continuous,External networks,magic-niab,500,fixed query bank,,magic-niab,fisher_z,True,True,,576,576,576,576,0.050347222222222224,0.2569444444444444
+external-continuous,Continuous,External networks,magic-niab,500,fixed query bank,,magic-niab,gcm_linear,True,True,,576,576,576,576,0.050347222222222224,0.265625
+external-continuous,Continuous,External networks,magic-niab,1000,fixed query bank,,magic-niab,rcot_causal_learn,True,True,,576,576,576,576,0.046875,0.2309027777777778
+external-continuous,Continuous,External networks,magic-niab,1000,fixed query bank,,magic-niab,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.25
+external-continuous,Continuous,External networks,magic-niab,1000,fixed query bank,,magic-niab,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.2795138888888889
+external-continuous,Continuous,External networks,magic-niab,1000,fixed query bank,,magic-niab,gcm_linear,True,True,,576,576,576,576,0.05555555555555555,0.28125
+external-continuous,Continuous,External networks,magic-niab,2000,fixed query bank,,magic-niab,rcot_causal_learn,True,True,,576,576,576,576,0.050347222222222224,0.2829861111111111
+external-continuous,Continuous,External networks,magic-niab,2000,fixed query bank,,magic-niab,gfcm_author,True,True,,576,576,576,576,0.03993055555555555,0.2829861111111111
+external-continuous,Continuous,External networks,magic-niab,2000,fixed query bank,,magic-niab,fisher_z,True,True,,576,576,576,576,0.043402777777777776,0.3402777777777778
+external-continuous,Continuous,External networks,magic-niab,2000,fixed query bank,,magic-niab,gcm_linear,True,True,,576,576,576,576,0.043402777777777776,0.3368055555555556
+external-continuous,Continuous,External networks,arth150,100,fixed query bank,,arth150,rcot_causal_learn,True,True,,576,576,576,576,0.04861111111111111,0.21875
+external-continuous,Continuous,External networks,arth150,100,fixed query bank,,arth150,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.24479166666666666
+external-continuous,Continuous,External networks,arth150,100,fixed query bank,,arth150,fisher_z,True,True,,576,576,576,576,0.059027777777777776,0.2760416666666667
+external-continuous,Continuous,External networks,arth150,100,fixed query bank,,arth150,gcm_linear,True,True,,576,576,576,576,0.05555555555555555,0.2725694444444444
+external-continuous,Continuous,External networks,arth150,250,fixed query bank,,arth150,rcot_causal_learn,True,True,,576,576,576,576,0.052083333333333336,0.2795138888888889
+external-continuous,Continuous,External networks,arth150,250,fixed query bank,,arth150,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.2881944444444444
+external-continuous,Continuous,External networks,arth150,250,fixed query bank,,arth150,fisher_z,True,True,,576,576,576,576,0.04513888888888889,0.3055555555555556
+external-continuous,Continuous,External networks,arth150,250,fixed query bank,,arth150,gcm_linear,True,True,,576,576,576,576,0.04861111111111111,0.3090277777777778
+external-continuous,Continuous,External networks,arth150,500,fixed query bank,,arth150,rcot_causal_learn,True,True,,576,576,576,576,0.05555555555555555,0.3194444444444444
+external-continuous,Continuous,External networks,arth150,500,fixed query bank,,arth150,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.2951388888888889
+external-continuous,Continuous,External networks,arth150,500,fixed query bank,,arth150,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.3298611111111111
+external-continuous,Continuous,External networks,arth150,500,fixed query bank,,arth150,gcm_linear,True,True,,576,576,576,576,0.050347222222222224,0.3246527777777778
+external-continuous,Continuous,External networks,arth150,1000,fixed query bank,,arth150,rcot_causal_learn,True,True,,576,576,576,576,0.059027777777777776,0.3506944444444444
+external-continuous,Continuous,External networks,arth150,1000,fixed query bank,,arth150,gfcm_author,True,True,,576,576,576,576,0.057291666666666664,0.3385416666666667
+external-continuous,Continuous,External networks,arth150,1000,fixed query bank,,arth150,fisher_z,True,True,,576,576,576,576,0.052083333333333336,0.3489583333333333
+external-continuous,Continuous,External networks,arth150,1000,fixed query bank,,arth150,gcm_linear,True,True,,576,576,576,576,0.04861111111111111,0.3489583333333333
+external-continuous,Continuous,External networks,arth150,2000,fixed query bank,,arth150,rcot_causal_learn,True,True,,576,576,576,576,0.04861111111111111,0.3715277777777778
+external-continuous,Continuous,External networks,arth150,2000,fixed query bank,,arth150,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.3541666666666667
+external-continuous,Continuous,External networks,arth150,2000,fixed query bank,,arth150,fisher_z,True,True,,576,576,576,576,0.050347222222222224,0.3819444444444444
+external-continuous,Continuous,External networks,arth150,2000,fixed query bank,,arth150,gcm_linear,True,True,,576,576,576,576,0.050347222222222224,0.3784722222222222
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,ffci_tetrad,True,True,,384,384,384,384,0.046875,0.3854166666666667
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,gfcm_author,True,True,,384,384,384,384,0.0546875,0.4583333333333333
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,dg_lrt_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.6041666666666666
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,mxm_mm,True,True,,384,384,384,384,0.044270833333333336,0.5364583333333334
+external-categorical,Categorical,External networks,child,100,fixed query bank,,child,g2_stratified_asymptotic,True,True,,384,384,384,384,0.046875,0.4739583333333333
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,ffci_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.6848958333333334
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,gfcm_author,True,True,,384,384,384,384,0.052083333333333336,0.6875
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,dg_lrt_tetrad,True,True,,384,384,384,384,0.049479166666666664,0.71875
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,mxm_mm,True,True,,384,384,384,384,0.049479166666666664,0.71875
+external-categorical,Categorical,External networks,child,250,fixed query bank,,child,g2_stratified_asymptotic,True,True,,384,384,384,384,0.049479166666666664,0.7161458333333334
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,ffci_tetrad,True,True,,384,384,384,384,0.0546875,0.78125
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,gfcm_author,True,True,,384,384,384,384,0.049479166666666664,0.7552083333333334
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,dg_lrt_tetrad,True,True,,384,384,384,384,0.0625,0.8177083333333334
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,mxm_mm,True,True,,384,384,384,384,0.057291666666666664,0.8177083333333334
+external-categorical,Categorical,External networks,child,500,fixed query bank,,child,g2_stratified_asymptotic,True,True,,384,384,384,384,0.0546875,0.78125
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,ffci_tetrad,True,True,,384,384,384,384,0.046875,0.8385416666666666
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,gfcm_author,True,True,,384,384,384,384,0.052083333333333336,0.8255208333333334
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,dg_lrt_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.8697916666666666
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,mxm_mm,True,True,,384,384,384,384,0.046875,0.90625
+external-categorical,Categorical,External networks,child,1000,fixed query bank,,child,g2_stratified_asymptotic,True,True,,384,384,384,384,0.0546875,0.8203125
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,ffci_tetrad,True,True,,384,384,384,384,0.057291666666666664,0.9322916666666666
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,gfcm_author,True,True,,384,384,384,384,0.0546875,0.9244791666666666
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,dg_lrt_tetrad,True,True,,384,384,384,384,0.0625,0.953125
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,mxm_mm,True,True,,384,384,384,384,0.06510416666666667,0.953125
+external-categorical,Categorical,External networks,child,2000,fixed query bank,,child,g2_stratified_asymptotic,True,True,,384,384,384,384,0.044270833333333336,0.9192708333333334
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,ffci_tetrad,False,False,incomplete_null,576,544,576,576,0.05698529411764706,0.3645833333333333
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,gfcm_author,False,True,,576,576,576,576,0.046875,0.1892361111111111
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,dg_lrt_tetrad,False,True,,576,576,576,576,0.057291666666666664,0.3697916666666667
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,mxm_mm,False,True,,576,576,576,576,0.06944444444444445,0.3784722222222222
+external-categorical,Categorical,External networks,alarm,100,fixed query bank,,alarm,g2_stratified_asymptotic,False,True,,576,576,576,576,0.050347222222222224,0.3784722222222222
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,ffci_tetrad,False,False,incomplete_null,576,563,576,576,0.04440497335701599,0.5277777777777778
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,gfcm_author,False,True,,576,576,576,576,0.057291666666666664,0.2934027777777778
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,dg_lrt_tetrad,False,True,,576,576,576,576,0.05555555555555555,0.5850694444444444
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,mxm_mm,False,True,,576,576,576,576,0.046875,0.5815972222222222
+external-categorical,Categorical,External networks,alarm,250,fixed query bank,,alarm,g2_stratified_asymptotic,False,True,,576,576,576,576,0.05555555555555555,0.5729166666666666
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,ffci_tetrad,True,True,,576,576,576,576,0.059027777777777776,0.609375
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,gfcm_author,True,True,,576,576,576,576,0.05381944444444445,0.390625
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,dg_lrt_tetrad,True,True,,576,576,576,576,0.036458333333333336,0.6475694444444444
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,mxm_mm,True,True,,576,576,576,576,0.046875,0.6215277777777778
+external-categorical,Categorical,External networks,alarm,500,fixed query bank,,alarm,g2_stratified_asymptotic,True,True,,576,576,576,576,0.04861111111111111,0.6267361111111112
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,ffci_tetrad,True,True,,576,576,576,576,0.0625,0.6631944444444444
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,gfcm_author,True,True,,576,576,576,576,0.04861111111111111,0.5798611111111112
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,dg_lrt_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.6545138888888888
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,mxm_mm,True,True,,576,576,576,576,0.059027777777777776,0.6736111111111112
+external-categorical,Categorical,External networks,alarm,1000,fixed query bank,,alarm,g2_stratified_asymptotic,True,True,,576,576,576,576,0.06076388888888889,0.6701388888888888
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,ffci_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.6892361111111112
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,gfcm_author,True,True,,576,576,576,576,0.059027777777777776,0.5920138888888888
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,dg_lrt_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.6822916666666666
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,mxm_mm,True,True,,576,576,576,576,0.052083333333333336,0.6770833333333334
+external-categorical,Categorical,External networks,alarm,2000,fixed query bank,,alarm,g2_stratified_asymptotic,True,True,,576,576,576,576,0.05555555555555555,0.6840277777777778
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,ffci_tetrad,False,False,incomplete_null|incomplete_alt,576,575,576,573,0.04869565217391304,0.2094240837696335
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,gfcm_author,False,True,,576,576,576,576,0.050347222222222224,0.1736111111111111
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,dg_lrt_tetrad,False,True,,576,576,576,576,0.046875,0.21180555555555555
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,mxm_mm,False,True,,576,576,576,576,0.059027777777777776,0.2222222222222222
+external-categorical,Categorical,External networks,insurance,100,fixed query bank,,insurance,g2_stratified_asymptotic,False,True,,576,576,576,576,0.06597222222222222,0.19270833333333334
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,ffci_tetrad,False,False,incomplete_alt,576,576,576,574,0.052083333333333336,0.2421602787456446
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,gfcm_author,False,True,,576,576,576,576,0.04861111111111111,0.2934027777777778
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,dg_lrt_tetrad,False,True,,576,576,576,576,0.046875,0.2638888888888889
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,mxm_mm,False,True,,576,576,576,576,0.043402777777777776,0.2829861111111111
+external-categorical,Categorical,External networks,insurance,250,fixed query bank,,insurance,g2_stratified_asymptotic,False,True,,576,576,576,576,0.05555555555555555,0.2517361111111111
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,ffci_tetrad,False,False,incomplete_alt,576,576,576,575,0.050347222222222224,0.33043478260869563
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,gfcm_author,False,True,,576,576,576,576,0.05555555555555555,0.4305555555555556
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,dg_lrt_tetrad,False,True,,576,576,576,576,0.05381944444444445,0.4079861111111111
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,mxm_mm,False,True,,576,576,576,576,0.05555555555555555,0.4010416666666667
+external-categorical,Categorical,External networks,insurance,500,fixed query bank,,insurance,g2_stratified_asymptotic,False,True,,576,576,576,576,0.046875,0.3420138888888889
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,ffci_tetrad,True,True,,576,576,576,576,0.059027777777777776,0.4670138888888889
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,gfcm_author,True,True,,576,576,576,576,0.05555555555555555,0.5190972222222222
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,dg_lrt_tetrad,True,True,,576,576,576,576,0.05381944444444445,0.5069444444444444
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,mxm_mm,True,True,,576,576,576,576,0.059027777777777776,0.5173611111111112
+external-categorical,Categorical,External networks,insurance,1000,fixed query bank,,insurance,g2_stratified_asymptotic,True,True,,576,576,576,576,0.0625,0.4774305555555556
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,ffci_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.5486111111111112
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.5729166666666666
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,dg_lrt_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.5642361111111112
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,mxm_mm,True,True,,576,576,576,576,0.04513888888888889,0.5572916666666666
+external-categorical,Categorical,External networks,insurance,2000,fixed query bank,,insurance,g2_stratified_asymptotic,True,True,,576,576,576,576,0.05381944444444445,0.5451388888888888
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,ffci_tetrad,True,True,,384,384,384,384,0.044270833333333336,0.4791666666666667
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,gfcm_author,True,True,,384,384,384,384,0.0625,0.3411458333333333
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,dg_lrt_tetrad,True,True,,384,384,384,384,0.057291666666666664,0.4557291666666667
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,mxm_mm,True,True,,384,384,384,384,0.046875,0.4036458333333333
+external-mixed,Mixed,External networks,healthcare,100,fixed query bank,,healthcare,bf_lrt_tetrad,True,True,,384,384,384,384,0.0625,0.3385416666666667
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,ffci_tetrad,True,True,,384,384,384,384,0.049479166666666664,0.484375
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,gfcm_author,True,True,,384,384,384,384,0.049479166666666664,0.3802083333333333
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,dg_lrt_tetrad,True,True,,384,384,384,384,0.044270833333333336,0.6223958333333334
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,mxm_mm,True,True,,384,384,384,384,0.049479166666666664,0.5572916666666666
+external-mixed,Mixed,External networks,healthcare,250,fixed query bank,,healthcare,bf_lrt_tetrad,True,True,,384,384,384,384,0.0546875,0.5130208333333334
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,ffci_tetrad,True,True,,384,384,384,384,0.0703125,0.609375
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,gfcm_author,True,True,,384,384,384,384,0.044270833333333336,0.390625
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,dg_lrt_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.7083333333333334
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,mxm_mm,True,True,,384,384,384,384,0.057291666666666664,0.6380208333333334
+external-mixed,Mixed,External networks,healthcare,500,fixed query bank,,healthcare,bf_lrt_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.5234375
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,ffci_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.6744791666666666
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,gfcm_author,True,True,,384,384,384,384,0.052083333333333336,0.4010416666666667
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,dg_lrt_tetrad,True,True,,384,384,384,384,0.049479166666666664,0.75
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,mxm_mm,True,True,,384,384,384,384,0.046875,0.6484375
+external-mixed,Mixed,External networks,healthcare,1000,fixed query bank,,healthcare,bf_lrt_tetrad,True,True,,384,384,384,384,0.052083333333333336,0.5390625
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,ffci_tetrad,True,True,,384,384,384,384,0.0546875,0.5807291666666666
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,gfcm_author,True,True,,384,384,384,384,0.05000000000000001,0.45642361111111107
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,dg_lrt_tetrad,True,True,,384,384,384,384,0.046875,0.7604166666666666
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,mxm_mm,True,True,,384,384,384,384,0.052083333333333336,0.6354166666666666
+external-mixed,Mixed,External networks,healthcare,2000,fixed query bank,,healthcare,bf_lrt_tetrad,True,True,,384,384,384,384,0.05044642857142858,0.39977678571428577
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,ffci_tetrad,True,True,,192,192,192,192,0.041666666666666664,0.515625
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,gfcm_author,True,True,,192,192,192,192,0.057291666666666664,0.4947916666666667
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,dg_lrt_tetrad,True,True,,192,192,192,192,0.041666666666666664,0.4947916666666667
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,mxm_mm,True,True,,192,192,192,192,0.046875,0.5260416666666666
+external-mixed,Mixed,External networks,sangiovese,100,fixed query bank,,sangiovese,bf_lrt_tetrad,True,True,,192,192,192,192,0.052083333333333336,0.4895833333333333
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,ffci_tetrad,True,True,,192,192,192,192,0.046875,0.578125
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,gfcm_author,True,True,,192,192,192,192,0.036458333333333336,0.5208333333333334
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,dg_lrt_tetrad,True,True,,192,192,192,192,0.046875,0.5
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,mxm_mm,True,True,,192,192,192,192,0.052083333333333336,0.53125
+external-mixed,Mixed,External networks,sangiovese,250,fixed query bank,,sangiovese,bf_lrt_tetrad,True,True,,192,192,192,192,0.057291666666666664,0.5
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,ffci_tetrad,True,True,,192,192,192,192,0.041666666666666664,0.546875
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,gfcm_author,True,True,,192,192,192,192,0.046875,0.5833333333333334
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,dg_lrt_tetrad,True,True,,192,192,192,192,0.06770833333333333,0.5
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,mxm_mm,True,True,,192,192,192,192,0.06770833333333333,0.59375
+external-mixed,Mixed,External networks,sangiovese,500,fixed query bank,,sangiovese,bf_lrt_tetrad,True,True,,192,192,192,192,0.06770833333333333,0.5
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,ffci_tetrad,False,True,,192,192,192,192,0.046875,0.5
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,gfcm_author,False,True,,192,192,192,192,0.041666666666666664,0.5677083333333334
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,dg_lrt_tetrad,False,True,,192,192,192,192,0.07291666666666667,0.5052083333333334
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,mxm_mm,False,False,attained_size_outside_band,192,192,192,192,0.08333333333333333,0.5677083333333334
+external-mixed,Mixed,External networks,sangiovese,1000,fixed query bank,,sangiovese,bf_lrt_tetrad,False,True,,192,192,192,192,0.052083333333333336,0.5
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,ffci_tetrad,True,True,,192,192,192,192,0.046875,0.5
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,gfcm_author,True,True,,192,192,192,192,0.036458333333333336,0.5572916666666666
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,dg_lrt_tetrad,True,True,,192,192,192,192,0.041666666666666664,0.5
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,mxm_mm,True,True,,192,192,192,192,0.041666666666666664,0.59375
+external-mixed,Mixed,External networks,sangiovese,2000,fixed query bank,,sangiovese,bf_lrt_tetrad,True,True,,192,192,192,192,0.052083333333333336,0.5
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,ffci_tetrad,False,True,,576,576,576,576,0.07118055555555555,0.2829861111111111
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,gfcm_author,False,True,,576,576,576,576,0.05555555555555555,0.13541666666666666
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,dg_lrt_tetrad,False,True,,576,576,576,576,0.0625,0.16666666666666666
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,mxm_mm,False,False,incomplete_alt,576,576,576,575,0.052083333333333336,0.25565217391304346
+external-mixed,Mixed,External networks,mehra,100,fixed query bank,,mehra,bf_lrt_tetrad,False,True,,576,576,576,576,0.04861111111111111,0.1892361111111111
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,ffci_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.5520833333333334
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,gfcm_author,True,True,,576,576,576,576,0.0642361111111111,0.3680555555555556
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,dg_lrt_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.2361111111111111
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,mxm_mm,True,True,,576,576,576,576,0.05381944444444445,0.3003472222222222
+external-mixed,Mixed,External networks,mehra,250,fixed query bank,,mehra,bf_lrt_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.28125
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,ffci_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.734375
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.4670138888888889
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,dg_lrt_tetrad,True,True,,576,576,576,576,0.06076388888888889,0.3732638888888889
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,mxm_mm,True,True,,576,576,576,576,0.050347222222222224,0.3923611111111111
+external-mixed,Mixed,External networks,mehra,500,fixed query bank,,mehra,bf_lrt_tetrad,True,True,,576,576,576,576,0.0625,0.4947916666666667
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,ffci_tetrad,True,True,,576,576,576,576,0.052083333333333336,0.7690972222222222
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,gfcm_author,True,True,,576,576,576,576,0.050347222222222224,0.5295138888888888
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,dg_lrt_tetrad,True,True,,576,576,576,576,0.041666666666666664,0.4652777777777778
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,mxm_mm,True,True,,576,576,576,576,0.04861111111111111,0.484375
+external-mixed,Mixed,External networks,mehra,1000,fixed query bank,,mehra,bf_lrt_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.6163194444444444
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,ffci_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.7690972222222222
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,gfcm_author,True,True,,576,576,576,576,0.052083333333333336,0.6180555555555556
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,dg_lrt_tetrad,True,True,,576,576,576,576,0.057291666666666664,0.4895833333333333
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,mxm_mm,True,True,,576,576,576,576,0.05381944444444445,0.5486111111111112
+external-mixed,Mixed,External networks,mehra,2000,fixed query bank,,mehra,bf_lrt_tetrad,True,True,,576,576,576,576,0.050347222222222224,0.625
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,directional,0.48,gaussian_copula,fisher_z,True,True,,400,400,200,200,0.04,0.935
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,directional,0.48,gaussian_copula,kci_causal_learn,True,True,,400,400,200,200,0.04,0.88
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,directional,0.48,gaussian_copula,rcot_causal_learn,True,True,,400,400,200,200,0.065,0.775
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,directional,0.48,gaussian_copula,gcm_krr,True,True,,400,400,200,200,0.045,0.92
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,sign_switch,0.58,gaussian_copula,fisher_z,True,True,,400,400,200,200,0.04,0.105
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,sign_switch,0.58,gaussian_copula,kci_causal_learn,True,True,,400,400,200,200,0.04,0.68
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,sign_switch,0.58,gaussian_copula,rcot_causal_learn,True,True,,400,400,200,200,0.065,0.655
+standalone-continuous,Continuous,Holdout,holdout-copula-short,144,sign_switch,0.58,gaussian_copula,gcm_krr,True,True,,400,400,200,200,0.045,0.035
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,directional,0.36,gaussian_copula,fisher_z,True,True,,400,400,200,200,0.0275,0.935
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,directional,0.36,gaussian_copula,kci_causal_learn,True,True,,400,400,200,200,0.0675,0.18
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,directional,0.36,gaussian_copula,rcot_causal_learn,True,True,,400,400,200,200,0.045,0.315
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,directional,0.36,gaussian_copula,gcm_krr,True,True,,400,400,200,200,0.035,0.785
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,sign_switch,0.56,gaussian_copula,fisher_z,True,True,,400,400,200,200,0.0275,0.11
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,sign_switch,0.56,gaussian_copula,kci_causal_learn,True,True,,400,400,200,200,0.0675,0.11
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,sign_switch,0.56,gaussian_copula,rcot_causal_learn,True,True,,400,400,200,200,0.045,0.585
+standalone-continuous,Continuous,Holdout,holdout-copula-wide,288,sign_switch,0.56,gaussian_copula,gcm_krr,True,True,,400,400,200,200,0.035,0.01
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_agreement,0.72,tail_coupling,fisher_z,True,True,,400,400,200,200,0.045,0.065
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_agreement,0.72,tail_coupling,kci_causal_learn,True,True,,400,400,200,200,0.05,0.085
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_agreement,0.72,tail_coupling,rcot_causal_learn,True,True,,400,400,200,200,0.0375,0.07
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_agreement,0.72,tail_coupling,gcm_krr,True,True,,400,400,200,200,0.07,0.055
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_switch,0.76,tail_coupling,fisher_z,True,True,,400,400,200,200,0.045,0.04
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_switch,0.76,tail_coupling,kci_causal_learn,True,True,,400,400,200,200,0.05,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_switch,0.76,tail_coupling,rcot_causal_learn,True,True,,400,400,200,200,0.0375,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-short,192,tail_switch,0.76,tail_coupling,gcm_krr,True,True,,400,400,200,200,0.07,0.04
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_agreement,0.59,tail_coupling,fisher_z,False,True,,400,400,200,200,0.06,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_agreement,0.59,tail_coupling,kci_causal_learn,False,True,,400,400,200,200,0.0725,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_agreement,0.59,tail_coupling,rcot_causal_learn,False,True,,400,400,200,200,0.07,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_agreement,0.59,tail_coupling,gcm_krr,False,False,attained_size_outside_band,400,400,200,200,0.1075,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_switch,0.72,tail_coupling,fisher_z,False,True,,400,400,200,200,0.06,0.06
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_switch,0.72,tail_coupling,kci_causal_learn,False,True,,400,400,200,200,0.0725,0.065
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_switch,0.72,tail_coupling,rcot_causal_learn,False,True,,400,400,200,200,0.07,0.105
+standalone-continuous,Continuous,Holdout,holdout-tails-wide,320,tail_switch,0.72,tail_coupling,gcm_krr,False,False,attained_size_outside_band,400,400,200,200,0.1075,0.095
+standalone-continuous,Continuous,Extension,extension-copula,144,directional,0.48,gaussian_copula,fisher_z,False,True,,160,160,80,80,0.03125,0.9625
+standalone-continuous,Continuous,Extension,extension-copula,144,directional,0.48,gaussian_copula,kci_causal_learn,False,True,,160,160,80,80,0.04375,0.925
+standalone-continuous,Continuous,Extension,extension-copula,144,directional,0.48,gaussian_copula,rcot_causal_learn,False,True,,160,160,80,80,0.025,0.725
+standalone-continuous,Continuous,Extension,extension-copula,144,directional,0.48,gaussian_copula,gcm_krr,False,False,attained_size_outside_band,160,160,80,80,0.00625,0.95
+standalone-continuous,Continuous,Extension,extension-copula,144,sign_switch,0.58,gaussian_copula,fisher_z,False,True,,160,160,80,80,0.03125,0.0875
+standalone-continuous,Continuous,Extension,extension-copula,144,sign_switch,0.58,gaussian_copula,kci_causal_learn,False,True,,160,160,80,80,0.04375,0.7875
+standalone-continuous,Continuous,Extension,extension-copula,144,sign_switch,0.58,gaussian_copula,rcot_causal_learn,False,True,,160,160,80,80,0.025,0.575
+standalone-continuous,Continuous,Extension,extension-copula,144,sign_switch,0.58,gaussian_copula,gcm_krr,False,False,attained_size_outside_band,160,160,80,80,0.00625,0.0125
+standalone-categorical,Categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,categorical,g2_stratified_asymptotic,True,True,,160,160,80,80,0.03125,0.9625
+standalone-categorical,Categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,categorical,g2_stratified_perm,True,True,,160,160,80,80,0.03125,0.9625
+standalone-categorical,Categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,categorical,wuci_author,True,True,,160,160,80,80,0.03125,0.9625
+standalone-categorical,Categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,categorical,g2_stratified_asymptotic,False,False,attained_size_outside_band,160,160,80,80,0.0875,0.3875
+standalone-categorical,Categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,categorical,g2_stratified_perm,False,True,,160,160,80,80,0.0625,0.3625
+standalone-categorical,Categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,categorical,wuci_author,False,True,,160,160,80,80,0.05,0.1
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,ffci_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.0125,0.175
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,gfcm_author,False,True,,160,160,80,80,0.06875,0.625
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,mxm_mm,False,False,attained_size_outside_band,160,160,80,80,0.00625,0.0
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,dg_lrt_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.00625,0.0
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal,160,quadratic,0.8,mixed_cont_nominal,bf_lrt_tetrad,False,True,,160,160,80,80,0.03125,0.2375
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,ffci_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.01875,0.6
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,gfcm_author,False,True,,160,160,80,80,0.05625,0.9375
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,mxm_mm,False,False,attained_size_outside_band,160,160,80,80,0.09375,0.1
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,dg_lrt_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.09375,0.1
+standalone-mixed-typed,Mixed,Typed,typed-cont-nominal-rare,256,quadratic,0.8,mixed_cont_nominal,bf_lrt_tetrad,False,True,,160,160,80,80,0.04375,0.625
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,ffci_tetrad,True,True,,160,160,80,80,0.0375,0.9
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,gfcm_author,True,True,,160,160,80,80,0.06875,0.8375
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,mxm_mm,True,True,,160,160,80,80,0.025,0.9
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,dg_lrt_tetrad,True,True,,160,160,80,80,0.03125,0.8375
+standalone-mixed-typed,Mixed,Typed,typed-nominal-nominal,192,categorical,0.7,mixed_nominal_nominal,bf_lrt_tetrad,True,True,,160,160,80,80,0.03125,0.8375
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,ffci_tetrad,False,True,,160,160,80,80,0.0625,0.9875
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,gfcm_author,False,False,attained_size_outside_band,160,160,80,80,0.10625,0.9375
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,mxm_mm,False,False,attained_size_outside_band,160,160,80,80,0.0875,0.9875
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,dg_lrt_tetrad,False,True,,160,160,80,80,0.075,0.975
+standalone-mixed-typed,Mixed,Typed,typed-cont-ordinal,240,dispersion,0.75,mixed_cont_ordinal,bf_lrt_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.10625,0.9625
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,ffci_tetrad,False,False,attained_size_outside_band,160,160,80,80,0.0,0.0
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,gfcm_author,False,False,attained_size_outside_band,160,160,80,80,0.10625,1.0
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,mxm_mm,False,True,,160,160,80,80,0.0375,1.0
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,dg_lrt_tetrad,False,True,,160,160,80,80,0.0375,1.0
+standalone-mixed-typed,Mixed,Typed,typed-sawtooth,1000,direct,0.6,mixcit_sawtooth,bf_lrt_tetrad,False,True,,160,160,80,80,0.05,1.0
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,cg_lrt_micd,False,True,,160,160,80,80,0.075,0.1875
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,ciml_author,False,True,,160,160,80,80,0.075,0.65
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,cmiknn_mixed,False,False,attained_size_outside_band,160,160,80,80,0.09375,0.3875
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,crt_gaussian,False,True,,160,160,80,80,0.0625,0.4
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,graded,0.68,continuous_binary,crt_local_kde,False,True,,160,160,80,80,0.0375,0.3125
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,cg_lrt_micd,False,True,,160,160,80,80,0.075,0.1375
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,ciml_author,False,True,,160,160,80,80,0.075,0.05
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,cmiknn_mixed,False,False,attained_size_outside_band,160,160,80,80,0.09375,0.125
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,crt_gaussian,False,True,,160,160,80,80,0.0625,0.1875
+standalone-mixed-continuous-binary,Mixed,Extension,extension-mixed,160,symmetric,0.7,continuous_binary,crt_local_kde,False,True,,160,160,80,80,0.0375,0.175

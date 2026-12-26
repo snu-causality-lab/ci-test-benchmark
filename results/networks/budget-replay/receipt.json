@@ -1,0 +1,44 @@
+{
+  "archive_receipt_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "blocks": 840,
+  "datasets": 2160,
+  "fallback": "use the typed default if the first round does not fit",
+  "interval": "paired target-draw bootstrap conditional on fixed choices and networks",
+  "new_ci_calls": 0,
+  "order": "ascending original source replicate; one draw per peer and all candidates per round",
+  "ordered_shard_digests_sha256": "44cfc74380f9ae05b10360b27534c6dc2743bde0faad99e23151ddbb85dff75a",
+  "plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "replay_code_sha256": "da39a7b358a3558ae20c94866a8d11a61202e5e8b174a3505dbffc1402647639",
+  "schema_sha256": {
+    "alarm": "7ffe2824798226f15aa87fdc24c7811d55c5c0c256fe2a19ec33ba32368ef9dd",
+    "arth150": "0ca2a2483d2826d59a648b95b4f5c71742daf830afde61edfc30a89720672e9f",
+    "child": "e5596eb324595646f89310187d2a7f005a8128ea96b3feac6995fca97d301dea",
+    "ecoli70": "dd5ab714483350ce5c0c48442dca88397e384e59e79efca666d8970a002681ef",
+    "healthcare": "bb85db7af48644ce607ab092cc7ea5fd5bf7ba13dac82c2ba619fae36f66db1d",
+    "insurance": "761fc5c8bedc4ed6ba05dbb7dca145a7c8d47b4e69b48e6e49229d155aeed258",
+    "magic-niab": "bf01895e6533102e15d5fd723f3b32854e25ea2beb544fa65b77ee7f2d1d1bb7",
+    "mehra": "3eb7832b004ff1fa8f00b6ec3ca41a7ec74289bc6a84ab17095a5b4f74345820",
+    "sangiovese": "3bfa7f26358b61f16b02b79e29005d0da8963696eb1baee85868aad2ed5bdf61"
+  },
+  "source_sha256": "824da5649c9734df27dc38e7bf6d4c25df364cc7f282b3b73b3261d5f0c47004",
+  "summary_code_sha256": "07a39bee6e3ffbd088f288ff4c90fbd9bb103f9b6f97de585e0adab53850a356",
+  "tables": {
+    "choices.csv": "502c2d57e82a1539300620d1b3bafd4c3322684e78ff7a74f0f2e73a06ef6f2c",
+    "contrasts.csv": "83c84fe5651ab76dcc07865993243c04a141393c898c913cd9a2e370e2853507",
+    "overview.csv": "1fff8df3cd24ab4b91c8a95d09f3068c4c51d6de6fd752c3abeb1fc893b1f422"
+  },
+  "training_ceiling": "fixed rule's full observed training cost within each target and split",
+  "trials": 10080,
+  "truth_hashes": {
+    "alarm": "4982f11c6b74267b454ec42ee87e0843b2906cb4fa7948a459e50abe8db4050f",
+    "arth150": "de9d225aff2fffb879a3090332c55f376f1f31832f7598fd00b32f330e939a8b",
+    "child": "2b6ca283a4aed33d0f7bfb4530619432f5a23bc3bdfa653200ecee1de7a93957",
+    "ecoli70": "c01180e702ef5d8f0607a155d619316d3471742593116ea28ae0d986ea6961ef",
+    "healthcare": "d703241725e824643a733b421bd150142d7f6ed618b0d21e671dccfc4fe93c4e",
+    "insurance": "84e37c3341e8dee9128aeb2bd28c2f7f5b31efb6548ba72bbbbc78ac47be4bd7",
+    "magic-niab": "86de21696a77c1a2905f762acc984164e75df41e854a0f94a84375d8de6aa027",
+    "mehra": "69cdec8defda5360574f1c400f3ec4b7e633da91f38eb524537aa37e3d5ac156",
+    "sangiovese": "617d5dc5c0cd2a0251e275ecba580746a95ef4f29ee0e7be268fbd34808e8ad5"
+  },
+  "units": "summed recorded worker wall seconds of retained rounds"
+}

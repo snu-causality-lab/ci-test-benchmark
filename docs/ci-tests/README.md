@@ -4,7 +4,7 @@ Choose a query type, then open the method page to see which conditions were meas
 
 **Native Type I error at 5%** uses ○ for near the target across eligible settings, △ for other patterns, and × for observed overrejection. **Calibrated power** is relative to other methods on the same alternative. The symbols and labels use designated standalone and external network suites. The designed-graph range and sensitivity findings describe separate experiments. — means insufficient evidence. Brackets count null settings for size and matched alternatives for power. [Rating rules and sources](#how-to-read-the-ratings)
 
-[Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
+[Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Calibrated power on common conditions](../../results/common-panel-power/README.md) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
 
 ## Compare configurations
 
@@ -54,6 +54,8 @@ Choose a query type, then open the method page to see which conditions were meas
 **Native size at nominal 5%.** ○ means every eligible null estimate was between 2.5% and 7.5%. × flags at least one setting where rejection was at least 10% even if every failed call is counted as a nonrejection, with a pointwise 95% lower interval above 5% among valid answers. △ covers other patterns, including conservative rates. An eligible row has at least 95% completion. A symbol can summarize a single setting. The designed-graph range comes from [fully completed fixed-query trials in the PC-Stable and FCI study](../../results/discovery/recovery.csv).
 
 **Power after calibration.** We compare the same alternative at the same strength, sample size, and query workload within each run. A configuration needs complete null and alternative results and an attained calibrated Type I error from 2.5% to 7.5%. At least three eligible method families must be present. The reference is the median of their family medians. Strong and Weak mean the median power difference is at least +10 or at most −10 percentage points. Standard covers the middle. Variable takes precedence when both a gain and a loss reach 10 points across the comparisons. — means fewer than two comparisons or unavailable evidence. Oracle tests are excluded from the rankings. Relative power can be high when absolute power is low.
+
+Each configuration can receive its rating from a different set of alternatives. For direct comparisons with a fixed panel on shared conditions, use the [common-panel sensitivity analysis](../../results/common-panel-power/README.md). It reports how much of the planned workload remains when every candidate must meet the same eligibility rule.
 
 **Working assumptions and settings.** Read the working-model column for assumptions such as joint Gaussianity, a regression model, or a known conditional law. A Gaussian kernel specifies similarity between observations. The settings column shows choices the benchmark fixes or estimates automatically.
 

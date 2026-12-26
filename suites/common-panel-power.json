@@ -1,0 +1,51 @@
+{
+  "design": "Retrospective calibrated-power comparison on conditions shared by fixed candidate panels.",
+  "attained_type_i_band": [0.025, 0.075],
+  "family_groups": {
+    "mixed_cont_nominal_rare": "mixed_cont_nominal"
+  },
+  "sources": {
+    "External networks": "suites/networks.json",
+    "Holdout": "suites/holdout-frozen.json",
+    "Extension": "suites/extension-frozen.json",
+    "Categorical replay": "suites/extension-frozen.json",
+    "Typed": "suites/typed-mixed-accuracy.json"
+  },
+  "panels": [
+    {"id": "external-continuous", "input_type": "Continuous", "sources": ["External networks"], "methods": "network_manifest"},
+    {"id": "external-categorical", "input_type": "Categorical", "sources": ["External networks"], "methods": "network_manifest"},
+    {"id": "external-mixed", "input_type": "Mixed", "sources": ["External networks"], "methods": "network_manifest"},
+    {
+      "id": "standalone-continuous",
+      "input_type": "Continuous",
+      "sources": ["Holdout", "Extension"],
+      "methods": ["fisher_z", "kci_causal_learn", "rcot_causal_learn", "gcm_krr"]
+    },
+    {
+      "id": "standalone-categorical",
+      "input_type": "Categorical",
+      "sources": ["Categorical replay"],
+      "methods": ["g2_stratified_asymptotic", "g2_stratified_perm", "wuci_author"]
+    },
+    {
+      "id": "standalone-mixed-typed",
+      "input_type": "Mixed",
+      "sources": ["Typed"],
+      "methods": ["ffci_tetrad", "gfcm_author", "mxm_mm", "dg_lrt_tetrad", "bf_lrt_tetrad"]
+    },
+    {
+      "id": "standalone-mixed-continuous-binary",
+      "input_type": "Mixed",
+      "sources": ["Extension"],
+      "methods": ["cg_lrt_micd", "ciml_author", "cmiknn_mixed", "crt_gaussian", "crt_local_kde"]
+    }
+  ],
+  "input_sha256": {
+    "docs/ci-tests/evidence.csv": "e34dc562e2bb8eabfcdb7d3699b952748822212e9f6f146b71e4978d0b4aa877",
+    "docs/ci-tests/profiles.json": "a36a6e97f12cc06a9bc6dba3455ffb5ef09bd3fa6626f1bdbb1bf1ed7b440683",
+    "suites/networks.json": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+    "suites/holdout-frozen.json": "d14f3068dd133b0f46ce88ec7ffac735e14f3165da89111e667ca08b6dcf98d4",
+    "suites/extension-frozen.json": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+    "suites/typed-mixed-accuracy.json": "3f81e14da2f0f25af84530731953f93c32fd3923ed5757e7850a70680c4cb0e6"
+  }
+}

@@ -19,6 +19,7 @@ STUDIES = (
     ("Typed", "typed-mixed-accuracy", "results/typed-mixed/accuracy/metrics.csv"),
 )
 NETWORKS = "results/networks"
+NETWORK_RANKS = f"{NETWORKS}/rank-calibration/calibration.csv"
 PANELS = ("Continuous", "Categorical", "Mixed")
 SIZE_BAND = (.025, .075)
 POWER_MARGIN = .10
@@ -102,8 +103,12 @@ def network_cells():
             yield Cell(*meta, outcome, "", "native", int(row[f"{kind}_queries"]), int(row[f"{kind}_ok"]),
                        number(row[f"{key}_success"]), number(row[f"{key}_success_lo"]),
                        number(row[f"{key}_missing_low"]))
+    yield from calibrated_network_cells(calibrated)
+
+
+def calibrated_network_cells(calibrated, policy=None):
     for row in read_csv(calibrated):
-        if row["split"] != "cross_fitted":
+        if row["split"] != "cross_fitted" or row.get("policy") != policy:
             continue
         meta = ("External networks", calibrated, row["panel"].title(), row["case"],
                 int(row["n"]), row["method"])
@@ -238,7 +243,7 @@ INTRO = """# CI test comparison guide
 
 Choose a query type, then open the method page to see which conditions were measured. Check Type I error and failed calls before comparing power and cost. Method pages include suggested use cases, limitations, benchmark settings, and links to the results.
 
-**Native Type I error at 5%** uses ○ for near the target across eligible settings, △ for other patterns, and × for observed overrejection. **Calibrated power** is relative to other methods on the same alternative. The symbols and labels use designated standalone and external network suites. The designed-graph range and sensitivity findings describe separate experiments. — means insufficient evidence. Brackets count null settings for size and matched alternatives for power. [Rating rules and sources](#how-to-read-the-ratings)
+**Native Type I error at 5%** uses ○ for near the target across eligible settings, △ for other patterns, and × for observed overrejection. **Calibrated power** uses inclusive reference ranks across all rating suites. The comparison is relative to other methods on the same alternative. Brackets count null settings for size and matched alternatives for power. A dash indicates insufficient evidence. [Rating rules](#how-to-read-the-ratings) · [How ties affect the comparison](../../results/networks/rank-calibration/README.md)
 
 [Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Calibrated power on common conditions](../../results/common-panel-power/README.md) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
 
@@ -252,7 +257,9 @@ RUBRIC = """## How to read the ratings
 
 **Power after calibration.** We compare the same alternative at the same strength, sample size, and query workload within each run. A configuration needs complete null and alternative results and an attained calibrated Type I error from 2.5% to 7.5%. At least three eligible method families must be present. The reference is the median of their family medians. Strong and Weak mean the median power difference is at least +10 or at most −10 percentage points. Standard covers the middle. Variable takes precedence when both a gain and a loss reach 10 points across the comparisons. — means fewer than two comparisons or unavailable evidence. Oracle tests are excluded from the rankings. Relative power can be high when absolute power is low.
 
-Each configuration can receive its rating from a different set of alternatives. For direct comparisons with a fixed panel on shared conditions, use the [common-panel sensitivity analysis](../../results/common-panel-power/README.md). It reports how much of the planned workload remains when every candidate must meet the same eligibility rule.
+**Ties and coverage.** A reference p-value tied with the test p-value counts against rejection. When many values tie at the minimum, the smallest attainable rank can exceed 5%. External networks use pooled reference queries from other draws of the same fitted network. These queries can share observations. The [comparison by calibration rule](power-by-rule.csv) shows grades and comparison counts under inclusive ranks and the original fractional boundary on networks.
+
+Each configuration can receive its rating from a different set of alternatives. For comparisons on the same eligible conditions, see the [network panels under both rules](../../results/networks/rank-calibration/README.md) and [standalone panels](../../results/common-panel-power/README.md).
 
 **Working assumptions and settings.** Read the working-model column for assumptions such as joint Gaussianity, a regression model, or a known conditional law. A Gaussian kernel specifies similarity between observations. The settings column shows choices the benchmark fixes or estimates automatically.
 
@@ -260,7 +267,7 @@ Each configuration can receive its rating from a different set of alternatives. 
 
 The rating sources are the [frozen holdout](../../results/holdout-frozen/summary/README.md), [extension](../../results/extension-accuracy/accuracy/README.md), [corrected categorical replay](../../results/extension-categorical/accuracy/README.md), [GFCM/FFCI comparison](../../results/gfcm-ffci/accuracy/README.md), [typed scenarios](../../results/typed-mixed/accuracy/README.md), and [fixed queries from external networks](../../results/networks/README.md). The categorical replay replaces the corresponding extension rows. Matched-null and cross-fitted calibration use simulated reference nulls. Some settings share a generator or samples. The guide uses descriptive thresholds. The result pages provide uncertainty, design details, and additional studies.
 
-[Case-level data and power differences](evidence.csv) · [Configuration catalog](../../results/typed-mixed/catalog/README.md) · [Rebuild this guide](../../extension/build_method_profiles.py)
+[Standalone and original network evidence](evidence.csv) · [Network evidence using inclusive ranks](network-ranks.csv) · [Configuration catalog](../../results/typed-mixed/catalog/README.md) · [Rebuild this guide](../../extension/build_method_profiles.py)
 """
 
 
@@ -299,6 +306,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
     ]
     if len(profile["ids"]) > 1:
         body.append(" · ".join(f"[`{method}`](#{anchor(method)})" for method in profile["ids"]))
+    if any(r.path == NETWORK_RANKS for method in profile["ids"] for r in by_method[method]):
+        body.append("For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). "
+                    "The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original "
+                    "fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)")
     for method in profile["ids"]:
         config = catalog[method]
         records = by_method[method]
@@ -348,6 +359,38 @@ def evidence_csv(path, cells, diffs):
                              diffs.get(r.key)))
 
 
+def rank_evidence(cells, ranks):
+    original = {r.key: r for r in cells if r.source == "External networks" and r.mode == "calibrated"}
+    replacements = {}
+    for row in ranks:
+        old = original.get(row.key)
+        if (old is None or row.key in replacements or old.panel != row.panel
+                or (old.attempted, old.completed) != (row.attempted, row.completed)):
+            raise ValueError(f"Rank comparison changed the network schedule: {row.key}")
+        replacements[row.key] = row
+    if original.keys() != replacements.keys():
+        raise ValueError("Incomplete network rank comparison")
+    return [replacements.get(r.key, r) for r in cells]
+
+
+def compare_ratings(path, by_method, rank_diffs, original_diffs):
+    with path.open("w", encoding="utf-8", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(("method", "input_type", "inclusive_rank_grade", "inclusive_rank_count",
+                         "original_grade", "original_count"))
+        for method, cells in by_method.items():
+            network_panels = {r.panel for r in cells if r.path == NETWORK_RANKS}
+            if not network_panels:
+                continue
+            for kind in ("All", *sorted(network_panels)):
+                rows = [r for r in cells if kind == "All" or r.panel == kind]
+                result = [method, kind]
+                for diffs in (rank_diffs, original_diffs):
+                    differences = [diffs[r.key] for r in rows if r.key in diffs]
+                    result.extend([power_grade(differences), len(differences)])
+                writer.writerow(result)
+
+
 def render(destination):
     catalog = {r["id"]: r for r in read_csv("results/typed-mixed/catalog/implementations.csv")}
     contents = json.loads((GUIDE / "profiles.json").read_text(encoding="utf-8"))
@@ -355,7 +398,8 @@ def render(destination):
     owners = validate(profiles, catalog)
     if not extras.keys() <= catalog.keys():
         raise ValueError("A configuration note has no catalog entry")
-    cells = [*standalone_cells(), *network_cells()]
+    original = [*standalone_cells(), *network_cells()]
+    cells = rank_evidence(original, calibrated_network_cells(NETWORK_RANKS, "inclusive_rank"))
     seen = set()
     by_method = {method: [] for method in catalog}
     for r in cells:
@@ -365,6 +409,7 @@ def render(destination):
         by_method[r.method].append(r)
     oracles = {method for method, cfg in catalog.items() if cfg["oracle"] == "True"}
     diffs = reference_differences(cells, owners, oracles)
+    original_diffs = reference_differences(original, owners, oracles)
     destination.mkdir(parents=True, exist_ok=True)
     graph_rates = graph_null_rates()
     resources = resource_tables()
@@ -372,7 +417,10 @@ def render(destination):
     for profile in profiles:
         (destination / f"{profile['slug']}.md").write_text(
             profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources), encoding="utf-8")
-    evidence_csv(destination / "evidence.csv", cells, diffs)
+    # The frozen common-panel manifest pins this original evidence file.
+    evidence_csv(destination / "evidence.csv", original, original_diffs)
+    evidence_csv(destination / "network-ranks.csv", (r for r in cells if r.path == NETWORK_RANKS), diffs)
+    compare_ratings(destination / "power-by-rule.csv", by_method, diffs, original_diffs)
     return len(catalog), len(profiles), len(cells)
 
 

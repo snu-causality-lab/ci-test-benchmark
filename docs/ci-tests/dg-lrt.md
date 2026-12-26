@@ -22,6 +22,8 @@ Use as a fast model-based comparison for mixed or categorical discovery. Check w
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="dg-lrt-tetrad"></a>
 
 ### Degenerate Gaussian LRT (Tetrad)
@@ -33,7 +35,7 @@ Tetrad default Gaussian likelihood-ratio reference with categorical indicator co
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] | 3.8% | — [1] | 95.0% | +13.7 |
-| Categorical | △ [16] | 1.9–8.8% | Standard [15] | 60.4% | +0.7 |
+| Categorical | △ [16] | 1.9–8.8% | Standard [15] | 59.9% | +0.5 |
 | Mixed | × [20] | 1.4–22.9% | Variable [18] | 50.0% | +0.0 |
 
 Native Type I error on designed-graph fixed queries was 1.4–7.8% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).

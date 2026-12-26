@@ -1,0 +1,7 @@
+policy,panel,input_type,candidates,method_family_count,in_scope_conditions,jointly_scheduled_conditions,retained_conditions,jointly_scheduled_populations,retained_populations
+fractional_boundary,external-continuous,Continuous,rcot_causal_learn|gfcm_author|fisher_z|gcm_linear,4,15,15,15,3,3
+fractional_boundary,external-categorical,Categorical,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|g2_stratified_asymptotic,5,15,15,10,3,3
+fractional_boundary,external-mixed,Mixed,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|bf_lrt_tetrad,5,15,15,13,3,3
+inclusive_rank,external-continuous,Continuous,rcot_causal_learn|gfcm_author|fisher_z|gcm_linear,4,15,15,15,3,3
+inclusive_rank,external-categorical,Categorical,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|g2_stratified_asymptotic,5,15,15,10,3,3
+inclusive_rank,external-mixed,Mixed,ffci_tetrad|gfcm_author|dg_lrt_tetrad|mxm_mm|bf_lrt_tetrad,5,15,15,11,3,3

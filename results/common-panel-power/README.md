@@ -1,6 +1,8 @@
 # Calibrated power on common conditions
 
-Method-page ratings can use different sets of alternatives. This sensitivity analysis fixes the candidate roster and uses the same conditions for every test in each panel. It retained **38 of 45** jointly scheduled external conditions and **8 of 19** jointly scheduled standalone conditions. [Panel coverage](coverage.csv) · [Power by panel and method](power.csv)
+Method-page ratings can use different sets of alternatives. This analysis fixes the candidate roster and uses the same conditions for every test in each panel. The original calibration rules retained **38 of 45** external conditions with fractional rejection at the boundary and **8 of 19** standalone conditions with inclusive ranks. [Panel coverage](coverage.csv) · [Power by panel and method](power.csv)
+
+The current guide uses inclusive ranks on both sets of data. The [updated network comparison](../networks/rank-calibration/README.md) retains **36 of 45** external conditions. The standalone results here still apply.
 
 | Panel | Candidates | Jointly scheduled conditions | Retained conditions | Retained network or generator groups |
 | --- | ---: | ---: | ---: | ---: |
@@ -12,7 +14,7 @@ Method-page ratings can use different sets of alternatives. This sensitivity ana
 | Standalone mixed, typed scenarios | 5 | 5 | 1 | 1 |
 | Standalone continuous–binary | 5 | 2 | 0 | 0 |
 
-All 14 configuration-by-panel power labels on the external networks stayed the same. The standalone continuous configurations remained Variable, with six shared conditions. The typed mixed panel retained only the nominal–nominal alternative at n = 192. That single condition is below the guide's two-comparison minimum for a power label. [Retained and excluded conditions](conditions.csv)
+Under the original rule, restricting the comparison to shared conditions preserved all 14 configuration-by-panel power labels on the external networks. The standalone continuous configurations remained Variable, with six shared conditions. The typed mixed panel retained only the nominal–nominal alternative at n = 192. That single condition is below the guide's two-comparison minimum for a power label. [Retained and excluded conditions](conditions.csv)
 
 In the continuous–binary example, CIml's original power estimates were 65% on the graded alternative and 5% on the symmetric one. On the same two conditions, CMIknnMixed had 9.38% attained calibrated Type I error, above the 7.5% eligibility limit. The complete five-candidate panel therefore has no retained conditions. The two original CIml estimates remain available as results for that design. [CIml profile](../../docs/ci-tests/ciml.md) · [Condition-level rates and exclusion reasons](method_cells.csv)
 

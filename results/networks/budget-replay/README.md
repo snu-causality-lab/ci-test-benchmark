@@ -15,7 +15,7 @@ The type-specific defaults are Fisher Z for continuous data, asymptotic stratifi
 
 In the primary split, the capped pilot selected the same test as the full pilot. Its nine training rounds per source used 89.54 of the 95.74 available worker-seconds. The full pilot used 235.03 worker-seconds. The capped pilot selected MXM MM and achieved 30.11 adjacency F1 points on the held-out draws. Fixed queries selected FFCI and achieved 7.12 points. The 22.99-point gain in this previously highlighted example survived the replay. [Choice table](choices.csv)
 
-A second comparison drew the fixed queries from the oracle PC-Stable traces on the same source search variables. Under the recorded ceiling, both fixed rules selected FFCI and the pilot difference stayed at 22.99 points. [Matched query banks and equal-round results](../matched-bank/README.md)
+A second comparison drew the fixed queries from the oracle PC-Stable traces on the same source search variables. Under the recorded ceiling, both fixed rules selected FFCI and the pilot difference stayed at 22.99 points. [Matched query banks and equal-round results](../matched-bank/README.md) With the choices fixed, [test-specific cutoffs on MEHRA](../mehra-cutoffs/README.md) reduced the difference to 18.98 points.
 
 ## How the replay works
 

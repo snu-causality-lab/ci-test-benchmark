@@ -24,6 +24,8 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 [`rcot_causal_learn`](#rcot-causal-learn) · [`rcot_causal_learn_rff25`](#rcot-causal-learn-rff25)
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="rcot-causal-learn"></a>
 
 ### RCoT (causal-learn Python port)

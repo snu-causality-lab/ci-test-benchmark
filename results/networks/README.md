@@ -20,7 +20,7 @@ In the [per-test results](methods.csv), filter to one `case` and `n` (for exampl
 | PC-Stable adjacency | `adj_f1` gives a failed search zero credit. `adj_f1_success` averages completed searches. Check `completed_search` out of `scheduled_search`. |
 | Runtime and memory | `fixed_warm_wall_p50_s` times the fixed query bank and `search_warm_wall_p50_s` times a PC-Stable search. The corresponding `*_max_rss_mib` columns report peak worker memory and can include an earlier phase. |
 
-[Paired comparisons with the type-specific defaults and GFCM](paired.csv) · [Results by conditioning order, constant columns, and absent levels](strata.csv) · [Held-out calibration](calibration.csv) · [Failure details](failures.csv)
+[Paired comparisons with the type-specific defaults and GFCM](paired.csv) · [Results by conditioning order, constant columns, and absent levels](strata.csv) · [Calibration under both rules](rank-calibration/README.md) · [Failure details](failures.csv)
 
 <a id="choosing-a-test-for-a-new-network"></a>
 
@@ -52,7 +52,7 @@ At n = 100 on MEHRA, fixed queries selected FFCI and pilot searches selected MXM
 
 We replayed selection at the fixed-query rule's recorded training-time ceiling within each target and split. The capped pilot averaged **+1.45 / +2.03** adjacency F1 points over fixed queries in the primary and reverse splits, respectively. Its differences from the type-specific default were **+0.35 / +1.07**. The primary conditional interval for the default contrast was [−0.03, +0.71]. On the seven networks where the depth-two oracle recovers the generating skeleton, the capped pilot averaged **−1.17 / −0.84** points relative to the default. [Replay protocol, costs, and outcomes](budget-replay/README.md)
 
-For MEHRA at 100 observations, a fixed bank drawn from the source oracle PC-Stable queries also selected FFCI within the recorded time limit. The pilot retained its 22.99-point advantage in that comparison. [Matched query banks and equal-round results](matched-bank/README.md)
+For MEHRA at 100 observations, a [bank drawn from source oracle PC-Stable queries](matched-bank/README.md) also selected FFCI within the recorded time limit. The pilot's advantage was 22.99 points at the nominal cutoff. When we kept both choices fixed and reran PC-Stable with cutoffs estimated from separate labeled MEHRA draws, the difference fell to **18.98 points**. This check requires information about the target network that the original selection rules did not use. [Paired cutoff comparison](mehra-cutoffs/README.md)
 
 ### Sensitivity to the graph target
 
@@ -67,6 +67,8 @@ The pilot's gain over fixed queries was concentrated in two networks where the d
 Each cell gives adjacency F1 points for the primary and reverse split, respectively. Scoring against the depth-two oracle skeleton across all nine networks also favors the pilot by 2.00 / 1.70 points over fixed queries and 1.03 / 0.91 points over the default. The seven-network group includes all six continuous and categorical networks, plus HEALTHCARE. The strata therefore vary in composition as well as oracle recovery. [Cell-level contrasts](transfer.csv) · [Choice scores against both targets](choices.csv) · [Oracle results](oracle.csv)
 
 ## Calibration, failures, and search depth
+
+The [comparison guide](../../docs/ci-tests/README.md) uses inclusive ranks. The table below preserves the original cross-fitted estimates with fractional rejection at the boundary. Changing the rule reduced shared mixed-data coverage from 13 to 11 of 15 conditions. [Which conditions changed and why](rank-calibration/README.md)
 
 | Data type | Native Type I error | Cross-fitted Type I error | Native power | Cross-fitted power |
 | --- | ---: | ---: | ---: | ---: |

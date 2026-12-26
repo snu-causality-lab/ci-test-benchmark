@@ -470,9 +470,37 @@ python extension/one_cpu.py -m extension.network_matched_bank suites/network-mat
 
 [Query bank comparison and timing scope](../results/networks/matched-bank/README.md)
 
+### Replay network calibration and MEHRA search scores
+
+From the repository root, use the published tables to reproduce the network panels, the comparison guide, and the paired graph scores. Choose a writable `$work` with fresh output paths. These commands need no raw shards or CI backend runs.
+
+```bash
+net=results/networks
+python -m extension.replay_network_panels "$net/rank-calibration" "$work/panels"
+cmp "$work/panels/shared_power.csv" "$net/rank-calibration/shared_power.csv"
+python -m extension.build_method_profiles "$work/guide"
+python -m extension.mehra_paired_scores replay suites/mehra-cutoffs.json \
+  "$net/mehra-cutoffs/paired.csv" "$net/mehra-cutoffs"
+```
+
+The first command checks the calibration table and regenerates four panel tables against their published hashes. The guide builder keeps the original `evidence.csv` for the frozen panels and uses `network-ranks.csv` for the guide's calibrated network rows. The last command reconstructs both F1 targets, precision, recall and paired bootstrap intervals from the edge counts on 24 evaluation draws. [Network calibration results](../results/networks/rank-calibration/README.md) · [Search results](../results/networks/mehra-cutoffs/README.md)
+
+#### Recompute from the original archive
+
+Recomputing individual ranks or rerunning the searches requires the original 840 shards and truth files. The search also needs the original MEHRA draws, a one-CPU Slurm allocation and the pinned backends. These inputs are outside the checkout. The runners verify the historical shard hashes, which include timing records and will differ in a new simulation run.
+
+```bash
+python -m extension.network_rank_calibration suites/network-rank-calibration.json \
+  "$work/truth" "$work/shards" "$work/rank-calibration"
+python extension/one_cpu.py -m extension.mehra_cutoffs suites/mehra-cutoffs.json \
+  "$work/truth" "$work/data" "$work/shards" "$work/mehra-cutoffs"
+python -m extension.mehra_paired_scores export suites/mehra-cutoffs.json \
+  "$work/truth" "$work/shards" "$work/mehra-cutoffs" "$work/paired.csv"
+```
+
 ## Compare calibrated power on common conditions
 
-This analysis reads the published guide evidence and suite manifests from the checkout. Its manifest checks their digests and fixes the candidate panels. Use a fresh output directory.
+This analysis reads the original guide evidence with fractional rejection on networks and suite manifests from the checkout. Its manifest checks their digests and fixes the candidate panels. Use a fresh output directory.
 
 ```bash
 python -m extension.common_panel_power "$work/common-panel-power"

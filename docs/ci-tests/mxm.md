@@ -22,6 +22,8 @@ Try this model-based comparison for nominal or ordinal endpoints when the native
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="mxm-mm"></a>
 
 ### MXM symmetric mixed regressions
@@ -33,8 +35,8 @@ Native symmetric directional p merge. linear, binomial, multinomial or ordinal f
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] | 2.5% | — [1] | 95.0% | +13.7 |
-| Categorical | △ [16] | 3.0–8.1% | Standard [15] | 58.2% | +1.0 |
-| Mixed | × [20] | 3.8–21.6% | Standard [15] | 55.7% | +1.0 |
+| Categorical | △ [16] | 3.0–8.1% | Standard [15] | 57.5% | +0.7 |
+| Mixed | × [20] | 3.8–21.6% | Standard [15] | 55.5% | +0.0 |
 
 Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

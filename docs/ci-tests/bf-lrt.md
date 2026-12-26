@@ -22,6 +22,8 @@ Include BF-LRT in a mixed-data comparison when a small nonlinear basis is plausi
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="bf-lrt-tetrad"></a>
 
 ### Basis function LRT, order 2 (Tetrad)
@@ -34,7 +36,7 @@ Explicit basis truncation 2 and ridge 1e-6. nominal indicators for ordered and u
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] | 7.5% | — [1] | 80.0% | -1.2 |
 | Categorical | △ [1] | 8.8% | — | — | — |
-| Mixed | × [20] | 1.2–37.5% | Variable [19] | 50.0% | -0.3 |
+| Mixed | × [20] | 1.2–37.5% | Variable [18] | 49.7% | -0.4 |
 
 Native Type I error on designed-graph fixed queries was 1.6–7.6% across 10 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

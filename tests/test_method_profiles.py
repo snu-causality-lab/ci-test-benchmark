@@ -1,6 +1,8 @@
+from dataclasses import replace
+
 import pytest
 
-from extension.build_method_profiles import Cell, power_grade, reference_differences, render
+from extension.build_method_profiles import Cell, power_grade, rank_evidence, reference_differences, render
 
 
 def cell(method, outcome, rate, completed=100):
@@ -27,6 +29,19 @@ def test_inclusive_power_boundaries_and_minimum_coverage():
     assert power_grade([-margin, -margin]) == "Weak"
     assert power_grade([-margin, margin]) == "Variable"
     assert power_grade([margin]) == "—"
+
+
+def test_rank_evidence_only_replaces_calibrated_network_rows_on_identical_draw_counts():
+    standalone = cell("a", "null", .05)
+    original = replace(standalone, source="External networks")
+    native = replace(original, mode="native", rate=.169)
+    ranked = replace(original, rate=0.)
+    cells = [standalone, native, original]
+    assert rank_evidence(cells, [ranked]) == [standalone, native, ranked]
+    for wrong in ([], [ranked, ranked], [replace(ranked, completed=99)],
+                  [replace(ranked, method="b")], [replace(ranked, panel="Mixed")]):
+        with pytest.raises(ValueError, match="network"):
+            rank_evidence(cells, wrong)
 
 
 def test_all_profiles_rebuild_byte_for_byte(tmp_path):

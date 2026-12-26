@@ -22,6 +22,8 @@ Try GFCM when a mixed query may involve conditional scale or category-probabilit
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="gfcm-author"></a>
 
 ### GFCM (author)
@@ -32,9 +34,9 @@ Published unified_test defaults: five-fold spline nuisance fit, rank-transformed
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [18] | 4.9–14.4% | Standard [18] | 29.2% | -1.9 |
-| Categorical | × [18] | 4.7–28.3% | Standard [17] | 57.3% | -1.6 |
-| Mixed | × [21] | 5.9–20.7% | Variable [18] | 50.8% | +0.0 |
+| Continuous | × [18] | 4.9–14.4% | Standard [18] | 28.9% | -1.8 |
+| Categorical | × [18] | 4.7–28.3% | Standard [17] | 56.8% | -2.9 |
+| Mixed | × [21] | 5.9–20.7% | Variable [16] | 50.3% | +0.0 |
 
 Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

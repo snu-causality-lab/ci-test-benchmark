@@ -22,6 +22,8 @@ Compare as a Tetrad candidate for typed queries, especially when categories are 
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="ffci-tetrad"></a>
 
 ### FFCI (Tetrad)
@@ -33,8 +35,8 @@ Native FfCi defaults using declared column types, including its continuous-only 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | × [3] | 4.4–10.6% | — [1] | 81.2% | +0.0 |
-| Categorical | × [17] | 4.2–51.9% | Standard [12] | 68.7% | +0.0 |
-| Mixed | × [21] | 0.6–100.0% | Standard [17] | 57.8% | +2.6 |
+| Categorical | × [17] | 4.2–51.9% | Standard [12] | 68.1% | -0.1 |
+| Mixed | × [21] | 0.6–100.0% | Standard [17] | 57.3% | +2.9 |
 
 Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

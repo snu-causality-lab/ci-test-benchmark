@@ -1,6 +1,6 @@
 # Choosing a conditional independence test
 
-[Compare configurations](ci-tests/README.md) for evaluated Type I error, calibrated power, tuning sensitivity, and method-specific use cases. The [common-panel analysis](../results/common-panel-power/README.md) compares power on exactly the same eligible conditions for every candidate in a panel.
+[Compare configurations](ci-tests/README.md) for Type I error, calibrated power, tuning sensitivity, and method-specific use cases. The guide uses inclusive reference ranks for power. To compare every candidate on the same eligible conditions, use the [external network panels](../results/networks/rank-calibration/README.md) or the [standalone panels](../results/common-panel-power/README.md).
 
 ## Choose a CI test
 

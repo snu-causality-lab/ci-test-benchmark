@@ -1,0 +1,38 @@
+{
+  "calibration_rows": 1260,
+  "panel_policies": 6,
+  "condition_policies": 90,
+  "mehra": {
+    "searches": 48,
+    "completed": 48,
+    "recorded_queries": {
+      "ffci_tetrad": 1773,
+      "mxm_mm": 1847
+    },
+    "means": {
+      "ffci_tetrad": {
+        "native": {
+          "adj_f1": 0.07123502178649238,
+          "oracle_f1": 0.1276962168266516
+        },
+        "calibrated": {
+          "adj_f1": 0.07123502178649238,
+          "oracle_f1": 0.1276962168266516
+        }
+      },
+      "mxm_mm": {
+        "native": {
+          "adj_f1": 0.30111983389847163,
+          "oracle_f1": 0.2976722041077363
+        },
+        "calibrated": {
+          "adj_f1": 0.2610018203187708,
+          "oracle_f1": 0.25794168391994476
+        }
+      }
+    }
+  },
+  "rank_receipt_sha256": "ef1cf6ff260843c0ef368188cf5e46a12f88819302ec39246dc2eda9d6372ea0",
+  "cutoff_receipt_sha256": "fa87f048fbe244a57d6cd157b7f79a3eef069762a15ffc65fef54e940765c5db",
+  "checker_sha256": "eec7136ac677a57db4be4c280f7f42ab5d4ff4ffd6fd31d66d79c6fab1a42d3c"
+}

@@ -1,6 +1,6 @@
 # Fixed queries from the PC-Stable search on MEHRA
 
-With 100 observations, the original fixed-query rule chose FFCI for MEHRA. The two source query banks omitted the marginal queries that PC-Stable uses at its first step. We built new fixed banks from oracle PC-Stable queries on the same source search variables. **The pilot's 22.99-point adjacency F1 advantage over fixed queries persisted at the recorded training-time limit.**
+With 100 observations, the original fixed-query rule chose FFCI for MEHRA. The two source query banks omitted the marginal queries that PC-Stable uses at its first step. We built new fixed banks from oracle PC-Stable queries on the same source search variables. **At the nominal 5% cutoff, the pilot's 22.99-point adjacency F1 advantage persisted at the recorded training-time limit.** A separate [cutoff comparison](../mehra-cutoffs/README.md) kept the choices fixed and found a difference of 18.98 points with target-specific reference nulls.
 
 | Training condition | Original fixed bank | Matched fixed bank |
 | --- | --- | --- |

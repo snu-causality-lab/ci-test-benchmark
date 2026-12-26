@@ -1,0 +1,25 @@
+{
+  "manifest_sha256": "c04c43c35ffe0e421b8abb35a15225378be2845d307b20cd37a1a4da1f8a2275",
+  "code_sha256": "29fc7f6cf559584f5060cb5cd1e5bafa134e6bbce00ed0a9d3c261202a0c18e3",
+  "archive_summary_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "runner_source_sha256": "824da5649c9734df27dc38e7bf6d4c25df364cc7f282b3b73b3261d5f0c47004",
+  "host": "b23",
+  "cpu_model": "AMD EPYC 7502 32-Core Processor",
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "reference_draws_per_method": 24,
+  "new_searches": 48,
+  "recorded_unique_queries": {
+    "ffci_tetrad": 1773,
+    "mxm_mm": 1847
+  },
+  "completed_searches": 48,
+  "threshold": "strict p < cutoff from the even reference null bank, ties do not reject",
+  "intervals": "paired target-draw bootstrap, conditional on these methods, cutoffs and network",
+  "outputs": {
+    "boundaries.csv": "1627e95720f939d574f81f76e33cf992ba237290a8230ece4825eadaf334b82f",
+    "contrasts.csv": "ea01aaeab95edae6bcdd087c9527b453eac9ce4bd204fd18288b3b49c9e70a15",
+    "summary.csv": "792b8a14a7bb5e2ff9c4f02acbd8849a5764d38785628dae3e57036e6d50f939",
+    "trials.jsonl": "824024a7417c13b63d09cd8d247115343118d38cf7ff06b153a6b60853ac7d49"
+  }
+}

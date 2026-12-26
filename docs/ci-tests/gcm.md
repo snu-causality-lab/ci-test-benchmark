@@ -24,6 +24,8 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 [`gcm_linear`](#gcm-linear) · [`gcm_krr`](#gcm-krr) · [`gcm_krr_low_ridge`](#gcm-krr-low-ridge)
 
+For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+
 <a name="gcm-linear"></a>
 
 ### GCM with OLS
@@ -34,7 +36,7 @@ in-sample conditional means using OLS, studentized residual covariance, normal r
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [15] | 3.8–7.3% | Standard [15] | 33.7% | +1.6 |
+| Continuous | ○ [15] | 3.8–7.3% | Standard [15] | 33.3% | +1.6 |
 
 Native Type I error on designed-graph fixed queries was 1.7–28.7% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

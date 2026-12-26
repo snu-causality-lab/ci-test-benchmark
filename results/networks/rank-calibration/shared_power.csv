@@ -1,0 +1,15 @@
+panel,method,shared_conditions,shared_networks,fractional_boundary_power_pct,inclusive_rank_power_pct,inclusive_minus_fractional_pp
+external-continuous,rcot_causal_learn,15,3,31.828704,31.62037,-0.208333
+external-continuous,gfcm_author,15,3,31.898148,31.469907,-0.428241
+external-continuous,fisher_z,15,3,35.324074,34.988426,-0.335648
+external-continuous,gcm_linear,15,3,35.243056,34.907407,-0.335648
+external-categorical,ffci_tetrad,10,3,62.874228,62.345679,-0.528549
+external-categorical,gfcm_author,10,3,59.90162,59.184028,-0.717593
+external-categorical,dg_lrt_tetrad,10,3,66.325231,65.866127,-0.459105
+external-categorical,mxm_mm,10,3,66.039738,65.623071,-0.416667
+external-categorical,g2_stratified_asymptotic,10,3,63.792438,63.553241,-0.239198
+external-mixed,ffci_tetrad,11,3,59.975405,59.136285,-0.83912
+external-mixed,gfcm_author,11,3,46.60735,46.086516,-0.520833
+external-mixed,dg_lrt_tetrad,11,3,50.78125,49.819155,-0.962095
+external-mixed,mxm_mm,11,3,51.453993,50.730613,-0.72338
+external-mixed,bf_lrt_tetrad,11,3,49.312789,47.771991,-1.540799

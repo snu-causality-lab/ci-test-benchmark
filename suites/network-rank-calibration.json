@@ -1,0 +1,14 @@
+{
+  "design": "Retrospective sensitivity to calibration policies on archived network queries.",
+  "input_sha256": {
+    "suites/networks.json": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+    "suites/common-panel-power.json": "5d087a7c6e4ea68227b734fadc5ac95d09f5fd1d50fef264834a6ae481f1e3f7",
+    "docs/ci-tests/profiles.json": "a36a6e97f12cc06a9bc6dba3455ffb5ef09bd3fa6626f1bdbb1bf1ed7b440683",
+    "results/networks/summary.json": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+    "results/networks/calibration.csv": "e18f69f9301dc7d5b21530bab75aeffec725ae9e055936814d98ff57de5f29fc",
+    "results/common-panel-power/coverage.csv": "c6205ca5a583a4269922cb484d300b1663d480569594f518120cf9fd2850ce27",
+    "results/common-panel-power/conditions.csv": "65c5ce3130d7719d10816e3da172d74d5783d8c517c5b3458b43b7c340693c8f",
+    "results/common-panel-power/method_cells.csv": "a718e2b84ede85466b64050393766a462f6f93843d898b7de1a4f1fc2a0bd7f7",
+    "results/common-panel-power/power.csv": "5d3b6a35a4c99d9d081a1d678c9cb0d6518d0d748ab8ca88570e33eea189f7b0"
+  }
+}

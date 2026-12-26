@@ -12,6 +12,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 | PC-Stable and FCI across sample sizes | [Discovery schedule and prediction split](discovery.json) · [Graph designs](../docs/protocol.md#discovery-across-sample-sizes) |
 | Test selection across generators | [Source groups and resampling plan](transfer.json) · [Retrospective design](../docs/protocol.md#choosing-a-test-across-generators) |
 | External fitted networks | [Network and method schedule](networks.json) · [Ground truth, selection and measurement protocol](../docs/protocol.md#external-fitted-networks) |
+| Calibration and common conditions | [Candidate panels](common-panel-power.json) · [External network calibration rules](network-rank-calibration.json) · [MEHRA search cutoffs](mehra-cutoffs.json) |
 | Published mixed generators and sawtooth calibration | [Replay and oracle CRT](mixed-replay.json) · [Generator provenance](../docs/data.md) |
 | FFCI on GFCM CC | [P-value and statistic ranks](gfcm-cc-ffci-rank.json) · [Gamma upper tails](gfcm-cc-ffci-tail.json) · [Regression and reference distributions](gfcm-cc-ffci-factors.json) · [Results](../results/mixed-replay/gfcm-cc-ffci-factors/README.md) |
 | Development selection and holdout freeze | [Tuning plan](tuning-plan.json) · [Holdout template](holdout-template.json) |

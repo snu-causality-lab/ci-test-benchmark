@@ -1,0 +1,12 @@
+{
+  "description": "Contrast native and reference-null cutoffs in the held-out MEHRA PC-Stable searches",
+  "case": "mehra",
+  "n": 100,
+  "methods": ["ffci_tetrad", "mxm_mm"],
+  "reference_parity": 0,
+  "strict_boundary": true,
+  "archive_plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "archive_summary_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "archive_calibration_sha256": "e18f69f9301dc7d5b21530bab75aeffec725ae9e055936814d98ff57de5f29fc",
+  "archive_selection_sha256": "bd0332a823f7553aead4ef85c69e16acb5bf965f66c17dcdb364fe4a85cc94d1"
+}

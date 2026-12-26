@@ -32,6 +32,8 @@ The four settings share covariates and Gaussian innovations across 160 null repl
 
 The nominal shift accounts for most of the observed increase for FFCI and MRCIT. With both terms active, the GFCM and dense RBF × equality KCI controls rejected 5/160 and 8/160 nulls, respectively. [Paired contrasts and bootstrap intervals](paired-factorial.csv) · [Full panel](metrics.csv)
 
+In a fresh replay with the quadratic term off, replacing FFCI's X feature regression with its known conditional mean reduced rejections on the shifted null from 160/160 to 10/160. Both versions rejected 80/80 shifted alternatives. [Known X feature means](sawtooth-known-x/README.md)
+
 ## Same-statistic oracle CRT
 
 This comparison uses the sawtooth setting with both terms active. [Oracle procedure and statistic capture](../../docs/implementation.md#replay-statistic-capture)

@@ -395,6 +395,22 @@ The [summary](../extension/summarize_ffci_factors.py) checks the shard hashes, s
 
 In [paired.csv](../results/mixed-replay/gfcm-cc-ffci-factors/paired.csv), differences are the second rejection rate minus the first. Percentile intervals resample whole datasets 10,000 times within each seed range and hypothesis. A constant observed difference has a degenerate bootstrap interval. [Results and limitations](../results/mixed-replay/gfcm-cc-ffci-factors/README.md)
 
+### Replace the X feature regression on sawtooth data
+
+Use the same pinned Tetrad replay environment and single-CPU binding as above. Choose a fresh directory for the four shards and a fresh output directory. Each shard contains the two null conditions for its assigned seed pairs.
+
+```bash
+sawtooth="$PWD/.runs/sawtooth-known-x"
+manifest=suites/ffci-sawtooth.json
+ci_mixed -m pytest -q tests/test_ffci_sawtooth.py tests/test_ffci_factors.py
+for shard in {0..3}; do
+    ci_mixed -m extension.ffci_sawtooth run "$manifest" "$sawtooth/raw" "$shard"
+done
+ci_mixed -m extension.ffci_sawtooth summarize "$manifest" "$sawtooth/raw" "$sawtooth/results"
+```
+
+[Known-X results and checks](../results/mixed-replay/sawtooth-known-x/README.md)
+
 ## External fitted networks
 
 Generate the 2,160 R data frames using the [pinned fitted models and R scripts](../extension/networks-data/README.md). The example assumes the raw models and data are under `$work`, a writable directory on your compute host. Run from the repository root with the recorded Python backend environment active and R 4.5.3 on your path.
@@ -442,6 +458,17 @@ python -m extension.network_budget_replay suites/networks.json "$work/truth" \
 ```
 
 [Replay results and time accounting](../results/networks/budget-replay/README.md)
+
+### Compare fixed banks on the same source search variables
+
+Use the same exported models, truth files, sample matrices and verified shards as in the external network run. The runner binds test selection to the archived primary split for MEHRA at 100 observations. It fits source CI tests on the new query banks and looks up target scores in the original archive. Run from the repository root inside a one-CPU Slurm allocation with the pinned backend environment and thread limits.
+
+```bash
+python extension/one_cpu.py -m extension.network_matched_bank suites/network-matched-bank.json \
+  "$work/models" "$work/truth" "$work/data" "$work/shards" "$work/matched-bank"
+```
+
+[Query bank comparison and timing scope](../results/networks/matched-bank/README.md)
 
 ## Compare calibrated power on common conditions
 

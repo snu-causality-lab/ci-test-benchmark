@@ -1,0 +1,40 @@
+{
+  "contrasts": {
+    "default_shift_excess": 0.96875,
+    "known_x_shift_excess": -0.00625,
+    "removed_shift_excess": 0.975
+  },
+  "counts": {
+    "alternative/shifted/default": {
+      "completed": 80,
+      "rejected": 80,
+      "scheduled": 80
+    },
+    "alternative/shifted/known_x": {
+      "completed": 80,
+      "rejected": 80,
+      "scheduled": 80
+    },
+    "null/shifted/default": {
+      "completed": 160,
+      "rejected": 160,
+      "scheduled": 160
+    },
+    "null/shifted/known_x": {
+      "completed": 160,
+      "rejected": 10,
+      "scheduled": 160
+    },
+    "null/unshifted/default": {
+      "completed": 160,
+      "rejected": 5,
+      "scheduled": 160
+    },
+    "null/unshifted/known_x": {
+      "completed": 160,
+      "rejected": 11,
+      "scheduled": 160
+    }
+  },
+  "reconstructed_datasets": 400
+}

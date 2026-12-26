@@ -15,6 +15,8 @@ The type-specific defaults are Fisher Z for continuous data, asymptotic stratifi
 
 In the primary split, the capped pilot selected the same test as the full pilot. Its nine training rounds per source used 89.54 of the 95.74 available worker-seconds. The full pilot used 235.03 worker-seconds. The capped pilot selected MXM MM and achieved 30.11 adjacency F1 points on the held-out draws. Fixed queries selected FFCI and achieved 7.12 points. The 22.99-point gain in this previously highlighted example survived the replay. [Choice table](choices.csv)
 
+A second comparison drew the fixed queries from the oracle PC-Stable traces on the same source search variables. Under the recorded ceiling, both fixed rules selected FFCI and the pilot difference stayed at 22.99 points. [Matched query banks and equal-round results](../matched-bank/README.md)
+
 ## How the replay works
 
 For each target and split, the ceiling is the recorded total worker wall time for fixed queries on the two other networks of the same data type. A round attempts every candidate on one draw from each source. The replay takes the longest ascending replicate prefix within the ceiling for each rule and retains failures in training scores and recorded time. If the first round exceeds the ceiling, the pilot uses the type-specific default. It evaluates the chosen test on the same archived target draws. An unsuccessful target search receives zero F1. The capped and full pilot both select by source adjacency F1. The fixed rule selects by balanced accuracy on the source query banks. Tied winners share equal weight.

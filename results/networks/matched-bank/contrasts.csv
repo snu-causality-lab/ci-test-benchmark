@@ -1,0 +1,7 @@
+comparison,case,n,split,contrast,adj_f1,adj_f1_lo,adj_f1_hi,oracle_f1,oracle_f1_lo,oracle_f1_hi,search_success,search_success_lo,search_success_hi
+recorded_ceiling,mehra,100,even_to_odd,matched_fixed_minus_original_fixed,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+recorded_ceiling,mehra,100,even_to_odd,pilot_minus_matched_fixed,0.2298848121119793,0.17487097415720676,0.28284014647525674,0.16997598728108473,0.12893659501418128,0.20912338321244803,0.0,0.0,0.0
+recorded_ceiling,mehra,100,even_to_odd,pilot_minus_original_fixed,0.2298848121119793,0.17487097415720676,0.28284014647525674,0.16997598728108473,0.12893659501418128,0.20912338321244803,0.0,0.0,0.0
+recorded_ceiling,mehra,100,even_to_odd,matched_fixed_minus_typed_default,0.029874727668845323,-0.005739379084967321,0.062317197712418296,0.03916807829851306,0.004501909624192225,0.07295813335215502,0.0,0.0,0.0
+same_9_draws,mehra,100,even_to_odd,matched_fixed_minus_original_fixed,0.023725597695218432,-0.0024539500558995587,0.05160825880059623,0.029322534349708274,0.0030825138026224913,0.05586531561735364,0.0,0.0,0.0
+same_24_draws,mehra,100,even_to_odd,matched_fixed_minus_original_fixed,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

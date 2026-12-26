@@ -54,14 +54,14 @@ def spectrum(rx, ry, cutoff):
     return stat, weights, gammaincc(mean * mean / variance, stat * mean / variance)
 
 
-def gaussian_residual(x, mean, fx, frequency, phase):
-    """Integrate the realized cosine map against a new N(mean, 1) observation."""
+def gaussian_residual(x, mean, fx, frequency, phase, *, noise_sd=1.0):
+    """Integrate the realized cosine map against a fresh Gaussian observation."""
     raw = np.cos(x[:, None] * frequency + phase)
     sd = raw.std(0, ddof=1)
     error = np.max(np.abs(centered(raw) / sd - fx))
     if not error < 1e-8:
         raise ValueError("X feature map differs from Tetrad")
-    expected = np.cos(mean[:, None] * frequency + phase) * np.exp(-frequency**2 / 2)
+    expected = np.cos(mean[:, None] * frequency + phase) * np.exp(-(noise_sd * frequency)**2 / 2)
     return (raw - expected) / sd, error
 
 
@@ -71,7 +71,7 @@ def cache(test, name):
     return {str(key): value for key, value in field.get(test).items()}
 
 
-def frozen_x(test, query, key, fx):
+def frozen_x(test, query, key, fx, mean, *, noise_sd=1.0):
     jpype, _, java = _backend()
     seed = int(key.split("|seed=")[1].split("|")[0])
     bw2, = [v for k, v in cache(test, "bw2Cache").items() if k.startswith("X|")]
@@ -84,11 +84,10 @@ def frozen_x(test, query, key, fx):
     w = method.invoke(None, jpype.JInt(width), jpype.JInt(1), jpype.JDouble(np.sqrt(2 / bw2)), sampler)
     freq = np.asarray(w).ravel() / query.x.std(ddof=1)
     phase = 2 * np.pi * np.array([rng.nextDouble() for _ in range(width)]) - query.x.mean() * freq
-    mean = .8 * query.z[:, 0] + query.z[:, 1] - 1
-    return gaussian_residual(query.x, mean, fx, freq, phase)
+    return gaussian_residual(query.x, mean, fx, freq, phase, noise_sd=noise_sd)
 
 
-def native_features(query, check_lambda=None):
+def capture_native_features(query, check_lambda=None, *, levels=3):
     _, tetrad, java = _backend()
     _, data, variables, given = _dataset(query.x, query.y, query.z, column_types=query.types)
     test = tetrad.search.test.FfCi(data)
@@ -114,10 +113,16 @@ def native_features(query, check_lambda=None):
         keys[tag] = key
         matrices[tag] = np.array(block.getDDRM().getData()).reshape(len(query.x), block.getNumCols())
     x, y, z = (matrices[tag] for tag in "XYZ")
-    if (x.shape[1], y.shape[1], z.shape[1]) != (10, 13, 103):
+    if (x.shape[1], y.shape[1], z.shape[1]) != (10, 10 + levels, 100 + levels):
         raise ValueError("unexpected FFCI feature dimensions")
-    np.testing.assert_allclose(y[:, -3:], z[:, -3:], atol=1e-10)
-    return float(score), float(result.getPValue()), x, y, z, frozen_x(test, query, keys["X"], x)
+    np.testing.assert_allclose(y[:, -levels:], z[:, -levels:], atol=1e-10)
+    return float(score), float(result.getPValue()), x, y, z, test, keys["X"]
+
+
+def native_features(query, check_lambda=None):
+    score, pvalue, x, y, z, test, key = capture_native_features(query, check_lambda)
+    mean = .8 * query.z[:, 0] + query.z[:, 1] - 1
+    return score, pvalue, x, y, z, frozen_x(test, query, key, x, mean)
 
 
 def fits(config, fx, fy, z, group, control):

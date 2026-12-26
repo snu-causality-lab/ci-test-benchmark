@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "e3034025dd3345ca8e34e5e10769d9548b6a07ac5e6ea6a482397aebb6b4aa19",
+  "code_sha256": "80f2998b97c2e335999026db014eb850387019ca41095df4772a540c4813b231",
+  "external_archive": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "runner_source_sha256": "824da5649c9734df27dc38e7bf6d4c25df364cc7f282b3b73b3261d5f0c47004",
+  "host": "b23",
+  "cpu_model": "AMD EPYC 7502 32-Core Processor",
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "source_phases": 240,
+  "new_ci_attempts": 2880,
+  "new_searches": 0,
+  "fresh_costs": "source-only fixed-worker phases, no live phase warm-up",
+  "paired_intervals": "paired target draws conditional on choices and models",
+  "outputs": {
+    "banks.json": "d315ada27fe92cb9ebcc20c8b40e6a088b5ab837ac414e731b659933554f1fb5",
+    "choices.csv": "bd0332a823f7553aead4ef85c69e16acb5bf965f66c17dcdb364fe4a85cc94d1",
+    "contrasts.csv": "737508d75155a34035a88e43c48e88ee42d1032ddf7a17d04f8cae9afcf2ba9a",
+    "training.csv": "84aa2ef83451a3007d0c2556a189583196042c34c056cf738c1717d45cce42c1",
+    "trials.jsonl": "afd3adf0f8ec113d8a08f5745f2756d42884d4973e70fefe05e0ca54c095ad8c"
+  }
+}

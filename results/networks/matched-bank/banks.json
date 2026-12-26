@@ -1,0 +1,550 @@
+{
+  "healthcare": {
+    "original": [
+      {
+        "i": 3,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "z": [
+          4
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.05268304075498863
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "z": [
+          4
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.1325348634047057
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "z": [
+          0
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.21387409337730048
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "z": [
+          4
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.09371928862948081
+      },
+      {
+        "i": 4,
+        "j": 5,
+        "z": [
+          0,
+          2
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "z": [
+          1,
+          2
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "z": [
+          0,
+          5
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 3,
+        "j": 6,
+        "z": [
+          0,
+          4
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "z": [
+          1,
+          5
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.9995800113489283
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "z": [
+          4,
+          5
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.0003987060206928331
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "z": [
+          3,
+          5
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.09721634407260524
+      },
+      {
+        "i": 4,
+        "j": 6,
+        "z": [
+          0,
+          3
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.9994492364860277
+      }
+    ],
+    "matched": [
+      {
+        "i": 4,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 0,
+        "j": 6,
+        "z": [
+          4,
+          5
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 1,
+        "j": 6,
+        "z": [
+          0,
+          4
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 2,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "z": [
+          1,
+          2
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 3,
+        "j": 5,
+        "z": [
+          0
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "z": [
+          0,
+          2
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "z": [],
+        "is_null": false,
+        "effect": 0.22317604864167145,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 0,
+        "j": 5,
+        "z": [
+          3
+        ],
+        "is_null": false,
+        "effect": 0.8948499476148003,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 3,
+        "j": 6,
+        "z": [
+          0,
+          1
+        ],
+        "is_null": false,
+        "effect": 0.9632601694131357,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 5,
+        "j": 6,
+        "z": [],
+        "is_null": false,
+        "effect": 0.502149551593078,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 0,
+        "j": 6,
+        "z": [
+          5
+        ],
+        "is_null": false,
+        "effect": 0.0026668269131500002,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "z": [
+          3,
+          6
+        ],
+        "is_null": false,
+        "effect": 0.5950430351241391,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "z": [],
+        "is_null": false,
+        "effect": 0.9352549197487199,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "z": [
+          3
+        ],
+        "is_null": false,
+        "effect": 0.7132417700579079,
+        "proof": "conditional Gaussian mixture correlation"
+      }
+    ],
+    "trace_coverage": {
+      "alternative_order_0": 21,
+      "alternative_order_1": 75,
+      "null_order_1": 6,
+      "alternative_order_2": 90,
+      "null_order_2": 6
+    },
+    "model_files": {
+      "000.txt": "6bd9abebbc9fe05c1967bf966529a75cb4595b8f73d3685a30d52aa18d9f73e2",
+      "001.txt": "044db2998eb74c465b12b80209aa22b44a668caa13209340d2ed030671917be8",
+      "002.txt": "aacd1992f1d96588abf285b47b73bfb91db8b1bdea8d5a90e880c4c6cec30af1",
+      "003.txt": "054cb620039e192ab3c1f450bbb8d095a4342f0db6ec38d874985ce76ba39180",
+      "004.txt": "21e4454e115894472ebb1b2d90983796e451c03ef64886caadadd01809caf79a",
+      "005.txt": "7f674a69ec7acf5ddfa5936fa2a7b6a54d9014214887d56c94aa9af519236230",
+      "006.txt": "87bfe7c731193e8895be7b3da02cb50a437c203dd9dbde75c029133ca2f92d60"
+    }
+  },
+  "sangiovese": {
+    "original": [
+      {
+        "i": 10,
+        "j": 11,
+        "z": [
+          0,
+          13
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 0,
+        "j": 7,
+        "z": [
+          5,
+          6
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 2,
+        "j": 8,
+        "z": [
+          0,
+          1
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 2,
+        "j": 6,
+        "z": [
+          0,
+          1
+        ],
+        "is_null": true,
+        "proof": "d-separation",
+        "effect": null
+      },
+      {
+        "i": 0,
+        "j": 10,
+        "z": [
+          3,
+          5
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.021657479027797515
+      },
+      {
+        "i": 1,
+        "j": 5,
+        "z": [
+          6,
+          10
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.39263534299449615
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "z": [
+          0,
+          10
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.6861044112849501
+      },
+      {
+        "i": 0,
+        "j": 13,
+        "z": [
+          2,
+          9
+        ],
+        "is_null": false,
+        "proof": "conditional Gaussian mixture correlation",
+        "effect": 0.02631206862512026
+      }
+    ],
+    "matched": [
+      {
+        "i": 4,
+        "j": 11,
+        "z": [
+          0,
+          13
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 2,
+        "j": 11,
+        "z": [
+          0,
+          13
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 1,
+        "j": 11,
+        "z": [
+          0,
+          13
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 0,
+        "j": 6,
+        "z": [
+          1,
+          5
+        ],
+        "is_null": true,
+        "effect": null,
+        "proof": "d-separation"
+      },
+      {
+        "i": 1,
+        "j": 7,
+        "z": [],
+        "is_null": false,
+        "effect": 0.37261483911794946,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 6,
+        "j": 13,
+        "z": [
+          7
+        ],
+        "is_null": false,
+        "effect": 0.06583103093554395,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 11,
+        "j": 14,
+        "z": [
+          10,
+          13
+        ],
+        "is_null": false,
+        "effect": 0.12178508341069967,
+        "proof": "conditional Gaussian mixture correlation"
+      },
+      {
+        "i": 11,
+        "j": 13,
+        "z": [],
+        "is_null": false,
+        "effect": 0.4408651438137161,
+        "proof": "conditional Gaussian mixture correlation"
+      }
+    ],
+    "trace_coverage": {
+      "alternative_order_0": 66,
+      "alternative_order_1": 660,
+      "alternative_order_2": 2336,
+      "null_order_2": 16
+    },
+    "model_files": {
+      "000.txt": "c277f30d0b85e308f5ec6fe02e008312088516a29b20e1e25a0cc98f98515962",
+      "001.txt": "f47406fcb8ec7290229f38e66abe2f494e1d44bc5548cbdaca5fefd614af957c",
+      "002.txt": "726b6b399347205842f41b0582a1edf44b260ef3673e9858c9b0bcce9b1eb6e9",
+      "003.txt": "bbda40c1d90ec7c9f5f703e5cebe4e903ec05d0f49dca9afd16e74d48bf6bc93",
+      "004.txt": "0f72b70ea437b4f406340a4c1fbc0a99f6baa4ad2788907e61cb216cd513913d",
+      "005.txt": "240b1f34de4456456b253389f7b4d8f2c2b38df27c9fb4c711fd050f41b0eaf8",
+      "006.txt": "43d1dacb65d682fb52cd00f632e411f272034a08ade51af1d52797653dd6e4fa",
+      "007.txt": "23813569637c1fb05c659ff2713accd2db2f5e97d808e860f1f455c491b40c80",
+      "008.txt": "5624a4e717a35a2370ee93dba0ea7fd54322a61a90935f197cc6fcbbe00efe9c",
+      "009.txt": "98e1c6fd8422eb1268952a43bae653cc753ae66f205900f3c53e43042a0a9c2c",
+      "010.txt": "4f34f91258595d79a7c909281f1f93a7ee9407f3c9feedb1ec60cd9929656f8c",
+      "011.txt": "49238a1b9611c9f0d0b804a0ab790003fe6865870fef18d73acc79c2092d0678",
+      "012.txt": "eb28d8a45c9c5e1e3a20b37333ed9557954bca67f142bf869db2dcc9b945a2bd",
+      "013.txt": "fb3ecaa3f378a70e572e189a42eb8dcfdc0e4b0cb369e6c9b6eb0a6cad1cc892",
+      "014.txt": "3d64b949b7ad1e0126767d60962aff40dafe3e0b8b48a53af5a685ebbedf427e"
+    }
+  }
+}

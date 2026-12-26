@@ -1,0 +1,37 @@
+{
+  "manifest_sha256": "6f01a3da9d38ec2fe1541bb9c8357987068a7ccc987649d7d427f62a4e3c7b64",
+  "parent_manifest_sha256": "1999c650f6c873c209481bd5f0048ea2eb60fe7e90fd3fff2cf421737bcf2b42",
+  "runner_sha256": "9508a02dc67afd7089f17fd9b825377d4f3ac81ea624b201ffb546bd498b5bd6",
+  "factors_sha256": "74d4dc5551e6aad73f0ba750e8fb14adff7474009c86a8e89e1233729f968b4a",
+  "replay_data_sha256": "d139c3ea82d22499e69a0c3859a25d4f3f6eb186c26e10e4173fd19b598f5ee7",
+  "tetrad_jar_sha256": "e2073ae80f6bb2fe33e531153575427e3570f2695dd71cbe558d4c086d8adc9e",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "JPype1": "1.6.0",
+    "java": "21.0.9+10-LTS"
+  },
+  "trials": 400,
+  "attempts": 800,
+  "failures": 0,
+  "native_reconstruction_checks": 400,
+  "x_map_checks": 400,
+  "maximum_errors": {
+    "native_statistic_error": 4.973799150320701e-13,
+    "native_p_error": 1.304512053934559e-14,
+    "x_map_error": 6.998845947236987e-13
+  },
+  "fit_sha256": [
+    "85bcfe0cc788a1f8036dfa5627ca87ac1c4a70c71a04779a0ae872411ed5e659",
+    "91385a609358943b6d300430717ff8f49106c3810d215a243b637e2cd74ef49b",
+    "a07118aff01067cdfc5a0d115f719a1de0dc07eee36c8b332c0e6619ba54b94f",
+    "7e2272bd2c65849913bfaa772b5db0ba979fcba1efb5cf82e11650815bdfdaf2"
+  ],
+  "fit_jobs": [
+    "1040113"
+  ],
+  "summary_job": "1040114",
+  "near_removal_margin": 0.1,
+  "metrics_sha256": "db3456e5da3e1d17e80b96144a8f0eea7a44b5ae2e2cc553c482900af36a0bd2",
+  "paired_sha256": "386da88798c40c7ebe9d8d38383c1d428d74a8b90c45f70ae48e3af441e98951"
+}

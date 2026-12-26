@@ -1,0 +1,13 @@
+{
+  "description": "One-cell sensitivity analysis of the fixed-query comparator for the capped PC-Stable pilot",
+  "target": "mehra",
+  "n": 100,
+  "training_parity": 0,
+  "matched_draw_prefixes": [9, 24],
+  "sources": {"healthcare": 16, "sangiovese": 8},
+  "bank_seed": 2026122619,
+  "minimum_dependence_witness": 1e-7,
+  "archive_plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "archive_summary_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "archive_budget_choices_sha256": "502c2d57e82a1539300620d1b3bafd4c3322684e78ff7a74f0f2e73a06ef6f2c"
+}

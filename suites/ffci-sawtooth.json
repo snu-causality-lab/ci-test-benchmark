@@ -1,0 +1,13 @@
+{
+  "source_manifest": "mixed-replay.json",
+  "n": 1000,
+  "seed": 2026122607,
+  "null_pairs": 160,
+  "shifted_alternatives": 80,
+  "alpha": 0.05,
+  "shards": 4,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 2026122608,
+  "near_removal_margin": 0.10,
+  "eigenvalue_cutoff": 1e-12
+}

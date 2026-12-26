@@ -1,0 +1,7 @@
+contrast,attempted,complete,difference,bootstrap_low,bootstrap_high,all_attempt_low,all_attempt_high
+default_shift_excess,160,160,0.96875,0.9375,0.99375,0.96875,0.96875
+known_x_shift_excess,160,160,-0.00625,-0.04375,0.03125,-0.00625,-0.00625
+removed_shift_excess,160,160,0.975,0.93125,1.01875,0.975,0.975
+known_x_minus_default_null_shifted,160,160,-0.9375,-0.96875,-0.9,-0.9375,-0.9375
+known_x_minus_default_null_unshifted,160,160,0.0375,0.0125,0.06875,0.0375,0.0375
+known_x_minus_default_alternative_shifted,80,80,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,13 @@
+{
+  "cap_seconds": 95.74086060596164,
+  "checked_choices": 8,
+  "checked_ci_attempts": 2880,
+  "matched_source_trials": 240,
+  "target_means": {
+    "bf_lrt_tetrad": 0.11868621717692925,
+    "dg_lrt_tetrad": 0.11713930455223025,
+    "ffci_tetrad": 0.07123502178649238,
+    "gfcm_author": 0.04136029411764706,
+    "mxm_mm": 0.30111983389847163
+  }
+}

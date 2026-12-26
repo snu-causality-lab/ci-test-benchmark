@@ -52,6 +52,8 @@ At n = 100 on MEHRA, fixed queries selected FFCI and pilot searches selected MXM
 
 We replayed selection at the fixed-query rule's recorded training-time ceiling within each target and split. The capped pilot averaged **+1.45 / +2.03** adjacency F1 points over fixed queries in the primary and reverse splits, respectively. Its differences from the type-specific default were **+0.35 / +1.07**. The primary conditional interval for the default contrast was [−0.03, +0.71]. On the seven networks where the depth-two oracle recovers the generating skeleton, the capped pilot averaged **−1.17 / −0.84** points relative to the default. [Replay protocol, costs, and outcomes](budget-replay/README.md)
 
+For MEHRA at 100 observations, a fixed bank drawn from the source oracle PC-Stable queries also selected FFCI within the recorded time limit. The pilot retained its 22.99-point advantage in that comparison. [Matched query banks and equal-round results](matched-bank/README.md)
+
 ### Sensitivity to the graph target
 
 The pilot's gain over fixed queries was concentrated in two networks where the depth-two oracle retains extra edges relative to the generating skeleton. Holding the selected methods fixed, we regrouped the archived contrasts by whether the oracle recovered that skeleton. Each network contributes five sample sizes.

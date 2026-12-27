@@ -1,0 +1,486 @@
+method,input_type,design,suite,case,n,outcome,strength,native_eligible,calibrated_null_rate,calibrated_power,qualified,observed_difference,compared
+g2_stratified_asymptotic,Categorical,categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,1.0,0.03125,0.9625,0.5985,,0.0
+g2_stratified_perm,Categorical,categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,1.0,0.03125,0.9625,0.694,,0.0
+wuci_author,Categorical,categorical,Categorical replay,extension-discrete-dense,320,correlation,0.4,1.0,0.03125,0.9625,0.5525,,0.0
+g2_stratified_asymptotic,Categorical,categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,1.0,0.0875,0.3875,0.2565,,0.0
+g2_stratified_perm,Categorical,categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,1.0,0.0625,0.3625,0.6035,,0.0
+wuci_author,Categorical,categorical,Categorical replay,extension-discrete-sparse,320,correlation,0.4,1.0,0.05,0.1,0.657,,0.0
+blitz_author,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.03125,0.625,0.5935,-0.09999999999999998,0.579
+cdcsis_author,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.05625,0.2,0.7795,-0.5249999999999999,0.747
+ciml_author,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.0125,0.4,0.307,,0.3045
+fastkci_author,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.0625,0.1375,0.6585,-0.5874999999999999,0.637
+fisher_z,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.03125,0.9625,0.469,0.23750000000000004,0.4645
+gcm_krr,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.00625,0.95,0.242,,0.2415
+kci_causal_learn,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.04375,0.925,0.8505,0.20000000000000007,0.8215
+rcot_causal_learn,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.025,0.725,0.4315,0.0,0.4285
+wgcm_gam_author,Continuous,gaussian_copula,Extension,extension-copula,144,directional,0.48,1.0,0.0375,0.775,0.6345,0.050000000000000044,0.628
+blitz_author,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.03125,0.05,0.5935,-0.2625,0.579
+cdcsis_author,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.05625,0.3125,0.7795,0.0,0.747
+ciml_author,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.0125,0.0875,0.307,,0.3045
+fastkci_author,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.0625,0.125,0.6585,-0.1875,0.637
+fisher_z,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.03125,0.0875,0.469,-0.225,0.4645
+gcm_krr,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.00625,0.0125,0.242,,0.2415
+kci_causal_learn,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.04375,0.7875,0.8505,0.475,0.8215
+rcot_causal_learn,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.025,0.575,0.4315,0.26249999999999996,0.4285
+wgcm_gam_author,Continuous,gaussian_copula,Extension,extension-copula,144,sign_switch,0.58,1.0,0.0375,0.9375,0.6345,0.625,0.628
+cg_lrt_micd,Mixed,continuous_binary,Extension,extension-mixed,160,graded,0.68,1.0,0.075,0.1875,0.434,-0.16875,0.2505
+ciml_author,Mixed,continuous_binary,Extension,extension-mixed,160,graded,0.68,1.0,0.075,0.65,0.6195,0.29375,0.291
+cmiknn_mixed,Mixed,continuous_binary,Extension,extension-mixed,160,graded,0.68,1.0,0.09375,0.3875,0.3965,,0.2445
+crt_gaussian,Mixed,continuous_binary,Extension,extension-mixed,160,graded,0.68,1.0,0.0625,0.4,0.351,0.04375000000000001,0.174
+crt_local_kde,Mixed,continuous_binary,Extension,extension-mixed,160,graded,0.68,1.0,0.0375,0.3125,0.5425,-0.04375000000000001,0.2585
+cg_lrt_micd,Mixed,continuous_binary,Extension,extension-mixed,160,symmetric,0.7,1.0,0.075,0.1375,0.434,0.0,0.2505
+ciml_author,Mixed,continuous_binary,Extension,extension-mixed,160,symmetric,0.7,1.0,0.075,0.05,0.6195,-0.08750000000000001,0.291
+cmiknn_mixed,Mixed,continuous_binary,Extension,extension-mixed,160,symmetric,0.7,1.0,0.09375,0.125,0.3965,,0.2445
+crt_gaussian,Mixed,continuous_binary,Extension,extension-mixed,160,symmetric,0.7,1.0,0.0625,0.1875,0.351,0.04999999999999999,0.174
+crt_local_kde,Mixed,continuous_binary,Extension,extension-mixed,160,symmetric,0.7,1.0,0.0375,0.175,0.5425,0.03749999999999998,0.2585
+blitz_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.0375,0.025,0.6085,0.0,0.599
+cdcsis_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.0125,0.025,0.37,,0.3615
+ciml_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.04375,0.025,0.6045,0.0,0.5865
+cmiknn_tigramite,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.03125,0.0875,0.482,0.06249999999999999,0.4735
+fastkci_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.01875,0.0125,0.5405,,0.5285
+gcm_krr,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.05,0.025,0.5715,0.0,0.566
+kci_causal_learn,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.0625,0.0,0.5795,-0.025,0.569
+rcot_causal_learn,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.06875,0.05,0.597,0.025,0.581
+sdcit_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_agreement,0.72,1.0,0.05,0.1125,0.588,0.0875,0.5695
+blitz_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.0375,0.05,0.6085,0.012500000000000004,0.599
+cdcsis_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.0125,0.0,0.37,,0.3615
+ciml_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.04375,0.0625,0.6045,0.025,0.5865
+cmiknn_tigramite,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.03125,0.0125,0.482,-0.024999999999999998,0.4735
+fastkci_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.01875,0.025,0.5405,,0.5285
+gcm_krr,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.05,0.025,0.5715,-0.012499999999999997,0.566
+kci_causal_learn,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.0625,0.0375,0.5795,0.0,0.569
+rcot_causal_learn,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.06875,0.025,0.597,-0.012499999999999997,0.581
+sdcit_author,Continuous,tail_coupling,Extension,extension-tails,192,tail_switch,0.76,1.0,0.05,0.125,0.588,0.0875,0.5695
+dg_lrt_tetrad,Categorical,alarm,External networks,alarm,100,fixed query bank,,1.0,0.05555555555555555,0.3680555555555556,0.9725,-0.00434027777777779,0.9675
+ffci_tetrad,Categorical,alarm,External networks,alarm,100,fixed query bank,,0.1495,,,0.0,,0.0
+g2_stratified_asymptotic,Categorical,alarm,External networks,alarm,100,fixed query bank,,1.0,0.04861111111111111,0.3767361111111111,0.997,0.004340277777777735,0.9835
+gfcm_author,Categorical,alarm,External networks,alarm,100,fixed query bank,,1.0,0.043402777777777776,0.1840277777777778,0.996,-0.18836805555555558,0.982
+mxm_mm,Categorical,alarm,External networks,alarm,100,fixed query bank,,1.0,0.06944444444444445,0.3784722222222222,0.784,0.0060763888888888395,0.784
+dg_lrt_tetrad,Categorical,alarm,External networks,alarm,250,fixed query bank,,1.0,0.05555555555555555,0.5815972222222222,0.9995,0.0078125,0.9995
+ffci_tetrad,Categorical,alarm,External networks,alarm,250,fixed query bank,,1.0,,,0.0,,0.0
+g2_stratified_asymptotic,Categorical,alarm,External networks,alarm,250,fixed query bank,,1.0,0.04513888888888889,0.5729166666666666,1.0,-0.0008680555555555802,1.0
+gfcm_author,Categorical,alarm,External networks,alarm,250,fixed query bank,,1.0,0.057291666666666664,0.2934027777777778,0.981,-0.2803819444444444,0.981
+mxm_mm,Categorical,alarm,External networks,alarm,250,fixed query bank,,1.0,0.041666666666666664,0.5746527777777778,0.9975,0.0008680555555555802,0.9975
+dg_lrt_tetrad,Categorical,alarm,External networks,alarm,500,fixed query bank,,1.0,0.03298611111111111,0.640625,1.0,0.02604166666666663,1.0
+ffci_tetrad,Categorical,alarm,External networks,alarm,500,fixed query bank,,1.0,0.050347222222222224,0.5954861111111112,0.9905,-0.01909722222222221,0.9905
+g2_stratified_asymptotic,Categorical,alarm,External networks,alarm,500,fixed query bank,,1.0,0.04513888888888889,0.6145833333333334,0.999,0.0,0.999
+gfcm_author,Categorical,alarm,External networks,alarm,500,fixed query bank,,1.0,0.050347222222222224,0.3767361111111111,0.9955,-0.23784722222222227,0.9955
+mxm_mm,Categorical,alarm,External networks,alarm,500,fixed query bank,,1.0,0.041666666666666664,0.6163194444444444,0.9985,0.0017361111111110494,0.9985
+dg_lrt_tetrad,Categorical,alarm,External networks,alarm,1000,fixed query bank,,1.0,0.04513888888888889,0.6475694444444444,0.9995,-0.01215277777777779,0.9995
+ffci_tetrad,Categorical,alarm,External networks,alarm,1000,fixed query bank,,1.0,0.057291666666666664,0.6597222222222222,0.95,0.0,0.95
+g2_stratified_asymptotic,Categorical,alarm,External networks,alarm,1000,fixed query bank,,1.0,0.057291666666666664,0.6701388888888888,0.9605,0.01041666666666663,0.9605
+gfcm_author,Categorical,alarm,External networks,alarm,1000,fixed query bank,,1.0,0.04513888888888889,0.5677083333333334,0.9955,-0.09201388888888884,0.9955
+mxm_mm,Categorical,alarm,External networks,alarm,1000,fixed query bank,,1.0,0.03819444444444445,0.6597222222222222,0.9975,0.0,0.9975
+dg_lrt_tetrad,Categorical,alarm,External networks,alarm,2000,fixed query bank,,1.0,0.04513888888888889,0.6736111111111112,0.9995,-0.0017361111111110494,0.9995
+ffci_tetrad,Categorical,alarm,External networks,alarm,2000,fixed query bank,,1.0,0.05381944444444445,0.6892361111111112,0.9755,0.01388888888888895,0.9755
+g2_stratified_asymptotic,Categorical,alarm,External networks,alarm,2000,fixed query bank,,1.0,0.052083333333333336,0.6840277777777778,0.995,0.00868055555555558,0.995
+gfcm_author,Categorical,alarm,External networks,alarm,2000,fixed query bank,,1.0,0.059027777777777776,0.5920138888888888,0.991,-0.08333333333333337,0.991
+mxm_mm,Categorical,alarm,External networks,alarm,2000,fixed query bank,,1.0,0.046875,0.6753472222222222,0.998,0.0,0.998
+fisher_z,Continuous,arth150,External networks,arth150,100,fixed query bank,,1.0,0.046875,0.2743055555555556,0.8545,0.02864583333333337,0.854
+gcm_linear,Continuous,arth150,External networks,arth150,100,fixed query bank,,1.0,0.05381944444444445,0.2638888888888889,0.8835,0.018229166666666685,0.8835
+gfcm_author,Continuous,arth150,External networks,arth150,100,fixed query bank,,1.0,0.043402777777777776,0.22743055555555555,0.999,-0.018229166666666657,0.932
+rcot_causal_learn,Continuous,arth150,External networks,arth150,100,fixed query bank,,1.0,0.046875,0.21354166666666666,1.0,-0.03211805555555555,0.932
+fisher_z,Continuous,arth150,External networks,arth150,250,fixed query bank,,1.0,0.04513888888888889,0.3055555555555556,0.999,0.01041666666666674,0.9985
+gcm_linear,Continuous,arth150,External networks,arth150,250,fixed query bank,,1.0,0.03819444444444445,0.3038194444444444,0.9975,0.00868055555555558,0.997
+gfcm_author,Continuous,arth150,External networks,arth150,250,fixed query bank,,1.0,0.046875,0.2864583333333333,0.996,-0.008680555555555525,0.9955
+rcot_causal_learn,Continuous,arth150,External networks,arth150,250,fixed query bank,,1.0,0.04861111111111111,0.2743055555555556,0.996,-0.02083333333333326,0.9955
+fisher_z,Continuous,arth150,External networks,arth150,500,fixed query bank,,1.0,0.04861111111111111,0.328125,0.9995,0.00694444444444442,0.9995
+gcm_linear,Continuous,arth150,External networks,arth150,500,fixed query bank,,1.0,0.04513888888888889,0.3229166666666667,0.998,0.001736111111111105,0.998
+gfcm_author,Continuous,arth150,External networks,arth150,500,fixed query bank,,1.0,0.046875,0.2916666666666667,0.9965,-0.029513888888888895,0.9965
+rcot_causal_learn,Continuous,arth150,External networks,arth150,500,fixed query bank,,1.0,0.04861111111111111,0.3194444444444444,0.998,-0.0017361111111111605,0.998
+fisher_z,Continuous,arth150,External networks,arth150,1000,fixed query bank,,1.0,0.04513888888888889,0.3454861111111111,1.0,-0.0008680555555555247,1.0
+gcm_linear,Continuous,arth150,External networks,arth150,1000,fixed query bank,,1.0,0.04861111111111111,0.3472222222222222,1.0,0.0008680555555555802,1.0
+gfcm_author,Continuous,arth150,External networks,arth150,1000,fixed query bank,,1.0,0.05381944444444445,0.3333333333333333,0.998,-0.013020833333333315,0.998
+rcot_causal_learn,Continuous,arth150,External networks,arth150,1000,fixed query bank,,1.0,0.05555555555555555,0.3489583333333333,0.9925,0.002604166666666685,0.9925
+fisher_z,Continuous,arth150,External networks,arth150,2000,fixed query bank,,1.0,0.04513888888888889,0.3767361111111111,0.9975,0.00347222222222221,0.9975
+gcm_linear,Continuous,arth150,External networks,arth150,2000,fixed query bank,,1.0,0.046875,0.3784722222222222,0.999,0.005208333333333315,0.999
+gfcm_author,Continuous,arth150,External networks,arth150,2000,fixed query bank,,1.0,0.050347222222222224,0.3541666666666667,0.9995,-0.01909722222222221,0.9985
+rcot_causal_learn,Continuous,arth150,External networks,arth150,2000,fixed query bank,,1.0,0.04861111111111111,0.3697916666666667,0.9995,-0.00347222222222221,0.9985
+dg_lrt_tetrad,Categorical,child,External networks,child,100,fixed query bank,,1.0,0.052083333333333336,0.5989583333333334,0.9905,0.12500000000000006,0.9905
+ffci_tetrad,Categorical,child,External networks,child,100,fixed query bank,,1.0,0.046875,0.3854166666666667,0.9545,-0.08854166666666663,0.9545
+g2_stratified_asymptotic,Categorical,child,External networks,child,100,fixed query bank,,1.0,0.044270833333333336,0.4739583333333333,0.97,0.0,0.97
+gfcm_author,Categorical,child,External networks,child,100,fixed query bank,,1.0,0.049479166666666664,0.4375,0.987,-0.036458333333333315,0.9865
+mxm_mm,Categorical,child,External networks,child,100,fixed query bank,,1.0,0.044270833333333336,0.5364583333333334,0.9845,0.06250000000000006,0.984
+dg_lrt_tetrad,Categorical,child,External networks,child,250,fixed query bank,,1.0,0.046875,0.7083333333333334,0.995,0.0,0.995
+ffci_tetrad,Categorical,child,External networks,child,250,fixed query bank,,1.0,0.044270833333333336,0.671875,0.9965,-0.03645833333333337,0.9965
+g2_stratified_asymptotic,Categorical,child,External networks,child,250,fixed query bank,,1.0,0.041666666666666664,0.7161458333333334,0.9935,0.0078125,0.9935
+gfcm_author,Categorical,child,External networks,child,250,fixed query bank,,1.0,0.046875,0.6692708333333334,0.9565,-0.0390625,0.9565
+mxm_mm,Categorical,child,External networks,child,250,fixed query bank,,1.0,0.041666666666666664,0.7161458333333334,0.994,0.0078125,0.994
+dg_lrt_tetrad,Categorical,child,External networks,child,500,fixed query bank,,1.0,0.052083333333333336,0.8177083333333334,0.939,0.03645833333333337,0.934
+ffci_tetrad,Categorical,child,External networks,child,500,fixed query bank,,1.0,0.044270833333333336,0.7786458333333334,0.9185,-0.0026041666666666297,0.911
+g2_stratified_asymptotic,Categorical,child,External networks,child,500,fixed query bank,,1.0,0.0546875,0.78125,0.992,0.0,0.978
+gfcm_author,Categorical,child,External networks,child,500,fixed query bank,,1.0,0.046875,0.7526041666666666,0.949,-0.02864583333333337,0.9475
+mxm_mm,Categorical,child,External networks,child,500,fixed query bank,,1.0,0.0546875,0.8125,0.8925,0.03125,0.8925
+dg_lrt_tetrad,Categorical,child,External networks,child,1000,fixed query bank,,1.0,0.046875,0.8671875,0.996,0.03385416666666663,0.99
+ffci_tetrad,Categorical,child,External networks,child,1000,fixed query bank,,1.0,0.046875,0.8333333333333334,0.9105,0.0,0.9085
+g2_stratified_asymptotic,Categorical,child,External networks,child,1000,fixed query bank,,1.0,0.049479166666666664,0.8177083333333334,0.873,-0.015625,0.872
+gfcm_author,Categorical,child,External networks,child,1000,fixed query bank,,1.0,0.049479166666666664,0.8203125,0.969,-0.01302083333333337,0.9665
+mxm_mm,Categorical,child,External networks,child,1000,fixed query bank,,1.0,0.046875,0.9036458333333334,0.9345,0.0703125,0.933
+dg_lrt_tetrad,Categorical,child,External networks,child,2000,fixed query bank,,1.0,0.0390625,0.9401041666666666,0.9455,0.015625,0.944
+ffci_tetrad,Categorical,child,External networks,child,2000,fixed query bank,,1.0,0.046875,0.9244791666666666,0.977,0.0,0.9665
+g2_stratified_asymptotic,Categorical,child,External networks,child,2000,fixed query bank,,1.0,0.0390625,0.9192708333333334,0.99,-0.005208333333333259,0.9805
+gfcm_author,Categorical,child,External networks,child,2000,fixed query bank,,1.0,0.052083333333333336,0.9244791666666666,0.933,0.0,0.933
+mxm_mm,Categorical,child,External networks,child,2000,fixed query bank,,1.0,0.0546875,0.953125,0.9205,0.02864583333333337,0.92
+fisher_z,Continuous,ecoli70,External networks,ecoli70,100,fixed query bank,,1.0,0.050347222222222224,0.3420138888888889,0.9975,-0.001736111111111105,0.9975
+gcm_linear,Continuous,ecoli70,External networks,ecoli70,100,fixed query bank,,1.0,0.04861111111111111,0.3454861111111111,0.992,0.001736111111111105,0.992
+gfcm_author,Continuous,ecoli70,External networks,ecoli70,100,fixed query bank,,1.0,0.04513888888888889,0.3194444444444444,0.9975,-0.02430555555555558,0.9975
+rcot_causal_learn,Continuous,ecoli70,External networks,ecoli70,100,fixed query bank,,1.0,0.04513888888888889,0.3541666666666667,0.9905,0.010416666666666685,0.9905
+fisher_z,Continuous,ecoli70,External networks,ecoli70,250,fixed query bank,,1.0,0.04513888888888889,0.4600694444444444,0.998,0.02777777777777779,0.998
+gcm_linear,Continuous,ecoli70,External networks,ecoli70,250,fixed query bank,,1.0,0.04513888888888889,0.4600694444444444,0.995,0.02777777777777779,0.9945
+gfcm_author,Continuous,ecoli70,External networks,ecoli70,250,fixed query bank,,1.0,0.050347222222222224,0.4045138888888889,0.9975,-0.027777777777777735,0.996
+rcot_causal_learn,Continuous,ecoli70,External networks,ecoli70,250,fixed query bank,,1.0,0.04861111111111111,0.4045138888888889,0.9985,-0.027777777777777735,0.9975
+fisher_z,Continuous,ecoli70,External networks,ecoli70,500,fixed query bank,,1.0,0.043402777777777776,0.5225694444444444,0.9995,0.01909722222222221,0.9995
+gcm_linear,Continuous,ecoli70,External networks,ecoli70,500,fixed query bank,,1.0,0.043402777777777776,0.5190972222222222,0.998,0.015625,0.998
+gfcm_author,Continuous,ecoli70,External networks,ecoli70,500,fixed query bank,,1.0,0.04861111111111111,0.4878472222222222,0.996,-0.015625,0.9955
+rcot_causal_learn,Continuous,ecoli70,External networks,ecoli70,500,fixed query bank,,1.0,0.046875,0.4652777777777778,0.9995,-0.03819444444444442,0.999
+fisher_z,Continuous,ecoli70,External networks,ecoli70,1000,fixed query bank,,1.0,0.04861111111111111,0.5729166666666666,1.0,0.01649305555555547,0.9995
+gcm_linear,Continuous,ecoli70,External networks,ecoli70,1000,fixed query bank,,1.0,0.04513888888888889,0.5677083333333334,0.9995,0.01128472222222221,0.999
+gfcm_author,Continuous,ecoli70,External networks,ecoli70,1000,fixed query bank,,1.0,0.05381944444444445,0.5225694444444444,0.993,-0.03385416666666674,0.993
+rcot_causal_learn,Continuous,ecoli70,External networks,ecoli70,1000,fixed query bank,,1.0,0.04513888888888889,0.5451388888888888,0.997,-0.011284722222222321,0.997
+fisher_z,Continuous,ecoli70,External networks,ecoli70,2000,fixed query bank,,1.0,0.052083333333333336,0.6232638888888888,0.996,0.01996527777777768,0.996
+gcm_linear,Continuous,ecoli70,External networks,ecoli70,2000,fixed query bank,,1.0,0.052083333333333336,0.6215277777777778,0.9975,0.01822916666666663,0.9975
+gfcm_author,Continuous,ecoli70,External networks,ecoli70,2000,fixed query bank,,1.0,0.04861111111111111,0.5850694444444444,0.9985,-0.01822916666666674,0.996
+rcot_causal_learn,Continuous,ecoli70,External networks,ecoli70,2000,fixed query bank,,1.0,0.04513888888888889,0.5746527777777778,0.999,-0.02864583333333337,0.9965
+bf_lrt_tetrad,Mixed,healthcare,External networks,healthcare,100,fixed query bank,,1.0,0.059895833333333336,0.3255208333333333,0.903,-0.0546875,0.903
+dg_lrt_tetrad,Mixed,healthcare,External networks,healthcare,100,fixed query bank,,1.0,0.041666666666666664,0.3802083333333333,0.959,0.0,0.959
+ffci_tetrad,Mixed,healthcare,External networks,healthcare,100,fixed query bank,,1.0,0.044270833333333336,0.4609375,0.9925,0.08072916666666669,0.9835
+gfcm_author,Mixed,healthcare,External networks,healthcare,100,fixed query bank,,1.0,0.044270833333333336,0.3385416666666667,0.9755,-0.04166666666666663,0.9665
+mxm_mm,Mixed,healthcare,External networks,healthcare,100,fixed query bank,,1.0,0.041666666666666664,0.3854166666666667,0.967,0.00520833333333337,0.967
+bf_lrt_tetrad,Mixed,healthcare,External networks,healthcare,250,fixed query bank,,1.0,0.041666666666666664,0.4713541666666667,0.956,-0.01041666666666663,0.956
+dg_lrt_tetrad,Mixed,healthcare,External networks,healthcare,250,fixed query bank,,1.0,0.041666666666666664,0.6197916666666666,0.975,0.13802083333333331,0.975
+ffci_tetrad,Mixed,healthcare,External networks,healthcare,250,fixed query bank,,1.0,0.049479166666666664,0.4817708333333333,0.9995,0.0,0.999
+gfcm_author,Mixed,healthcare,External networks,healthcare,250,fixed query bank,,1.0,0.049479166666666664,0.3697916666666667,0.996,-0.11197916666666663,0.9955
+mxm_mm,Mixed,healthcare,External networks,healthcare,250,fixed query bank,,1.0,0.049479166666666664,0.5546875,0.963,0.07291666666666669,0.963
+bf_lrt_tetrad,Mixed,healthcare,External networks,healthcare,500,fixed query bank,,1.0,0.044270833333333336,0.46875,0.999,-0.13802083333333337,0.999
+dg_lrt_tetrad,Mixed,healthcare,External networks,healthcare,500,fixed query bank,,1.0,0.041666666666666664,0.6979166666666666,0.993,0.09114583333333326,0.993
+ffci_tetrad,Mixed,healthcare,External networks,healthcare,500,fixed query bank,,1.0,0.059895833333333336,0.6067708333333334,0.797,0.0,0.797
+gfcm_author,Mixed,healthcare,External networks,healthcare,500,fixed query bank,,1.0,0.041666666666666664,0.3828125,0.9995,-0.22395833333333337,0.9995
+mxm_mm,Mixed,healthcare,External networks,healthcare,500,fixed query bank,,1.0,0.057291666666666664,0.6328125,0.9545,0.02604166666666663,0.9545
+bf_lrt_tetrad,Mixed,healthcare,External networks,healthcare,1000,fixed query bank,,1.0,0.044270833333333336,0.4947916666666667,0.9995,-0.14322916666666669,0.9995
+dg_lrt_tetrad,Mixed,healthcare,External networks,healthcare,1000,fixed query bank,,1.0,0.044270833333333336,0.7421875,1.0,0.10416666666666663,1.0
+ffci_tetrad,Mixed,healthcare,External networks,healthcare,1000,fixed query bank,,1.0,0.052083333333333336,0.6666666666666666,0.9955,0.02864583333333326,0.9955
+gfcm_author,Mixed,healthcare,External networks,healthcare,1000,fixed query bank,,1.0,0.041666666666666664,0.3958333333333333,0.9945,-0.24218750000000006,0.9945
+mxm_mm,Mixed,healthcare,External networks,healthcare,1000,fixed query bank,,1.0,0.036458333333333336,0.6380208333333334,0.999,0.0,0.999
+bf_lrt_tetrad,Mixed,healthcare,External networks,healthcare,2000,fixed query bank,,1.0,0.0,0.0,0.0165,,0.0165
+dg_lrt_tetrad,Mixed,healthcare,External networks,healthcare,2000,fixed query bank,,1.0,0.046875,0.7552083333333334,1.0,0.125,0.9995
+ffci_tetrad,Mixed,healthcare,External networks,healthcare,2000,fixed query bank,,1.0,0.046875,0.578125,0.9995,-0.05208333333333337,0.9995
+gfcm_author,Mixed,healthcare,External networks,healthcare,2000,fixed query bank,,1.0,0.0,0.4036458333333333,0.0,,0.0
+mxm_mm,Mixed,healthcare,External networks,healthcare,2000,fixed query bank,,1.0,0.046875,0.6302083333333334,1.0,0.0,0.9995
+dg_lrt_tetrad,Categorical,insurance,External networks,insurance,100,fixed query bank,,1.0,0.03993055555555555,0.203125,0.982,0.005208333333333315,0.9805
+ffci_tetrad,Categorical,insurance,External networks,insurance,100,fixed query bank,,1.0,,,0.0185,,0.0185
+g2_stratified_asymptotic,Categorical,insurance,External networks,insurance,100,fixed query bank,,1.0,0.059027777777777776,0.19270833333333334,0.942,-0.005208333333333343,0.941
+gfcm_author,Categorical,insurance,External networks,insurance,100,fixed query bank,,1.0,0.043402777777777776,0.16145833333333334,0.9975,-0.03645833333333334,0.995
+mxm_mm,Categorical,insurance,External networks,insurance,100,fixed query bank,,1.0,0.05381944444444445,0.2152777777777778,0.995,0.017361111111111105,0.994
+dg_lrt_tetrad,Categorical,insurance,External networks,insurance,250,fixed query bank,,1.0,0.046875,0.2621527777777778,1.0,-0.0078125,1.0
+ffci_tetrad,Categorical,insurance,External networks,insurance,250,fixed query bank,,1.0,0.046875,0.23693379790940766,0.127,,0.127
+g2_stratified_asymptotic,Categorical,insurance,External networks,insurance,250,fixed query bank,,1.0,0.05555555555555555,0.2517361111111111,0.997,-0.018229166666666685,0.997
+gfcm_author,Categorical,insurance,External networks,insurance,250,fixed query bank,,1.0,0.046875,0.2916666666666667,0.9945,0.021701388888888895,0.9945
+mxm_mm,Categorical,insurance,External networks,insurance,250,fixed query bank,,1.0,0.043402777777777776,0.2777777777777778,0.9985,0.0078125,0.9985
+dg_lrt_tetrad,Categorical,insurance,External networks,insurance,500,fixed query bank,,1.0,0.052083333333333336,0.3975694444444444,0.995,0.0,0.9945
+ffci_tetrad,Categorical,insurance,External networks,insurance,500,fixed query bank,,1.0,0.046875,0.3269565217391304,0.3695,,0.3695
+g2_stratified_asymptotic,Categorical,insurance,External networks,insurance,500,fixed query bank,,1.0,0.043402777777777776,0.3420138888888889,0.9975,-0.055555555555555525,0.9955
+gfcm_author,Categorical,insurance,External networks,insurance,500,fixed query bank,,1.0,0.052083333333333336,0.4288194444444444,0.99,0.03125,0.9895
+mxm_mm,Categorical,insurance,External networks,insurance,500,fixed query bank,,1.0,0.05381944444444445,0.3975694444444444,0.988,0.0,0.9875
+dg_lrt_tetrad,Categorical,insurance,External networks,insurance,1000,fixed query bank,,1.0,0.05381944444444445,0.5069444444444444,0.9485,0.0,0.9475
+ffci_tetrad,Categorical,insurance,External networks,insurance,1000,fixed query bank,,1.0,0.05381944444444445,0.4635416666666667,0.9685,-0.043402777777777735,0.963
+g2_stratified_asymptotic,Categorical,insurance,External networks,insurance,1000,fixed query bank,,1.0,0.06076388888888889,0.4722222222222222,0.9255,-0.03472222222222221,0.924
+gfcm_author,Categorical,insurance,External networks,insurance,1000,fixed query bank,,1.0,0.052083333333333336,0.5121527777777778,0.97,0.00520833333333337,0.9675
+mxm_mm,Categorical,insurance,External networks,insurance,1000,fixed query bank,,1.0,0.059027777777777776,0.5138888888888888,0.982,0.00694444444444442,0.977
+dg_lrt_tetrad,Categorical,insurance,External networks,insurance,2000,fixed query bank,,1.0,0.050347222222222224,0.5642361111111112,0.997,0.01041666666666674,0.997
+ffci_tetrad,Categorical,insurance,External networks,insurance,2000,fixed query bank,,1.0,0.05555555555555555,0.5434027777777778,0.995,-0.01041666666666663,0.995
+g2_stratified_asymptotic,Categorical,insurance,External networks,insurance,2000,fixed query bank,,1.0,0.052083333333333336,0.5451388888888888,0.998,-0.00868055555555558,0.998
+gfcm_author,Categorical,insurance,External networks,insurance,2000,fixed query bank,,1.0,0.046875,0.5729166666666666,1.0,0.01909722222222221,1.0
+mxm_mm,Categorical,insurance,External networks,insurance,2000,fixed query bank,,1.0,0.043402777777777776,0.5538194444444444,0.9995,0.0,0.9995
+fisher_z,Continuous,magic-niab,External networks,magic-niab,100,fixed query bank,,1.0,0.041666666666666664,0.09027777777777778,0.9985,0.012152777777777776,0.9985
+gcm_linear,Continuous,magic-niab,External networks,magic-niab,100,fixed query bank,,1.0,0.046875,0.09375,1.0,0.015625,1.0
+gfcm_author,Continuous,magic-niab,External networks,magic-niab,100,fixed query bank,,1.0,0.059027777777777776,0.0642361111111111,0.9585,-0.013888888888888895,0.9585
+rcot_causal_learn,Continuous,magic-niab,External networks,magic-niab,100,fixed query bank,,1.0,0.050347222222222224,0.06597222222222222,1.0,-0.012152777777777776,1.0
+fisher_z,Continuous,magic-niab,External networks,magic-niab,250,fixed query bank,,1.0,0.046875,0.1371527777777778,0.993,0.01822916666666667,0.9925
+gcm_linear,Continuous,magic-niab,External networks,magic-niab,250,fixed query bank,,1.0,0.046875,0.140625,0.9905,0.02170138888888888,0.9905
+gfcm_author,Continuous,magic-niab,External networks,magic-niab,250,fixed query bank,,1.0,0.046875,0.10069444444444445,0.998,-0.01822916666666667,0.992
+rcot_causal_learn,Continuous,magic-niab,External networks,magic-niab,250,fixed query bank,,1.0,0.041666666666666664,0.10069444444444445,0.994,-0.01822916666666667,0.9895
+fisher_z,Continuous,magic-niab,External networks,magic-niab,500,fixed query bank,,1.0,0.046875,0.2517361111111111,0.998,0.016493055555555552,0.998
+gcm_linear,Continuous,magic-niab,External networks,magic-niab,500,fixed query bank,,1.0,0.041666666666666664,0.2604166666666667,0.9995,0.025173611111111133,0.999
+gfcm_author,Continuous,magic-niab,External networks,magic-niab,500,fixed query bank,,1.0,0.05555555555555555,0.21875,0.995,-0.016493055555555552,0.9945
+rcot_causal_learn,Continuous,magic-niab,External networks,magic-niab,500,fixed query bank,,1.0,0.057291666666666664,0.19270833333333334,0.9895,-0.04253472222222221,0.9895
+fisher_z,Continuous,magic-niab,External networks,magic-niab,1000,fixed query bank,,1.0,0.052083333333333336,0.2777777777777778,0.9975,0.017361111111111105,0.9975
+gcm_linear,Continuous,magic-niab,External networks,magic-niab,1000,fixed query bank,,1.0,0.050347222222222224,0.2777777777777778,0.9965,0.017361111111111105,0.9965
+gfcm_author,Continuous,magic-niab,External networks,magic-niab,1000,fixed query bank,,1.0,0.046875,0.24305555555555555,0.999,-0.017361111111111133,0.998
+rcot_causal_learn,Continuous,magic-niab,External networks,magic-niab,1000,fixed query bank,,1.0,0.046875,0.2309027777777778,0.9925,-0.029513888888888895,0.9915
+fisher_z,Continuous,magic-niab,External networks,magic-niab,2000,fixed query bank,,1.0,0.043402777777777776,0.3402777777777778,0.9795,0.03211805555555558,0.9795
+gcm_linear,Continuous,magic-niab,External networks,magic-niab,2000,fixed query bank,,1.0,0.041666666666666664,0.3333333333333333,0.9965,0.025173611111111105,0.996
+gfcm_author,Continuous,magic-niab,External networks,magic-niab,2000,fixed query bank,,1.0,0.03993055555555555,0.28125,0.9965,-0.02690972222222221,0.9935
+rcot_causal_learn,Continuous,magic-niab,External networks,magic-niab,2000,fixed query bank,,1.0,0.04861111111111111,0.2829861111111111,0.997,-0.025173611111111105,0.9945
+bf_lrt_tetrad,Mixed,mehra,External networks,mehra,100,fixed query bank,,1.0,0.04861111111111111,0.1892361111111111,0.999,0.01215277777777779,0.994
+dg_lrt_tetrad,Mixed,mehra,External networks,mehra,100,fixed query bank,,1.0,0.05381944444444445,0.16493055555555555,0.9605,-0.012152777777777762,0.958
+ffci_tetrad,Mixed,mehra,External networks,mehra,100,fixed query bank,,1.0,0.06944444444444445,0.28125,0.789,0.10416666666666669,0.789
+gfcm_author,Mixed,mehra,External networks,mehra,100,fixed query bank,,1.0,0.05381944444444445,0.13368055555555555,0.9755,-0.04340277777777776,0.973
+mxm_mm,Mixed,mehra,External networks,mehra,100,fixed query bank,,1.0,0.04861111111111111,0.2539130434782609,0.3585,,0.3585
+bf_lrt_tetrad,Mixed,mehra,External networks,mehra,250,fixed query bank,,1.0,0.050347222222222224,0.2743055555555556,0.992,-0.020833333333333315,0.992
+dg_lrt_tetrad,Mixed,mehra,External networks,mehra,250,fixed query bank,,1.0,0.05555555555555555,0.22916666666666666,0.9805,-0.06597222222222224,0.9805
+ffci_tetrad,Mixed,mehra,External networks,mehra,250,fixed query bank,,1.0,0.05381944444444445,0.5399305555555556,0.983,0.24479166666666669,0.983
+gfcm_author,Mixed,mehra,External networks,mehra,250,fixed query bank,,1.0,0.046875,0.3524305555555556,0.963,0.057291666666666685,0.963
+mxm_mm,Mixed,mehra,External networks,mehra,250,fixed query bank,,1.0,0.05381944444444445,0.2951388888888889,0.995,0.0,0.995
+bf_lrt_tetrad,Mixed,mehra,External networks,mehra,500,fixed query bank,,1.0,0.052083333333333336,0.4756944444444444,0.943,0.008680555555555525,0.943
+dg_lrt_tetrad,Mixed,mehra,External networks,mehra,500,fixed query bank,,1.0,0.050347222222222224,0.3680555555555556,0.9835,-0.09895833333333331,0.9835
+ffci_tetrad,Mixed,mehra,External networks,mehra,500,fixed query bank,,1.0,0.03993055555555555,0.7222222222222222,0.991,0.2552083333333333,0.991
+gfcm_author,Mixed,mehra,External networks,mehra,500,fixed query bank,,1.0,0.04861111111111111,0.4670138888888889,1.0,0.0,0.9995
+mxm_mm,Mixed,mehra,External networks,mehra,500,fixed query bank,,1.0,0.04861111111111111,0.3923611111111111,0.9995,-0.07465277777777779,0.999
+bf_lrt_tetrad,Mixed,mehra,External networks,mehra,1000,fixed query bank,,1.0,0.041666666666666664,0.6111111111111112,0.9965,0.08333333333333337,0.9965
+dg_lrt_tetrad,Mixed,mehra,External networks,mehra,1000,fixed query bank,,1.0,0.03993055555555555,0.4600694444444444,0.9955,-0.06770833333333337,0.9955
+ffci_tetrad,Mixed,mehra,External networks,mehra,1000,fixed query bank,,1.0,0.050347222222222224,0.7586805555555556,1.0,0.2309027777777778,1.0
+gfcm_author,Mixed,mehra,External networks,mehra,1000,fixed query bank,,1.0,0.043402777777777776,0.5277777777777778,0.9995,0.0,0.9995
+mxm_mm,Mixed,mehra,External networks,mehra,1000,fixed query bank,,1.0,0.04861111111111111,0.484375,0.992,-0.04340277777777779,0.992
+bf_lrt_tetrad,Mixed,mehra,External networks,mehra,2000,fixed query bank,,1.0,0.041666666666666664,0.625,1.0,0.01215277777777779,1.0
+dg_lrt_tetrad,Mixed,mehra,External networks,mehra,2000,fixed query bank,,1.0,0.057291666666666664,0.4878472222222222,0.9785,-0.125,0.9785
+ffci_tetrad,Mixed,mehra,External networks,mehra,2000,fixed query bank,,1.0,0.043402777777777776,0.7690972222222222,1.0,0.15625,1.0
+gfcm_author,Mixed,mehra,External networks,mehra,2000,fixed query bank,,1.0,0.052083333333333336,0.6128472222222222,0.9995,0.0,0.9995
+mxm_mm,Mixed,mehra,External networks,mehra,2000,fixed query bank,,1.0,0.04513888888888889,0.5451388888888888,0.991,-0.06770833333333337,0.991
+bf_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,100,fixed query bank,,1.0,0.036458333333333336,0.4895833333333333,0.959,-0.00520833333333337,0.9585
+dg_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,100,fixed query bank,,1.0,0.041666666666666664,0.4947916666666667,0.9585,0.0,0.9585
+ffci_tetrad,Mixed,sangiovese,External networks,sangiovese,100,fixed query bank,,1.0,0.036458333333333336,0.4947916666666667,0.964,0.0,0.9635
+gfcm_author,Mixed,sangiovese,External networks,sangiovese,100,fixed query bank,,1.0,0.036458333333333336,0.484375,0.972,-0.010416666666666685,0.972
+mxm_mm,Mixed,sangiovese,External networks,sangiovese,100,fixed query bank,,1.0,0.036458333333333336,0.515625,0.956,0.020833333333333315,0.956
+bf_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,250,fixed query bank,,1.0,0.046875,0.5,0.827,-0.015625,0.826
+dg_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,250,fixed query bank,,1.0,0.03125,0.5,0.957,-0.015625,0.955
+ffci_tetrad,Mixed,sangiovese,External networks,sangiovese,250,fixed query bank,,1.0,0.036458333333333336,0.5729166666666666,0.9315,0.05729166666666663,0.929
+gfcm_author,Mixed,sangiovese,External networks,sangiovese,250,fixed query bank,,1.0,0.03125,0.5208333333333334,0.9465,0.00520833333333337,0.9445
+mxm_mm,Mixed,sangiovese,External networks,sangiovese,250,fixed query bank,,1.0,0.036458333333333336,0.515625,0.9405,0.0,0.9395
+bf_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,500,fixed query bank,,1.0,0.036458333333333336,0.5,0.931,-0.01822916666666674,0.912
+dg_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,500,fixed query bank,,1.0,0.0625,0.5,0.834,-0.01822916666666674,0.83
+ffci_tetrad,Mixed,sangiovese,External networks,sangiovese,500,fixed query bank,,1.0,0.041666666666666664,0.5364583333333334,0.901,0.01822916666666663,0.879
+gfcm_author,Mixed,sangiovese,External networks,sangiovese,500,fixed query bank,,1.0,0.020833333333333332,0.5625,0.8065,,0.7905
+mxm_mm,Mixed,sangiovese,External networks,sangiovese,500,fixed query bank,,1.0,0.03125,0.5572916666666666,0.8105,0.03906249999999989,0.8035
+bf_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,1000,fixed query bank,,1.0,0.036458333333333336,0.5,0.9385,-0.0026041666666667407,0.8795
+dg_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,1000,fixed query bank,,1.0,0.06770833333333333,0.5052083333333334,0.6425,0.0026041666666666297,0.6385
+ffci_tetrad,Mixed,sangiovese,External networks,sangiovese,1000,fixed query bank,,1.0,0.046875,0.5,0.899,-0.0026041666666667407,0.8445
+gfcm_author,Mixed,sangiovese,External networks,sangiovese,1000,fixed query bank,,1.0,0.041666666666666664,0.5677083333333334,0.8755,0.06510416666666663,0.84
+mxm_mm,Mixed,sangiovese,External networks,sangiovese,1000,fixed query bank,,1.0,0.08333333333333333,0.5677083333333334,0.486,,0.4815
+bf_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,2000,fixed query bank,,1.0,0.041666666666666664,0.5,0.9305,0.0,0.923
+dg_lrt_tetrad,Mixed,sangiovese,External networks,sangiovese,2000,fixed query bank,,1.0,0.036458333333333336,0.5,0.959,0.0,0.959
+ffci_tetrad,Mixed,sangiovese,External networks,sangiovese,2000,fixed query bank,,1.0,0.026041666666666668,0.5,0.8975,0.0,0.891
+gfcm_author,Mixed,sangiovese,External networks,sangiovese,2000,fixed query bank,,1.0,0.036458333333333336,0.5572916666666666,0.953,0.05729166666666663,0.946
+mxm_mm,Mixed,sangiovese,External networks,sangiovese,2000,fixed query bank,,1.0,0.036458333333333336,0.5885416666666666,0.962,0.08854166666666663,0.962
+ffci_tetrad,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,directional,0.48,1.0,0.08125,0.675,0.2755,,0.227
+fisher_z,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,directional,0.48,1.0,0.04375,0.8875,0.7915,,0.5375
+gcm_krr,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,directional,0.48,1.0,0.01875,0.95,0.4655,,0.3565
+gfcm_author,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,directional,0.48,1.0,0.01875,0.7375,0.383,,0.3135
+kci_causal_learn,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,directional,0.48,1.0,0.05,0.9625,0.777,,0.5315
+ffci_tetrad,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,sign_switch,0.58,1.0,0.08125,0.8,0.2755,,0.227
+fisher_z,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,sign_switch,0.58,1.0,0.04375,0.1125,0.7915,,0.5375
+gcm_krr,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,sign_switch,0.58,1.0,0.01875,0.0,0.4655,,0.3565
+gfcm_author,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,sign_switch,0.58,1.0,0.01875,0.0,0.383,,0.3135
+kci_causal_learn,Continuous,gaussian_copula,GFCM/FFCI,gfcm-ffci-copula,144,sign_switch,0.58,1.0,0.05,0.725,0.777,,0.5315
+ffci_tetrad,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-dense,320,correlation,0.4,1.0,0.05625,0.975,0.467,0.0,0.167
+g2_stratified_asymptotic,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-dense,320,correlation,0.4,1.0,0.075,0.95,0.244,-0.025000000000000022,0.0875
+g2_stratified_perm,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-dense,320,correlation,0.4,1.0,0.0375,0.95,0.593,-0.025000000000000022,0.1585
+gfcm_author,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-dense,320,correlation,0.4,1.0,0.075,1.0,0.4005,0.025000000000000022,0.167
+ffci_tetrad,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-sparse,320,correlation,0.4,1.0,0.01875,0.1875,0.385,,0.0965
+g2_stratified_asymptotic,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-sparse,320,correlation,0.4,1.0,0.03125,0.3,0.5505,,0.091
+g2_stratified_perm,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-sparse,320,correlation,0.4,1.0,0.0,0.05,0.1535,,0.032
+gfcm_author,Categorical,categorical,GFCM/FFCI,gfcm-ffci-discrete-sparse,320,correlation,0.4,1.0,0.09375,0.9875,0.2865,,0.0965
+crt_local_kde,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,graded,0.68,1.0,0.03125,0.225,0.6275,,0.152
+ffci_tetrad,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,graded,0.68,1.0,0.01875,0.6125,0.309,,0.152
+gfcm_author,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,graded,0.68,1.0,0.0625,0.55,0.7845,,0.152
+crt_local_kde,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,symmetric,0.7,1.0,0.03125,0.1375,0.6275,,0.152
+ffci_tetrad,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,symmetric,0.7,1.0,0.01875,0.0625,0.309,,0.152
+gfcm_author,Mixed,continuous_binary,GFCM/FFCI,gfcm-ffci-mixed,160,symmetric,0.7,1.0,0.0625,0.225,0.7845,,0.152
+ffci_tetrad,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_agreement,0.72,1.0,0.10625,0.125,0.197,,0.156
+gcm_krr,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_agreement,0.72,1.0,0.05625,0.025,0.5375,0.0,0.267
+gfcm_author,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_agreement,0.72,1.0,0.05,0.025,0.543,0.0,0.256
+kci_causal_learn,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_agreement,0.72,1.0,0.1125,0.05,0.167,,0.1345
+rcot_causal_learn,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_agreement,0.72,1.0,0.075,0.05,0.5495,0.025,0.296
+ffci_tetrad,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_switch,0.76,1.0,0.10625,0.0625,0.197,,0.156
+gcm_krr,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_switch,0.76,1.0,0.05625,0.05,0.5375,0.012500000000000004,0.267
+gfcm_author,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_switch,0.76,1.0,0.05,0.0,0.543,-0.0375,0.256
+kci_causal_learn,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_switch,0.76,1.0,0.1125,0.05,0.167,,0.1345
+rcot_causal_learn,Continuous,tail_coupling,GFCM/FFCI,gfcm-ffci-tails,192,tail_switch,0.76,1.0,0.075,0.0375,0.5495,0.0,0.296
+cmiknn_mixed,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,graded,0.68,1.0,0.0575,0.805,0.8565,,0.0
+crt_gaussian,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,graded,0.68,1.0,0.0275,0.785,0.62,,0.0
+crt_local_kde,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,graded,0.68,1.0,0.0175,0.715,0.2815,,0.0
+crt_oracle,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,graded,0.68,1.0,0.01,0.69,0.0,,0.0
+cmiknn_mixed,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,symmetric,0.7,1.0,0.0575,0.025,0.8565,,0.0
+crt_gaussian,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,symmetric,0.7,1.0,0.0275,0.375,0.62,,0.0
+crt_local_kde,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,symmetric,0.7,1.0,0.0175,0.34,0.2815,,0.0
+crt_oracle,Mixed,continuous_binary,Holdout,holdout-continuous-binary,360,symmetric,0.7,1.0,0.01,0.275,0.0,,0.0
+cmiknn_tigramite,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0375,0.005,0.869,-0.7374999999999999,0.8685
+crt_gaussian,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0225,0.325,0.4605,,0.4605
+crt_local_kde,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0175,0.275,0.346,,0.346
+crt_oracle,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0075,0.365,0.0,,0.0
+fisher_z,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.04,0.935,0.796,0.19250000000000012,0.796
+gcm_krr,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.045,0.92,0.95,0.1775000000000001,0.95
+gcm_krr_low_ridge,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0375,0.94,0.868,0.1975,0.868
+kci_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.04,0.88,0.8975,0.13750000000000007,0.8975
+kci_causal_learn_median,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0375,0.86,0.755,0.11750000000000005,0.755
+rcit_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0375,0.645,0.834,-0.09749999999999992,0.834
+rcot_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.065,0.775,0.8115,0.032500000000000084,0.8115
+rcot_causal_learn_rff25,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0425,0.71,0.874,-0.03249999999999997,0.8735
+sdcit_author,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.035,0.24,0.7725,-0.5025,0.7725
+splitkci_fixed,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.0375,0.01,0.7295,-0.7324999999999999,0.7295
+wgcm_gam_author,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,directional,0.48,1.0,0.045,0.8,0.884,0.05750000000000011,0.884
+cmiknn_tigramite,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0375,0.075,0.869,-0.345,0.8685
+crt_gaussian,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0225,0.14,0.4605,,0.4605
+crt_local_kde,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0175,0.135,0.346,,0.346
+crt_oracle,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0075,0.13,0.0,,0.0
+fisher_z,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.04,0.105,0.796,-0.315,0.796
+gcm_krr,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.045,0.035,0.95,-0.385,0.95
+gcm_krr_low_ridge,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0375,0.035,0.868,-0.385,0.868
+kci_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.04,0.68,0.8975,0.26000000000000006,0.8975
+kci_causal_learn_median,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0375,0.705,0.755,0.285,0.755
+rcit_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0375,0.54,0.834,0.12000000000000005,0.834
+rcot_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.065,0.655,0.8115,0.23500000000000004,0.8115
+rcot_causal_learn_rff25,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0425,0.515,0.874,0.09500000000000003,0.8735
+sdcit_author,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.035,0.42,0.7725,0.0,0.7725
+splitkci_fixed,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.0375,0.165,0.7295,-0.255,0.7295
+wgcm_gam_author,Continuous,gaussian_copula,Holdout,holdout-copula-short,144,sign_switch,0.58,1.0,0.045,0.935,0.884,0.5150000000000001,0.884
+crt_gaussian,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0275,0.44,0.605,-0.04999999999999999,0.605
+crt_local_kde,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.015,0.35,0.4305,,0.4305
+crt_oracle,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.025,0.43,0.0,,0.0
+fisher_z,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0275,0.935,0.5955,0.44500000000000006,0.5955
+gcm_krr,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.035,0.785,0.7185,0.29500000000000004,0.7185
+gcm_krr_low_ridge,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.075,0.935,0.597,0.44500000000000006,0.597
+kci_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0675,0.18,0.691,-0.31,0.691
+kci_causal_learn_median,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.055,0.8,0.8875,0.31000000000000005,0.8875
+rcit_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.035,0.435,0.8465,-0.05499999999999999,0.8465
+rcot_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.045,0.315,0.7375,-0.175,0.7375
+rcot_causal_learn_rff25,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0625,0.0,0.796,-0.49,0.796
+sdcit_author,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0,0.0,0.001,,0.001
+splitkci_fixed,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.0,0.0,0.0,,0.0
+wgcm_gam_author,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,directional,0.36,1.0,0.06,0.815,0.873,0.32499999999999996,0.873
+crt_gaussian,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0275,0.4,0.605,0.0,0.605
+crt_local_kde,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.015,0.31,0.4305,,0.4305
+crt_oracle,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.025,0.425,0.0,,0.0
+fisher_z,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0275,0.11,0.5955,-0.29000000000000004,0.5955
+gcm_krr,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.035,0.01,0.7185,-0.39,0.7185
+gcm_krr_low_ridge,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.075,0.04,0.597,-0.36000000000000004,0.597
+kci_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0675,0.11,0.691,-0.29000000000000004,0.691
+kci_causal_learn_median,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.055,0.855,0.8875,0.45499999999999996,0.8875
+rcit_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.035,0.485,0.8465,0.08499999999999996,0.8465
+rcot_causal_learn,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.045,0.585,0.7375,0.18499999999999994,0.7375
+rcot_causal_learn_rff25,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0625,0.08,0.796,-0.32,0.796
+sdcit_author,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0,0.0,0.001,,0.001
+splitkci_fixed,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.0,0.0,0.0,,0.0
+wgcm_gam_author,Continuous,gaussian_copula,Holdout,holdout-copula-wide,288,sign_switch,0.56,1.0,0.06,1.0,0.873,0.6,0.873
+cmiknn_tigramite,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0625,0.155,0.861,0.08124999999999999,0.861
+crt_gaussian,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0375,0.095,0.5705,0.02124999999999999,0.5705
+crt_local_kde,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.025,0.07,0.541,-0.0037500000000000033,0.541
+crt_oracle,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0425,0.145,0.0,,0.0
+fisher_z,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.045,0.065,0.8965,-0.008750000000000008,0.8965
+gcm_krr,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.07,0.055,0.672,-0.01875000000000001,0.672
+gcm_krr_low_ridge,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0675,0.055,0.7225,-0.01875000000000001,0.7225
+kci_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.05,0.085,0.8275,0.011249999999999996,0.8275
+kci_causal_learn_median,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.07,0.075,0.602,0.0012499999999999872,0.602
+rcit_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.065,0.05,0.502,-0.023750000000000007,0.502
+rcot_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0375,0.07,0.708,-0.0037500000000000033,0.708
+rcot_causal_learn_rff25,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0475,0.065,0.8815,-0.008750000000000008,0.8815
+sdcit_author,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.0625,0.145,0.638,0.07124999999999998,0.638
+splitkci_fixed,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.03,0.11,0.6805,0.03624999999999999,0.6805
+wgcm_gam_author,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_agreement,0.72,1.0,0.055,0.04,0.9365,-0.03375000000000001,0.9365
+cmiknn_tigramite,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0625,0.05,0.861,0.0012500000000000011,0.861
+crt_gaussian,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0375,0.06,0.5705,0.011249999999999996,0.5705
+crt_local_kde,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.025,0.03,0.541,-0.018750000000000003,0.541
+crt_oracle,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0425,0.05,0.0,,0.0
+fisher_z,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.045,0.04,0.8965,-0.00875,0.8965
+gcm_krr,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.07,0.04,0.672,-0.00875,0.672
+gcm_krr_low_ridge,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0675,0.055,0.7225,0.006249999999999999,0.7225
+kci_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.05,0.06,0.8275,0.011249999999999996,0.8275
+kci_causal_learn_median,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.07,0.065,0.602,0.01625,0.602
+rcit_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.065,0.075,0.502,0.026249999999999996,0.502
+rcot_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0375,0.06,0.708,0.011249999999999996,0.708
+rcot_causal_learn_rff25,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0475,0.05,0.8815,0.0012500000000000011,0.8815
+sdcit_author,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.0625,0.095,0.638,0.04625,0.638
+splitkci_fixed,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.03,0.045,0.6805,-0.0037500000000000033,0.6805
+wgcm_gam_author,Continuous,tail_coupling,Holdout,holdout-tails-short,192,tail_switch,0.76,1.0,0.055,0.03,0.9365,-0.018750000000000003,0.9365
+crt_gaussian,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.07,0.305,0.5395,0.25,0.537
+crt_local_kde,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.1,0.3,0.237,,0.2365
+crt_oracle,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.07,0.345,0.0,,0.0
+fisher_z,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.06,0.06,0.729,0.0049999999999999975,0.728
+gcm_krr,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.1075,0.06,0.155,,0.155
+gcm_krr_low_ridge,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.0625,0.03,0.654,-0.025,0.6525
+kci_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.0725,0.06,0.591,0.0049999999999999975,0.587
+kci_causal_learn_median,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.05,0.04,0.8305,-0.015,0.823
+rcit_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.055,0.05,0.8855,-0.0049999999999999975,0.878
+rcot_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.07,0.06,0.57,0.0049999999999999975,0.5695
+rcot_causal_learn_rff25,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.105,0.085,0.0485,,0.0485
+sdcit_author,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.0375,0.065,0.515,0.010000000000000002,0.513
+splitkci_fixed,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.0,0.0,0.0,,0.0
+wgcm_gam_author,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_agreement,0.59,1.0,0.045,0.045,0.8275,-0.010000000000000002,0.822
+crt_gaussian,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.07,0.215,0.5395,0.155,0.537
+crt_local_kde,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.1,0.195,0.237,,0.2365
+crt_oracle,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.07,0.205,0.0,,0.0
+fisher_z,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.06,0.06,0.729,0.0,0.728
+gcm_krr,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.1075,0.095,0.155,,0.155
+gcm_krr_low_ridge,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.0625,0.06,0.654,0.0,0.6525
+kci_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.0725,0.065,0.591,0.0050000000000000044,0.587
+kci_causal_learn_median,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.05,0.045,0.8305,-0.015,0.823
+rcit_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.055,0.05,0.8855,-0.009999999999999995,0.878
+rcot_causal_learn,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.07,0.105,0.57,0.045,0.5695
+rcot_causal_learn_rff25,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.105,0.12,0.0485,,0.0485
+sdcit_author,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.0375,0.065,0.515,0.0050000000000000044,0.513
+splitkci_fixed,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.0,0.0,0.0,,0.0
+wgcm_gam_author,Continuous,tail_coupling,Holdout,holdout-tails-wide,320,tail_switch,0.72,1.0,0.045,0.05,0.8275,-0.009999999999999995,0.822
+bf_lrt_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.03125,0.2375,0.73,-0.07500000000000001,0.6055
+cmiknn_mixed,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.01875,0.25,0.456,,0.408
+crt_oracle,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.01875,0.175,0.0,,0.0
+dg_lrt_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.00625,0.0,0.156,,0.155
+ffci_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.0125,0.175,0.2635,,0.2295
+gfcm_author,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.06875,0.625,0.4855,0.3125,0.408
+kci_rbf_delta,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.0875,0.125,0.3495,,0.2955
+mixcit_analytic,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,0.854,,,0.0,,0.0
+mrcit_author,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.04375,0.3125,0.701,0.0,0.576
+mxm_mm,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal,160,quadratic,0.8,1.0,0.00625,0.0,0.156,,0.155
+bf_lrt_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.04375,0.625,0.767,0.11250000000000004,0.6615
+crt_oracle,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.125,0.45,0.0,,0.0
+dg_lrt_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.09375,0.1,0.34,,0.3345
+ffci_tetrad,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.01875,0.6,0.5125,,0.4765
+gfcm_author,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.05625,0.9375,0.6185,0.42500000000000004,0.555
+kci_rbf_delta,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.025,0.4,0.453,-0.11249999999999993,0.425
+mixcit_analytic,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,0.0,,,0.0,,0.0
+mrcit_author,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.0375,0.3375,0.7275,-0.17499999999999993,0.6535
+mxm_mm,Mixed,mixed_cont_nominal,Typed,typed-cont-nominal-rare,256,quadratic,0.8,1.0,0.09375,0.1,0.3405,,0.335
+bf_lrt_tetrad,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.10625,0.9625,0.279,,0.227
+crt_oracle,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.03125,0.6625,0.0,,0.0
+dg_lrt_tetrad,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.075,0.975,0.377,0.0,0.292
+ffci_tetrad,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.0625,0.9875,0.4,0.012500000000000067,0.2675
+gfcm_author,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.10625,0.9375,0.1995,,0.1365
+kci_rbf_delta,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.0875,0.9625,0.3205,,0.193
+mixcit_analytic,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,0.4665,,,0.0,,0.0
+mrcit_author,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.05625,0.8125,0.375,-0.16249999999999998,0.2235
+mxm_mm,Mixed,mixed_cont_ordinal,Typed,typed-cont-ordinal,240,dispersion,0.75,1.0,0.0875,0.9875,0.3675,,0.282
+bf_lrt_tetrad,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.08125,1.0,0.2885,,0.2885
+dg_lrt_tetrad,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.08125,1.0,0.2885,,0.2885
+ffci_tetrad,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.04375,0.925,0.644,0.0,0.529
+g2_stratified_asymptotic,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.04375,0.8625,0.665,-0.0625,0.524
+g2_stratified_perm,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.05625,0.875,0.5115,-0.050000000000000044,0.4045
+gfcm_author,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.05625,1.0,0.441,0.07499999999999996,0.3995
+kci_rbf_delta,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.09375,0.9125,0.23,,0.2115
+mrcit_author,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.05625,0.925,0.6515,0.0,0.5415
+mxm_mm,Categorical,categorical,Typed,typed-discrete,320,correlation,0.4,1.0,0.09375,1.0,0.2825,,0.281
+bf_lrt_tetrad,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.0375,0.8,0.443,-0.012499999999999956,0.4115
+dg_lrt_tetrad,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.025,0.95,0.589,0.13749999999999996,0.589
+ffci_tetrad,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.04375,0.8125,0.6795,0.0,0.601
+fisher_z,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.025,0.95,0.589,0.13749999999999996,0.589
+gfcm_author,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.04375,0.7125,0.6445,-0.09999999999999998,0.569
+kci_rbf_delta,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.10625,0.875,0.1925,,0.181
+kci_rbf_median,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.10625,0.875,0.1925,,0.181
+mrcit_author,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.0625,0.8125,0.635,0.0,0.578
+mxm_mm,Continuous,linear_gaussian,Typed,typed-gaussian,200,correlation,0.25,1.0,0.025,0.95,0.589,0.13749999999999996,0.589
+bf_lrt_tetrad,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.03125,0.8375,0.666,0.0,0.656
+cmiknn_mixed,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.05,0.2875,0.496,-0.55,0.4805
+crt_oracle,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.01875,0.3,0.0,,0.0
+dg_lrt_tetrad,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.03125,0.8375,0.6665,0.0,0.6605
+ffci_tetrad,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.0375,0.9,0.617,0.0625,0.605
+gfcm_author,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.06875,0.8375,0.668,0.0,0.61
+kci_rbf_delta,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.03125,0.7125,0.6655,-0.125,0.637
+mixcit_analytic,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,0.458,,,0.0,,0.0
+mrcit_author,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.01875,0.7375,0.452,,0.4295
+mxm_mm,Mixed,mixed_nominal_nominal,Typed,typed-nominal-nominal,192,categorical,0.7,1.0,0.025,0.9,0.4945,0.0625,0.4865
+bf_lrt_tetrad,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.05,1.0,0.652,0.0,0.5465
+crt_oracle,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.03125,0.9625,0.0,,0.0
+dg_lrt_tetrad,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.0375,1.0,0.765,0.0,0.6995
+ffci_tetrad,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.0,0.0,0.0,,0.0
+gfcm_author,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.10625,1.0,0.292,,0.2535
+kci_rbf_delta,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.13125,1.0,0.14,,0.1255
+mixcit_analytic,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.05625,1.0,0.583,0.0,0.4835
+mrcit_author,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.0,0.0,0.0,,0.0
+mxm_mm,Mixed,mixcit_sawtooth,Typed,typed-sawtooth,1000,direct,0.6,1.0,0.0375,1.0,0.765,0.0,0.6995

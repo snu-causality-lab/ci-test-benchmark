@@ -247,6 +247,10 @@ Choose a query type, then open the method page to see which conditions were meas
 
 [Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Calibrated power on common conditions](../../results/common-panel-power/README.md) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
 
+{stability}
+
+The [new standalone panels](../../results/challenge-v2/README.md) and [larger graph comparisons](../../results/large-graphs/README.md) are separate evaluations. They do not contribute to these ratings.
+
 ## Compare configurations
 
 """
@@ -271,7 +275,28 @@ The rating sources are the [frozen holdout](../../results/holdout-frozen/summary
 """
 
 
-def index(profiles, catalog, by_method, diffs, graph_rates):
+def annotate(size, power, row):
+    """Display agreement without changing any of the frozen descriptive grades."""
+    def label(value, metric):
+        grade = row[f"observed_{metric}_grade"]
+        if value.split()[0] != grade:
+            raise ValueError(f"Ratings and stability inputs disagree for {row['method']}")
+        if grade == "—":
+            return value
+        agreement = float(row[f"{metric}_same_grade"])
+        designs = int(row[f"{metric}_designs"])
+        flag = " †" if agreement < .80 or designs < 2 else ""
+        return f"{value}{flag}<br>{agreement:.2%} repeat"
+    return label(size, "native"), label(power, "power")
+
+
+STABILITY = ("The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. "
+             "**†** flags a rating based on one design or repeated in fewer than 80% of samples. "
+             "A high percentage can also reflect consistent overrejection. "
+             "[Design counts, changes and unrated samples](../../results/rating-stability/README.md)")
+
+
+def index(profiles, catalog, by_method, diffs, graph_rates, stability):
     rows = []
     for profile in profiles:
         for method in profile["ids"]:
@@ -279,17 +304,31 @@ def index(profiles, catalog, by_method, diffs, graph_rates):
             measured = "/".join(kind for kind in PANELS if any(r.panel == kind for r in records)) or "—"
             title = f"[{catalog[method]['label']}]({profile['slug']}.md)"
             size, power, _, _ = scope(records, diffs)
+            size, power = annotate(size, power, stability[method, "All"])
             sensitivity = profile.get("configuration_sensitivity", {}).get(method, profile["sensitivity"])
             settings = profile.get("configuration_settings", {}).get(method, profile["settings"])
             rows.append((title, measured, profile["structure"], settings,
                          sensitivity, size, rate_range(graph_rates[method]), power))
-    return INTRO + md_table(("Configuration", "Measured inputs", "Working model or statistic",
+    return INTRO.format(stability=STABILITY) + md_table(("Configuration", "Measured inputs", "Working model or statistic",
                              "Settings to check", "Tuning sensitivity", "Native size in rating suites",
                              "Type I on designed graphs",
                              "Calibrated power"), rows) + "\n\n" + RUBRIC
 
 
-def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources):
+def fresh_panels():
+    """Keep the public evaluation separate from the original grading data."""
+    nulls = defaultdict(list)
+    for row in read_csv("results/challenge-v2/rates.csv"):
+        if row["split"] == "null":
+            nulls[row["method"], row["panel"]].append(row)
+    summaries = defaultdict(list)
+    for (method, panel), rows in sorted(nulls.items()):
+        rates = rate_range([float(r["native_rate"]) for r in rows])
+        summaries[method].append(f"{rates} across {len(rows)} {panel} settings")
+    return summaries
+
+
+def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh):
     body = [
         f"# {profile['title']}",
         "[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)",
@@ -304,6 +343,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         "## Results by configuration and input type",
         "The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.",
     ]
+    body.append(STABILITY)
     if len(profile["ids"]) > 1:
         body.append(" · ".join(f"[`{method}`](#{anchor(method)})" for method in profile["ids"]))
     if any(r.path == NETWORK_RANKS for method in profile["ids"] for r in by_method[method]):
@@ -326,6 +366,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             if not rows:
                 continue
             size, power, nulls, ranked = scope(rows, diffs)
+            size, power = annotate(size, power, stability[method, kind])
             native = rate_range([r.rate for r in nulls])
             actual_power = f"{100*median(r.rate for r in ranked):.1f}%" if ranked else "—"
             delta = f"{100*median(diffs[r.key] for r in ranked):+.1f}" if ranked else "—"
@@ -335,6 +376,11 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                                   "Median calibrated power", "Median difference"), summary))
         else:
             body.append("The rating sources have no comparable rows for this configuration.")
+        if fresh[method]:
+            body.append("**New evaluation, excluded from the ratings.** Native Type I error was "
+                        + " and ".join(fresh[method]) + ". "
+                        "[Designs and findings](../../results/challenge-v2/README.md) · "
+                        "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
         if graph_rates[method]:
             body.append(f"Native Type I error on designed-graph fixed queries was "
                         f"{rate_range(graph_rates[method])} across {len(graph_rates[method])} settings. "
@@ -413,10 +459,14 @@ def render(destination):
     destination.mkdir(parents=True, exist_ok=True)
     graph_rates = graph_null_rates()
     resources = resource_tables()
-    (destination / "README.md").write_text(index(profiles, catalog, by_method, diffs, graph_rates), encoding="utf-8")
+    fresh = fresh_panels()
+    stability = {(r["method"], r["input_type"]): r for r in read_csv("results/rating-stability/stability.csv")}
+    (destination / "README.md").write_text(index(profiles, catalog, by_method, diffs, graph_rates, stability),
+                                         encoding="utf-8")
     for profile in profiles:
         (destination / f"{profile['slug']}.md").write_text(
-            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources), encoding="utf-8")
+            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh),
+            encoding="utf-8")
     # The frozen common-panel manifest pins this original evidence file.
     evidence_csv(destination / "evidence.csv", original, original_diffs)
     evidence_csv(destination / "network-ranks.csv", (r for r in cells if r.path == NETWORK_RANKS), diffs)

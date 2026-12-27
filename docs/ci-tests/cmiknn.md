@@ -22,6 +22,8 @@ Consider this continuous-data comparison when nearby observations in Z are infor
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="cmiknn-tigramite"></a>
 
 ### CMIknn with local permutation
@@ -32,4 +34,4 @@ rank transform, k=max(1,floor(0.2*n)), Chebyshev distance, 5 neighbors for local
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [3] | 8.5–10.5% | Standard [6] | 6.2% | -1.2 |
+| Continuous | × [3]<br>85.40% repeat | 8.5–10.5% | Standard [6] †<br>45.90% repeat | 6.2% | -1.2 |

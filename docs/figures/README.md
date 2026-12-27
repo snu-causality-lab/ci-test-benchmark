@@ -1,5 +1,7 @@
 # Benchmark figures
 
+The [conditioning dimension heatmap](../../results/challenge-v2/size.svg) compares native rejection at nominal 5% on the same 240 evaluation nulls per cell. It uses linear and curved conditional means with 256 samples. [Interpretation, uncertainty and regeneration](../../results/challenge-v2/README.md)
+
 The [README heatmap](typed-overview.png) shows four typed scenarios. The [full heatmap](typed-mixed.png) adds rare nominal conditioning strata, a nominal endpoint pair, and an ordinal response. Each scenario shows nominal Type I error at 5%, calibrated Type I error, and calibrated power. The last two columns use the same test-specific cutoff, determined from reference nulls and applied to separate evaluation datasets. [Typed estimates, intervals, and failure counts](../../results/typed-mixed/accuracy/README.md)
 
 Rows follow [method classes](../methods.md#method-classes). A dash marks an unscheduled call, `NA` marks an unavailable estimate, and an asterisk marks incomplete calls. The oracle CRT uses the true conditional law. Sawtooth uses an adaptation of the MixCIT design. [Data provenance](../data.md)

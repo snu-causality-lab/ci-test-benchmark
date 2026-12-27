@@ -22,6 +22,8 @@ Use this comparison for continuous queries with nonempty Z when kernel smoothing
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="cdcsis-author"></a>
 
 ### Conditional distance covariance
@@ -32,6 +34,6 @@ cdcov.test package V-statistic with 99 local bootstrap draws and a Gaussian cond
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [2] | 5.6–18.1% | Weak [2] | 25.6% | -26.2 |
+| Continuous | × [2]<br>99.95% repeat | 5.6–18.1% | Weak [2] †<br>33.10% repeat | 25.6% | -26.2 |
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

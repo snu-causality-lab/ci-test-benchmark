@@ -1,5 +1,13 @@
 # Experiment independence checks
 
+## Second release
+
+The [public design commit](https://github.com/snu-causality-lab/ci-test-benchmark/commit/edd59fafc1b344d823625b01a6925d46e36600c1) preceded generation of the new standalone and graph samples. It specifies cases and rules. The code was developed separately. During execution we implemented a missing sign-changing alternative and [reran the entire budget study](../results/budget-scale/README.md#evaluating-the-choices). We also parallelized the verification of independent graph traces after a serial verification timed out. No draws or planned comparisons were removed.
+
+The [standalone replay](../results/challenge-v2/independent.json) checks the generated values and the 8,400 comparisons across nested conditioning sets. It independently reconstructs the native and inclusive-rank point estimates. Methods on a draw are paired. Different dimensions with shared endpoints are also dependent. [Additional numerical checks](../results/challenge-v2/nulls.json) were chosen after observing high rejection rates. The [graph analysis](../results/large-graphs/README.md) resamples whole evaluation DAGs within each density. Its monotone and Gaussian observations share the same underlying sample.
+
+The [stability analysis](../results/rating-stability/README.md) uses the original observations and ratings. The [tuning study](../results/budget-scale/README.md) uses fresh draws from previously explored mechanisms. The [public entry example](add-a-test.md) illustrates the reporting interface on two known settings. These three exercises provide no independent confirmation of the original ratings.
+
 ## Original holdout and extension
 
 The original holdout uses generator implementations and a seed distinct from tuning. None of the six development candidates passed the size screen, so the holdout compares defaults and sensitivity settings. The freeze records template and selection hashes and checks generator identifiers and seeds. An external dated commitment would be needed to establish that the holdout design was inaccessible during selection. [Frozen suite](../suites/holdout-frozen.json) · [Case template](../suites/holdout-cases.json) · [Selection](../results/tuning-budget/selection.json)

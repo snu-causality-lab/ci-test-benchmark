@@ -22,6 +22,8 @@ Try GFCM when a mixed query may involve conditional scale or category-probabilit
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="gfcm-author"></a>
@@ -34,9 +36,11 @@ Published unified_test defaults: five-fold spline nuisance fit, rank-transformed
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [18] | 4.9–14.4% | Standard [18] | 28.9% | -1.8 |
-| Categorical | × [18] | 4.7–28.3% | Standard [17] | 56.8% | -2.9 |
-| Mixed | × [21] | 5.9–20.7% | Variable [16] | 50.3% | +0.0 |
+| Continuous | × [18]<br>98.95% repeat | 4.9–14.4% | Standard [18]<br>99.75% repeat | 28.9% | -1.8 |
+| Categorical | × [18]<br>100.00% repeat | 4.7–28.3% | Standard [17]<br>87.10% repeat | 56.8% | -2.9 |
+| Mixed | × [21]<br>100.00% repeat | 5.9–20.7% | Variable [16] †<br>79.10% repeat | 50.3% | +0.0 |
+
+**New evaluation, excluded from the ratings.** Native Type I error was 2.5–3.8% across 2 categorical settings and 7.9–10.0% across 3 mixed settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

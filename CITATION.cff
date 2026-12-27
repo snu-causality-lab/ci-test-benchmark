@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite this release and the original papers for the tests and data generators you use."
+title: "Conditional independence test benchmark"
+type: software
+authors:
+  - name: SNU Causality Lab
+version: 2.0.0
+date-released: 2026-12-27
+repository-code: "https://github.com/snu-causality-lab/ci-test-benchmark"
+url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.0.0"
+license: MIT
+keywords:
+  - conditional independence
+  - causal discovery
+  - benchmarking
+  - simulation
+abstract: >-
+  A benchmark of conditional independence tests on paired synthetic and
+  semi-synthetic datasets and in causal discovery. The release includes
+  trial records, graph search traces, reproduction scripts and comparisons
+  of statistical performance, failure rates and computational cost.

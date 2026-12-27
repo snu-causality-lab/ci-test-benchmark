@@ -8,6 +8,10 @@ For a query $X \perp Y \mid Z$, start with the types of X and Y and the types an
 
 | Your query or priority | Configurations to compare | Evidence |
 | --- | --- | --- |
+| Many covariates relative to sample size | Check native size as irrelevant columns enter. Compare Fisher Z, OLS and kernel GCM, RCoT and median-bandwidth KCI. | [2 to 100 conditioning variables](../results/challenge-v2/README.md#type-i-error-at-nominal-5) |
+| Weak or localized effects with real mixed covariates | Compare GFCM, FFCI, DG and mixed-kernel KCI separately for each endpoint type. | [Simulated endpoints and empirical covariates](../results/challenge-v2/README.md#power-and-common-comparison-coverage) |
+| Graph discovery on 20 to 100 variables | Compare edge and collider recovery and the effect of transforming continuous variables. | [PC-Stable at orders two and three](../results/large-graphs/README.md) |
+| Fixed tuning budget or parallel workload | Check whether the selected setting transferred to a new mechanism. Compare one, two and four workers on batches of independent queries. | [Tuning and throughput](../results/budget-scale/README.md) |
 | Continuous X, Y and Z with a plausible joint Gaussian model | Fisher Z as a partial-correlation baseline, with dense RBF KCI as a kernel comparison | [Continuous Gaussian control](../results/typed-mixed/accuracy/README.md#continuous-gaussian) |
 | Continuous inputs and interest in nonlinear association | Fisher Z and kernel or random-feature tests in the sign-changing scenario. In the tail scenario, compare the recorded kernel, neighbor and residual-moment tests. | [Sign-changing association](../results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](../results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
 | Categorical X, Y and Z | Stratified asymptotic and permutation G² in the corresponding dense or sparse strata | [Dense strata](../results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse strata](../results/extension-categorical/accuracy/README.md#sparse-binary-strata) |

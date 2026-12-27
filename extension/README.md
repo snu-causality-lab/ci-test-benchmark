@@ -2,6 +2,8 @@
 
 Start with the [reproduction guide](../docs/reproduction.md#run-a-frozen-experiment) for the workload manifests and execution commands.
 
+For the [second release](../docs/reproduction.md#replay-the-second-release), use the [standalone runner](challenge.py), [graph runner](large_graphs.py), [tuning and throughput runner](budget_scale.py), [rating analysis](rating_stability.py) or [external test interface](participate.py). The [archive builder](release_archive.py) reads the published checksums and packages the selected trial records.
+
 - [Build](build.sh) prepares the extension backends. [Runtime](runtime.sh) sets up the recorded environment and [CPU pinning](one_cpu.py) binds a worker to an allocated CPU.
 - [Run shards](task.sh) and [aggregate shards](aggregate.sh) support the Slurm workflow.
 - [Sensitivity trials](sensitivity.py), [paired summary](summarize_sensitivity.py), [independent checks](check_sensitivity.py) and [heatmap](plot_sensitivity.py) cover four continuous tests. The [large-sample follow-up](feature_sensitivity.py) and [port comparison](check_feature_port.py) use the [R driver](feature_port.R). [Run instructions](../docs/reproduction.md#repeat-the-hyperparameter-study)

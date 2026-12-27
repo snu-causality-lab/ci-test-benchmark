@@ -4,6 +4,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 
 | Workload | Manifest |
 | --- | --- |
+| Second release | [Standalone panels](challenge-v2.json) · [Larger DAGs](large-graphs.json) · [Tuning and scaling](budget-scale.json) · [Rating stability](rating-stability.json) · [Plan](../docs/evaluation-plan-v2.md) |
 | Quickstart and installation checks | [Quickstart](quickstart.json) · [Release smoke](release-smoke.json) · [Extension smoke](extension-smoke.json) |
 | Separate-generator accuracy evaluation | [Frozen holdout](holdout-frozen.json) |
 | Extension accuracy and single-CPU cost | [Extension accuracy](extension-frozen.json) · [Extension cost](extension-cost.json) |

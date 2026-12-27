@@ -1,0 +1,18 @@
+{
+  "manifest_sha256": "250a0bf96d1af9b6b318e9e509c06e558038fe6db5eee187b702681f94b61fc1",
+  "evidence_rows": 1736,
+  "bootstrap": 2000,
+  "configurations": 38,
+  "conditions": 67,
+  "streams": 387,
+  "compact_archive_sha256": "376a86781fbec593a8f701bb3e2680de06a85a5a44861aee300db56bcc69a832",
+  "sources": {
+    "rating_stability.py": "76173354b45467ea11c3be6ead63095d4d03bbcc2a5f28506057c01ac4fbe371",
+    "rating_inputs.py": "ba5470663a8606c5b91d7f6b4f3d34562d01039bd1b26754eac7f4e9172bc475"
+  },
+  "tables": {
+    "stability.csv": "822456bbf8521fdbe512a04fb7f15c792c543298d73d0e9a73f4c4079d2f062f",
+    "conditions.csv": "44bd035a03259785abfd0955878d879a1dd60347fff0a0711926b10bae4d3214",
+    "omit-design.csv": "c2cad2f8e942b288897bed9cd008c9dc3eb06874badbf9abccde6af4bed571bc"
+  }
+}

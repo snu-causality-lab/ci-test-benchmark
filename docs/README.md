@@ -4,6 +4,8 @@ Start with the [experimental protocol](protocol.md) to understand the designs, c
 
 | Looking for | Open |
 | --- | --- |
+| Second release | [Prespecified plan](evaluation-plan-v2.md) · [Results](../results/README.md#second-release) · [Download and replay](reproduction.md#replay-the-second-release) |
+| Run your own CI method | [Adapter requirements, example and paired report](add-a-test.md) |
 | Installation and commands | [Reproduction guide](reproduction.md) |
 | Population labels and independent evaluation streams | [Experiment checks](experiment-checks.md) |
 | Scenario and data provenance | [Data generators](data.md) |

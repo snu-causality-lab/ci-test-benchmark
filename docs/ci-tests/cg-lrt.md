@@ -22,6 +22,8 @@ Use as a model-based comparison when Gaussian continuous variables within catego
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="cg-lrt-micd"></a>
 
 ### Conditional Gaussian LRT (micd)
@@ -32,6 +34,6 @@ micd::mixCItest, conditional Gaussian likelihood ratio and native chi-square ref
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Mixed | × [1] | 13.8% | Standard [2] | 16.2% | -8.4 |
+| Mixed | × [1] †<br>93.70% repeat | 13.8% | Standard [2] †<br>17.55% repeat | 16.2% | -8.4 |
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

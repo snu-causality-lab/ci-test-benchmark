@@ -22,6 +22,8 @@ Consider the recorded implementation if dense KCI memory is the bottleneck. Comp
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="fastkci-author"></a>
 
 ### FastKCI (author)
@@ -32,6 +34,6 @@ author package defaults: 10 mixture components, 8 partition draws, Dirichlet con
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [2] | 19.4–32.5% | Weak [2] | 13.1% | -38.7 |
+| Continuous | × [2]<br>100.00% repeat | 19.4–32.5% | Weak [2] †<br>41.70% repeat | 13.1% | -38.7 |
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

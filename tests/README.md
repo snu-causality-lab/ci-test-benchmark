@@ -2,6 +2,8 @@
 
 Install the required backends using the [reproduction guide](../docs/reproduction.md). The fixtures for causal-learn 0.1.3.8 and 0.1.4.8 require separate environments.
 
+For the [second release](../docs/evaluation-plan-v2.md), see [conditional generators and calibration](test_challenge.py), [independent reconstruction](test_check_challenge.py), [PC-Stable traces](test_large_graphs.py), [tuning and concurrency](test_budget_scale.py), [rating stability](test_rating_stability.py) and the [external test interface](test_participate.py).
+
 - [Core contracts](test_contract.py), [calibration](test_calibration.py), and [frontier summaries](test_frontier.py) cover rejection and comparison logic.
 - [R adapters](test_r_extensions.py), [kernel extensions](test_kernel_extensions.py), and [SplitKCI](test_splitkci.py) cover implementation behavior.
 - [Analytic and legacy conformance](test_legacy_conformance.py) and [optional backend conformance](test_native_conformance.py) compare independent calculations or direct package calls against the benchmark interface.

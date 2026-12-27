@@ -22,6 +22,8 @@ Consider WGCM for continuous endpoints and smooth additive conditional means whe
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="wgcm-gam-author"></a>
 
 ### WGCM fixed weights with GAM nuisance fits
@@ -32,4 +34,4 @@ authors' wgcm.fix, mgcv GAM conditional means, 7 sign weights per conditioning c
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | △ [5] | 3.8–7.8% | Standard [10] | 78.8% | +5.4 |
+| Continuous | △ [5] †<br>69.10% repeat | 3.8–7.8% | Standard [10] †<br>72.30% repeat | 78.8% | +5.4 |

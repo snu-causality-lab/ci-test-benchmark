@@ -4,6 +4,9 @@ The benchmark uses synthetic data from benchmark designs, published generators, 
 
 | Source | Population and role | Code and settings |
 | --- | --- | --- |
+| Benchmark design | Nested conditioning sets with up to 100 variables, small noise, heavy tails, sparse binary strata and three conditional alternatives. | [Equations](evaluation-plan-v2.md) · [Generator](../extension/challenge.py) · [Paired results](../results/challenge-v2/README.md) |
+| Observed covariates with synthetic endpoints | Pairs of outcomes share two real measurements and two nominal covariates sampled from 333 complete Palmer penguin records. The simulation determines their CI status. | [Data source and license](../extension/challenge-data/README.md) · [Settings](../suites/challenge-v2.json) |
+| Benchmark design | Layered DAGs with a known separator of size three. Gaussian, monotone and binary samples share a graph. | [Generation and recovery](../results/large-graphs/README.md) · [Settings](../suites/large-graphs.json) |
 | Benchmark design | Continuous development cases with linear Gaussian, post-nonlinear, heteroskedastic, and interaction mechanisms. Includes binary categorical and mixed development cases. | [Generators](../ci_benchmark/dgps.py) · [Development manifest](../suites/pilot.json) |
 | Benchmark design | Holdout with a transformed Gaussian copula, residual-tail coupling, and continuous–binary dependence. Additional categorical runs use a latent Gaussian construction with dense and sparse binary strata. | [Holdout generators](../ci_benchmark/holdout_dgps.py) · [Holdout](../suites/holdout-frozen.json) · [Extension](../suites/extension-frozen.json) |
 | Benchmark design | Continuous–nominal, nominal–nominal, and continuous–ordinal endpoints given one continuous and one nominal covariate. Includes a rare-stratum variant. | [Typed generators](../ci_benchmark/mixed_dgps.py) · [Typed accuracy and strengths](../suites/typed-mixed-accuracy.json) |

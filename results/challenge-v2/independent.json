@@ -1,0 +1,20 @@
+{
+  "checker_sha256": "88894fb5a15159f6393b1df9778fd4d8f25daf75d1719ba5f5613de121b7de2c",
+  "datasets": 20400,
+  "failures": {},
+  "manifest_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+  "native_rates": 320,
+  "nested_comparisons": 8400,
+  "penguin_rows": 333,
+  "rank_rates": 320,
+  "rank_unavailable": 0,
+  "rate_rows": 320,
+  "rate_table_sha256": "3547213cc61e7657617b9c1319ff2fa79408ead36e41a5d05ebac1439d002466",
+  "raw_ordered_sha256": "e3b775bd97e845d135b55492b6e48dfcfeb519349fd3a0281cd2ae2e1232c9bf",
+  "raw_rows": 96000,
+  "runner_source_sha256": "bf158b2b85c2a9ed96bdf620666965f73be48fe98d5e545b116bcc412cd366f0",
+  "shards": 136,
+  "source_numpy": "1.26.4",
+  "source_python": "3.11.18",
+  "summary_receipt_sha256": "10e2cba23befad831a1fa8fc56feeb5a2f9d970c73bccb59f243800359b276b3"
+}

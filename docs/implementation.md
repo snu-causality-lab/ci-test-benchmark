@@ -1,5 +1,15 @@
 # CI benchmark implementation checks
 
+## Second release
+
+The main environment passed 236 of 250 tests. The other 14 require separate versions or optional dependencies. Two passed with causal-learn 0.1.3.8. The other 12 passed in the author and R environment, including BLITZ, weightedGCM, cdcsis, UCI, micd and CIml. These checks cover specific inputs and implementations. They do not establish finite-sample validity on arbitrary distributions.
+
+- [New standalone trials](../results/challenge-v2/README.md) include independently reconstructed data and a [second calculation](../extension/check_nulls.py) of the KCI and G² null p-values in 14 settings.
+- [Graph checks](../results/large-graphs/README.md) reconstruct search decisions from recorded p-values and compare selected answers to direct calls. [Small graph tests](../tests/test_large_graphs.py) also compare d-separation and score calculations on separate inputs.
+- [Budget tests](../tests/test_budget_scale.py) cover the sign-changing development alternative and CPU accounting. [Rating tests](../tests/test_rating_stability.py) check paired resampling and eligibility. [External test fixtures](../tests/test_participate.py) cover the adapter contract and report.
+
+[Replay the archived trials](reproduction.md#replay-the-second-release) · [Check population labels](experiment-checks.md)
+
 ## Numerical conformance
 
 The local fixtures compare Fisher Z, stratified G², GCM, dense KCI, and Gaussian and oracle CRT with independently calculated statistics or ranks. For SplitKCI, the fixed-split Gram calculation matches the authors' statistic on a recorded fixture. A scalar rank calculation checks both the 199- and 1,999-draw configurations. [Numerical fixtures](../tests/test_legacy_conformance.py) · [SplitKCI fixtures](../tests/test_splitkci.py) · [SplitKCI paper](https://arxiv.org/abs/2402.13196v2)

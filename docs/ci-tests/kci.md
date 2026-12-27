@@ -22,6 +22,8 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 [`kci_rbf_median`](#kci-rbf-median) · [`kci_causal_learn`](#kci-causal-learn) · [`kci_causal_learn_0138`](#kci-causal-learn-0138) · [`kci_causal_learn_median`](#kci-causal-learn-median) · [`kci_causal_learn_gp`](#kci-causal-learn-gp) · [`kci_rbf_delta`](#kci-rbf-delta)
 
 <a name="kci-rbf-median"></a>
@@ -34,7 +36,9 @@ standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized 
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] | 7.5% | — | — | — |
+| Continuous | ○ [1] †<br>59.00% repeat | 7.5% | — | — | — |
+
+**New evaluation, excluded from the ratings.** Native Type I error was 2.9–100.0% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)
 
@@ -48,7 +52,7 @@ Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [8] | 3.1–31.5% | Variable [12] | 9.8% | +0.8 |
+| Continuous | × [8]<br>100.00% repeat | 3.1–31.5% | Variable [12] †<br>68.60% repeat | 9.8% | +0.8 |
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv)
 
@@ -74,7 +78,7 @@ Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4] | 4.2–12.5% | Standard [8] | 39.0% | +6.7 |
+| Continuous | × [4]<br>99.40% repeat | 4.2–12.5% | Standard [8] †<br>59.70% repeat | 39.0% | +6.7 |
 
 <a name="kci-causal-learn-gp"></a>
 
@@ -98,8 +102,10 @@ Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] | 7.5% | — | — | — |
-| Categorical | △ [1] | 8.1% | — | — | — |
-| Mixed | × [5] | 5.6–11.2% | Weak [2] | 55.6% | -11.9 |
+| Continuous | ○ [1] †<br>59.00% repeat | 7.5% | — | — | — |
+| Categorical | △ [1] †<br>33.40% repeat | 8.1% | — | — | — |
+| Mixed | × [5]<br>81.55% repeat | 5.6–11.2% | Weak [2] †<br>15.75% repeat | 55.6% | -11.9 |
+
+**New evaluation, excluded from the ratings.** Native Type I error was 7.9–10.4% across 3 mixed settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

@@ -22,6 +22,8 @@ Consider for repeated continuous CI queries when random features and short per-q
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="rcit-causal-learn"></a>
 
 ### RCIT (causal-learn Python port)
@@ -32,4 +34,4 @@ causal-learn Python port, standardized Gaussian random Fourier features (100 for
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4] | 6.5–21.8% | Standard [8] | 25.5% | -0.7 |
+| Continuous | × [4]<br>100.00% repeat | 6.5–21.8% | Standard [8] †<br>65.10% repeat | 25.5% | -0.7 |

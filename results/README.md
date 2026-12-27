@@ -2,6 +2,17 @@
 
 [Compare CI tests](../docs/ci-tests/README.md) · [Standalone accuracy](#test-accuracy-and-cost) · [External networks](networks/README.md) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 
+## Second release
+
+| Question | Results | Evidence |
+| --- | --- | --- |
+| What happens as irrelevant variables accumulate? | [Native size, calibrated power and paired differences](challenge-v2/README.md) | 20,400 datasets across 17 cases, including three with observed covariates |
+| How much do the grades depend on the samples and designs? | [Repeat frequencies and design omissions](rating-stability/README.md) | 2,000 paired resamples of the original 38 configurations |
+| Which CI tests recover edges and colliders? | [Depth, density and test selection](large-graphs/README.md) | 36 DAGs with 20, 50 or 100 nodes |
+| Does tuning transfer? How fast are concurrent queries? | [Configuration choices, CPU budgets and throughput](budget-scale/README.md) | 67,200 tuning and evaluation calls plus 648 timed calls |
+
+The [evaluation plan](../docs/evaluation-plan-v2.md) fixes the candidate sets. The new standalone and graph results are separate from the original ratings. [Reproduce the comparisons](../docs/reproduction.md#replay-the-second-release) · [Run a new CI test](../docs/add-a-test.md)
+
 ## Test accuracy and cost
 
 | What you want to compare | Evidence |

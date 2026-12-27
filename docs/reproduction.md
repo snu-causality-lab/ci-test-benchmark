@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Test an installation](#quickstart) · [Replay the public trials](#replay-the-second-release) · [Add a test and generate a report](add-a-test.md)
+
 ## Quickstart
 
 From the repository root on Linux x86-64, use Python 3.11, NumPy, and SciPy. The quickstart makes 24 calls per execution mode across Gaussian and categorical cases. [Resource measurement](protocol.md#measurement-and-uncertainty)
@@ -20,6 +22,31 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay the second release
+
+Use the [v2.0.0 source](https://github.com/snu-causality-lab/ci-test-benchmark/tree/v2.0.0) and the [trial archive](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.0.0). The archive is about 80 MB. Run from the repository root on a Linux compute host using Python 3.11.18 in the [recorded environment](#install-the-recorded-backends).
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+base=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download/v2.0.0
+file=ci-test-benchmark-v2.0.0.tar.gz
+mkdir -p .runs/v2
+(cd .runs/v2 && curl -fLO "$base/$file" && curl -fLO "$base/SHA256SUMS" && sha256sum -c SHA256SUMS)
+python -m extension.replay_release ".runs/v2/$file" .runs/v2/replay
+```
+
+The [replay script](../extension/replay_release.py) also verifies a checksum pinned in the source. It unpacks the archive under a fresh destination, checks the external example, rebuilds the standalone, tuning, throughput and rating tables, and compares the CSVs and SVG byte for byte. It reconstructs graph comparisons from published search scores. To replay all ordered CI decisions, regenerate graph samples, verify population separators and perform the KCI and G² numerical checks, append `--full` and use a new destination. For parallel graph verification only, set `CI_GRAPH_VERIFY_WORKERS` to the allocated core count, up to 36.
+
+| Archived inputs | Contents and instructions for fresh simulations |
+| --- | --- |
+| `challenge-raw/` | [136 standalone shards](../results/challenge-v2/README.md#reproduce), with p-values, dataset hashes and timings |
+| `lg-raw/` | [36 graph records](../results/large-graphs/README.md#reproduce-the-numbers), with DAG weights, data hashes, ordered p-values and search results |
+| `grid/`, `scale/` | [84 tuning shards and six throughput shards](../results/budget-scale/README.md#reproduction) |
+| `queries.json.gz` | [Original rating inputs](../results/rating-stability/README.md), restricted to the query records used to compute the grades |
+| `entry-full/` | [External adapter example](add-a-test.md) on cases 0 and 4 with Fisher Z and OLS GCM, including the generated report |
+
+The raw archive covers the second release and the inputs needed to reproduce the original ratings. Earlier timing studies, dependency builds and unrelated historical logs are outside its scope. A new simulation regenerates the observations from seeds. Timing and memory measurements will vary. Use the bundled trial records to reproduce published measurements.
 
 ## Install the recorded backends
 

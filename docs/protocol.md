@@ -1,5 +1,13 @@
 # Experimental protocol
 
+## Second release
+
+We published the [plan and four manifests](https://github.com/snu-causality-lab/ci-test-benchmark/tree/edd59fafc1b344d823625b01a6925d46e36600c1/suites) before generating the new evaluation samples. The [plan](evaluation-plan-v2.md) specifies conditional margins, alternatives, eligibility criteria and resampling units. The implementation and the results are in a later commit. This is a public evaluation. Authors can tune to these cases, so please report any use of the evaluation data during development.
+
+The [17 standalone cases](../results/challenge-v2/README.md) keep candidates fixed within input type. Native rejection rates are primary. A secondary comparison requires every candidate to finish and reach 2.5–7.5% Type I error after independent null calibration. Those reference samples come from the known generator. In practice, an investigator may have no such samples. The [graph evaluation](../results/large-graphs/README.md) uses native decisions and separates training from evaluation by DAG.
+
+Two analyses revisit known designs. [Rating stability](../results/rating-stability/README.md) quantifies the effects of resampling and omitting one design. [Tuning and throughput](../results/budget-scale/README.md) compares choices under measured CPU budgets and parallel batches of independent queries. All intervals are pointwise. The studies use different candidate sets and answer different questions.
+
 ## Data and population truth
 
 | Evaluation | Design and evidence |

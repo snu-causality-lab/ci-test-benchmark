@@ -22,6 +22,8 @@ Start here for continuous data when joint Gaussianity is plausible and you need 
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="fisher-z"></a>
@@ -34,7 +36,9 @@ OLS on Z with intercept, normal-reference Fisher transform under joint Gaussiani
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [22] | 2.5–7.2% | Variable [26] | 31.7% | +1.4 |
+| Continuous | ○ [22] †<br>7.75% repeat | 2.5–7.2% | Variable [26]<br>91.85% repeat | 31.7% | +1.4 |
+
+**New evaluation, excluded from the ratings.** Native Type I error was 6.7–100.0% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

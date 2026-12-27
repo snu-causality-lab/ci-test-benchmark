@@ -22,6 +22,8 @@ Consider for mixed endpoint and conditioning types when you can check calibratio
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="mrcit-author"></a>
 
 ### MRCIT (author)
@@ -32,8 +34,8 @@ Fresh test per query, 100 Z and 10 XY Fourier features, no downsampling, LPB4/HB
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | △ [1] | 8.8% | — [1] | 81.2% | +0.0 |
-| Categorical | △ [1] | 8.1% | — [1] | 92.5% | +0.0 |
-| Mixed | × [5] | 3.8–100.0% | Weak [3] | 33.8% | -16.2 |
+| Continuous | △ [1] †<br>33.60% repeat | 8.8% | — [1] | 81.2% | +0.0 |
+| Categorical | △ [1] †<br>31.75% repeat | 8.1% | — [1] | 92.5% | +0.0 |
+| Mixed | × [5]<br>100.00% repeat | 3.8–100.0% | Weak [3] †<br>20.50% repeat | 33.8% | -16.2 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

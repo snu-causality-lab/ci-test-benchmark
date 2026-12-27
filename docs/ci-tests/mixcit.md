@@ -22,6 +22,8 @@ Consider for a mixed query with a continuous X or Z and enough observations in e
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
+The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+
 <a name="mixcit-analytic"></a>
 
 ### MixCIT analytic (Section 4.2 reference)
@@ -32,6 +34,6 @@ Local polynomial intercepts, k=floor(n^0.4) capped by stratum size. p=ceil(D_fin
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Mixed | × [2] | 0.0–16.9% | — [1] | 100.0% | +0.0 |
+| Mixed | × [2]<br>93.90% repeat | 0.0–16.9% | — [1] | 100.0% | +0.0 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

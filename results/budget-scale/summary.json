@@ -1,0 +1,79 @@
+{
+  "source": {
+    "suites/budget-scale.json": "0a99cf22270ccab71e1c5988d9888d6c5de004c2762e504886d994474efcf0b3",
+    "extension/budget_scale.py": "02e40b0baf47f7930db9561416f595808eb8ec709775f9f9a6e7e9f41dc790a4",
+    "extension/sensitivity.py": "d3ec8f07677ec534d929245ce5a3fa5f5a1f3fb8c82742365f1626798db8a185",
+    "suites/sensitivity.json": "178c584d7146c260a5b85049de0e5bc8353ec24ade1ec93a99b0b35c53655a3b",
+    "extension/one_cpu.py": "7ec018b03763dc95ac20276d312d42d4e27144038c2bc0e9d7d8f00a183f5130",
+    "ci_benchmark/__init__.py": "a80139f3526684f5b71d960b4986132d77e7a9d5d06360c5016d5382142ff410",
+    "ci_benchmark/accuracy.py": "7156586f2202d7292b577d69b093161451e0b2a774f91b4544ae637e397f1c9b",
+    "ci_benchmark/bootstrap.py": "bfbeb4351cccabba8816a19901fbc8841ed6cf720b11681fc2d3dd1f657cbc3b",
+    "ci_benchmark/calibration.py": "a072e6fc37259d7674d4627d74cd878d918f0ca631e0fa3e2241d2e95bd93673",
+    "ci_benchmark/catalog.py": "c88af711df45cda0936ab0609622a196a8b7f40345a4af7e862857b6dd4ef4bd",
+    "ci_benchmark/challenge_dgps.py": "319ded165caeb180240c30f7ddced7ae0260efa8400cc61b5702a9e570dc42c0",
+    "ci_benchmark/ciml_adapter.py": "455f873f673e7b2bfb2590ce1c2b7ba49be9ab63a7d06732e370e68d0298add6",
+    "ci_benchmark/column_types.py": "159dd8fe749864289b388fd1ec2b5516f0b286802d11921a18e4afc9c58f498a",
+    "ci_benchmark/dgps.py": "db3e97dd73789abe59c038e55d1a2dc5fa088a9e8435def157715eff34d27cce",
+    "ci_benchmark/endpoint_order.py": "9f7780eac2a14fd30a7e6e8fe6a28ddbe0f709578d679bd7249d5b3130effcbf",
+    "ci_benchmark/fci_graph.py": "1d7b34168162b2a1d92c320df15676647cc0ff8ba25cd716c2c9616940e5578b",
+    "ci_benchmark/ffci_adapter.py": "e8b46717a96fcc5560341e6e242ee1e692dc243ff96ef12f21cc3c380c1b8b4d",
+    "ci_benchmark/flexible_crt.py": "6613f31aa1e4961705ed46634e8664720c8d2b79093fd5bd4f1369ca9f0680a7",
+    "ci_benchmark/frontier.py": "c8bc6daa6eba6a48e62dc6853372ebc39978aaa84313569eb9d402541518f408",
+    "ci_benchmark/gfcm_adapter.py": "9db26b17c917daa014d417f7781832633ecac9b8727dcf0488e21fab8a9330d3",
+    "ci_benchmark/graph.py": "95deb748c994cb8e03de62e6da56fcd94b768406bbf351a891fbe062fa54cfa3",
+    "ci_benchmark/graph_metrics.py": "6ffe774dd85abbc36a150ad6bca337adab89d28f29493ccea9bfb86f4bf28069",
+    "ci_benchmark/holdout_dgps.py": "cac82cc338166476ec077e0b4dae6cce8b6c43c4ebdcd7e5ee8c17b05ca1d9b0",
+    "ci_benchmark/kernel_extensions.py": "326a1232e3b1456bbccc01b7b6e598890302c64ab2924d6d9d9b09b293f393b9",
+    "ci_benchmark/knn.py": "82edc46ade7e53f3adacfdc24ec6570653cd2b707b27dbe73049f8348003c6cd",
+    "ci_benchmark/methods.py": "e003248021342d0981ec8073499386d84deb6ef9a099a3a2f23fa1b3e3e75ad5",
+    "ci_benchmark/metrics.py": "17f77f7b751219e0eb49735d5346647fb635ace3b0e5b56562cabaa1a1a94a84",
+    "ci_benchmark/mixcit.py": "d773ec3061ad6ddd53161e08a5a1f937ce01b0a97a0f68c9e68f804e8b8f2323",
+    "ci_benchmark/mixed_backends.py": "de20a94bc3af642e96ba9c062853ebe156252af3d121a7c274899ae6f7d510ce",
+    "ci_benchmark/mixed_dgps.py": "0b3c3b5e539b5f8a2bfbf28cf98de09a95d8418e4404a8e55226e3006c3daecb",
+    "ci_benchmark/paper_dgps.py": "f4ccd1e4c7cd90208d0c9a297619759f14ff46a406c1896684796d0bbb3e555e",
+    "ci_benchmark/r_extensions.py": "f34052e7f9d83d1e0758533dc4ec0d8689ead7eaef86fcebd540657d60b7c3a6",
+    "ci_benchmark/rcit.py": "c8ac82cb5e371d962adcfa942e74e271d01eff2d3add617e09786eed01e7b11f",
+    "ci_benchmark/runner.py": "e5648d350c12e8041784523a9f2b62ee0758b269f493739df06ddda4badd3a55",
+    "ci_benchmark/sdcit_adapter.py": "f98850380fdf0644f6cf1b390b6c202032841c50abd75a38417fd248dc5ecd3c",
+    "ci_benchmark/splitkci.py": "368d3c8f3421da364c9bfd27ed703dce317f5444890d9b28b1f434c900c1ba03",
+    "ci_benchmark/tuning.py": "6c2704e2ee5fc16f72d107fc5c5f2e6e525112ad3e57d8cc42da5b06d2e3f53c",
+    "ci_benchmark/typed.py": "ee4d5756e9d6242eb47a1df5781edf335aba418f25d05b425618aca671b419d9",
+    "ci_benchmark/typed_graph.py": "6256e9627318c2013ea52f077efe4c8f6787ca1ca6485ef0297bcb60317defa1",
+    "ci_benchmark/wgcm.py": "1ae378630b508d6760689fd5f72309cd3ae6391298cf65c57b101179a0acd1ff"
+  },
+  "analysis": {
+    "budget_scale_summary.py": "f7681a33e8c0c18fb3e469b319ba40a9cd4b8a0a1d9d204003e0abcfe889fca0",
+    "summarize_sensitivity.py": "aee915b094d89db7dd8ca690b65f04782fb4c7506610a7f898fd745f2c8e30e5"
+  },
+  "hosts": {
+    "grid": {
+      "b23": 84
+    },
+    "scale": {
+      "b23": 6
+    }
+  },
+  "python": "3.11.18",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.12.0",
+    "causal-learn": "0.1.4.8",
+    "momentchi2": "0.1.8",
+    "scikit-learn": "1.8.0"
+  },
+  "grid_ordered_sha256": "a34ff64f2028a016325ec03d9bb324a63a95af3c335941edb60fe4c2760e4fc3",
+  "grid_draws": 3360,
+  "grid_calls": 67200,
+  "grid_failures": 0,
+  "grid_errors": {},
+  "scale_ordered_sha256": "b1a08908d40e208cd358dc84d863cd349598339ea338f0bd751e2e59aca6d6b4",
+  "scale_calls": 648,
+  "scale_failures": 0,
+  "tables": {
+    "batches.csv": "75a6335ba5861a0921d2b8b493bd082cd76f3418d42bd87660564c21b5ef4c75",
+    "comparison.csv": "c82ffa49dd9153c130e49f58449a831528b81f35cf145d782e3a8d4079f3d4b1",
+    "rates.csv": "7c0cfe21fb18fb8beb50fcc7ffedd3f8b163db5ecfb4edbd49618054180167a6",
+    "selection.csv": "7d572a0d50dea602ba45cbda325ceab02727d06141f4b12f59cb65539d341e3f",
+    "throughput.csv": "12869b997ebc5bb6e6fcaf4ca4e14e890513e77174b09d006703dd9a8ad395ca"
+  }
+}

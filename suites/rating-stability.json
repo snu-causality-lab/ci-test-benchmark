@@ -1,0 +1,27 @@
+{
+  "description": "Retrospective stability of configuration ratings conditional on the evaluated populations.",
+  "seed": 2026122713,
+  "bootstrap": 2000,
+  "alpha": 0.05,
+  "attained_size": [0.025, 0.075],
+  "power_margin": 0.10,
+  "native_completion": 0.95,
+  "design_groups": {"mixed_cont_nominal_rare": "mixed_cont_nominal"},
+  "input_sha256": {
+    "docs/ci-tests/profiles.json": "a36a6e97f12cc06a9bc6dba3455ffb5ef09bd3fa6626f1bdbb1bf1ed7b440683",
+    "docs/ci-tests/evidence.csv": "e34dc562e2bb8eabfcdb7d3699b952748822212e9f6f146b71e4978d0b4aa877",
+    "docs/ci-tests/network-ranks.csv": "c75198dd3726c7bc34c9baf768f9c113df6d041b1b5cc17033ad968c4f43727f",
+    "suites/holdout-frozen.json": "d14f3068dd133b0f46ce88ec7ffac735e14f3165da89111e667ca08b6dcf98d4",
+    "suites/extension-frozen.json": "a73ad2823c57fd9fdd84c807b011d2d34ecaff56035b0fb4a4addd287b752476",
+    "suites/gfcm-ffci-accuracy.json": "10383aa9fffb2f7db2f8c3d7ad27228d5120302104336d7d51f520d49e71dbfb",
+    "suites/typed-mixed-accuracy.json": "3f81e14da2f0f25af84530731953f93c32fd3923ed5757e7850a70680c4cb0e6",
+    "suites/networks.json": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+    "results/typed-mixed/catalog/implementations.csv": "53b4169e02d4d4e6f1fbbec057077f6631d349e2100d491c671111500893b8e1",
+    "results/holdout-frozen/verification.json": "7f6bd57098dfa9158ab33a81351c3acf0c13da5d81298fee6c319c48d52d452e",
+    "results/extension-accuracy/verification.json": "41ef58664d2f6306cf2a3b5743b62a05dca769700978ddab32027df2ccc6319a",
+    "results/extension-categorical/accuracy-verified.json": "d3132f8f47b2df306989ca3049ae463e89b48728277a1cabf12e6cf938b7828e",
+    "results/gfcm-ffci/accuracy/verification.json": "415979a3b8cf6ca91ec4ba610dd9f97ffb610354b066cf522d64d231e6700410",
+    "results/typed-mixed/accuracy-verification.json": "5af3409a9494a41597e5bedaaacd3cc21e6d4b6669c1d5f47d331f5199634bc2",
+    "results/networks/summary.json": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b"
+  }
+}

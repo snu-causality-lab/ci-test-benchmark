@@ -1,0 +1,21 @@
+# Evaluation plan for the second benchmark release
+
+This plan and four manifests precede the new evaluation runs. They build on the findings in commit `62dd96d`. The new standalone and graph draws are separate from development. The design is public, so future submissions should identify any tuning on it. The retrospective analyses revisit known populations.
+
+## New standalone comparisons
+
+The [manifest](../suites/challenge-v2.json) fixes 17 cases, candidate panels and seeds. Each case has independent samples for 240 reference nulls, 240 evaluation nulls and 240 draws for each of three alternatives. Methods share observations within each draw. Report every result, including failures. Primary outcomes are native rejection at 5% under the null and each alternative. Also report power after independent null calibration using inclusive ranks, attained size and paired differences from the first method with 2,000 two-stage resamples. Use the earlier complete-call and 2.5% to 7.5% attained size criteria for a secondary common comparison. Treat each case separately. Record wall time, CPU time and process peak memory.
+
+For two independent standard normals E and F, use E and R = ρE + √(1 − ρ²) F as endpoint innovations. Under the null ρ = 0. The local alternatives set ρ to 1.5/√n or 3/√n. The localized alternative sets ρ to 0.75 on the active region and zero elsewhere. This preserves each conditional marginal. The coefficient describes latent Gaussian dependence, including when an endpoint is discretized.
+
+- **Continuous.** Z has independent standard normal coordinates. Write a and b for the first two. The linear means are 0.6a − 0.3b and 0.3a + 0.5b. The curved means are sin(2a) + 0.4ab and cos(b) + 0.4ab. Add E and R with unit scale. The small-noise variant uses the curved means and scale 0.05. The Student variant uses the curved means and transforms each innovation separately via the normal CDF and the Student t quantile with three degrees of freedom. The active region is a > Φ⁻¹(0.9). Extra coordinates are irrelevant. Vary dimension with the same active variables and innovations. The linear case checks Gaussian assumptions and the remaining cases stress them.
+- **Categorical.** Z has independent fair bits. Let a and b be the first two recoded as signs. Threshold the linear endpoints at zero, returning two binary outcomes. Activate the localized effect when the first two bits are both one.
+- **Semi-synthetic.** Sample rows with replacement from the [Palmer penguins data](https://allisonhorst.github.io/palmerpenguins/) with observed bill length, body mass, species and sex. Standardize the two measurements using the complete pool as a and b. Use species and sex as nominal covariates. Add 0.6 times the Gentoo indicator and subtract 0.3 times the male indicator from each curved mean. Activate the localized effect for Chinstrap. Use two continuous endpoints, threshold only Y, or threshold both at zero. These are synthetic outcomes with real covariates. No hypothesis is tested about the original animals.
+
+## Graph recovery, tuning and stability
+
+- [Larger graphs](../suites/large-graphs.json) separate training and evaluation DAGs at each size and density. Compare depth two with three and report adjacency and unshielded collider performance separately. Compare each method against the listed default on the same evaluation DAGs. The graph is the resampling unit.
+- [Tuning and scaling](../suites/budget-scale.json) use a recorded CPU budget on two development mechanisms and evaluate choices on four other mechanisms. These mechanisms have been studied previously. Report all settings. The hindsight comparison uses target labels and supplies a descriptive upper bound. Parallel measurements concern batches of independent queries.
+- [Rating stability](../suites/rating-stability.json) reuses the archived evidence. Repeat the original eligibility checks and grading after resampling, including cases that become unrated. Separate variability on the fixed populations from differences across designs. The guide will flag power ratings based on fewer than two designs or reproduced in fewer than 80% of resamples. This threshold is a descriptive warning.
+
+All intervals are pointwise and conditional on the stated designs. Changes to this plan after running the experiments will be documented with the results.

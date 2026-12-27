@@ -1,0 +1,63 @@
+{
+  "design": "New standalone evaluation with fixed panels. No tuning on these draws.",
+  "seed": 321720271,
+  "alpha": 0.05,
+  "reference": 240,
+  "evaluation": 240,
+  "block": 30,
+  "bootstrap": 2000,
+  "attained_band": [
+    0.025,
+    0.075
+  ],
+  "effects": [
+    "local_1.5",
+    "local_3",
+    "localized"
+  ],
+  "panels": {
+    "continuous": [
+      "fisher_z",
+      "gcm_linear",
+      "gcm_krr",
+      "rcot_causal_learn",
+      "kci_rbf_median"
+    ],
+    "categorical": [
+      "g2_stratified_asymptotic",
+      "g2_stratified_perm",
+      "dg_lrt_tetrad",
+      "gfcm_author"
+    ],
+    "mixed": [
+      "gfcm_author",
+      "ffci_tetrad",
+      "dg_lrt_tetrad",
+      "kci_rbf_delta"
+    ]
+  },
+  "cases": [
+    ["linear", 256, 2],
+    ["linear", 256, 20],
+    ["linear", 256, 50],
+    ["linear", 256, 100],
+    ["curved", 256, 2],
+    ["curved", 256, 20],
+    ["curved", 256, 50],
+    ["curved", 256, 100],
+    ["curved", 128, 2],
+    ["curved", 512, 2],
+    ["small_noise", 256, 2],
+    ["student", 256, 2],
+    ["binary", 256, 2],
+    ["binary", 256, 6],
+    ["penguins_cc", 256, 4],
+    ["penguins_cn", 256, 4],
+    ["penguins_nn", 256, 4]
+  ],
+  "source": {
+    "url": "https://raw.githubusercontent.com/allisonhorst/palmerpenguins/8957207b78d6ccd1b4654a9dd9c9041b657478ab/inst/extdata/penguins.csv",
+    "sha256": "f204db2c753b0937caac3cb35258562c14f073e4bbc76be24b4c51ce22767a93",
+    "citation": "Horst, Hill and Gorman, palmerpenguins. https://allisonhorst.github.io/palmerpenguins/ (CC0)"
+  }
+}

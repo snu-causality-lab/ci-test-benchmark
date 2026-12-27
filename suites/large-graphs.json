@@ -1,0 +1,27 @@
+{
+  "design": "Paired PC-Stable searches on new layered DAGs with independent training and evaluation graphs.",
+  "seed": 327680229,
+  "nodes": [20, 50, 100],
+  "layers": 5,
+  "density": {"sparse": 0.40, "dense": 0.70},
+  "training_per_density": 2,
+  "evaluation_per_density": 4,
+  "n": 500,
+  "edge_weight_range": [0.35, 0.8],
+  "binary_logit_multiplier": 1.1,
+  "models": {
+    "gaussian": ["fisher_z", "gcm_linear", "normal_score_fisher_z"],
+    "monotone": ["fisher_z", "gcm_linear", "normal_score_fisher_z"],
+    "binary": ["g2_stratified_asymptotic", "pearson_stratified"]
+  },
+  "alpha": 0.05,
+  "max_orders": [2, 3],
+  "queries_per_search": 250000,
+  "paired_resamples": 2000,
+  "graph": "Between each pair of adjacent layers, thin three disjoint matchings independently at the indicated retention probability. Force three parallel two-edge paths from one root to one third-layer child. Replace other outgoing arcs of that root and incoming arcs of that child. Randomly permute node labels. Indegree is at most three.",
+  "samples": "Gaussian linear equations use unit normal noise and independent random coefficient signs and uniform magnitudes. Monotone observations reuse the same Gaussian sample with alternating cubic and inverse hyperbolic sine maps. Binary logistic equations reuse edges and weights on centered signs with independent uniforms.",
+  "variants": "Use the same threshold for all queries. Compare raw Fisher Z and OLS GCM with Fisher Z on empirical normal scores Phi^-1((rank-0.5)/n). For binary data compare likelihood ratio and Pearson chi-square tests stratified by the exact conditioning states. Degrees of freedom count strata with both endpoint margins nonconstant.",
+  "targets": "Score skeleton and unshielded collider precision, recall and F1 from the first separating set in lexicographic order. Also record separator errors and depth-specific d-separation oracle results. Failures score zero F1. Time complete independent searches on one CPU.",
+  "selection": "Within model, node count and depth choose by mean training adjacency F1 or mean training collider F1 pooling both densities, breaking ties by listed order. Compare both choices to the first listed default. Regret uses the highest target-draw score as a retrospective upper bound.",
+  "uncertainty": "Report paired differences in F1 from each default with percentile intervals resampling held-out DAGs within density, conditional on training choices. Use one sample per graph and model. Report all configurations and do not pool models as independent replicates."
+}

@@ -1,0 +1,49 @@
+{
+  "seed": 2026122793,
+  "alpha": 0.05,
+  "n": 160,
+  "replicates": {"reference": 160, "null": 160, "alternative": 120},
+  "block": 40,
+  "paired_bootstrap": 1000,
+  "development": [
+    {"family": "linear_gaussian", "dz": 3, "alternatives": [["correlation", 0.22], ["sign_flip", 0.54]]},
+    {"family": "post_nonlinear", "dz": 3, "alternatives": [["correlation", 0.32], ["sign_flip", 0.60]]}
+  ],
+  "evaluation": [
+    {"family": "heteroskedastic", "dz": 3, "alternatives": [["correlation", 0.25], ["zero_covariance", 0.78]]},
+    {"family": "nonlinear_holdout", "dz": 5, "alternatives": [["correlation", 0.32], ["sign_flip", 0.62]]},
+    {"family": "gaussian_copula", "dz": 7, "alternatives": [["directional", 0.40], ["sign_switch", 0.60]]},
+    {"family": "tail_coupling", "dz": 3, "alternatives": [["tail_agreement", 0.72], ["tail_switch", 0.76]]}
+  ],
+  "grid": {
+    "kci": ["empirical", "median", "median_xy", "median_z"],
+    "rcot": [100, 25, 50, 200],
+    "rcit": [100, 25, 50, 200],
+    "gcm_krr": [0.001, 0.0001, 0.01, 0.1],
+    "crt_local_kde": [0.5, 0.3, 0.7, 0.9]
+  },
+  "paper_features": {"rcot": 25, "rcit": 25},
+  "selection": {
+    "default": "First grid entry. For RCIT and RCoT the paper comparison changes the Z feature count in the same Python implementation.",
+    "cpu_seconds": [3, 15, 60],
+    "primary_cpu_seconds": 15,
+    "rounds": 40,
+    "minimum_rounds": 10,
+    "native_size_band": [0.025, 0.075],
+    "cost": "Longest prefix of whole development rounds within recorded test CPU budget. Each round visits all settings on four null and three draws of each alternative per development mechanism. Charge failures. Exclude data generation and reference calibration.",
+    "objective": "Require complete answers, native sizes inside the band in each development mechanism, maximize mean nominal power across mechanisms and alternatives, break ties in grid order. Fall back to the first entry if no setting qualifies or too few rounds fit.",
+    "comparators": "Default, paper feature count where applicable, three capped prefixes, all 40 rounds and a retrospective best nominal power per target alternative with complete responses and native size in band. Omit that comparator if none qualify.",
+    "uncertainty": "Paired percentile intervals for differences from default. Resample reference, null and alternative streams separately with shared indices across settings. Hold the selected setting fixed."
+  },
+  "scale": {
+    "n": [10000, 50000],
+    "methods": ["fisher_z", "gcm_linear", "rcot_causal_learn"],
+    "family": "linear_gaussian",
+    "dz": 5,
+    "strength": 0.02,
+    "calls": 12,
+    "workers": [1, 2, 4],
+    "repeats": 3,
+    "measurement": "Half null and half correlated draws, fresh in each repeat. Identical data and method seeds across worker counts. Rotate worker counts by repeat and exclude worker startup, pre-generation and warmup. Compare end-to-end batch time across persistent single-CPU workers and verify paired decisions and p-values to 1e-12 absolute tolerance."
+  }
+}

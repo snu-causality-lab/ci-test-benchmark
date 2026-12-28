@@ -22,7 +22,9 @@ Include BF-LRT in a mixed-data comparison when a small nonlinear basis is plausi
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
@@ -38,7 +40,9 @@ Explicit basis truncation 2 and ridge 1e-6. nominal indicators for ordered and u
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] †<br>57.65% repeat | 7.5% | — [1] | 80.0% | -1.2 |
 | Categorical | △ [1] †<br>32.50% repeat | 8.8% | — | — | — |
-| Mixed | × [20]<br>100.00% repeat | 1.2–37.5% | Variable [18] †<br>35.40% repeat | 49.7% | -0.4 |
+| Mixed | × [20]<br>100.00% repeat | 1.2–37.5% | Variable [18] †<br>35.40% repeat<br>2/6 changed | 49.7% | -0.4 |
+
+**Power by design.** Omitting `healthcare` or `mixed_cont_nominal` changes the overall and mixed grades from Variable to Standard.
 
 Native Type I error on designed-graph fixed queries was 1.6–7.6% across 10 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

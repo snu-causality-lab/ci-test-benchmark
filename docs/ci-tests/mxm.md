@@ -22,7 +22,9 @@ Try this model-based comparison for nominal or ordinal endpoints when the native
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
@@ -37,8 +39,8 @@ Native symmetric directional p merge. linear, binomial, multinomial or ordinal f
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] †<br>56.65% repeat | 2.5% | — [1] | 95.0% | +13.7 |
-| Categorical | △ [16] †<br>65.55% repeat | 3.0–8.1% | Standard [15]<br>100.00% repeat | 57.5% | +0.7 |
-| Mixed | × [20]<br>100.00% repeat | 3.8–21.6% | Standard [15]<br>82.70% repeat | 55.5% | +0.0 |
+| Categorical | △ [16] †<br>65.55% repeat | 3.0–8.1% | Standard [15]<br>100.00% repeat<br>3/3 same | 57.5% | +0.7 |
+| Mixed | × [20]<br>100.00% repeat | 3.8–21.6% | Standard [15]<br>82.70% repeat<br>5/5 same | 55.5% | +0.0 |
 
 Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

@@ -1,0 +1,29 @@
+{
+  "aggregation": "02a62bcee296b670137013195633a20a6ef7873f9f5c456965ac04e69044fef4",
+  "contrasts": "26cd2a5816585989b9a9d857843a4e96ee170283facae6b4eff74084223ef6f6",
+  "datasets": 12000,
+  "failures": {},
+  "hosts": {
+    "b06": 30,
+    "b07": 94,
+    "b30": 115,
+    "b31": 61
+  },
+  "manifest": "ee5707ee5ab1987476992a1902f6b283214981601375a503745cfd13699d0d3d",
+  "metadata_sha256": "c1517f561b569e81756b51994b73ec896ebfcc15dddf756fa896dd7f7ead7cd8",
+  "ordered_sha256": "8cb598a57bd37487839013e41ba867d5d17be36831df267277f0c70a3bea28f3",
+  "shards": 300,
+  "source": "3b4659fd10e675918f799b2fa13de6cd71d12ba8309c7c0b3d1b427998d22fcd",
+  "summary": "9806e553324204bef2687208c151174479fe1f21fa05b10bc1d9014b1ad3ac37",
+  "table": "64998b7cbff1444a43eeacfb854d59503903f3a7bcde62884383f2235fbc7beb",
+  "trials": 96000,
+  "versions": {
+    "packages": {
+      "causal-learn": "0.1.4.8",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.12.0"
+    },
+    "python": "3.11.18"
+  }
+}

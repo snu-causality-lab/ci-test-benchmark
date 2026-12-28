@@ -18,13 +18,15 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 **Tuning.** In causal-learn 0.1.4.8 at n = 288 with seven conditioners, changing only the conditioning bandwidth rule from empirical to median raised calibrated sign-switch power from 10.0% to 85.0%.
 
-**Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. Five settings were retested on fresh samples with 100 conditioning variables. These follow-up results are separate from the ratings.
+**Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates, changing the sign of one linear coefficient raised Type I error from 4.55% to 57.40% for Balanced KCI with doubled Z width and ridge 1. [Paired comparison and repeated tuning](../../results/kci-controls/README.md). These follow-up results are separate from the ratings.
 
 ## Results by configuration and input type
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`kci_rbf_median`](#kci-rbf-median) · [`kci_causal_learn`](#kci-causal-learn) · [`kci_causal_learn_0138`](#kci-causal-learn-0138) · [`kci_causal_learn_median`](#kci-causal-learn-median) · [`kci_causal_learn_gp`](#kci-causal-learn-gp) · [`kci_rbf_delta`](#kci-rbf-delta)
 
@@ -54,7 +56,9 @@ Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [8]<br>100.00% repeat | 3.1–31.5% | Variable [12] †<br>68.60% repeat | 9.8% | +0.8 |
+| Continuous | × [8]<br>100.00% repeat | 3.1–31.5% | Variable [12] †<br>68.60% repeat<br>1/2 changed | 9.8% | +0.8 |
+
+**Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv)
 
@@ -80,7 +84,9 @@ Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>99.40% repeat | 4.2–12.5% | Standard [8] †<br>59.70% repeat | 39.0% | +6.7 |
+| Continuous | × [4]<br>99.40% repeat | 4.2–12.5% | Standard [8] †<br>59.70% repeat<br>1/2 changed | 39.0% | +6.7 |
+
+**Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Strong.
 
 <a name="kci-causal-learn-gp"></a>
 
@@ -106,7 +112,9 @@ Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal
 | --- | --- | --- | --- | --- | --- |
 | Continuous | ○ [1] †<br>59.00% repeat | 7.5% | — | — | — |
 | Categorical | △ [1] †<br>33.40% repeat | 8.1% | — | — | — |
-| Mixed | × [5]<br>81.55% repeat | 5.6–11.2% | Weak [2] †<br>15.75% repeat | 55.6% | -11.9 |
+| Mixed | × [5]<br>81.55% repeat | 5.6–11.2% | Weak [2] †<br>15.75% repeat<br>2/2 unrated | 55.6% | -11.9 |
+
+**Power by design.** Omitting `mixed_cont_nominal` or `mixed_nominal_nominal` leaves too few comparisons to assign the overall and mixed grades.
 
 **New evaluation, excluded from the ratings.** Native Type I error was 7.9–10.4% across 3 mixed settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 

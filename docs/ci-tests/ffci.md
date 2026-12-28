@@ -22,7 +22,9 @@ Compare as a Tetrad candidate for typed queries, especially when categories are 
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
@@ -37,8 +39,8 @@ Native FfCi defaults using declared column types, including its continuous-only 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | × [3] †<br>68.55% repeat | 4.4–10.6% | — [1] | 81.2% | +0.0 |
-| Categorical | × [17]<br>100.00% repeat | 4.2–51.9% | Standard [12]<br>100.00% repeat | 68.1% | -0.1 |
-| Mixed | × [21]<br>100.00% repeat | 0.6–100.0% | Standard [17]<br>81.30% repeat | 57.3% | +2.9 |
+| Categorical | × [17]<br>100.00% repeat | 4.2–51.9% | Standard [12]<br>100.00% repeat<br>4/4 same | 68.1% | -0.1 |
+| Mixed | × [21]<br>100.00% repeat | 0.6–100.0% | Standard [17]<br>81.30% repeat<br>5/5 same | 57.3% | +2.9 |
 
 **New evaluation, excluded from the ratings.** Native Type I error was 3.8–5.4% across 3 mixed settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 

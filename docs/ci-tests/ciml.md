@@ -22,7 +22,9 @@ Consider it as a prediction-based comparison for continuous or mixed inputs when
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="ciml-author"></a>
 
@@ -34,7 +36,9 @@ Author CIml_sym, default model and preprocessing grid and 1,000 prediction swaps
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | △ [2]<br>98.45% repeat | 1.2% | Standard [2] †<br>62.75% repeat | 4.4% | +1.2 |
-| Mixed | △ [1] †<br>29.40% repeat | 8.1% | Strong [2] †<br>13.25% repeat | 35.0% | +10.3 |
+| Continuous | △ [2]<br>98.45% repeat | 1.2% | Standard [2] †<br>62.75% repeat<br>1/1 unrated | 4.4% | +1.2 |
+| Mixed | △ [1] †<br>29.40% repeat | 8.1% | Strong [2] †<br>13.25% repeat<br>1/1 unrated | 35.0% | +10.3 |
+
+**Power by design.** Omitting `tail_coupling` changes the overall grade from Standard to Strong. Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

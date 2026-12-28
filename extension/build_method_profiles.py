@@ -249,6 +249,8 @@ Choose a query type, then open the method page to see which conditions were meas
 
 {stability}
 
+Of the 29 overall power grades, seven met both the repeat and design count thresholds. **Five of those seven changed from Variable to Standard when one design was omitted.** [See which designs mattered](../../results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
+
 The [new standalone panels](../../results/challenge-v2/README.md) and [larger graph comparisons](../../results/large-graphs/README.md) are separate evaluations. They do not contribute to these ratings.
 
 ## Compare configurations
@@ -275,6 +277,72 @@ The rating sources are the [frozen holdout](../../results/holdout-frozen/summary
 """
 
 
+def stability_rows(ratings, deletions):
+    """Keep only omissions that remove at least one observed power comparison."""
+    rows = {(r["method"], r["input_type"]): dict(r, omissions={}) for r in ratings}
+    if len(rows) != len(ratings):
+        raise ValueError("Duplicate stability row")
+    removed = defaultdict(int)
+    seen = set()
+    for deletion in deletions:
+        key = deletion["method"], deletion["input_type"]
+        design = deletion["omitted_design"]
+        if key not in rows or (key, design) in seen:
+            raise ValueError(f"Unmatched or duplicate omission for {key}, {design}")
+        seen.add((key, design))
+        row = rows[key]
+        kept = int(deletion["power_comparisons"])
+        grade = deletion["power_grade"]
+        lost = int(row["power_comparisons"]) - kept
+        if kept < 0 or lost < 0 or (kept < 2) != (grade == "—") or (not lost and grade != row["observed_power_grade"]):
+            raise ValueError(f"Inconsistent power omission for {key}, {design}")
+        if lost:
+            row["omissions"][design] = grade
+            removed[key] += lost
+    for key, row in rows.items():
+        if removed[key] != int(row["power_comparisons"]) or len(row["omissions"]) != int(row["power_designs"]):
+            raise ValueError(f"Incomplete power omissions for {key}")
+    return rows
+
+
+def omission_label(row):
+    grades = list(row["omissions"].values())
+    if row["observed_power_grade"] == "—":
+        return ""
+    n = len(grades)
+    lost = grades.count("—")
+    changed = n - grades.count(row["observed_power_grade"]) - lost
+    labels = []
+    if changed:
+        labels.append(f"{changed}/{n} changed")
+    if lost:
+        labels.append(f"{lost}/{n} unrated")
+    return "<br>".join(labels) or f"{n}/{n} same"
+
+
+def omission_notes(rows):
+    changes = defaultdict(list)
+    for row in rows:
+        original = row["observed_power_grade"]
+        if original == "—":
+            continue
+        scope = "overall" if row["input_type"] == "All" else row["input_type"].lower()
+        by_grade = defaultdict(list)
+        for design, grade in row["omissions"].items():
+            if grade != original:
+                by_grade[grade].append(f"`{design}`")
+        for grade, designs in by_grade.items():
+            changes[original, grade, " or ".join(designs)].append(scope)
+    notes = []
+    for (original, grade, designs), scopes in changes.items():
+        target = " and ".join(scopes) + (" grade" if len(scopes) == 1 else " grades")
+        if grade == "—":
+            notes.append(f"Omitting {designs} leaves too few comparisons to assign the {target}.")
+        else:
+            notes.append(f"Omitting {designs} changes the {target} from {original} to {grade}.")
+    return " ".join(notes)
+
+
 def annotate(size, power, row):
     """Display agreement without changing any of the frozen descriptive grades."""
     def label(value, metric):
@@ -287,13 +355,20 @@ def annotate(size, power, row):
         designs = int(row[f"{metric}_designs"])
         flag = " †" if agreement < .80 or designs < 2 else ""
         return f"{value}{flag}<br>{agreement:.2%} repeat"
-    return label(size, "native"), label(power, "power")
+    result = label(power, "power")
+    if row["observed_power_grade"] != "—":
+        result += "<br>" + omission_label(row)
+    return label(size, "native"), result
 
 
-STABILITY = ("The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. "
+STABILITY = ("**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. "
              "**†** flags a rating based on one design or repeated in fewer than 80% of samples. "
-             "A high percentage can also reflect consistent overrejection. "
-             "[Design counts, changes and unrated samples](../../results/rating-stability/README.md)")
+             "A high percentage can also reflect consistent overrejection.\n\n"
+             "**Power grades after omitting one design.** We remove each contributing generator group or fitted "
+             "network in turn. Fractions count omissions that changed the grade or left too few comparisons "
+             "(unrated). *Same* means every omission preserved the grade. "
+             "[Results by design](../../results/rating-stability/omit-design.csv) · "
+             "[How to interpret the counts](../../results/rating-stability/README.md)")
 
 
 def index(profiles, catalog, by_method, diffs, graph_rates, stability):
@@ -347,9 +422,18 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
     if profile["slug"] == "kci":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Conditioning dimension.** Compare [40 width, ridge and null configurations]"
-                    "(../../results/kci-dimension/README.md) and the GP pilot. Five settings were "
-                    "retested on fresh samples with 100 conditioning variables. These follow-up results "
-                    "are separate from the ratings.")
+                    "(../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates, "
+                    "changing the sign of one linear coefficient raised Type I error from 4.55% to "
+                    "57.40% for Balanced KCI with doubled Z width and ridge 1. "
+                    "[Paired comparison and repeated tuning](../../results/kci-controls/README.md). "
+                    "These follow-up results are separate from the ratings.")
+    if profile["slug"] == "fisher-z":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Linear adjustment.** With all 100 covariates, Fisher Z rejected 5.40% of "
+                    "null draws in each of two linear Gaussian designs and 27.25% with curved means. "
+                    "The [paired sign change](../../results/kci-controls/README.md) also compares "
+                    "adjustment for the two known causes and no adjustment. These results are separate "
+                    "from the ratings.")
     if len(profile["ids"]) > 1:
         body.append(" · ".join(f"[`{method}`](#{anchor(method)})" for method in profile["ids"]))
     if any(r.path == NETWORK_RANKS for method in profile["ids"] for r in by_method[method]):
@@ -380,6 +464,12 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         if summary:
             body.append(md_table(("Inputs", "Native size", "Native Type I error range", "Calibrated power",
                                   "Median calibrated power", "Median difference"), summary))
+            scopes = [r[0] for r in summary]
+            if len(scopes) > 1:
+                scopes.insert(0, "All")
+            notes = omission_notes(stability[method, kind] for kind in scopes)
+            if notes:
+                body.append("**Power by design.** " + notes)
         else:
             body.append("The rating sources have no comparable rows for this configuration.")
         if fresh[method]:
@@ -466,7 +556,8 @@ def render(destination):
     graph_rates = graph_null_rates()
     resources = resource_tables()
     fresh = fresh_panels()
-    stability = {(r["method"], r["input_type"]): r for r in read_csv("results/rating-stability/stability.csv")}
+    stability = stability_rows(read_csv("results/rating-stability/stability.csv"),
+                               read_csv("results/rating-stability/omit-design.csv"))
     (destination / "README.md").write_text(index(profiles, catalog, by_method, diffs, graph_rates, stability),
                                          encoding="utf-8")
     for profile in profiles:

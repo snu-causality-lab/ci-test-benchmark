@@ -1,8 +1,30 @@
 # How stable are the CI test ratings?
 
-**Only 7 of 29 overall power grades repeated in at least 80% of the 2,000 paired bootstrap samples and used at least two designs.** The other 22 repeated less often, including four based on one design. Nine of the 38 configurations had no overall power grade. For native Type I error, 10 of 34 observed symbols repeated in fewer than 80% of samples.
+**Only 2 of 29 overall power grades passed both checks below.** Seven used at least two designs and repeated in at least 80% of the 2,000 paired bootstrap samples. Five of those seven changed when we omitted a single design. The two that held up were both Standard. No Strong or Weak grade met both criteria.
+
+Nine of the 38 configurations had no overall power grade. For native Type I error, 10 of 34 observed symbols repeated in fewer than 80% of samples.
 
 [Ratings and frequencies](stability.csv) · [Individual conditions](conditions.csv) · [Omit one design](omit-design.csv) · [Comparison guide](../../docs/ci-tests/README.md) · [Input and output hashes](summary.json)
+
+## What changes when one design is omitted?
+
+The bootstrap varies the samples within each design. The second check varies which designs are present. We removed each contributing generator group or fitted network in turn and recomputed the grade. Here are all seven configurations that met the first criterion.
+
+| Configuration | Overall power grade | Bootstrap repeat | Omissions that changed the grade | Omitted design | Result |
+| --- | --- | ---: | ---: | --- | --- |
+| [Fisher Z](../../docs/ci-tests/fisher-z.md) | Variable | 91.85% | 1/6 | Gaussian copula | Standard |
+| [GCM with kernel ridge](../../docs/ci-tests/gcm.md#gcm-krr) | Variable | 97.30% | 1/2 | Gaussian copula | Standard |
+| [GCM with lower ridge penalty](../../docs/ci-tests/gcm.md#gcm-krr-low-ridge) | Variable | 93.25% | 1/2 | Gaussian copula | Standard |
+| [GFCM](../../docs/ci-tests/gfcm.md) | Variable | 82.00% | 1/14 | Continuous–nominal, including rare categories | Standard |
+| [DG-LRT](../../docs/ci-tests/dg-lrt.md) | Variable | 85.60% | 1/10 | MEHRA | Standard |
+| [GCM with OLS](../../docs/ci-tests/gcm.md#gcm-linear) | Standard | 100.00% | 0/3 | None changed the grade | Standard |
+| [Stratified G², chi-square reference](../../docs/ci-tests/g2.md#g2-stratified-asymptotic) | Standard | 100.00% | 0/4 | None changed the grade | Standard |
+
+For example, GFCM still had 49 of 51 comparisons after we removed the continuous–nominal group. The [Variable rule](../../docs/ci-tests/README.md#how-to-read-the-ratings) requires a gain and a loss of at least ten percentage points relative to the respective reference values. Removing just two comparisons was enough to lose that pattern. This makes the individual designs especially relevant when choosing a test for a specific application.
+
+The [guide](../../docs/ci-tests/README.md#compare-configurations) counts an omission only if it removes at least one matched power comparison. Some rows in the [omission table](omit-design.csv) affect native size alone. *Changed* means a different grade, *unrated* means fewer than two comparisons remained, and *same* means every omission preserved the grade. The method pages also show these counts by data type.
+
+The combined check is descriptive and was added after inspecting the results. A Standard grade can reflect low absolute power. It gives no guarantee about native Type I error or performance on another design.
 
 ## Why a grade can change
 

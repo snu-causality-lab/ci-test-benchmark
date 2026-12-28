@@ -4,6 +4,8 @@
 
 [Fresh replication](replication.csv) · [40 configurations](rates.csv) · [Paired differences](paired.csv) · [Development choices](selection.csv) · [GP pilot](gp.csv) · [Costs and warnings](cost.csv) · [Raw trials](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0)
 
+**Follow-up.** The two shared causes nearly cancel in this linear model. [Reversing one coefficient](../kci-controls/README.md) raised native rejection for Balanced KCI with doubled Z width and λ = 1 from 4.55% to 57.40% on a new set of paired nulls. The follow-up also repeats the [entire selection rule](../kci-controls/README.md#how-often-did-tuning-choose-the-same-setting) on the archived grid.
+
 ## Fresh replication
 
 We first compared 40 settings on [existing paired samples](../challenge-v2/README.md). Two settings had exactly 12 rejections out of 240 in their respective null models. We chose them **after seeing those results**. We [fixed the replication design](https://github.com/snu-causality-lab/ci-test-benchmark/blob/9847ad5d7feed7e30326e79ede73c48b46e2c414/docs/kci-replication-plan.md) before drawing fresh samples. We included the original dense KCI and the two independently tuned choices. Every setting saw all 8,000 fresh datasets. All 40,000 calls completed.

@@ -2,7 +2,10 @@ from dataclasses import replace
 
 import pytest
 
-from extension.build_method_profiles import Cell, power_grade, rank_evidence, reference_differences, render
+from extension.build_method_profiles import (
+    Cell, omission_label, power_grade, rank_evidence, read_csv, reference_differences,
+    render, stability_rows,
+)
 
 
 def cell(method, outcome, rate, completed=100):
@@ -29,6 +32,36 @@ def test_inclusive_power_boundaries_and_minimum_coverage():
     assert power_grade([-margin, -margin]) == "Weak"
     assert power_grade([-margin, margin]) == "Variable"
     assert power_grade([margin]) == "—"
+
+
+def test_omissions_count_only_contributing_designs_and_separate_lost_grades():
+    base = dict(method="demo", input_type="Mixed")
+    row = dict(base, observed_power_grade="Variable", power_comparisons="3", power_designs="2")
+    rows = [dict(base, omitted_design=name, power_comparisons=str(n), power_grade=grade)
+            for name, n, grade in [("native_only", 3, "Variable"), ("a", 2, "Standard"), ("b", 1, "—")]]
+    result = stability_rows([row], rows)["demo", "Mixed"]
+    assert result["omissions"] == {"a": "Standard", "b": "—"}
+    assert omission_label(result) == "1/2 changed<br>1/2 unrated"
+    for broken in (rows[:-1], rows + [rows[1]], [*rows[:2], dict(rows[2], power_comparisons="2")]):
+        with pytest.raises(ValueError):
+            stability_rows([row], broken)
+
+
+def test_design_sensitivity_in_the_overall_guide():
+    ratings = stability_rows(read_csv("results/rating-stability/stability.csv"),
+                             read_csv("results/rating-stability/omit-design.csv"))
+    graded = [r for (_, scope), r in ratings.items() if scope == "All" and r["observed_power_grade"] != "—"]
+    frequent = [r for r in graded if float(r["power_same_grade"]) >= .80 and int(r["power_designs"]) >= 2]
+    assert (len(graded), len(frequent)) == (29, 7)
+    retained = {r["method"]: r["observed_power_grade"] for r in frequent
+                if set(r["omissions"].values()) == {r["observed_power_grade"]}}
+    assert retained == {"gcm_linear": "Standard", "g2_stratified_asymptotic": "Standard"}
+    assert all(r["observed_power_grade"] == "Variable" and set(r["omissions"].values()) == {"Variable", "Standard"}
+               for r in frequent if r["method"] not in retained)
+    assert omission_label(ratings["gfcm_author", "All"]) == "1/14 changed"
+    assert omission_label(ratings["gfcm_author", "Mixed"]) == "2/5 changed"
+    assert omission_label(ratings["gcm_linear", "All"]) == "3/3 same"
+    assert omission_label(ratings["ciml_author", "Mixed"]) == "1/1 unrated"
 
 
 def test_rank_evidence_only_replaces_calibrated_network_rows_on_identical_draw_counts():

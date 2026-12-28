@@ -4,7 +4,7 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare 38 test configurations](docs/ci-tests/README.md) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [Results on nine external networks](results/networks/README.md) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-The [method pages](docs/ci-tests/README.md#compare-configurations) show when to try each test, its assumptions, observed strengths and limitations, and the settings that matter. **Read the repeat percentage beside each grade.** Only [7 of 29 overall power grades](results/rating-stability/README.md) drew on at least two designs and repeated in at least 80% of paired bootstrap samples.
+**How reliable are the power grades?** Of 29 overall grades, seven drew on at least two designs and repeated in at least 80% of paired bootstrap samples. Five of those seven changed from Variable to Standard when one design was removed. The two that held up were both Standard. [See which designs mattered](results/rating-stability/README.md#what-changes-when-one-design-is-omitted) · [Check a method by data type](docs/ci-tests/README.md#compare-configurations)
 
 [Add your own CI test](docs/add-a-test.md) · [Download trial records and reproduce the tables](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
 
@@ -18,19 +18,15 @@ The three columns per scenario show Type I error at nominal 5%, Type I error aft
 
 Two controlled comparisons show why the configuration matters. In a sign-switching design, changing only KCI's conditioning bandwidth raised calibrated power from 10.0% to 85.0%. On 500 fresh mixed-conditioning nulls, FFCI rejected all 500 at its default settings. Allowing category-specific slopes and reducing the ridge penalty together cut that count to 27. Each change alone still gave 500 rejections. A second design tested the role of the X feature regression on fresh samples. [KCI bandwidth comparison](results/sensitivity/README.md#which-kci-bandwidth-mattered) · [FFCI on GFCM CC](results/mixed-replay/gfcm-cc-ffci-factors/README.md) · [FFCI on sawtooth data](results/mixed-replay/sawtooth-known-x/README.md)
 
-### When conditioning on many variables
+### When two common causes cancel
 
-[![Native rejection at nominal 5% as irrelevant conditioning variables enter, for linear and nonlinear conditional means](results/challenge-v2/size.svg)](results/challenge-v2/README.md)
+Changing the sign of one coefficient raised the Type I error of Balanced KCI with doubled Z width and ridge 1 from **4.55% to 57.40%**. Both linear models satisfy conditional independence. Fisher Z with all 100 covariates rejected the same 5.40% of nulls in both. Each column uses 2,000 fresh datasets with 256 observations. The unadjusted Fisher Z row shows what happens if we ignore Z.
 
-The plotted KCI configuration rejected every null at 100 conditioning variables. **Other settings gave very different results.** After [comparing 40 configurations](results/kci-dimension/README.md), we ran five of them on fresh samples. The table shows native Type I error at nominal 5%, with 2,000 null draws per column and 256 observations per draw.
+[![CI-null rejection for five KCI settings and three Fisher Z controls in two paired linear designs and a separate curved model](results/kci-controls/controls.svg)](results/kci-controls/README.md)
 
-| KCI setting | Linear Gaussian | Curved means |
-| --- | ---: | ---: |
-| Original dense median RBF, ridge 0.001 | 100% | 100% |
-| Balanced joint input, doubled Z bandwidth, ridge 1 | **4.50%** | 19.35% |
-| Causal-learn with median joint and Y widths, empirical Z width | 0.40% | **5.40%** |
+**How repeatable was tuning?** In a separate analysis of the earlier 40-setting grid, the rule repeated its original choice in 54.40% of resamples for the curved model with 100 covariates. No candidate qualified in 7.45%. Including the prescribed fallback, mean null rejection reached 15.49%. [How selection and evaluation varied](results/kci-controls/README.md#how-often-did-tuning-choose-the-same-setting)
 
-[All five settings, power and intervals](results/kci-dimension/README.md#fresh-replication) · [Width, penalty and null heatmap](results/kci-dimension/size.svg) · [Download KCI trials](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0)
+[All rates, power and paired differences](results/kci-controls/README.md) · [40 KCI settings](results/kci-dimension/README.md) · [Earlier independent replication](results/kci-dimension/README.md#fresh-replication) · [Adding irrelevant covariates](results/challenge-v2/README.md) · [Replay the trials](results/kci-controls/README.md#reproduction)
 
 ## Find results for your data
 
@@ -60,7 +56,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.1.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.2.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.2.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

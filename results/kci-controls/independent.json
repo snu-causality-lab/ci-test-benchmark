@@ -1,0 +1,60 @@
+{
+  "checker_sha256": "9968a0789c99b466d5619ff71e990eddd11b681ad6cd4bf0fb2dbffae9e37a0d",
+  "contrast_rows": 58,
+  "datasets": 12000,
+  "kci_replicate_indices": [
+    0,
+    1000,
+    1999
+  ],
+  "manifest_sha256": "ee5707ee5ab1987476992a1902f6b283214981601375a503745cfd13699d0d3d",
+  "numerical": {
+    "balanced_1_gamma": {
+      "calls": 18,
+      "decision_disagreements": 0,
+      "max_abs_difference": 6.5503158452884236e-15
+    },
+    "balanced_wide_1_gamma": {
+      "calls": 18,
+      "decision_disagreements": 0,
+      "max_abs_difference": 4.85722573273506e-15
+    },
+    "base": {
+      "calls": 18,
+      "decision_disagreements": 0,
+      "max_abs_difference": 4.824222618604601e-14
+    },
+    "cl_median_xy": {
+      "calls": 18,
+      "decision_disagreements": 0,
+      "max_abs_difference": 4.651834473179406e-14
+    },
+    "fisher_active": {
+      "calls": 12000,
+      "decision_disagreements": 0,
+      "max_abs_difference": 1.2434497875801753e-14
+    },
+    "fisher_all": {
+      "calls": 12000,
+      "decision_disagreements": 0,
+      "max_abs_difference": 1.4099832412739488e-14
+    },
+    "fisher_none": {
+      "calls": 12000,
+      "decision_disagreements": 0,
+      "max_abs_difference": 1.4432899320127035e-15
+    },
+    "wide_0.1_gamma": {
+      "calls": 18,
+      "decision_disagreements": 0,
+      "max_abs_difference": 1.5987211554602254e-14
+    }
+  },
+  "ordered_sha256": "8cb598a57bd37487839013e41ba867d5d17be36831df267277f0c70a3bea28f3",
+  "prior_grid": 12160,
+  "prior_replication": 8000,
+  "rate_rows": 48,
+  "receipt_sha256": "e19c76bddce9cc8f5e14838313bb3ddb956baea6c1e857f920f9311d30387ed3",
+  "shared_with_prior": 0,
+  "trials": 96000
+}

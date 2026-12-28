@@ -1,0 +1,21 @@
+{
+  "bootstrap": 2000,
+  "inputs": {
+    "distinct_datasets": 12160,
+    "grid": "d0cfb4ca6e5dda766a9b24ca70dc06504802588efc304f2ca51bd3badefb6361",
+    "metadata": "8377ada0762d36fe1d8a9c453204cf421022f3f428d38064b9b1c32c9b678f37",
+    "receipt": "cb01bf8f244ae76b7037f2e13f9935e575e0825f5825ab6785ceef4351206bc5",
+    "trials": 486400
+  },
+  "manifest": "ee5707ee5ab1987476992a1902f6b283214981601375a503745cfd13699d0d3d",
+  "numpy": "1.26.4",
+  "resampling": "eb5eb169311f7c708044822363add21bf49e3b9967f016ea55c24370919cea58",
+  "seed": 2026122804,
+  "source": "75ef4a062f4f9eaf7eaa84ad372bf2526cfa8805eb013dc4741bc183dff80b71",
+  "tables": {
+    "band-counts.csv": "64ea53e7a5cd47c7527ec9941c1cfa0793818004a33529abf15c3b21c56ba58a",
+    "reselection.csv": "6fe31c891c39e2213ec222fd119ea2fc0e1392406a3bd735d71e60ccaeaa7e47",
+    "selection-frequency.csv": "e45d8f00a0cf3a2d5b9726d2ce134d9295ddaa7bd4f7f54e637bd0e1d917a45f"
+  },
+  "verification": "887e71974507bb8d60745544a8670a8cb5c2cbae98cd53da4f78f3f193b6ec77"
+}

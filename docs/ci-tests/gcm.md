@@ -22,7 +22,9 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`gcm_linear`](#gcm-linear) · [`gcm_krr`](#gcm-krr) · [`gcm_krr_low_ridge`](#gcm-krr-low-ridge)
 
@@ -38,7 +40,7 @@ in-sample conditional means using OLS, studentized residual covariance, normal r
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [15] †<br>31.60% repeat | 3.8–7.3% | Standard [15]<br>100.00% repeat | 33.3% | +1.6 |
+| Continuous | ○ [15] †<br>31.60% repeat | 3.8–7.3% | Standard [15]<br>100.00% repeat<br>3/3 same | 33.3% | +1.6 |
 
 **New evaluation, excluded from the ratings.** Native Type I error was 7.1–100.0% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
@@ -58,7 +60,9 @@ in-sample conditional means, centered RBF on standardized Z, nonzero median dist
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [8]<br>98.95% repeat | 3.8–11.8% | Variable [10]<br>97.30% repeat | 3.8% | -0.4 |
+| Continuous | × [8]<br>98.95% repeat | 3.8–11.8% | Variable [10]<br>97.30% repeat<br>1/2 changed | 3.8% | -0.4 |
+
+**Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
 **New evaluation, excluded from the ratings.** Native Type I error was 5.4–36.7% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
@@ -72,4 +76,6 @@ GCM-KRR with average-loss ridge 0.0001. otherwise identical to gcm_krr.
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4] †<br>72.10% repeat | 5.2–10.5% | Variable [8]<br>93.25% repeat | 5.5% | -0.9 |
+| Continuous | × [4] †<br>72.10% repeat | 5.2–10.5% | Variable [8]<br>93.25% repeat<br>1/2 changed | 5.5% | -0.9 |
+
+**Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.

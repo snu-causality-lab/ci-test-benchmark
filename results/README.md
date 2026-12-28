@@ -2,6 +2,10 @@
 
 [Compare CI tests](../docs/ci-tests/README.md) · [Standalone accuracy](#test-accuracy-and-cost) · [External networks](networks/README.md) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 
+## KCI and the choice of data generator
+
+[Paired sign reversal](kci-controls/README.md) shows why near-nominal size in one linear model can be misleading. [Repeated selection](kci-controls/README.md#how-often-did-tuning-choose-the-same-setting) separates uncertainty from tuning and evaluation. For the wider comparison, see [which power grades change when a design is removed](rating-stability/README.md#what-changes-when-one-design-is-omitted).
+
 ## Second release
 
 | Question | Results | Evidence |

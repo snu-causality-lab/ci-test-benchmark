@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 466" width="940" height="466" role="img" aria-labelledby="title desc">
+<title id="title">Rejection under conditional independence</title>
+<desc id="desc">Each row shows two paired linear rates, their difference with a pointwise 95% interval and a separate curved design. Full numerical tables follow the figure.</desc>
+<rect width="940" height="466" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="18" y="31" text-anchor="start" font-size="23" font-weight="700" fill="#162d43">Rejection under conditional independence</text>
+<text x="18" y="55" text-anchor="start" font-size="15" font-weight="400" fill="#456079">Nominal 5%   /   2,000 draws per design   /   256 observations   /   100 covariates</text>
+<text x="18" y="96" text-anchor="start" font-size="16" font-weight="700" fill="#162d43">KCI setting or control</text>
+<text x="349" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#162d43">Cancellation</text>
+<text x="349" y="105" text-anchor="middle" font-size="14" font-weight="400" fill="#456079">Linear</text>
+<text x="483" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#162d43">Reinforcement</text>
+<text x="483" y="105" text-anchor="middle" font-size="14" font-weight="400" fill="#456079">Linear</text>
+<text x="667" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#162d43">Change in points</text>
+<text x="667" y="105" text-anchor="middle" font-size="14" font-weight="400" fill="#456079">Paired 95% interval</text>
+<text x="850" y="86" text-anchor="middle" font-size="16" font-weight="700" fill="#162d43">Curved</text>
+<text x="850" y="105" text-anchor="middle" font-size="14" font-weight="400" fill="#456079">Separate draws</text>
+<text x="18" y="136" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Median RBF, λ = 0.001</text>
+<rect x="284" y="114" width="130" height="33" rx="4" fill="#a23e18"/>
+<text x="349" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">100.00%</text>
+<rect x="418" y="114" width="130" height="33" rx="4" fill="#a23e18"/>
+<text x="483" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">100.00%</text>
+<rect x="785" y="114" width="130" height="33" rx="4" fill="#a23e18"/>
+<text x="850" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">100.00%</text>
+<text x="667" y="136" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">0.00   [0.00, 0.00]</text>
+<text x="18" y="172" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Balanced, λ = 1</text>
+<rect x="284" y="150" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="349" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">4.95%</text>
+<rect x="418" y="150" width="130" height="33" rx="4" fill="#ffcfac"/>
+<text x="483" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#642b17">29.25%</text>
+<rect x="785" y="150" width="130" height="33" rx="4" fill="#fce9bf"/>
+<text x="850" y="172" text-anchor="middle" font-size="16" font-weight="700" fill="#5e3c12">23.40%</text>
+<text x="667" y="172" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">+24.30   [22.20, 26.25]</text>
+<text x="18" y="208" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Z width ×2, λ = 0.1</text>
+<rect x="284" y="186" width="130" height="33" rx="4" fill="#dceaf9"/>
+<text x="349" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#15456b">0.35%</text>
+<rect x="418" y="186" width="130" height="33" rx="4" fill="#dceaf9"/>
+<text x="483" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#15456b">0.50%</text>
+<rect x="785" y="186" width="130" height="33" rx="4" fill="#fce9bf"/>
+<text x="850" y="208" text-anchor="middle" font-size="16" font-weight="700" fill="#5e3c12">8.85%</text>
+<text x="667" y="208" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">+0.15   [-0.20, 0.55]</text>
+<text x="18" y="244" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Balanced + Z width ×2, λ = 1</text>
+<rect x="284" y="222" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="349" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">4.55%</text>
+<rect x="418" y="222" width="130" height="33" rx="4" fill="#a23e18"/>
+<text x="483" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">57.40%</text>
+<rect x="785" y="222" width="130" height="33" rx="4" fill="#fce9bf"/>
+<text x="850" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#5e3c12">19.60%</text>
+<text x="667" y="244" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">+52.85   [50.45, 55.10]</text>
+<text x="18" y="280" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Causal-learn, median XY</text>
+<rect x="284" y="258" width="130" height="33" rx="4" fill="#dceaf9"/>
+<text x="349" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#15456b">0.40%</text>
+<rect x="418" y="258" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="483" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">2.90%</text>
+<rect x="785" y="258" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="850" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">5.65%</text>
+<text x="667" y="280" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">+2.50   [1.75, 3.30]</text>
+<rect x="18" y="296" width="902" height="1" rx="4" fill="#b8c9da"/>
+<text x="18" y="326" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Fisher Z, no conditioning</text>
+<rect x="284" y="304" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="349" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">6.75%</text>
+<rect x="418" y="304" width="130" height="33" rx="4" fill="#a23e18"/>
+<text x="483" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">97.35%</text>
+<rect x="785" y="304" width="130" height="33" rx="4" fill="#ffcfac"/>
+<text x="850" y="326" text-anchor="middle" font-size="16" font-weight="700" fill="#642b17">41.10%</text>
+<text x="667" y="326" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">+90.60   [89.15, 91.90]</text>
+<text x="18" y="362" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Fisher Z, two known causes</text>
+<rect x="284" y="340" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="349" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">5.05%</text>
+<rect x="418" y="340" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="483" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">5.05%</text>
+<rect x="785" y="340" width="130" height="33" rx="4" fill="#ffcfac"/>
+<text x="850" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#642b17">40.45%</text>
+<text x="667" y="362" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">0.00   [0.00, 0.00]</text>
+<text x="18" y="398" text-anchor="start" font-size="16" font-weight="400" fill="#162d43">Fisher Z, all 100 covariates</text>
+<rect x="284" y="376" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="349" y="398" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">5.40%</text>
+<rect x="418" y="376" width="130" height="33" rx="4" fill="#f2f4f7"/>
+<text x="483" y="398" text-anchor="middle" font-size="16" font-weight="700" fill="#172435">5.40%</text>
+<rect x="785" y="376" width="130" height="33" rx="4" fill="#ffcfac"/>
+<text x="850" y="398" text-anchor="middle" font-size="16" font-weight="700" fill="#642b17">27.25%</text>
+<text x="667" y="398" text-anchor="middle" font-size="15" font-weight="400" fill="#162d43">0.00   [0.00, 0.00]</text>
+<rect x="18" y="426" width="119" height="26" rx="4" fill="#dceaf9"/>
+<text x="77" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#15456b">&lt;2.5%</text>
+<rect x="143" y="426" width="119" height="26" rx="4" fill="#f2f4f7"/>
+<text x="202" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#172435">2.5–7.5%</text>
+<rect x="268" y="426" width="119" height="26" rx="4" fill="#fce9bf"/>
+<text x="327" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#5e3c12">&gt;7.5–25%</text>
+<rect x="393" y="426" width="119" height="26" rx="4" fill="#ffcfac"/>
+<text x="452" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#642b17">&gt;25–50%</text>
+<rect x="518" y="426" width="119" height="26" rx="4" fill="#a23e18"/>
+<text x="577" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#ffffff">&gt;50%</text>
+<text x="780" y="444" text-anchor="middle" font-size="14" font-weight="400" fill="#456079">Colors show rejection rates</text>
+</g></svg>

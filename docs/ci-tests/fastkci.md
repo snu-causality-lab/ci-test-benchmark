@@ -22,7 +22,9 @@ Consider the recorded implementation if dense KCI memory is the bottleneck. Comp
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="fastkci-author"></a>
 
@@ -34,6 +36,8 @@ author package defaults: 10 mixture components, 8 partition draws, Dirichlet con
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [2]<br>100.00% repeat | 19.4–32.5% | Weak [2] †<br>41.70% repeat | 13.1% | -38.7 |
+| Continuous | × [2]<br>100.00% repeat | 19.4–32.5% | Weak [2] †<br>41.70% repeat<br>1/1 unrated | 13.1% | -38.7 |
+
+**Power by design.** Omitting `gaussian_copula` leaves too few comparisons to assign the continuous grade.
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

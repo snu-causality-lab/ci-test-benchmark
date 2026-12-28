@@ -22,7 +22,9 @@ Consider for repeated continuous CI queries when dense KCI is expensive. Check t
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`rcot_causal_learn`](#rcot-causal-learn) · [`rcot_causal_learn_rff25`](#rcot-causal-learn-rff25)
 
@@ -38,7 +40,9 @@ causal-learn Python port, standardized Gaussian random Fourier features (100 for
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [22]<br>100.00% repeat | 4.2–27.0% | Variable [29] †<br>64.45% repeat | 28.3% | -0.3 |
+| Continuous | × [22]<br>100.00% repeat | 4.2–27.0% | Variable [29] †<br>64.45% repeat<br>1/5 changed | 28.3% | -0.3 |
+
+**Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
 **New evaluation, excluded from the ratings.** Native Type I error was 5.0–36.2% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
@@ -56,4 +60,6 @@ causal-learn Python port, standardized Gaussian random Fourier features (25 for 
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>100.00% repeat | 7.5–95.2% | Standard [6] †<br>43.65% repeat | 7.3% | -2.1 |
+| Continuous | × [4]<br>100.00% repeat | 7.5–95.2% | Standard [6] †<br>43.65% repeat<br>1/2 changed | 7.3% | -2.1 |
+
+**Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Weak.

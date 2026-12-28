@@ -22,7 +22,9 @@ Consider for continuous triples with nonempty Z when evaluating sample-split ker
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`splitkci_fixed`](#splitkci-fixed) · [`splitkci_fixed_1999`](#splitkci-fixed-1999)
 
@@ -36,7 +38,9 @@ Random fixed half holdout with two equal training folds, both endpoint CMEs spli
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>100.00% repeat | 10.8–100.0% | Weak [4] †<br>41.90% repeat | 7.8% | -12.9 |
+| Continuous | × [4]<br>100.00% repeat | 10.8–100.0% | Weak [4] †<br>41.90% repeat<br>1/2 changed | 7.8% | -12.9 |
+
+**Power by design.** Omitting `gaussian_copula` changes the continuous grade from Weak to Standard.
 
 <a name="splitkci-fixed-1999"></a>
 

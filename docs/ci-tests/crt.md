@@ -22,7 +22,9 @@ Use the oracle only when the conditional law of the resampled endpoint is known,
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
 
-The percentage beside a rating shows how often it repeated in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection. [Design counts, changes and unrated samples](../../results/rating-stability/README.md)
+**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+
+**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`crt_gaussian`](#crt-gaussian) · [`crt_local_kde`](#crt-local-kde) · [`crt_local_binary`](#crt-local-binary) · [`crt_oracle`](#crt-oracle)
 
@@ -36,8 +38,10 @@ The percentage beside a rating shows how often it repeated in 2,000 paired boots
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>92.65% repeat | 4.2–11.0% | Standard [6] †<br>45.10% repeat | 26.0% | +1.6 |
-| Mixed | △ [2] †<br>57.35% repeat | 6.2–9.0% | Standard [2] †<br>12.55% repeat | 29.4% | +4.7 |
+| Continuous | × [4]<br>92.65% repeat | 4.2–11.0% | Standard [6] †<br>45.10% repeat<br>2/2 same | 26.0% | +1.6 |
+| Mixed | △ [2] †<br>57.35% repeat | 6.2–9.0% | Standard [2] †<br>12.55% repeat<br>1/1 unrated | 29.4% | +4.7 |
+
+**Power by design.** Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)
 
@@ -51,8 +55,10 @@ The percentage beside a rating shows how often it repeated in 2,000 paired boots
 
 | Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>98.75% repeat | 4.5–12.0% | Standard [2] †<br>55.15% repeat | 5.0% | -1.1 |
-| Mixed | △ [3] †<br>59.65% repeat | 6.2–8.2% | Standard [2] †<br>25.95% repeat | 24.4% | -0.3 |
+| Continuous | × [4]<br>98.75% repeat | 4.5–12.0% | Standard [2] †<br>55.15% repeat<br>1/1 unrated | 5.0% | -1.1 |
+| Mixed | △ [3] †<br>59.65% repeat | 6.2–8.2% | Standard [2] †<br>25.95% repeat<br>1/1 unrated | 24.4% | -0.3 |
+
+**Power by design.** Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv)
 

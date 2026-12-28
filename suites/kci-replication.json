@@ -1,0 +1,28 @@
+{
+  "description": "Post hoc candidates from the 40-setting screen. Fresh independent replication at n=256, d=100 in the two observed mechanisms.",
+  "grid_sha256": "3933ceba423ab19821f02b3c29eb14808688f7f5e26848da094670ef967e230a",
+  "seed": 2026122802,
+  "cases": [
+    3,
+    7
+  ],
+  "counts": {
+    "null": 2000,
+    "local_3": 2000
+  },
+  "block": 40,
+  "methods": [
+    "base",
+    "balanced_1_gamma",
+    "wide_0.1_gamma",
+    "balanced_wide_1_gamma",
+    "cl_median_xy"
+  ],
+  "alpha": 0.05,
+  "band": [
+    0.025,
+    0.075
+  ],
+  "bootstrap": 2000,
+  "rule": "Freeze these five choices on both mechanisms. Report all native rejection rates, Wilson intervals and paired differences to the original configuration. No further tuning, selection or matching null calibration."
+}

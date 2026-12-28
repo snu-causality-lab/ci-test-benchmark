@@ -1,0 +1,20 @@
+{
+  "checker_sha256": "887e71974507bb8d60745544a8670a8cb5c2cbae98cd53da4f78f3f193b6ec77",
+  "manifest_sha256": "3933ceba423ab19821f02b3c29eb14808688f7f5e26848da094670ef967e230a",
+  "grid_ordered_sha256": "d0cfb4ca6e5dda766a9b24ca70dc06504802588efc304f2ca51bd3badefb6361",
+  "gp_ordered_sha256": "c53d1829e9559cdd5cbf7db5c95efc0afaa1b994084496b25c82634a71cd13d0",
+  "grid_trials": 486400,
+  "gp_trials": 1440,
+  "rows": {
+    "selection": 320,
+    "rates": 1280,
+    "paired": 1792,
+    "gp": 16
+  },
+  "tables": {
+    "selection": "f83893fe88673b65a17f6184ab4dab47d32f14409ee811c49b966f6136f8f30e",
+    "rates": "d8be855955fcd326f60f46c1e713039cb72b63bdebfc6c367437af6031518c5f",
+    "paired": "8f31a4c7181803adbb08a22c20da278802d12d14e276b5131a9159404beff550",
+    "gp": "24a1b92325f5a298fbbc4054d854bb0d07a302ebd5bcef87effc4e22fac8a355"
+  }
+}

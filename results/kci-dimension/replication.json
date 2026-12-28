@@ -1,0 +1,40 @@
+{
+  "baseline_spectral_floor": {
+    "0": 0,
+    "1": 6,
+    "2": 9,
+    "3": 129,
+    "4": 1,
+    "5": 12,
+    "6": 16,
+    "7": 142
+  },
+  "datasets": 8000,
+  "failures": {},
+  "grid_ordered_sha256": "d0cfb4ca6e5dda766a9b24ca70dc06504802588efc304f2ca51bd3badefb6361",
+  "hosts": {
+    "b06": 9,
+    "b07": 17,
+    "b30": 104,
+    "b31": 70
+  },
+  "manifest": "454acb91c3d279debda098bfcc75b30f7ece0cc52a68ac61b9ccf93e07757064",
+  "metadata_sha256": "8ca501c804a66ae53254fc15c9fc382b3d66a955a4c21d5cd9067e52342e2d38",
+  "ordered_sha256": "17c099a3c4006b3a6e16fb049115b13fcd9727203e5822b920a0fc1703a130d3",
+  "previous_datasets": 12160,
+  "shards": 200,
+  "shared_with_screen": 0,
+  "source": "ea4221f72087764e4b260ea56931205267e3cbd3a0aac5105f9acddf40750e44",
+  "summary": "f6832e6632d9c0eee57c911c77457f181db2df0b118074c9aa4a0b8c1727ad18",
+  "table": "474e8a81e9a892500cc8516aad1ddda7424e2e5ca3a015681b90481d9d943451",
+  "trials": 40000,
+  "versions": {
+    "packages": {
+      "causal-learn": "0.1.4.8",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.12.0"
+    },
+    "python": "3.11.18"
+  }
+}

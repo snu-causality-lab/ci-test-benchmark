@@ -18,6 +18,8 @@ The two local alternatives set the latent innovation correlation to 1.5/√n or 
 
 ## Type I error at nominal 5%
 
+**Follow-up on KCI.** The following figure uses one dense implementation. Our [40-setting comparison and fresh replication](../kci-dimension/README.md) show which changes reduced overrejection and where they led to underrejection.
+
 [![Native Type I error for five continuous tests at four conditioning dimensions, with separate linear Gaussian and curved mean panels](size.svg)](size.svg)
 
 - **KCI with median RBF bandwidths was sensitive to dimension.** In the linear Gaussian setting, rejection rose from 6.7% [3.8%, 10.0%] with two conditioning variables to 240 of 240 nulls with 100. The same configuration rejected 240 of 240 curved-mean nulls with 100 conditioning variables. Independent null calibration gave attained sizes of 2.9% [1.2%, 12.1%] and 5.4% [0.8%, 11.2%], respectively, at that dimension. [Rates](rates.csv) · [Configuration](../../docs/ci-tests/kci.md#kci-rbf-median)

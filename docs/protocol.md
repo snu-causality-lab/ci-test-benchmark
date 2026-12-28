@@ -1,5 +1,9 @@
 # Experimental protocol
 
+## KCI settings in high dimension
+
+The [sensitivity study](kci-dimension-plan.md) reuses the first eight standalone cases from v2.0.0. Development samples have a separate seed. The [replication](kci-replication-plan.md) evaluates five fixed settings on fresh draws at dimension 100. Two were chosen on development samples and two were identified after inspecting the original evaluation results. The fifth is the original configuration. [Results and reproduction](../results/kci-dimension/README.md)
+
 ## Second release
 
 We published the [plan and four manifests](https://github.com/snu-causality-lab/ci-test-benchmark/tree/edd59fafc1b344d823625b01a6925d46e36600c1/suites) before generating the new evaluation samples. The [plan](evaluation-plan-v2.md) specifies conditional margins, alternatives, eligibility criteria and resampling units. The implementation and the results are in a later commit. This is a public evaluation. Authors can tune to these cases, so please report any use of the evaluation data during development.

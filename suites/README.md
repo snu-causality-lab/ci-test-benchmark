@@ -4,6 +4,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 
 | Workload | Manifest |
 | --- | --- |
+| KCI at 2–100 conditioning variables | [Sensitivity and development](kci-dimension.json) · [Fresh replication](kci-replication.json) · [Results](../results/kci-dimension/README.md) |
 | Second release | [Standalone panels](challenge-v2.json) · [Larger DAGs](large-graphs.json) · [Tuning and scaling](budget-scale.json) · [Rating stability](rating-stability.json) · [Plan](../docs/evaluation-plan-v2.md) |
 | Quickstart and installation checks | [Quickstart](quickstart.json) · [Release smoke](release-smoke.json) · [Extension smoke](extension-smoke.json) |
 | Separate-generator accuracy evaluation | [Frozen holdout](holdout-frozen.json) |

@@ -1,0 +1,801 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="932" height="1210" viewBox="0 0 932 1210" role="img" aria-labelledby="title desc">
+<title id="title">KCI   /   Native Type I error</title>
+<desc id="desc">Forty KCI configurations in linear and curved mean models with 2, 20, 50 and 100 conditioning variables. Outlines mark development selections.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152a42">
+<text x="22" y="34" font-size="24" fill="#152a42" font-weight="bold">KCI   /   Native Type I error</text>
+<text x="23" y="58" font-size="15" fill="#415671">Nominal level 5%    /    240 null draws per cell    /    n = 256</text>
+<text x="480" y="91" font-size="17" fill="#152a42" font-weight="bold" text-anchor="middle">Linear Gaussian</text>
+<text x="766" y="91" font-size="17" fill="#152a42" font-weight="bold" text-anchor="middle">Curved means</text>
+<text x="22" y="117" font-size="14" fill="#152a42" font-weight="bold">Width rule</text>
+<text x="170" y="117" font-size="14" fill="#152a42" font-weight="bold">Ridge</text>
+<text x="239" y="117" font-size="14" fill="#152a42" font-weight="bold">Null</text>
+<text x="381" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">2</text>
+<text x="447" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">20</text>
+<text x="513" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">50</text>
+<text x="579" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">100</text>
+<text x="667" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">2</text>
+<text x="733" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">20</text>
+<text x="799" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">50</text>
+<text x="865" y="117" font-size="14" fill="#152a42" font-weight="bold" text-anchor="middle">100</text>
+<rect x="17" y="123" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="143" font-size="14" fill="#152a42" font-weight="bold">Median</text>
+<text x="171" y="143" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="143" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="127" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="142" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="416" y="127" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="142" font-size="13" fill="#642b17" text-anchor="middle">50.0</text>
+<rect x="482" y="127" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="513" y="142" font-size="13" fill="#ffffff" text-anchor="middle">96.2</text>
+<rect x="548" y="127" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="142" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="127" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="142" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="127" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="733" y="142" font-size="13" fill="#ffffff" text-anchor="middle">51.7</text>
+<rect x="768" y="127" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="142" font-size="13" fill="#ffffff" text-anchor="middle">96.2</text>
+<rect x="834" y="127" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="142" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="167" font-size="14" fill="#152a42">Median</text>
+<text x="171" y="167" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="167" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="151" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="166" font-size="13" fill="#172435" text-anchor="middle">7.5</text>
+<rect x="416" y="151" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="166" font-size="13" fill="#642b17" text-anchor="middle">48.3</text>
+<rect x="482" y="151" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="513" y="166" font-size="13" fill="#ffffff" text-anchor="middle">93.8</text>
+<rect x="548" y="151" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="166" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="151" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="166" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="151" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="733" y="166" font-size="13" fill="#ffffff" text-anchor="middle">51.2</text>
+<rect x="768" y="151" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="166" font-size="13" fill="#ffffff" text-anchor="middle">93.8</text>
+<rect x="834" y="151" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="166" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="191" font-size="14" fill="#152a42">Median</text>
+<text x="171" y="191" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="191" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="175" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="190" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="175" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="190" font-size="13" fill="#5e3c12" text-anchor="middle">11.7</text>
+<rect x="482" y="175" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="190" font-size="13" fill="#5e3c12" text-anchor="middle">17.9</text>
+<rect x="548" y="175" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="190" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="175" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="190" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="175" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="190" font-size="13" fill="#5e3c12" text-anchor="middle">14.6</text>
+<rect x="768" y="175" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="190" font-size="13" fill="#642b17" text-anchor="middle">32.1</text>
+<rect x="834" y="175" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="190" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="215" font-size="14" fill="#152a42">Median</text>
+<text x="171" y="215" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="215" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="199" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="214" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="416" y="199" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="214" font-size="13" fill="#5e3c12" text-anchor="middle">10.4</text>
+<rect x="482" y="199" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="214" font-size="13" fill="#5e3c12" text-anchor="middle">17.1</text>
+<rect x="548" y="199" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="214" font-size="13" fill="#ffffff" text-anchor="middle">99.2</text>
+<rect x="636" y="199" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="214" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="199" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="214" font-size="13" fill="#5e3c12" text-anchor="middle">12.9</text>
+<rect x="768" y="199" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="214" font-size="13" fill="#642b17" text-anchor="middle">32.1</text>
+<rect x="834" y="199" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="214" font-size="13" fill="#ffffff" text-anchor="middle">99.6</text>
+<text x="22" y="239" font-size="14" fill="#152a42">Median</text>
+<text x="171" y="239" font-size="14" fill="#152a42">1</text>
+<text x="239" y="239" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="223" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="238" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="223" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="238" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="482" y="223" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="238" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="223" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="238" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="223" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="238" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="702" y="223" width="62" height="21" rx="3" fill="#fce9bf" stroke="#132e58" stroke-width="2.5"/>
+<text x="733" y="238" font-size="13" fill="#5e3c12" font-weight="bold" text-anchor="middle">8.8</text>
+<rect x="768" y="223" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="238" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="834" y="223" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="238" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="263" font-size="14" fill="#152a42">Median</text>
+<text x="171" y="263" font-size="14" fill="#152a42">1</text>
+<text x="239" y="263" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="247" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="262" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="247" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="262" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="482" y="247" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="262" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="247" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="262" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="247" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="262" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="702" y="247" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="262" font-size="13" fill="#5e3c12" text-anchor="middle">8.8</text>
+<rect x="768" y="247" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="262" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="834" y="247" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="262" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="17" y="273" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="293" font-size="14" fill="#152a42" font-weight="bold">Z ×0.5</text>
+<text x="171" y="293" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="293" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="277" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="292" font-size="13" fill="#5e3c12" text-anchor="middle">10.4</text>
+<rect x="416" y="277" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="292" font-size="13" fill="#642b17" text-anchor="middle">30.8</text>
+<rect x="482" y="277" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="292" font-size="13" fill="#15456b" text-anchor="middle">1.2</text>
+<rect x="548" y="277" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="292" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="277" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="292" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="702" y="277" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="292" font-size="13" fill="#642b17" text-anchor="middle">31.7</text>
+<rect x="768" y="277" width="62" height="21" rx="3" fill="#f2f4f7" stroke="#132e58" stroke-width="2.5"/>
+<text x="799" y="292" font-size="13" fill="#172435" font-weight="bold" text-anchor="middle">7.1</text>
+<rect x="834" y="277" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="292" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="317" font-size="14" fill="#152a42">Z ×0.5</text>
+<text x="171" y="317" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="317" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="301" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="316" font-size="13" fill="#5e3c12" text-anchor="middle">9.6</text>
+<rect x="416" y="301" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="316" font-size="13" fill="#642b17" text-anchor="middle">27.5</text>
+<rect x="482" y="301" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="316" font-size="13" fill="#15456b" text-anchor="middle">1.2</text>
+<rect x="548" y="301" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="316" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="301" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="316" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="702" y="301" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="316" font-size="13" fill="#642b17" text-anchor="middle">30.4</text>
+<rect x="768" y="301" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="799" y="316" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="834" y="301" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="316" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="341" font-size="14" fill="#152a42">Z ×0.5</text>
+<text x="171" y="341" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="341" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="325" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="340" font-size="13" fill="#5e3c12" text-anchor="middle">7.9</text>
+<rect x="416" y="325" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="340" font-size="13" fill="#5e3c12" text-anchor="middle">20.0</text>
+<rect x="482" y="325" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="340" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="325" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="340" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="325" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="340" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="325" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="340" font-size="13" fill="#5e3c12" text-anchor="middle">20.8</text>
+<rect x="768" y="325" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="799" y="340" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="834" y="325" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="340" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="365" font-size="14" fill="#152a42">Z ×0.5</text>
+<text x="171" y="365" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="365" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="349" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="364" font-size="13" fill="#172435" text-anchor="middle">7.5</text>
+<rect x="416" y="349" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="364" font-size="13" fill="#5e3c12" text-anchor="middle">18.8</text>
+<rect x="482" y="349" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="364" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="349" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="364" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="349" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="364" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="349" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="364" font-size="13" fill="#5e3c12" text-anchor="middle">20.0</text>
+<rect x="768" y="349" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="799" y="364" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="834" y="349" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="364" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="389" font-size="14" fill="#152a42">Z ×0.5</text>
+<text x="171" y="389" font-size="14" fill="#152a42">1</text>
+<text x="239" y="389" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="373" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="388" font-size="13" fill="#172435" text-anchor="middle">7.1</text>
+<rect x="416" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="388" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="482" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="388" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="388" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="373" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="388" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="702" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="733" y="388" font-size="13" fill="#15456b" text-anchor="middle">2.1</text>
+<rect x="768" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="388" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="373" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="388" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="413" font-size="14" fill="#152a42">Z ×0.5</text>
+<text x="171" y="413" font-size="14" fill="#152a42">1</text>
+<text x="239" y="413" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="397" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="412" font-size="13" fill="#5e3c12" text-anchor="middle">7.9</text>
+<rect x="416" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="412" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="482" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="412" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="412" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="397" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="412" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="702" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="733" y="412" font-size="13" fill="#15456b" text-anchor="middle">2.1</text>
+<rect x="768" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="412" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="397" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="412" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="17" y="423" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="443" font-size="14" fill="#152a42" font-weight="bold">Z ×2</text>
+<text x="171" y="443" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="443" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="427" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="442" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="416" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="447" y="442" font-size="13" fill="#ffffff" text-anchor="middle">70.0</text>
+<rect x="482" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="513" y="442" font-size="13" fill="#ffffff" text-anchor="middle">98.3</text>
+<rect x="548" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="442" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="427" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="442" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="702" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="733" y="442" font-size="13" fill="#ffffff" text-anchor="middle">61.3</text>
+<rect x="768" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="442" font-size="13" fill="#ffffff" text-anchor="middle">97.9</text>
+<rect x="834" y="427" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="442" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="467" font-size="14" fill="#152a42">Z ×2</text>
+<text x="171" y="467" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="467" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="451" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="466" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="416" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="447" y="466" font-size="13" fill="#ffffff" text-anchor="middle">68.3</text>
+<rect x="482" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="513" y="466" font-size="13" fill="#ffffff" text-anchor="middle">97.1</text>
+<rect x="548" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="466" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="451" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="466" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="733" y="466" font-size="13" fill="#ffffff" text-anchor="middle">60.0</text>
+<rect x="768" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="466" font-size="13" fill="#ffffff" text-anchor="middle">96.2</text>
+<rect x="834" y="451" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="466" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="491" font-size="14" fill="#152a42">Z ×2</text>
+<text x="171" y="491" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="491" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="475" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="490" font-size="13" fill="#172435" text-anchor="middle">5.4</text>
+<rect x="416" y="475" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="490" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="482" y="475" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="490" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="548" y="475" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="490" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="475" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="490" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="475" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="490" font-size="13" fill="#5e3c12" text-anchor="middle">18.8</text>
+<rect x="768" y="475" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="490" font-size="13" fill="#5e3c12" text-anchor="middle">24.6</text>
+<rect x="834" y="475" width="62" height="21" rx="3" fill="#fce9bf" stroke="#132e58" stroke-width="2.5"/>
+<text x="865" y="490" font-size="13" fill="#5e3c12" font-weight="bold" text-anchor="middle">8.8</text>
+<text x="22" y="515" font-size="14" fill="#152a42">Z ×2</text>
+<text x="171" y="515" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="515" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="499" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="514" font-size="13" fill="#172435" text-anchor="middle">5.4</text>
+<rect x="416" y="499" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="514" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="482" y="499" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="514" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="548" y="499" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="514" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="636" y="499" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="514" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="499" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="514" font-size="13" fill="#5e3c12" text-anchor="middle">18.3</text>
+<rect x="768" y="499" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="514" font-size="13" fill="#5e3c12" text-anchor="middle">22.5</text>
+<rect x="834" y="499" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="514" font-size="13" fill="#5e3c12" text-anchor="middle">9.2</text>
+<text x="22" y="539" font-size="14" fill="#152a42">Z ×2</text>
+<text x="171" y="539" font-size="14" fill="#152a42">1</text>
+<text x="239" y="539" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="523" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="538" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="416" y="523" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="538" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="482" y="523" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="538" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="523" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="538" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="523" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="538" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="702" y="523" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="733" y="538" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="768" y="523" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="538" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="523" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="538" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="563" font-size="14" fill="#152a42">Z ×2</text>
+<text x="171" y="563" font-size="14" fill="#152a42">1</text>
+<text x="239" y="563" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="547" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="562" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="416" y="547" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="562" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="482" y="547" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="562" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="547" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="562" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="547" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="562" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="702" y="547" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="733" y="562" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="768" y="547" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="562" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="547" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="562" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="17" y="573" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="593" font-size="14" fill="#152a42" font-weight="bold">Z ×4</text>
+<text x="171" y="593" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="593" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="577" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="592" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="416" y="577" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="592" font-size="13" fill="#5e3c12" text-anchor="middle">8.3</text>
+<rect x="482" y="577" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="592" font-size="13" fill="#642b17" text-anchor="middle">42.5</text>
+<rect x="548" y="577" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="592" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="577" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="592" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="702" y="577" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="592" font-size="13" fill="#5e3c12" text-anchor="middle">13.3</text>
+<rect x="768" y="577" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="592" font-size="13" fill="#ffffff" text-anchor="middle">55.0</text>
+<rect x="834" y="577" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="592" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="617" font-size="14" fill="#152a42">Z ×4</text>
+<text x="171" y="617" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="617" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="601" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="616" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="416" y="601" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="616" font-size="13" fill="#172435" text-anchor="middle">7.5</text>
+<rect x="482" y="601" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="616" font-size="13" fill="#642b17" text-anchor="middle">40.8</text>
+<rect x="548" y="601" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="616" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<rect x="636" y="601" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="616" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="601" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="616" font-size="13" fill="#5e3c12" text-anchor="middle">12.5</text>
+<rect x="768" y="601" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="799" y="616" font-size="13" fill="#ffffff" text-anchor="middle">52.5</text>
+<rect x="834" y="601" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="616" font-size="13" fill="#ffffff" text-anchor="middle">100.0</text>
+<text x="22" y="641" font-size="14" fill="#152a42">Z ×4</text>
+<text x="171" y="641" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="641" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="625" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="640" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="416" y="625" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="640" font-size="13" fill="#15456b" text-anchor="middle">2.1</text>
+<rect x="482" y="625" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="640" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="625" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="640" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="625" width="62" height="21" rx="3" fill="#f2f4f7" stroke="#132e58" stroke-width="2.5"/>
+<text x="667" y="640" font-size="13" fill="#172435" font-weight="bold" text-anchor="middle">5.8</text>
+<rect x="702" y="625" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="640" font-size="13" fill="#5e3c12" text-anchor="middle">21.7</text>
+<rect x="768" y="625" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="640" font-size="13" fill="#15456b" text-anchor="middle">1.2</text>
+<rect x="834" y="625" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="640" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="665" font-size="14" fill="#152a42">Z ×4</text>
+<text x="171" y="665" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="665" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="649" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="664" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="416" y="649" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="447" y="664" font-size="13" fill="#15456b" text-anchor="middle">2.1</text>
+<rect x="482" y="649" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="513" y="664" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="548" y="649" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="664" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="636" y="649" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="664" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="702" y="649" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="664" font-size="13" fill="#5e3c12" text-anchor="middle">20.4</text>
+<rect x="768" y="649" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="664" font-size="13" fill="#15456b" text-anchor="middle">1.2</text>
+<rect x="834" y="649" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="664" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="689" font-size="14" fill="#152a42">Z ×4</text>
+<text x="171" y="689" font-size="14" fill="#152a42">1</text>
+<text x="239" y="689" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="673" width="62" height="21" rx="3" fill="#fce9bf" stroke="#132e58" stroke-width="2.5"/>
+<text x="381" y="688" font-size="13" fill="#5e3c12" font-weight="bold" text-anchor="middle">10.4</text>
+<rect x="416" y="673" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="688" font-size="13" fill="#5e3c12" text-anchor="middle">19.2</text>
+<rect x="482" y="673" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="688" font-size="13" fill="#5e3c12" text-anchor="middle">14.2</text>
+<rect x="548" y="673" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="579" y="688" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="636" y="673" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="667" y="688" font-size="13" fill="#ffffff" text-anchor="middle">82.5</text>
+<rect x="702" y="673" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="733" y="688" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="768" y="673" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="688" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="673" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="688" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<text x="22" y="713" font-size="14" fill="#152a42">Z ×4</text>
+<text x="171" y="713" font-size="14" fill="#152a42">1</text>
+<text x="239" y="713" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="697" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="712" font-size="13" fill="#5e3c12" text-anchor="middle">9.2</text>
+<rect x="416" y="697" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="712" font-size="13" fill="#5e3c12" text-anchor="middle">17.5</text>
+<rect x="482" y="697" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="712" font-size="13" fill="#5e3c12" text-anchor="middle">14.6</text>
+<rect x="548" y="697" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="579" y="712" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="636" y="697" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="667" y="712" font-size="13" fill="#ffffff" text-anchor="middle">80.4</text>
+<rect x="702" y="697" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="733" y="712" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="768" y="697" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="799" y="712" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="834" y="697" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="865" y="712" font-size="13" fill="#15456b" text-anchor="middle">0.0</text>
+<rect x="17" y="723" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="743" font-size="14" fill="#152a42" font-weight="bold">Balanced</text>
+<text x="171" y="743" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="743" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="727" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="742" font-size="13" fill="#172435" text-anchor="middle">7.1</text>
+<rect x="416" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="742" font-size="13" fill="#642b17" text-anchor="middle">44.6</text>
+<rect x="482" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="742" font-size="13" fill="#642b17" text-anchor="middle">27.5</text>
+<rect x="548" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="742" font-size="13" fill="#642b17" text-anchor="middle">37.9</text>
+<rect x="636" y="727" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="742" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="742" font-size="13" fill="#642b17" text-anchor="middle">45.4</text>
+<rect x="768" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="742" font-size="13" fill="#642b17" text-anchor="middle">28.3</text>
+<rect x="834" y="727" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="742" font-size="13" fill="#642b17" text-anchor="middle">44.2</text>
+<text x="22" y="767" font-size="14" fill="#152a42">Balanced</text>
+<text x="171" y="767" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="767" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="751" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="766" font-size="13" fill="#172435" text-anchor="middle">7.5</text>
+<rect x="416" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="766" font-size="13" fill="#642b17" text-anchor="middle">43.3</text>
+<rect x="482" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="766" font-size="13" fill="#642b17" text-anchor="middle">25.4</text>
+<rect x="548" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="766" font-size="13" fill="#642b17" text-anchor="middle">36.2</text>
+<rect x="636" y="751" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="766" font-size="13" fill="#172435" text-anchor="middle">2.5</text>
+<rect x="702" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="766" font-size="13" fill="#642b17" text-anchor="middle">45.4</text>
+<rect x="768" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="766" font-size="13" fill="#642b17" text-anchor="middle">27.5</text>
+<rect x="834" y="751" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="766" font-size="13" fill="#642b17" text-anchor="middle">39.2</text>
+<text x="22" y="791" font-size="14" fill="#152a42">Balanced</text>
+<text x="171" y="791" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="791" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="775" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="790" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="416" y="775" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="790" font-size="13" fill="#5e3c12" text-anchor="middle">16.2</text>
+<rect x="482" y="775" width="62" height="21" rx="3" fill="#fce9bf" stroke="#132e58" stroke-width="2.5"/>
+<text x="513" y="790" font-size="13" fill="#5e3c12" font-weight="bold" text-anchor="middle">16.7</text>
+<rect x="548" y="775" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="790" font-size="13" fill="#642b17" text-anchor="middle">26.7</text>
+<rect x="636" y="775" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="790" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="775" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="790" font-size="13" fill="#5e3c12" text-anchor="middle">17.1</text>
+<rect x="768" y="775" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="790" font-size="13" fill="#5e3c12" text-anchor="middle">22.9</text>
+<rect x="834" y="775" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="790" font-size="13" fill="#642b17" text-anchor="middle">36.2</text>
+<text x="22" y="815" font-size="14" fill="#152a42">Balanced</text>
+<text x="171" y="815" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="815" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="799" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="814" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="799" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="814" font-size="13" fill="#5e3c12" text-anchor="middle">15.0</text>
+<rect x="482" y="799" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="814" font-size="13" fill="#5e3c12" text-anchor="middle">16.2</text>
+<rect x="548" y="799" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="814" font-size="13" fill="#642b17" text-anchor="middle">26.2</text>
+<rect x="636" y="799" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="814" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="799" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="814" font-size="13" fill="#5e3c12" text-anchor="middle">15.4</text>
+<rect x="768" y="799" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="814" font-size="13" fill="#5e3c12" text-anchor="middle">22.9</text>
+<rect x="834" y="799" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="814" font-size="13" fill="#642b17" text-anchor="middle">33.8</text>
+<text x="22" y="839" font-size="14" fill="#152a42">Balanced</text>
+<text x="171" y="839" font-size="14" fill="#152a42">1</text>
+<text x="239" y="839" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="823" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="838" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="823" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="838" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="482" y="823" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="838" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="548" y="823" width="62" height="21" rx="3" fill="#f2f4f7" stroke="#132e58" stroke-width="2.5"/>
+<text x="579" y="838" font-size="13" fill="#172435" font-weight="bold" text-anchor="middle">7.5</text>
+<rect x="636" y="823" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="838" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="823" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="838" font-size="13" fill="#5e3c12" text-anchor="middle">17.9</text>
+<rect x="768" y="823" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="838" font-size="13" fill="#5e3c12" text-anchor="middle">19.2</text>
+<rect x="834" y="823" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="838" font-size="13" fill="#5e3c12" text-anchor="middle">21.7</text>
+<text x="22" y="863" font-size="14" fill="#152a42">Balanced</text>
+<text x="171" y="863" font-size="14" fill="#152a42">1</text>
+<text x="239" y="863" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="847" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="862" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="416" y="847" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="862" font-size="13" fill="#172435" text-anchor="middle">5.4</text>
+<rect x="482" y="847" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="862" font-size="13" fill="#172435" text-anchor="middle">5.0</text>
+<rect x="548" y="847" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="579" y="862" font-size="13" fill="#172435" text-anchor="middle">6.7</text>
+<rect x="636" y="847" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="862" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="847" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="862" font-size="13" fill="#5e3c12" text-anchor="middle">17.9</text>
+<rect x="768" y="847" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="862" font-size="13" fill="#5e3c12" text-anchor="middle">18.8</text>
+<rect x="834" y="847" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="862" font-size="13" fill="#5e3c12" text-anchor="middle">21.2</text>
+<rect x="17" y="873" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="893" font-size="14" fill="#152a42" font-weight="bold">Balanced + Z ×2</text>
+<text x="171" y="893" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="893" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="877" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="892" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="416" y="877" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="447" y="892" font-size="13" fill="#ffffff" text-anchor="middle">54.6</text>
+<rect x="482" y="877" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="892" font-size="13" fill="#642b17" text-anchor="middle">26.2</text>
+<rect x="548" y="877" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="892" font-size="13" fill="#642b17" text-anchor="middle">41.2</text>
+<rect x="636" y="877" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="892" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="877" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="892" font-size="13" fill="#642b17" text-anchor="middle">48.3</text>
+<rect x="768" y="877" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="892" font-size="13" fill="#642b17" text-anchor="middle">26.2</text>
+<rect x="834" y="877" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="892" font-size="13" fill="#642b17" text-anchor="middle">46.7</text>
+<text x="22" y="917" font-size="14" fill="#152a42">Balanced + Z ×2</text>
+<text x="171" y="917" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="917" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="901" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="916" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="901" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="447" y="916" font-size="13" fill="#ffffff" text-anchor="middle">52.5</text>
+<rect x="482" y="901" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="916" font-size="13" fill="#642b17" text-anchor="middle">26.2</text>
+<rect x="548" y="901" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="579" y="916" font-size="13" fill="#642b17" text-anchor="middle">39.2</text>
+<rect x="636" y="901" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="916" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="901" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="916" font-size="13" fill="#642b17" text-anchor="middle">47.1</text>
+<rect x="768" y="901" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="916" font-size="13" fill="#642b17" text-anchor="middle">25.4</text>
+<rect x="834" y="901" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="916" font-size="13" fill="#642b17" text-anchor="middle">44.6</text>
+<text x="22" y="941" font-size="14" fill="#152a42">Balanced + Z ×2</text>
+<text x="171" y="941" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="941" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="925" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="940" font-size="13" fill="#172435" text-anchor="middle">5.4</text>
+<rect x="416" y="925" width="62" height="21" rx="3" fill="#fce9bf" stroke="#132e58" stroke-width="2.5"/>
+<text x="447" y="940" font-size="13" fill="#5e3c12" font-weight="bold" text-anchor="middle">8.3</text>
+<rect x="482" y="925" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="940" font-size="13" fill="#5e3c12" text-anchor="middle">10.8</text>
+<rect x="548" y="925" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="579" y="940" font-size="13" fill="#5e3c12" text-anchor="middle">21.7</text>
+<rect x="636" y="925" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="940" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="925" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="940" font-size="13" fill="#5e3c12" text-anchor="middle">18.3</text>
+<rect x="768" y="925" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="940" font-size="13" fill="#642b17" text-anchor="middle">26.2</text>
+<rect x="834" y="925" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="940" font-size="13" fill="#642b17" text-anchor="middle">35.0</text>
+<text x="22" y="965" font-size="14" fill="#152a42">Balanced + Z ×2</text>
+<text x="171" y="965" font-size="14" fill="#152a42">0.1</text>
+<text x="239" y="965" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="949" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="964" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="416" y="949" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="964" font-size="13" fill="#172435" text-anchor="middle">7.1</text>
+<rect x="482" y="949" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="964" font-size="13" fill="#5e3c12" text-anchor="middle">10.4</text>
+<rect x="548" y="949" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="579" y="964" font-size="13" fill="#5e3c12" text-anchor="middle">19.6</text>
+<rect x="636" y="949" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="964" font-size="13" fill="#172435" text-anchor="middle">2.9</text>
+<rect x="702" y="949" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="964" font-size="13" fill="#5e3c12" text-anchor="middle">18.8</text>
+<rect x="768" y="949" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="964" font-size="13" fill="#642b17" text-anchor="middle">25.4</text>
+<rect x="834" y="949" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="865" y="964" font-size="13" fill="#642b17" text-anchor="middle">32.9</text>
+<text x="22" y="989" font-size="14" fill="#152a42">Balanced + Z ×2</text>
+<text x="171" y="989" font-size="14" fill="#152a42">1</text>
+<text x="239" y="989" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="973" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="988" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="416" y="973" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="988" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="482" y="973" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="988" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="548" y="973" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="579" y="988" font-size="13" fill="#172435" text-anchor="middle">5.0</text>
+<rect x="636" y="973" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="988" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="702" y="973" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="988" font-size="13" fill="#5e3c12" text-anchor="middle">19.6</text>
+<rect x="768" y="973" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="988" font-size="13" fill="#5e3c12" text-anchor="middle">17.5</text>
+<rect x="834" y="973" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="988" font-size="13" fill="#5e3c12" text-anchor="middle">16.7</text>
+<text x="22" y="1013" font-size="14" fill="#152a42">Balanced + Z ×2</text>
+<text x="171" y="1013" font-size="14" fill="#152a42">1</text>
+<text x="239" y="1013" font-size="14" fill="#152a42">Spectral</text>
+<rect x="350" y="997" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="1012" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="416" y="997" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="447" y="1012" font-size="13" fill="#172435" text-anchor="middle">3.8</text>
+<rect x="482" y="997" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="1012" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="548" y="997" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="579" y="1012" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="636" y="997" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="1012" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="702" y="997" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="1012" font-size="13" fill="#5e3c12" text-anchor="middle">18.8</text>
+<rect x="768" y="997" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="1012" font-size="13" fill="#5e3c12" text-anchor="middle">16.2</text>
+<rect x="834" y="997" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="1012" font-size="13" fill="#5e3c12" text-anchor="middle">15.8</text>
+<rect x="17" y="1023" width="892" height="1" rx="3" fill="#cbd5df"/>
+<text x="22" y="1043" font-size="14" fill="#152a42" font-weight="bold">CL Empirical</text>
+<text x="171" y="1043" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="1043" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">9.6</text>
+<rect x="416" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">23.8</text>
+<rect x="482" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="513" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">10.4</text>
+<rect x="548" y="1027" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="1042" font-size="13" fill="#15456b" text-anchor="middle">1.2</text>
+<rect x="636" y="1027" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="1042" font-size="13" fill="#172435" text-anchor="middle">5.8</text>
+<rect x="702" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">21.7</text>
+<rect x="768" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">24.6</text>
+<rect x="834" y="1027" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="865" y="1042" font-size="13" fill="#5e3c12" text-anchor="middle">12.1</text>
+<text x="22" y="1067" font-size="14" fill="#152a42" font-weight="bold">CL Median</text>
+<text x="171" y="1067" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="1067" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="1051" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="1066" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="1051" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="1066" font-size="13" fill="#642b17" text-anchor="middle">40.0</text>
+<rect x="482" y="1051" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="1066" font-size="13" fill="#642b17" text-anchor="middle">27.9</text>
+<rect x="548" y="1051" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="1066" font-size="13" fill="#ffffff" text-anchor="middle">84.6</text>
+<rect x="636" y="1051" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="1066" font-size="13" fill="#172435" text-anchor="middle">4.6</text>
+<rect x="702" y="1051" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="1066" font-size="13" fill="#642b17" text-anchor="middle">32.5</text>
+<rect x="768" y="1051" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="1066" font-size="13" fill="#642b17" text-anchor="middle">32.5</text>
+<rect x="834" y="1051" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="1066" font-size="13" fill="#ffffff" text-anchor="middle">72.5</text>
+<text x="22" y="1091" font-size="14" fill="#152a42" font-weight="bold">CL Median XY</text>
+<text x="171" y="1091" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="1091" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="1075" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="381" y="1090" font-size="13" fill="#5e3c12" text-anchor="middle">9.2</text>
+<rect x="416" y="1075" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="447" y="1090" font-size="13" fill="#5e3c12" text-anchor="middle">20.8</text>
+<rect x="482" y="1075" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="513" y="1090" font-size="13" fill="#172435" text-anchor="middle">7.1</text>
+<rect x="548" y="1075" width="62" height="21" rx="3" fill="#dceaf9"/>
+<text x="579" y="1090" font-size="13" fill="#15456b" text-anchor="middle">0.4</text>
+<rect x="636" y="1075" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="1090" font-size="13" fill="#172435" text-anchor="middle">4.2</text>
+<rect x="702" y="1075" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="733" y="1090" font-size="13" fill="#5e3c12" text-anchor="middle">21.7</text>
+<rect x="768" y="1075" width="62" height="21" rx="3" fill="#fce9bf"/>
+<text x="799" y="1090" font-size="13" fill="#5e3c12" text-anchor="middle">20.0</text>
+<rect x="834" y="1075" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="865" y="1090" font-size="13" fill="#172435" text-anchor="middle">5.0</text>
+<text x="22" y="1115" font-size="14" fill="#152a42" font-weight="bold">CL Median Z</text>
+<text x="171" y="1115" font-size="14" fill="#152a42">0.001</text>
+<text x="239" y="1115" font-size="14" fill="#152a42">Gamma</text>
+<rect x="350" y="1099" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="381" y="1114" font-size="13" fill="#172435" text-anchor="middle">6.2</text>
+<rect x="416" y="1099" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="447" y="1114" font-size="13" fill="#642b17" text-anchor="middle">42.9</text>
+<rect x="482" y="1099" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="513" y="1114" font-size="13" fill="#642b17" text-anchor="middle">31.2</text>
+<rect x="548" y="1099" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="579" y="1114" font-size="13" fill="#ffffff" text-anchor="middle">99.6</text>
+<rect x="636" y="1099" width="62" height="21" rx="3" fill="#f2f4f7"/>
+<text x="667" y="1114" font-size="13" fill="#172435" text-anchor="middle">3.3</text>
+<rect x="702" y="1099" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="733" y="1114" font-size="13" fill="#642b17" text-anchor="middle">37.5</text>
+<rect x="768" y="1099" width="62" height="21" rx="3" fill="#ffcfac"/>
+<text x="799" y="1114" font-size="13" fill="#642b17" text-anchor="middle">36.7</text>
+<rect x="834" y="1099" width="62" height="21" rx="3" fill="#a23e18"/>
+<text x="865" y="1114" font-size="13" fill="#ffffff" text-anchor="middle">95.0</text>
+<rect x="22" y="1135" width="19" height="16" rx="3" fill="#dceaf9"/>
+<text x="48" y="1148" font-size="13" fill="#152a42">&lt;2.5%</text>
+<rect x="168" y="1135" width="19" height="16" rx="3" fill="#f2f4f7"/>
+<text x="194" y="1148" font-size="13" fill="#152a42">2.5–7.5%</text>
+<rect x="314" y="1135" width="19" height="16" rx="3" fill="#fce9bf"/>
+<text x="340" y="1148" font-size="13" fill="#152a42">&gt;7.5–25%</text>
+<rect x="460" y="1135" width="19" height="16" rx="3" fill="#ffcfac"/>
+<text x="486" y="1148" font-size="13" fill="#152a42">&gt;25–50%</text>
+<rect x="606" y="1135" width="19" height="16" rx="3" fill="#a23e18"/>
+<text x="632" y="1148" font-size="13" fill="#152a42">&gt;50%</text>
+<text x="22" y="1172" font-size="14" fill="#152a42">Values are percentages. Outlines mark the development choice, including any fallback. CL = causal-learn.</text>
+<text x="22" y="1194" font-size="14" fill="#152a42">Columns give the number of conditioning variables. The two active variables stay fixed as dimension increases.</text>
+</g>
+</svg>

@@ -8,6 +8,7 @@ For a query $X \perp Y \mid Z$, start with the types of X and Y and the types an
 
 | Your query or priority | Configurations to compare | Evidence |
 | --- | --- | --- |
+| Choosing KCI settings in high dimension | Check the joint kernel, the conditioning bandwidth, the ridge convention and the null approximation together. Compare native size first. | [KCI settings and fresh replication](../results/kci-dimension/README.md) |
 | Many covariates relative to sample size | Check native size as irrelevant columns enter. Compare Fisher Z, OLS and kernel GCM, RCoT and median-bandwidth KCI. | [2 to 100 conditioning variables](../results/challenge-v2/README.md#type-i-error-at-nominal-5) |
 | Weak or localized effects with real mixed covariates | Compare GFCM, FFCI, DG and mixed-kernel KCI separately for each endpoint type. | [Simulated endpoints and empirical covariates](../results/challenge-v2/README.md#power-and-common-comparison-coverage) |
 | Graph discovery on 20 to 100 variables | Compare edge and collider recovery and the effect of transforming continuous variables. | [PC-Stable at orders two and three](../results/large-graphs/README.md) |

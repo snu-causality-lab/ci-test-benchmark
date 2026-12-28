@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+The [KCI dimension study](../results/kci-dimension/README.md) uses the [paired grid](kci_dimension.py), [kernel settings](kci_grid.py), [selection and intervals](kci_inference.py), [independent numerical checks](check_kci_dimension.py), [replication](kci_replication.py) and [archive replay](replay_kci.py).
+
 Start with the [reproduction guide](../docs/reproduction.md#run-a-frozen-experiment) for the workload manifests and execution commands.
 
 For the [second release](../docs/reproduction.md#replay-the-second-release), use the [standalone runner](challenge.py), [graph runner](large_graphs.py), [tuning and throughput runner](budget_scale.py), [rating analysis](rating_stability.py) or [external test interface](participate.py). The [archive builder](release_archive.py) reads the published checksums and packages the selected trial records.

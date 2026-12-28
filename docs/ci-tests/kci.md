@@ -18,6 +18,8 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 **Tuning.** In causal-learn 0.1.4.8 at n = 288 with seven conditioners, changing only the conditioning bandwidth rule from empirical to median raised calibrated sign-switch power from 10.0% to 85.0%.
 
+**Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. Five settings were retested on fresh samples with 100 conditioning variables. These follow-up results are separate from the ratings.
+
 ## Results by configuration and input type
 
 The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.

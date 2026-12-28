@@ -1,5 +1,7 @@
 # Benchmark figures
 
+The [KCI native size](../../results/kci-dimension/size.svg) and [calibrated power](../../results/kci-dimension/power.svg) figures use the same 40 rows and eight columns. Outlined cells mark configurations chosen on separate development samples. The [KCI results](../../results/kci-dimension/README.md) distinguish those choices from the independent replication.
+
 The [conditioning dimension heatmap](../../results/challenge-v2/size.svg) compares native rejection at nominal 5% on the same 240 evaluation nulls per cell. It uses linear and curved conditional means with 256 samples. [Interpretation, uncertainty and regeneration](../../results/challenge-v2/README.md)
 
 The [README heatmap](typed-overview.png) shows four typed scenarios. The [full heatmap](typed-mixed.png) adds rare nominal conditioning strata, a nominal endpoint pair, and an ordinal response. Each scenario shows nominal Type I error at 5%, calibrated Type I error, and calibrated power. The last two columns use the same test-specific cutoff, determined from reference nulls and applied to separate evaluation datasets. [Typed estimates, intervals, and failure counts](../../results/typed-mixed/accuracy/README.md)

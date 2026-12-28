@@ -344,6 +344,12 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         "The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.",
     ]
     body.append(STABILITY)
+    if profile["slug"] == "kci":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Conditioning dimension.** Compare [40 width, ridge and null configurations]"
+                    "(../../results/kci-dimension/README.md) and the GP pilot. Five settings were "
+                    "retested on fresh samples with 100 conditioning variables. These follow-up results "
+                    "are separate from the ratings.")
     if len(profile["ids"]) > 1:
         body.append(" · ".join(f"[`{method}`](#{anchor(method)})" for method in profile["ids"]))
     if any(r.path == NETWORK_RANKS for method in profile["ids"] for r in by_method[method]):

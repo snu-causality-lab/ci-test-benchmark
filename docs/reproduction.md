@@ -1,6 +1,6 @@
 # Run the benchmark
 
-[Test an installation](#quickstart) · [Replay the public trials](#replay-the-second-release) · [Add a test and generate a report](add-a-test.md)
+[Test an installation](#quickstart) · [Replay v2.0.0 trials](#replay-the-second-release) · [Replay v2.1.0 KCI trials](../results/kci-dimension/README.md#reproduction) · [Add a test and generate a report](add-a-test.md)
 
 ## Quickstart
 

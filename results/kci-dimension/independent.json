@@ -1,0 +1,45 @@
+{
+  "baseline": {
+    "decision_disagreements": 0,
+    "draws": 9600,
+    "max_abs_difference": 0.0,
+    "splits": {
+      "local_1.5": 1920,
+      "local_3": 1920,
+      "localized": 1920,
+      "null": 1920,
+      "reference": 1920
+    },
+    "v2_receipt_sha256": "10e2cba23befad831a1fa8fc56feeb5a2f9d970c73bccb59f243800359b276b3"
+  },
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "checker_sha256": "35376c6ada9d41809a43278d7f805be19217ba6b821416c6576a929e4aa88fcc",
+  "checks": {
+    "gamma": {
+      "decision_disagreements": 0,
+      "draws": 288,
+      "max_abs_difference": 9.819828283852416e-10
+    },
+    "spectral": {
+      "decision_disagreements": 0,
+      "draws": 288,
+      "max_abs_difference": 0.0
+    }
+  },
+  "manifest_sha256": "3933ceba423ab19821f02b3c29eb14808688f7f5e26848da094670ef967e230a",
+  "raw_ordered_sha256": "d0cfb4ca6e5dda766a9b24ca70dc06504802588efc304f2ca51bd3badefb6361",
+  "rep": 0,
+  "splits": [
+    "null",
+    "local_3"
+  ]
+}

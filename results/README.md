@@ -27,6 +27,8 @@ The [evaluation plan](../docs/evaluation-plan-v2.md) fixes the candidate sets. T
 
 ### Sensitivity to hyperparameters
 
+The [KCI dimension study](kci-dimension/README.md) compares 40 settings and a separate GP pilot, then evaluates five fixed settings on new samples with 100 conditioning variables. [Native Type I error](kci-dimension/size.svg) · [Calibrated power](kci-dimension/power.svg) · [Fresh trials](kci-dimension/replication.csv)
+
 The [paired sensitivity study](sensitivity/README.md) compares kernel widths, GP fitting, random-feature counts and ridge penalties. The [large-sample check](sensitivity/README.md#random-features-at-1000-observations) compares the authors' R code with the Python port on shared data. The [earlier tuning study](tuning-budget/README.md) evaluated a separate rule for choosing a configuration on development data.
 
 ### Time and memory

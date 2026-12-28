@@ -22,7 +22,15 @@ Two controlled comparisons show why the configuration matters. In a sign-switchi
 
 [![Native rejection at nominal 5% as irrelevant conditioning variables enter, for linear and nonlinear conditional means](results/challenge-v2/size.svg)](results/challenge-v2/README.md)
 
-The median-bandwidth RBF configuration of KCI rejected all 240 linear Gaussian nulls at 100 conditioning variables. The result concerns that configuration at 256 observations. [Independent numerical checks, calibrated results and uncertainty](results/challenge-v2/README.md) · [KCI implementations](docs/ci-tests/kci.md)
+The plotted KCI configuration rejected every null at 100 conditioning variables. **Other settings gave very different results.** After [comparing 40 configurations](results/kci-dimension/README.md), we ran five of them on fresh samples. The table shows native Type I error at nominal 5%, with 2,000 null draws per column and 256 observations per draw.
+
+| KCI setting | Linear Gaussian | Curved means |
+| --- | ---: | ---: |
+| Original dense median RBF, ridge 0.001 | 100% | 100% |
+| Balanced joint input, doubled Z bandwidth, ridge 1 | **4.50%** | 19.35% |
+| Causal-learn with median joint and Y widths, empirical Z width | 0.40% | **5.40%** |
+
+[All five settings, power and intervals](results/kci-dimension/README.md#fresh-replication) · [Width, penalty and null heatmap](results/kci-dimension/size.svg) · [Download KCI trials](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0)
 
 ## Find results for your data
 
@@ -52,7 +60,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.0.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.0.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.1.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

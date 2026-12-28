@@ -1,5 +1,7 @@
 # Tests
 
+The KCI dimension checks cover [the grid](test_kci_dimension.py), [independent numerical calculations](test_check_kci_dimension.py), [development selection and inference](test_kci_inference.py), [costs and failure handling](test_kci_dimension_summary.py), [independent counts](test_check_kci_tables.py) and [fresh replication](test_kci_replication.py).
+
 Install the required backends using the [reproduction guide](../docs/reproduction.md). The fixtures for causal-learn 0.1.3.8 and 0.1.4.8 require separate environments.
 
 For the [second release](../docs/evaluation-plan-v2.md), see [conditional generators and calibration](test_challenge.py), [independent reconstruction](test_check_challenge.py), [PC-Stable traces](test_large_graphs.py), [tuning and concurrency](test_budget_scale.py), [rating stability](test_rating_stability.py) and the [external test interface](test_participate.py).

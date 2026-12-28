@@ -1,0 +1,180 @@
+{
+  "description": "Sensitivity of conditional KCI in the two paired continuous mechanisms from challenge v2. This follow-up reuses evaluation draws that have been inspected.",
+  "challenge_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+  "cases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "seed": 2026122801,
+  "alpha": 0.05,
+  "band": [
+    0.025,
+    0.075
+  ],
+  "bootstrap": 2000,
+  "spectral_draws": 999,
+  "counts": {
+    "dev_null": 160,
+    "dev_local_3": 80,
+    "dev_localized": 80,
+    "reference": 240,
+    "null": 240,
+    "local_1.5": 240,
+    "local_3": 240,
+    "localized": 240
+  },
+  "block": 40,
+  "rules": {
+    "median": [
+      1,
+      1
+    ],
+    "narrow": [
+      1,
+      0.5
+    ],
+    "wide": [
+      1,
+      2
+    ],
+    "broad": [
+      1,
+      4
+    ],
+    "balanced": [
+      "1/sqrt(d)",
+      1
+    ],
+    "balanced_wide": [
+      "1/sqrt(d)",
+      2
+    ]
+  },
+  "ridges": [
+    0.001,
+    0.1,
+    1
+  ],
+  "methods": [
+    "base",
+    "median_0.001_spectral",
+    "median_0.1_gamma",
+    "median_0.1_spectral",
+    "median_1_gamma",
+    "median_1_spectral",
+    "narrow_0.001_gamma",
+    "narrow_0.001_spectral",
+    "narrow_0.1_gamma",
+    "narrow_0.1_spectral",
+    "narrow_1_gamma",
+    "narrow_1_spectral",
+    "wide_0.001_gamma",
+    "wide_0.001_spectral",
+    "wide_0.1_gamma",
+    "wide_0.1_spectral",
+    "wide_1_gamma",
+    "wide_1_spectral",
+    "broad_0.001_gamma",
+    "broad_0.001_spectral",
+    "broad_0.1_gamma",
+    "broad_0.1_spectral",
+    "broad_1_gamma",
+    "broad_1_spectral",
+    "balanced_0.001_gamma",
+    "balanced_0.001_spectral",
+    "balanced_0.1_gamma",
+    "balanced_0.1_spectral",
+    "balanced_1_gamma",
+    "balanced_1_spectral",
+    "balanced_wide_0.001_gamma",
+    "balanced_wide_0.001_spectral",
+    "balanced_wide_0.1_gamma",
+    "balanced_wide_0.1_spectral",
+    "balanced_wide_1_gamma",
+    "balanced_wide_1_spectral",
+    "cl_empirical",
+    "cl_median",
+    "cl_median_xy",
+    "cl_median_z"
+  ],
+  "grid": {
+    "base": {"rule":"median","ridge":0.001,"mode":"gamma"},
+    "median_0.001_spectral": {"rule":"median","ridge":0.001,"mode":"spectral"},
+    "median_0.1_gamma": {"rule":"median","ridge":0.1,"mode":"gamma"},
+    "median_0.1_spectral": {"rule":"median","ridge":0.1,"mode":"spectral"},
+    "median_1_gamma": {"rule":"median","ridge":1,"mode":"gamma"},
+    "median_1_spectral": {"rule":"median","ridge":1,"mode":"spectral"},
+    "narrow_0.001_gamma": {"rule":"narrow","ridge":0.001,"mode":"gamma"},
+    "narrow_0.001_spectral": {"rule":"narrow","ridge":0.001,"mode":"spectral"},
+    "narrow_0.1_gamma": {"rule":"narrow","ridge":0.1,"mode":"gamma"},
+    "narrow_0.1_spectral": {"rule":"narrow","ridge":0.1,"mode":"spectral"},
+    "narrow_1_gamma": {"rule":"narrow","ridge":1,"mode":"gamma"},
+    "narrow_1_spectral": {"rule":"narrow","ridge":1,"mode":"spectral"},
+    "wide_0.001_gamma": {"rule":"wide","ridge":0.001,"mode":"gamma"},
+    "wide_0.001_spectral": {"rule":"wide","ridge":0.001,"mode":"spectral"},
+    "wide_0.1_gamma": {"rule":"wide","ridge":0.1,"mode":"gamma"},
+    "wide_0.1_spectral": {"rule":"wide","ridge":0.1,"mode":"spectral"},
+    "wide_1_gamma": {"rule":"wide","ridge":1,"mode":"gamma"},
+    "wide_1_spectral": {"rule":"wide","ridge":1,"mode":"spectral"},
+    "broad_0.001_gamma": {"rule":"broad","ridge":0.001,"mode":"gamma"},
+    "broad_0.001_spectral": {"rule":"broad","ridge":0.001,"mode":"spectral"},
+    "broad_0.1_gamma": {"rule":"broad","ridge":0.1,"mode":"gamma"},
+    "broad_0.1_spectral": {"rule":"broad","ridge":0.1,"mode":"spectral"},
+    "broad_1_gamma": {"rule":"broad","ridge":1,"mode":"gamma"},
+    "broad_1_spectral": {"rule":"broad","ridge":1,"mode":"spectral"},
+    "balanced_0.001_gamma": {"rule":"balanced","ridge":0.001,"mode":"gamma"},
+    "balanced_0.001_spectral": {"rule":"balanced","ridge":0.001,"mode":"spectral"},
+    "balanced_0.1_gamma": {"rule":"balanced","ridge":0.1,"mode":"gamma"},
+    "balanced_0.1_spectral": {"rule":"balanced","ridge":0.1,"mode":"spectral"},
+    "balanced_1_gamma": {"rule":"balanced","ridge":1,"mode":"gamma"},
+    "balanced_1_spectral": {"rule":"balanced","ridge":1,"mode":"spectral"},
+    "balanced_wide_0.001_gamma": {"rule":"balanced_wide","ridge":0.001,"mode":"gamma"},
+    "balanced_wide_0.001_spectral": {"rule":"balanced_wide","ridge":0.001,"mode":"spectral"},
+    "balanced_wide_0.1_gamma": {"rule":"balanced_wide","ridge":0.1,"mode":"gamma"},
+    "balanced_wide_0.1_spectral": {"rule":"balanced_wide","ridge":0.1,"mode":"spectral"},
+    "balanced_wide_1_gamma": {"rule":"balanced_wide","ridge":1,"mode":"gamma"},
+    "balanced_wide_1_spectral": {"rule":"balanced_wide","ridge":1,"mode":"spectral"},
+    "cl_empirical": {"rule":"empirical","mode":"causal-learn"},
+    "cl_median": {"rule":"median","mode":"causal-learn"},
+    "cl_median_xy": {"rule":"median_xy","mode":"causal-learn"},
+    "cl_median_z": {"rule":"median_z","mode":"causal-learn"}
+  },
+  "pairs": [
+    ["median_0.001_spectral","base"],
+    ["median_0.1_spectral","median_0.1_gamma"],
+    ["median_1_spectral","median_1_gamma"],
+    ["narrow_0.001_spectral","narrow_0.001_gamma"],
+    ["narrow_0.1_spectral","narrow_0.1_gamma"],
+    ["narrow_1_spectral","narrow_1_gamma"],
+    ["wide_0.001_spectral","wide_0.001_gamma"],
+    ["wide_0.1_spectral","wide_0.1_gamma"],
+    ["wide_1_spectral","wide_1_gamma"],
+    ["broad_0.001_spectral","broad_0.001_gamma"],
+    ["broad_0.1_spectral","broad_0.1_gamma"],
+    ["broad_1_spectral","broad_1_gamma"],
+    ["balanced_0.001_spectral","balanced_0.001_gamma"],
+    ["balanced_0.1_spectral","balanced_0.1_gamma"],
+    ["balanced_1_spectral","balanced_1_gamma"],
+    ["balanced_wide_0.001_spectral","balanced_wide_0.001_gamma"],
+    ["balanced_wide_0.1_spectral","balanced_wide_0.1_gamma"],
+    ["balanced_wide_1_spectral","balanced_wide_1_gamma"]
+  ],
+  "gp": {
+    "name": "cl_gp",
+    "limit_cpu_s": 60,
+    "block": 10,
+    "counts": {
+      "reference": 60,
+      "null": 60,
+      "local_3": 60
+    }
+  },
+  "backend": "causal-learn==0.1.4.8",
+  "selection": "Within each mechanism and dimension require complete development responses and in-band native size. Maximize pooled native development power at local_3 and localized. Break ties by method order. Use first method if none qualify. GP is a separate pilot."
+}

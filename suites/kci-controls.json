@@ -1,0 +1,18 @@
+{
+  "description": "Paired change in the sign of one common-cause coefficient, with the original curved model as context. All settings are fixed.",
+  "replication_sha256": "454acb91c3d279debda098bfcc75b30f7ece0cc52a68ac61b9ccf93e07757064",
+  "seed": 2026122803,
+  "n": 256,
+  "dz": 100,
+  "cases": ["cancellation", "reinforcement", "curved"],
+  "counts": {"null": 2000, "local_3": 2000},
+  "block": 40,
+  "methods": [
+    "base", "balanced_1_gamma", "wide_0.1_gamma", "balanced_wide_1_gamma",
+    "cl_median_xy", "fisher_none", "fisher_active", "fisher_all"
+  ],
+  "alpha": 0.05,
+  "band": [0.025, 0.075],
+  "bootstrap": 2000,
+  "reselection": {"seed": 2026122804, "bootstrap": 2000}
+}

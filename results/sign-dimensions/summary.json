@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "09e57874b6120a80ad9e12fd3787d484033476ef7b4b888be7915484e66bdac0",
+  "failures": {},
+  "manifest": "0a3a9d1a289ab49b0748b94d0a64156f7c4dfea6847aff4d770e085c296428e9",
+  "metadata_sha256": "884ade836b159c0cd3ac5c7a6a40f53a35d6f74fee9b1b6e707e6d8680f89f8b",
+  "nested_datasets": 16000,
+  "numerical_probes": 56,
+  "ordered_sha256": "1a4b3aace93bcf30e6d1041a734e48b0807a83edc952e23db225cdfd1ffe922e",
+  "original_null_datasets": 4000,
+  "prior_tables": {
+    "kci-controls/contrasts.csv": "26cd2a5816585989b9a9d857843a4e96ee170283facae6b4eff74084223ef6f6",
+    "kci-controls/controls.csv": "64998b7cbff1444a43eeacfb854d59503903f3a7bcde62884383f2235fbc7beb",
+    "sign-extension/contrasts.csv": "506e111e81108ed9d8cceb8084fbbfb81d02e15e08911341a44d3d53ce230e6c",
+    "sign-extension/rates.csv": "7ceea909f3fb7a8321df7e923d707989aa8176b6958ed1d871f4d3324a2941a1"
+  },
+  "shards": 200,
+  "source": "74405131a2580eb2685d442356e914ba2b8f67fb80db60af4fa1e94aa4a4ca04",
+  "summary": "4dbb652ef6cf019652565bd3856063a9a257fef6778444f0a585d0e88d0f7077",
+  "tables": {
+    "contrasts.csv": "414ac6a25435efe076b5a62b927fcf877e47c26cc9c14be369c9f4c6e5fbc899",
+    "rates.csv": "036ce487c67f4564e4d79fd75d1a7ad2e544bd56c86cd23516a3087c51ab9f39"
+  },
+  "trials": 112000
+}

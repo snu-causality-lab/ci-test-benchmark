@@ -1,0 +1,32 @@
+{
+  "alpha": 0.05,
+  "alternative_reps": [
+    0,
+    1999
+  ],
+  "analysis_sha256": "3dc285caa2f3c437e1dcbd86dde1107efb6106c814ca9e482194ca50fc797eb2",
+  "analyzed_answers": 184000,
+  "archives": {
+    "kci-conservative-v2.6.0.tar.gz": "973542c5a270cbd2824db52797cb144c8efcd92f873fdec7fddc812a98da3bf4",
+    "kci-controls-v2.2.0.tar.gz": "a745b0d5a99f3d3b51fc1630be1a74b961e0117f690932218d4f8fab0f4f04b4"
+  },
+  "bootstrap": 2000,
+  "evaluation_null_reps": [
+    1000,
+    1999
+  ],
+  "new_ci_calls": 0,
+  "receipts": {
+    "kci-conservative": "0fce757ac15d6784b773c4432a6aee076b4315d13f02b5b4c04360f1404391ce",
+    "kci-controls": "e19c76bddce9cc8f5e14838313bb3ddb956baea6c1e857f920f9311d30387ed3"
+  },
+  "reference_null_reps": [
+    0,
+    999
+  ],
+  "shared_answers": 32000,
+  "tables": {
+    "contrasts.csv": "bdd47853b6215ede8cdc91c3e219a4dc771dcbb5f2201554d82ea09ce57c766c",
+    "rates.csv": "8dfc5879e9576d95135917181eee559d3ac0865fa87f21b3531247e2254f7752"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "graded": 29,
+  "switches": 13,
+  "to_variable": 10,
+  "from_variable": 0,
+  "fixed_condition_switches": 6,
+  "fixed_condition_to_variable": 4,
+  "expected_switches": 10.264098925357414,
+  "expected_to_variable": 6.998319457181687,
+  "expected_from_variable": 0.23619793859419808,
+  "expected_same_new_grade_among_switches": 8.95070040956264,
+  "expected_variable_among_moves": 6.998319457181687,
+  "input_sha256": {
+    "docs/ci-tests/evidence.csv": "e34dc562e2bb8eabfcdb7d3699b952748822212e9f6f146b71e4978d0b4aa877",
+    "docs/ci-tests/network-ranks.csv": "c75198dd3726c7bc34c9baf768f9c113df6d041b1b5cc17033ad968c4f43727f",
+    "docs/ci-tests/profiles.json": "a36a6e97f12cc06a9bc6dba3455ffb5ef09bd3fa6626f1bdbb1bf1ed7b440683",
+    "results/typed-mixed/catalog/implementations.csv": "53b4169e02d4d4e6f1fbbec057077f6631d349e2100d491c671111500893b8e1",
+    "results/size-selection/grades.csv": "f377a2176c7741a5ae394b7096f4b9f996d04e179e655686c0add9fdf14b6426"
+  },
+  "source_sha256": "c6064bb69d42171fe921b55ee5ddead0cd11b18cb02472c14aa8fbf7cd8cc031",
+  "grades_sha256": "c56f4f418ff41b73a35fa746fac221614b32fdb649b8f87d3856a2000d194e7a"
+}

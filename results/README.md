@@ -4,6 +4,12 @@
 
 | Question | Evidence |
 | --- | --- |
+| How much does the marginal test affect PC-Stable? | [HSIC at order zero and true edges lost at each step](common-hsic/README.md) |
+| What changes with the same tuning budget in datasets? | [Four settings each for KCI, RCoT and kernel ridge GCM](equal-tuning/README.md) |
+| How does the sign effect vary with the number of covariates? | [Two to 100 covariates](sign-dimensions/README.md) · [KCI cutoff transfer](kci-rank-transfer/README.md) |
+| What happens without adjustment on mixed inputs? | [Three marginal controls](mixed-marginal/README.md) |
+| Do power grades change with the same number of comparisons? | [Exact counts](grade-counts/README.md) |
+| Which queries changed the choice on HEALTHCARE? | [Separating the two classes](networks/healthcare-bank/classes/README.md) |
 | Does changing the queries change the selected test? | [Oracle queries on HEALTHCARE](networks/healthcare-bank/README.md) |
 | What if conservative tests are eligible? | [Size and power across 22 KCI configurations](kci-conservative/README.md) |
 | Does one test lead for both directions? | [Paired comparisons against kernel ridge GCM](direction/pairs/README.md) |

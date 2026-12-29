@@ -29,6 +29,8 @@ F1 uses a 0–100 scale. The five sample sizes have equal weight. Pointwise 95% 
 
 For example, at n = 1,000 with even draws for training, DG LRT scored 84.4% balanced accuracy on the original queries and GFCM scored 79.4%. On the oracle queries the scores were 77.8% and 83.0%, respectively. Their mean held-out adjacency F1 scores were 56.7 and 76.1. Changing the queries therefore changed which search result the rule selected. The evaluation searches themselves stayed fixed.
 
+[Replacing just the d-connected queries](classes/README.md) improved mean adjacency F1 by 7.71 and 5.93 points. Replacing only the d-separated queries gave −2.15 and −0.14 points. Each comparison uses the original 16 queries as its starting point.
+
 ## What the oracle knows
 
 The original 16 queries split evenly between null and alternative, with conditioning sets of size one or two. The oracle used d-separation in the generating graph to run PC-Stable through order two. Its 198 distinct queries included 12 d-separated and 186 d-connected pairs given their conditioning sets, with 21 marginal queries. Both selection rules give each class half the weight and failed calls zero credit. A search using sample CI tests can visit different queries.

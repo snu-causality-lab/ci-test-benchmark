@@ -1,0 +1,15 @@
+{
+  "answers_sha256": "9cb1096718504b1bdb4665281fe1ac38c53d8c4ac32bfd658204d5de69332e3c",
+  "bootstrap": 2000,
+  "code_sha256": "9df00084f95ad1211d783402a544bc9b7a11ddddafa8819fe98d55a0ea5e52b6",
+  "new_ci_calls": 0,
+  "new_searches": 0,
+  "paired_scores_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "prior_contrasts_checked": 36,
+  "source_summary_sha256": "5c9b2d6954027de7937fcf294a207050f2ee410a56b3809f87d71517eef3cba1",
+  "tables": {
+    "choices.csv": "638d01f5f379bc06bf85347e35835b6cec9c3df72951d0f168189478716c2fdd",
+    "contrasts.csv": "5c984de3f9583831822dfe2a0d216dd2e6aa67a08762e7542be0f20f11f35f8c",
+    "rates.csv": "97cdbe813e3719b7ceaa28f34f5714cb208112d0e9b7bd4a7b2d01b03ef1c146"
+  }
+}

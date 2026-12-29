@@ -1,0 +1,32 @@
+{
+  "code_sha256": "97ddc07b0365abda89b3343ecad82670566b9099d15127aa8d312d2e3eeaa69b",
+  "controls": 720,
+  "data_sha256": "8020f4fe5829667af4654b5a2ae402b1c46ab86d29370cb39ea57ee2f89a7a87",
+  "decisions_sha256": "db9343db9ab22b967ec21dc3a3aff5ab8dbd2c76c72c17d1a820ee9150c4f2d2",
+  "diagnostic_sha256": "831e9fb52bb400566daa20fdd1c5e5e042c7abd2ffd6b760d521a6a80f748276",
+  "matched_ci_calls": 2880,
+  "new_ci_calls": 0,
+  "original": {
+    "checker_sha256": "88894fb5a15159f6393b1df9778fd4d8f25daf75d1719ba5f5613de121b7de2c",
+    "datasets": 20400,
+    "failures": {},
+    "independent_receipt_sha256": "1d7e0a9b4dcdf276789992eeabd0b6ed14954c090d7e73374f2a1149e7548b2b",
+    "manifest_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+    "native_rates": 320,
+    "rank_rates": 320,
+    "rank_unavailable": 0,
+    "rate_rows": 320,
+    "rate_table_sha256": "3547213cc61e7657617b9c1319ff2fa79408ead36e41a5d05ebac1439d002466",
+    "raw_ordered_sha256": "e3b775bd97e845d135b55492b6e48dfcfeb519349fd3a0281cd2ae2e1232c9bf",
+    "raw_rows": 96000,
+    "runner_source_sha256": "bf158b2b85c2a9ed96bdf620666965f73be48fe98d5e545b116bcc412cd366f0",
+    "shards": 136,
+    "summary_receipt_sha256": "10e2cba23befad831a1fa8fc56feeb5a2f9d970c73bccb59f243800359b276b3"
+  },
+  "p_sha256": "dbde534a0aedf38b528f31c22d124ec0fef59a1d262eb942dc0bd33742fc11b0",
+  "plan_sha256": "f7a359f9164775ffaf67fb558658c9f27af905fea0a26d2eca1524de00523a51",
+  "tables": {
+    "paired.csv": "d972172ae57c2852609aa2845bb37df007fe79713562fdb8cb1243a4dfbc2e33",
+    "rates.csv": "cddc4817e89a860fb10284805715b92d5e841c193a1b23323071da40ce7eb240"
+  }
+}

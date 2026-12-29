@@ -12,7 +12,7 @@ The CI tests target **5%**. Within each row, the tests used the same 240 null da
 
 Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
 
-**Two follow-ups reuse the same observations.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. The control tests marginal correlation. Its column shows how often it rejects when conditional independence holds. A dash marks an untested case.
+**Follow-ups on the same draws.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. For mixed data we used [rank permutation and exact tests](../../results/mixed-marginal/README.md). Controls test marginal association. They can reject when conditional independence holds. A dash marks an untested case.
 
 [Original design](../evaluation-plan-v2.md#new-standalone-comparisons) · [Original pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Original paired differences](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
 
@@ -37,6 +37,8 @@ Only two variables affect the endpoints. In the linear design their contribution
 | Curved, small noise | 256 | 2 | 100.0% | 100.0% | 30.8% | 12.5% | 5.8% | — | — |
 | Curved, Student t(3) | 256 | 2 | 14.2% | 12.1% | 6.7% | 5.0% | 5.4% | — | — |
 
+**Do the linear results depend on near cancellation?** An additional [2,000 paired null draws](../../results/sign-dimensions/README.md) per dimension showed small sign effects at d = 2 and 3. The largest change reached 6.70 points at d = 20 and 52.85 points at d = 100. The study used seven configurations and reports both null rates alongside each difference.
+
 **Highest observed null rejection on fitted networks.** Fisher Z 6.9% (ECOLI70, n = 100) · OLS GCM 7.3% (ECOLI70, n = 100) · RCoT 8.7% (ECOLI70, n = 500). [Counts and intervals](../../results/networks/methods.csv)
 
 ### Categorical inputs
@@ -54,11 +56,11 @@ All variables are binary. The number of possible strata rises from four to 64. T
 
 The endpoints are simulated. The conditioning variables are two measurements and two nominal attributes from the [Palmer penguins data](../../extension/challenge-data/README.md).
 
-| X / Y | n | d | [GFCM](gfcm.md#gfcm-author) | [FFCI](ffci.md#ffci-tetrad) | [DG LRT](dg-lrt.md#dg-lrt-tetrad) | [RBF × equality KCI](kci.md#kci-rbf-delta) |
-| --- | --- | --- | --- | --- | --- | --- |
-| Continuous / continuous | 256 | 4 | 8.3% | 5.4% | 6.7% | 7.9% |
-| Continuous / binary | 256 | 4 | 10.0% | 5.0% | 6.7% | 10.4% |
-| Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% |
+| X / Y | n | d | [GFCM](gfcm.md#gfcm-author) | [FFCI](ffci.md#ffci-tetrad) | [DG LRT](dg-lrt.md#dg-lrt-tetrad) | [RBF × equality KCI](kci.md#kci-rbf-delta) | [Ignoring Z](../../results/mixed-marginal/README.md)<br>Control |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Continuous / continuous | 256 | 4 | 8.3% | 5.4% | 6.7% | 7.9% | 54.2% |
+| Continuous / binary | 256 | 4 | 10.0% | 5.0% | 6.7% | 10.4% | 25.4% |
+| Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% | 15.0% |
 
 **Highest observed null rejection on fitted networks.** GFCM 20.7% (MEHRA, n = 1,000) · FFCI 67.2% (HEALTHCARE, n = 2,000) · DG LRT 22.9% (HEALTHCARE, n = 2,000). [Counts and intervals](../../results/networks/methods.csv)
 
@@ -68,7 +70,7 @@ The endpoints are simulated. The conditioning variables are two measurements and
 
 ## Compare configurations
 
-Each range gives the lowest and highest native Type I error, with the number of settings in brackets. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
+Each range gives the lowest and highest native Type I error. Brackets count settings. In the earlier studies, a setting enters the range if at least 95% of scheduled null calls completed and the rejection rate is available. Fractions give eligible settings out of those scheduled. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
 
 [Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
@@ -100,9 +102,9 @@ Each range gives the lowest and highest native Type I error, with the number of 
 | [RCIT (causal-learn Python port)](rcit.md#rcit-causal-learn)<br>Continuous | — | Standalone 6.5–21.8% [4] | — | Median Gaussian widths, 100 Z features in the registered port, ridge and LPB4/HBE<br>Sensitive | Random Fourier features for a kernel CI statistic with residualization. |
 | [RCoT (causal-learn Python port)](rcot.md#rcot-causal-learn)<br>Continuous | [Continuous 5.0–36.2%](#continuous-inputs) [12] | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | 3.6–9.5% [30] | Median width rule, 100 Z features<br>Sensitive | Conditional correlation of finite Fourier feature maps. |
 | [RCoT with 25 conditioning features (causal-learn Python port)](rcot.md#rcot-causal-learn-rff25)<br>Continuous | — | Standalone 7.5–95.2% [4] | — | Median width rule, 25 Z features<br>Sensitive | Conditional correlation of finite Fourier feature maps. |
-| [FFCI (Tetrad)](ffci.md#ffci-tetrad)<br>Continuous, Categorical, Mixed | [Mixed 3.8–5.4%](#mixed-covariates) [3] | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29] | 2.4–40.3% [20] | Tetrad defaults with 10 XY and 100 Z features, ridge multiplier 1, categorical indicators<br>Limited comparison | Fourier feature residual cross-covariance with a Gamma reference. Tetrad uses a continuous delegate for all-continuous queries. |
+| [FFCI (Tetrad)](ffci.md#ffci-tetrad)<br>Continuous, Categorical, Mixed | [Mixed 3.8–5.4%](#mixed-covariates) [3] | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29/30 eligible] | 2.4–40.3% [20] | Tetrad defaults with 10 XY and 100 Z features, ridge multiplier 1, categorical indicators<br>Limited comparison | Fourier feature residual cross-covariance with a Gamma reference. Tetrad uses a continuous delegate for all-continuous queries. |
 | [MRCIT (author)](mrcit.md#mrcit-author)<br>Continuous, Categorical, Mixed | — | Standalone 3.8–100.0% [7] | — | Author settings with 100 Z features and 10 XY features, no downsampling<br>Unmeasured | Fourier-feature residualization with native biweight preprocessing, one-hot encoding, and LPB4/HBE. |
-| [MixCIT analytic (Section 4.2 reference)](mixcit.md#mixcit-analytic)<br>Mixed | — | Standalone 0.0–16.9% [2] | — | Automatic neighborhood size and polynomial degree, RBF or equality outcome kernel<br>Unmeasured | Local polynomial fits with exact nominal matching and an analytic overlap-variance reference. |
+| [MixCIT analytic (Section 4.2 reference)](mixcit.md#mixcit-analytic)<br>Mixed | — | Standalone 0.0–16.9% [2/5 eligible] | — | Automatic neighborhood size and polynomial degree, RBF or equality outcome kernel<br>Unmeasured | Local polynomial fits with exact nominal matching and an analytic overlap-variance reference. |
 | [BLITZ (author)](blitz.md#blitz-author)<br>Continuous | — | Standalone 5.0–6.9% [2] | — | Author defaults with internal out-of-bag node-size selection<br>Unmeasured | Polynomial residualization and shallow tree features with an LPB4/HBE reference. |
 | [CMIknn with local permutation](cmiknn.md#cmiknn-tigramite)<br>Continuous | — | Standalone 8.5–10.5% [3] | — | Estimation fraction 0.2, five shuffle neighbors, 199 permutations<br>Unmeasured | Rank-based nearest-neighbor conditional mutual information with local permutations |
 | [CMIknnMixed with local permutation](cmiknnmixed.md#cmiknn-mixed)<br>Mixed | — | Standalone 1.9–8.8% [4] | — | MSinf, estimation fraction 0.2, five shuffle neighbors, 199 permutations<br>Unmeasured | Nearest-neighbor conditional mutual information with mixed-type distances and local permutations |

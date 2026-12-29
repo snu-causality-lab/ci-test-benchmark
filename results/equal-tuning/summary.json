@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "7357101bb1307a61bf36cd30205c68e4c6c1977ce698f32dbe01304c6a0b58af",
+  "datasets": 12160,
+  "failures": {},
+  "manifest": "95c2837ecec70754a67d216cf14a9e3ae337393d4d5d8e28f7427b16917c8c5e",
+  "metadata_sha256": "4676896a092d89ece59bf0fab3aaec6308161ec2b4d3c32dde9bd978f42036c4",
+  "numerical_checks": {
+    "cl_empirical": 24,
+    "cl_median": 24,
+    "cl_median_xy": 24,
+    "cl_median_z": 24,
+    "gcm_krr_0.0001": 24,
+    "gcm_krr_0.001": 24,
+    "gcm_krr_0.01": 24,
+    "gcm_krr_0.1": 24,
+    "rcot_100": 24,
+    "rcot_200": 24,
+    "rcot_25": 24,
+    "rcot_50": 24
+  },
+  "ordered_sha256": "4294ee971fde3fac3c0509d53a44cdc0fb1a3824f2320c6aef2d263d8cd3da78",
+  "prior_rows_checked": 192,
+  "shards": 152,
+  "source": "f164cf66acd29af9e5119baa26ba1cf38ff76b8e3ddfe0efd68fd5a9ce078128",
+  "summary": "c5da27f1b449a09be2d8eff140aa018a7494b360131938b40e1ca21b9da029d7",
+  "tables": {
+    "contrasts.csv": "4e636e5a7192083c945d4d7c3b0215cd1ad8538e41b843e218ebb617ead0c018",
+    "costs.csv": "1a15fdd68ba150c43296bd02c207e0e3f6c620efca34b9258ac206b8e4b3e494",
+    "rates.csv": "b7daf4f0c39c8487b15c8a528dd0b25ce7f54ae7d54f517ed9f93da08960f067",
+    "selection.csv": "cf53bd71d54a2a69741cefa3daa52aaa34858a282ba4fd6f4cf5f3e8c0920b09"
+  },
+  "trials": 145920,
+  "versions": {
+    "packages": {
+      "causal-learn": "0.1.4.8",
+      "momentchi2": "0.1.8",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.12.0"
+    },
+    "python": "3.11.18"
+  }
+}

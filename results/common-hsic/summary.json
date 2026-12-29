@@ -1,0 +1,20 @@
+{
+  "conditional_overlap": 1324685,
+  "manifest": "8e4c6d9b96765369b7cc2fa20e3a13f234319a4c1e9ad1f9155e16e9d156f928",
+  "marginal": 410400,
+  "new_calls": 1843222,
+  "new_searches": 2160,
+  "original_trials": 2592,
+  "source": "956aca2147158f2e7e1e0c9d1b727b1f5bc33482180da6d9e10d115ac2bd88a9",
+  "statuses": {
+    "ok": 2160
+  },
+  "summary": "bf21d5837b794b3f1d99f1bb371a2c72bbd0948a8afead798ffda17bce32798e",
+  "tables": {
+    "contrasts.csv": "9b11bf90600e6692ecd766678e26e816fbaab55cd8c18f04515d49ec0f5ca84f",
+    "edge-losses.csv": "fb39c71643067462a427bb05427f3d2b05e7752ebcf469f3a131ece3011fc783",
+    "fixed.csv": "91f2342b03380c147ca0abb74cb6d52a49f527a935409d54e0fa5d307f8da28e",
+    "selection.csv": "817666d1d3d80f4429ff8b2cb00cd54a2b26b2462242cdfd8b4d827ffe975c78",
+    "trials.csv": "b5c6c7f6f5f248044cf6cc7f09ed71a3d41900430e190d87ab1a66c8afdde933"
+  }
+}

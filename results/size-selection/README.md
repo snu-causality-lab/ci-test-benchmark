@@ -1,5 +1,7 @@
 # How much does the Type I error screen change power comparisons?
 
+[Follow-up study · Hold the number of comparisons fixed](../grade-counts/README.md)
+
 **Removing the screen changes 13 of 29 overall power grades.** All four Weak grades change. For a specific application, start with [native Type I error on shared data](../../docs/ci-tests/README.md#native-type-i-error-on-shared-data), then compare power and attained size on relevant alternatives. The grades depend on which alternatives and competitors enter the comparison.
 
 This retrospective analysis uses the original p-values. It leaves the registered comparisons, the [historical grades](../rating-stability/stability.csv) and the [separate 17-setting evaluation](../challenge-v2/README.md) intact. No configuration was retuned.

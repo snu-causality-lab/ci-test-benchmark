@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from extension.build_method_profiles import (
-    Cell, GUIDE, challenge_followups, challenge_nulls, omission_label, power_grade, rank_evidence, read_csv,
+    Cell, GUIDE, challenge_followups, challenge_nulls, native_sources, omission_label, power_grade, rank_evidence, read_csv,
     reference_differences, render, screening_rows, stability_rows,
 )
 
@@ -144,10 +144,11 @@ def test_guide_separates_matched_rates_from_historical_ratings():
     table, grades = configurations.split("## Historical power grades")
     assert "With screen" not in table and "With screen" in grades
     designs = [line for line in shared.splitlines() if line.startswith("| ") and "%" in line]
-    assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80 + 8 + 6
+    assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80 + 8 + 6 + 3
     assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% | 1.25% | 10.0% |" in shared
     assert "| Binary | 256 | 6 | 77.5% | 5.8% | 4.2% | 3.8% | 5.0% |" in shared
-    assert "| Binary / binary | 256 | 4 |" in shared
+    assert "| Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% | 15.0% |" in shared
+    assert "54.2% |" in shared and "25.4% |" in shared and "results/sign-dimensions" in shared
     assert "Ignoring Z" in shared and "Post hoc" in shared and "results/sign-extension" in shared
     assert "○" not in table and "△" not in table
     ols, krr, dense = [next(line for line in table.splitlines() if suffix in line) for suffix in
@@ -194,3 +195,16 @@ def test_network_examples_match_the_shared_configurations_and_all_fifteen_cells(
                 [dict(r, null_ok="0") if r is row else r for r in rows]):
         with pytest.raises(ValueError):
             network_examples("mixed", shared["mixed"], design, bad)
+
+
+def test_coverage_counts_only_scheduled_native_null_settings():
+    kept = replace(cell("a", "null", .05, 95), mode="native")
+    lost = replace(kept, completed=94, rate=.9)
+    missing = replace(lost, source="External networks", completed=0, rate=None)
+    rows = [kept, lost, missing, replace(kept, mode="calibrated"), replace(kept, outcome="alt")]
+    assert native_sources(rows) == "Standalone 5.0% [1/2 eligible]<br>Network — [0/1 eligible]"
+    assert native_sources([kept]) == "Standalone 5.0% [1]"
+    assert native_sources([]) == "—"
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    assert "Network 2.6–67.2% [29/30 eligible]" in guide
+    assert "Standalone 0.0–16.9% [2/5 eligible]" in guide

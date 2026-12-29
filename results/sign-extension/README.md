@@ -1,5 +1,7 @@
 # How common causes affect four CI configurations
 
+[Follow-up study · Sign changes with two to 100 covariates](../sign-dimensions/README.md)
+
 When two common causes reinforced each other, RCoT rejected **48.55%** of nulls, up from **20.40%** under near cancellation. Kernel ridge GCM rose from **9.20%** to **14.65%**. We held the data and method randomness paired. A change in the outcome equation alone altered these rates.
 
 The kernel ridge rate crossed the original OLS GCM rate of 13.10%. This ordering depends on how the residual products are standardized. A [post hoc degrees-of-freedom diagnostic](ols.md) brought OLS GCM to 5.30% in both cases. We retain the original configurations below.

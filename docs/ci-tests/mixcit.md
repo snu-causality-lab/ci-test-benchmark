@@ -38,6 +38,6 @@ Local polynomial intercepts, k=floor(n^0.4) capped by stratum size. p=ceil(D_fin
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Mixed | Standalone 0.0–16.9% [2] | × [2]<br>93.90% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 100.0% | +0.0 |
+| Mixed | Standalone 0.0–16.9% [2/5 eligible] | × [2]<br>93.90% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 100.0% | +0.0 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

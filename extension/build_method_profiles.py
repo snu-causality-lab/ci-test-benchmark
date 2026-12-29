@@ -253,7 +253,7 @@ The CI tests target **5%**. Within each row, the tests used the same {draws} nul
 
 Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
 
-**Two follow-ups reuse the same observations.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. The control tests marginal correlation. Its column shows how often it rejects when conditional independence holds. A dash marks an untested case.
+**Follow-ups on the same draws.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. For mixed data we used [rank permutation and exact tests](../../results/mixed-marginal/README.md). Controls test marginal association. They can reject when conditional independence holds. A dash marks an untested case.
 
 [Original design](../evaluation-plan-v2.md#new-standalone-comparisons) · [Original pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Original paired differences](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
 
@@ -265,7 +265,7 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 ## Compare configurations
 
-Each range gives the lowest and highest native Type I error, with the number of settings in brackets. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
+Each range gives the lowest and highest native Type I error. Brackets count settings. In the earlier studies, a setting enters the range if at least 95% of scheduled null calls completed and the rejection rate is available. Fractions give eligible settings out of those scheduled. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
 
 [Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
@@ -431,12 +431,18 @@ STABILITY = ("**Repeat** shows how often the original rating returned in 2,000 p
              "[How to interpret the counts](../../results/rating-stability/README.md)")
 
 
-def native_sources(nulls):
+def native_sources(records):
     sources = defaultdict(list)
-    for r in nulls:
-        sources["Network" if r.source == "External networks" else "Standalone"].append(r.rate)
-    return "<br>".join(f"{label} {rate_range(rates)} [{len(rates)}]"
-                       for label, rates in sources.items()) or "—"
+    for r in records:
+        if r.mode == "native" and r.outcome == "null":
+            label = "Network" if r.source == "External networks" else "Standalone"
+            sources[label].append(r)
+    spans = []
+    for label, rows in sources.items():
+        rates = [r.rate for r in rows if r.eligible]
+        count = str(len(rates)) if len(rates) == len(rows) else f"{len(rates)}/{len(rows)} eligible"
+        spans.append(f"{label} {rate_range(rates)} [{count}]")
+    return "<br>".join(spans) or "—"
 
 
 def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh):
@@ -460,7 +466,7 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
             if method == "kci_causal_learn":
                 matched = f"Post hoc<br>{matched}"
             graph = graph_rates[method]
-            rows.append((f"{title}<br>{measured}", matched or "—", native_sources(nulls),
+            rows.append((f"{title}<br>{measured}", matched or "—", native_sources(records),
                          f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
                          tuning, profile["structure"]))
     graded = [r for (_, kind), r in stability.items() if kind == "All" and r["observed_power_grade"] != "—"]
@@ -622,7 +628,22 @@ def fresh_panels(plan, owners):
             titles.append("[Ignoring Z](../../results/size-selection/challenge-marginal.csv)<br>Control")
             for (i, *_), row in zip(cases, rows):
                 row.append(f"{marginal[i]:.1%}" if i in marginal else "—")
+        if kind == "mixed":
+            baseline = read_csv("results/mixed-marginal/rates.csv")
+            if [(int(r["case"]), r["family"]) for r in baseline] != [(i, plan["cases"][i][0]) for i, *_ in cases]:
+                raise ValueError("Changed mixed control panel")
+            titles.append("[Ignoring Z](../../results/mixed-marginal/README.md)<br>Control")
+            for r, row in zip(baseline, rows, strict=True):
+                if not int(r["scheduled"]) == int(r["completed"]) == 240:
+                    raise ValueError("Incomplete mixed control")
+                row.append(f"{int(r['rejections']) / 240:.1%}")
         sections.extend([f"### {heading}", note, md_table((label, "n", "d", *titles), rows)])
+        if kind == "continuous":
+            sections.append("**Do the linear results depend on near cancellation?** An additional "
+                            "[2,000 paired null draws](../../results/sign-dimensions/README.md) per dimension "
+                            "showed small sign effects at d = 2 and 3. The largest change reached 6.70 points "
+                            "at d = 20 and 52.85 points at d = 100. The study used seven configurations and "
+                            "reports both null rates alongside each difference.")
         sections.append(network_examples(kind, methods, network_plan, network_rows))
         for method in methods:
             span = rate_range([rates[i, method] for i, *_ in cases])
@@ -668,6 +689,12 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were "
                     "20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) "
                     "· [Dimension comparison](../../results/kci-dimension/rates.csv)")
+    if profile["slug"] == "ffci":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Search completion.** On ALARM, FFCI completed 15, 17, 37, 47 and 48 of 48 PC-Stable "
+                    "searches at n = 100, 250, 500, 1,000 and 2,000. At n = 100 it returned 544 of 576 "
+                    "fixed null answers (94.4%). This falls below the 95% completion threshold for the "
+                    "network range. [All search and fixed-query counts](../../results/networks/methods.csv)")
     if profile["slug"] == "fisher-z":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Linear adjustment.** With all 100 covariates, Fisher Z rejected 5.40% of "
@@ -723,7 +750,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             rows = [r for r in records if kind == "All" or r.panel == kind]
             size, power, nulls, ranked = scope(rows, diffs)
             size, power = annotate(size, power, stability[method, kind])
-            native = native_sources(nulls)
+            native = native_sources(rows)
             actual_power = f"{100*median(r.rate for r in ranked):.1f}%" if ranked else "—"
             delta = f"{100*median(diffs[r.key] for r in ranked):+.1f}" if ranked else "—"
             summary.append((kind, native, size, power, actual_power, delta))

@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Reproduce the calibration and selection comparisons](../docs/diagnostics-replay.md#additional-comparisons) · [Render the typed comparison](typed_tables.py)
+
 [Replay the additional analyses](replay_diagnostics.py) for [KCI settings](kci_conservative.py), [paired power differences](direction_pairs.py) and [HEALTHCARE queries](healthcare_bank.py) and [16-query subsets](healthcare_subsets.py). The [KCI](kci_conservative_summary.py) and [HEALTHCARE](healthcare_summary.py) summaries support replay directly from the trial archives.
 
 [Replay test and setting selection](replay_selection.py) from [network scores](network_local.py), [binary trials](binary_sign.py) and [KCI trials](kci_screen.py). See the [binary summary](binary_sign_summary.py) and [KCI summary](kci_screen_summary.py) for checks on the individual answers.

@@ -1,5 +1,7 @@
 # How KCI settings behave with many conditioning variables
 
+[Follow-up study · Match the tuning budget to two other tests](../equal-tuning/README.md)
+
 **A setting close to 5% Type I error in one model could be far from 5% in another.** With 100 conditioning variables, the balanced joint kernel and doubled Z bandwidth gave 4.50% on fresh linear Gaussian samples and 19.35% with curved conditional means. A causal-learn configuration gave 0.40% and 5.40%, respectively. Both results used 256 observations and exactly two active conditioning variables.
 
 [Fresh replication](replication.csv) · [40 configurations](rates.csv) · [Paired differences](paired.csv) · [Development choices](selection.csv) · [GP pilot](gp.csv) · [Costs and warnings](cost.csv) · [Raw trials](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.1.0)

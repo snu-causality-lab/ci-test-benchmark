@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 432" role="img">
+<title>Native Type I error for each sign and conditioning dimension</title>
+<desc>Each pair shows near cancellation on the left and reinforcement on the right.</desc>
+<rect width="1090" height="432" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-variant-numeric="tabular-nums">
+<text x="20" y="33" text-anchor="start" fill="#162c44" font-size="23" font-weight="700">When two common causes cancel or reinforce each other</text>
+<text x="20" y="60" text-anchor="start" fill="#47637d" font-size="16" font-weight="400">Native Type I error at 5%   /   2,000 paired draws   /   256 observations   /   two active covariates</text>
+<text x="20" y="109" text-anchor="start" fill="#162c44" font-size="16" font-weight="700">CI test</text>
+<text x="308" y="92" text-anchor="middle" fill="#162c44" font-size="16" font-weight="700">d = 2</text>
+<text x="267" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Cancel</text>
+<text x="349" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Reinforce</text>
+<text x="478" y="92" text-anchor="middle" fill="#162c44" font-size="16" font-weight="700">d = 3</text>
+<text x="437" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Cancel</text>
+<text x="519" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Reinforce</text>
+<text x="648" y="92" text-anchor="middle" fill="#162c44" font-size="16" font-weight="700">d = 20</text>
+<text x="607" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Cancel</text>
+<text x="689" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Reinforce</text>
+<text x="818" y="92" text-anchor="middle" fill="#162c44" font-size="16" font-weight="700">d = 50</text>
+<text x="777" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Cancel</text>
+<text x="859" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Reinforce</text>
+<text x="988" y="92" text-anchor="middle" fill="#162c44" font-size="16" font-weight="700">d = 100</text>
+<text x="947" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Cancel</text>
+<text x="1029" y="114" text-anchor="middle" fill="#47637d" font-size="14" font-weight="400">Reinforce</text>
+<text x="20" y="146" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">Fisher Z</text>
+<rect x="227" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.05%</text>
+<rect x="309" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.05%</text>
+<rect x="397" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="437" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.90%</text>
+<rect x="479" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="519" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.90%</text>
+<rect x="567" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="607" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.15%</text>
+<rect x="649" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="689" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.15%</text>
+<rect x="737" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="777" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.95%</text>
+<rect x="819" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="859" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.95%</text>
+<rect x="907" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="947" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.40%</text>
+<rect x="989" y="124" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="1029" y="146" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.40%</text>
+<text x="20" y="182" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">Balanced KCI, Z ×2, λ = 1</text>
+<rect x="227" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.90%</text>
+<rect x="309" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.50%</text>
+<rect x="397" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="437" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.85%</text>
+<rect x="479" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="519" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.75%</text>
+<rect x="567" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="607" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.05%</text>
+<rect x="649" y="160" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="689" y="182" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">10.75%</text>
+<rect x="737" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="777" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">3.95%</text>
+<rect x="819" y="160" width="80" height="32" rx="3" fill="#ffcfac"/>
+<text x="859" y="182" text-anchor="middle" fill="#642b17" font-size="16" font-weight="600">31.30%</text>
+<rect x="907" y="160" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="947" y="182" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">4.55%</text>
+<rect x="989" y="160" width="80" height="32" rx="3" fill="#a23e18"/>
+<text x="1029" y="182" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="600">57.40%</text>
+<text x="20" y="218" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">OLS GCM</text>
+<rect x="227" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.25%</text>
+<rect x="309" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.25%</text>
+<rect x="397" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="437" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.15%</text>
+<rect x="479" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="519" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.15%</text>
+<rect x="567" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="607" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.00%</text>
+<rect x="649" y="196" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="689" y="218" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.00%</text>
+<rect x="737" y="196" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="777" y="218" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">7.70%</text>
+<rect x="819" y="196" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="859" y="218" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">7.70%</text>
+<rect x="907" y="196" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="947" y="218" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">13.10%</text>
+<rect x="989" y="196" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="1029" y="218" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">13.10%</text>
+<text x="20" y="254" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">Kernel ridge GCM</text>
+<rect x="227" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.00%</text>
+<rect x="309" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.05%</text>
+<rect x="397" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="437" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.85%</text>
+<rect x="479" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="519" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">5.95%</text>
+<rect x="567" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="607" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.30%</text>
+<rect x="649" y="232" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="689" y="254" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">7.55%</text>
+<rect x="737" y="232" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="777" y="254" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.05%</text>
+<rect x="819" y="232" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="859" y="254" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">8.45%</text>
+<rect x="907" y="232" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="947" y="254" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">9.20%</text>
+<rect x="989" y="232" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="1029" y="254" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">14.65%</text>
+<text x="20" y="290" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">RCoT</text>
+<rect x="227" y="268" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="290" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.10%</text>
+<rect x="309" y="268" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="290" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">6.75%</text>
+<rect x="397" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="437" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">10.85%</text>
+<rect x="479" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="519" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">10.75%</text>
+<rect x="567" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="607" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">18.00%</text>
+<rect x="649" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="689" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">18.70%</text>
+<rect x="737" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="777" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">19.05%</text>
+<rect x="819" y="268" width="80" height="32" rx="3" fill="#ffcfac"/>
+<text x="859" y="290" text-anchor="middle" fill="#642b17" font-size="16" font-weight="600">27.55%</text>
+<rect x="907" y="268" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="947" y="290" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">20.40%</text>
+<rect x="989" y="268" width="80" height="32" rx="3" fill="#ffcfac"/>
+<text x="1029" y="290" text-anchor="middle" fill="#642b17" font-size="16" font-weight="600">48.55%</text>
+<text x="20" y="326" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">KCI, empirical</text>
+<rect x="227" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="267" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">8.80%</text>
+<rect x="309" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="349" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">8.60%</text>
+<rect x="397" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="437" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">12.40%</text>
+<rect x="479" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="519" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">12.95%</text>
+<rect x="567" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="607" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">19.40%</text>
+<rect x="649" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="689" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">20.05%</text>
+<rect x="737" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="777" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">7.65%</text>
+<rect x="819" y="304" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="859" y="326" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">10.80%</text>
+<rect x="907" y="304" width="80" height="32" rx="3" fill="#dceaf9"/>
+<text x="947" y="326" text-anchor="middle" fill="#15456b" font-size="16" font-weight="600">0.65%</text>
+<rect x="989" y="304" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="1029" y="326" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.15%</text>
+<text x="20" y="362" text-anchor="start" fill="#162c44" font-size="16" font-weight="400">KCI, median XY</text>
+<rect x="227" y="340" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="267" y="362" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.30%</text>
+<rect x="309" y="340" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="349" y="362" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.50%</text>
+<rect x="397" y="340" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="437" y="362" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">11.45%</text>
+<rect x="479" y="340" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="519" y="362" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">10.65%</text>
+<rect x="567" y="340" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="607" y="362" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">20.65%</text>
+<rect x="649" y="340" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="689" y="362" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">21.55%</text>
+<rect x="737" y="340" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="777" y="362" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">7.25%</text>
+<rect x="819" y="340" width="80" height="32" rx="3" fill="#fce9bf"/>
+<text x="859" y="362" text-anchor="middle" fill="#5e3c12" font-size="16" font-weight="600">9.60%</text>
+<rect x="907" y="340" width="80" height="32" rx="3" fill="#dceaf9"/>
+<text x="947" y="362" text-anchor="middle" fill="#15456b" font-size="16" font-weight="600">0.40%</text>
+<rect x="989" y="340" width="80" height="32" rx="3" fill="#f2f4f7"/>
+<text x="1029" y="362" text-anchor="middle" fill="#172435" font-size="16" font-weight="600">2.90%</text>
+<text x="20" y="408" text-anchor="start" fill="#47637d" font-size="15" font-weight="400">Observed rejection</text>
+<rect x="227" y="387" width="162" height="31" rx="3" fill="#dceaf9"/>
+<text x="308" y="408" text-anchor="middle" fill="#15456b" font-size="15" font-weight="400">&lt;2.5%</text>
+<rect x="397" y="387" width="162" height="31" rx="3" fill="#f2f4f7"/>
+<text x="478" y="408" text-anchor="middle" fill="#172435" font-size="15" font-weight="400">2.5–7.5%</text>
+<rect x="567" y="387" width="162" height="31" rx="3" fill="#fce9bf"/>
+<text x="648" y="408" text-anchor="middle" fill="#5e3c12" font-size="15" font-weight="400">&gt;7.5–25%</text>
+<rect x="737" y="387" width="162" height="31" rx="3" fill="#ffcfac"/>
+<text x="818" y="408" text-anchor="middle" fill="#642b17" font-size="15" font-weight="400">&gt;25–50%</text>
+<rect x="907" y="387" width="162" height="31" rx="3" fill="#a23e18"/>
+<text x="988" y="408" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="400">&gt;50%</text>
+</g></svg>

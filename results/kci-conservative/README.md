@@ -26,6 +26,10 @@ Type I error columns show the observed percentage and the **upper endpoint** of 
 
 **Median XY was sensitive to the design.** It uses median widths for the joint (X, Z) and Y kernels and an empirical width for Z. Under reinforcement its power rose by 36.45 percentage points (paired 95% interval 34.35–38.55) and its null rejection rose by 2.50 points (1.75–3.30). With just 20 covariates in the [earlier grid](../kci-dimension/rates.csv), it rejected 50/240 linear nulls (20.83%) and 52/240 curved nulls (21.67%). The results at 100 covariates offer no general assurance of error control.
 
+## Does low native power imply poor separation?
+
+The distinction matters for `narrow_0.001_gamma`. Its native power was 0.05% and 0.30%. [Calibrating on separate null draws](../kci-rank-transfer/README.md) from each design raised the two estimates to 50.10% and 61.35%. Applying the cancellation cutoff under reinforcement raised Type I error to 15.1%.
+
 ## Reproduction
 
 All 176,000 calls completed. The [run record](summary.json) covers 8,000 datasets, comparisons with 32,000 archived v2.2.0 answers and 24,000 v2.5.0 answers, and 88 numerical probes. See the [v2.6.0 trial archives](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.6.0) and [replay instructions](../../docs/diagnostics-replay.md).

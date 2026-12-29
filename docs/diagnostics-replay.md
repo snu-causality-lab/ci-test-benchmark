@@ -47,3 +47,18 @@ python -m extension.kci_conservative_summary "$work/kci" "$work/replay/original/
 python -m extension.healthcare_summary "$work/models" "$work/truth" "$work/shards" \
   "$work/new-answers" "$work/network-scores-v2.5.0.csv.gz" "$work/network-tables"
 ```
+
+## Additional comparisons
+
+Use the current checkout and the same `work` directory as above. Both comparisons reuse public trials. The [KCI cutoff study](../results/kci-rank-transfer/README.md) needs the v2.2.0 and v2.6.0 KCI archives. The [HEALTHCARE comparison by class](../results/networks/healthcare-bank/classes/README.md) needs the v2.5.0 network scores and v2.6.0 HEALTHCARE answers. Pick fresh output directories for each run.
+
+```bash
+set -eu
+python -m extension.kci_rank_transfer "$work" "$work/rank-transfer" --verify
+python -m extension.healthcare_classes "$work/healthcare-answers-v2.6.0.csv.gz" \
+    "$work/network-scores-v2.5.0.csv.gz" "$work/classes"
+for f in rates.csv choices.csv contrasts.csv summary.json
+do
+    cmp "$work/classes/$f" "results/networks/healthcare-bank/classes/$f"
+done
+```

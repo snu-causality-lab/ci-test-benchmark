@@ -1,0 +1,22 @@
+{
+  "design": "Retrospective sensitivity to selecting by attained size at alpha 0.05. Keep the original grade definitions, fixed panels and inclusive reference ranks.",
+  "policies": {
+    "screened": "Complete reference, null and alternative calls and attained size from 0.025 to 0.075 inclusive.",
+    "complete": "Complete calls, irrespective of attained size.",
+    "no_cutoff_ties": "Complete calls with a unique reference cutoff and no evaluation p-value at that cutoff in the null or the alternative.",
+    "relax_standalone": "Complete for standalone tests, screened for external networks. For grades only."
+  },
+  "planning_budget": [1000, 1000],
+  "challenge_cells_sha256": "1ce4eee61c26dc9e2172e2f590219b2e9570c8e58aa21d06d886f3602cf08291",
+  "input_sha256": {
+    "suites/rating-stability.json": "250a0bf96d1af9b6b318e9e509c06e558038fe6db5eee187b702681f94b61fc1",
+    "suites/challenge-v2.json": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+    "results/rating-stability/summary.json": "698475684ab2c5f40fed21f8f45f48966df68026a04c8b84d6df2e50d3a3b03b",
+    "results/common-panel-power/coverage.csv": "c6205ca5a583a4269922cb484d300b1663d480569594f518120cf9fd2850ce27",
+    "results/common-panel-power/power.csv": "5d3b6a35a4c99d9d081a1d678c9cb0d6518d0d748ab8ca88570e33eea189f7b0",
+    "results/networks/rank-calibration/power.csv": "66dbb7a87c481953eef829284e888790bcf83b87faeac2a540aacff935ae1ac9",
+    "results/common-panel-power/conditions.csv": "65c5ce3130d7719d10816e3da172d74d5783d8c517c5b3458b43b7c340693c8f",
+    "results/networks/rank-calibration/conditions.csv": "4f3c3a21179ca374d264d7af74cd866450e4ed1d2bf6d99601d11248d0211f60",
+    "results/challenge-v2/coverage.csv": "c145203a49ba875da3aad14af379fd30e213939310defe8bec25a05bd144ed10"
+  }
+}

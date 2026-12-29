@@ -1,6 +1,6 @@
 # Mixed Randomized Conditional Independence Test (MRCIT)
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Consider for mixed endpoint and conditioning types when you can check calibratio
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="mrcit-author"></a>
 
@@ -34,11 +36,12 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 Fresh test per query, 100 Z and 10 XY Fourier features, no downsampling, LPB4/HBE, native one-hot and biweight preprocessing.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | △ [1] †<br>33.60% repeat | 8.8% | — [1] | 81.2% | +0.0 |
-| Categorical | △ [1] †<br>31.75% repeat | 8.1% | — [1] | 92.5% | +0.0 |
-| Mixed | × [5]<br>100.00% repeat | 3.8–100.0% | Weak [3] †<br>20.50% repeat<br>1/2 changed<br>1/2 unrated | 33.8% | -16.2 |
+| All | Standalone 3.8–100.0% [7] | × [7]<br>100.00% repeat | With screen · Standard [5] †<br>60.50% repeat<br>4/4 same<br>**No screen · Variable [7]** | 81.2% | +0.0 |
+| Continuous | Standalone 8.8% [1] | △ [1] †<br>33.60% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 81.2% | +0.0 |
+| Categorical | Standalone 8.1% [1] | △ [1] †<br>31.75% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 92.5% | +0.0 |
+| Mixed | Standalone 3.8–100.0% [5] | × [5]<br>100.00% repeat | With screen · Weak [3] †<br>20.50% repeat<br>1/2 changed<br>1/2 unrated<br>**No screen · Variable [5]** | 33.8% | -16.2 |
 
 **Power by design.** Omitting `mixed_cont_nominal` leaves too few comparisons to assign the mixed grade. Omitting `mixed_cont_ordinal` changes the mixed grade from Weak to Standard.
 

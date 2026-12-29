@@ -1,6 +1,6 @@
 # Randomized Conditional Correlation Test (RCoT)
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Consider for repeated continuous CI queries when dense KCI is expensive. Check t
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`rcot_causal_learn`](#rcot-causal-learn) · [`rcot_causal_learn_rff25`](#rcot-causal-learn-rff25)
 
@@ -38,13 +40,13 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [22]<br>100.00% repeat | 4.2–27.0% | Variable [29] †<br>64.45% repeat<br>1/5 changed | 28.3% | -0.3 |
+| Continuous | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | × [22]<br>100.00% repeat | With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] | 28.3% | -0.3 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
-**New evaluation, excluded from the ratings.** Native Type I error was 5.0–36.2% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Shared data, separate from the ratings.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
@@ -58,8 +60,8 @@ Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 set
 
 causal-learn Python port, standardized Gaussian random Fourier features (25 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>100.00% repeat | 7.5–95.2% | Standard [6] †<br>43.65% repeat<br>1/2 changed | 7.3% | -2.1 |
+| Continuous | Standalone 7.5–95.2% [4] | × [4]<br>100.00% repeat | With screen · Standard [6] †<br>43.65% repeat<br>1/2 changed<br>**No screen · Variable [8]** | 7.3% | -2.1 |
 
 **Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Weak.

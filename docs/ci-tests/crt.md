@@ -1,6 +1,6 @@
 # Conditional randomization test
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Use the oracle only when the conditional law of the resampled endpoint is known,
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`crt_gaussian`](#crt-gaussian) · [`crt_local_kde`](#crt-local-kde) · [`crt_local_binary`](#crt-local-binary) · [`crt_oracle`](#crt-oracle)
 
@@ -36,10 +38,11 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 199 resamples, half-split fit, homoskedastic Gaussian X|Z, maximum weighted cross-moment of linear score residuals and their squares. Requires continuous X and numeric Z design.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>92.65% repeat | 4.2–11.0% | Standard [6] †<br>45.10% repeat<br>2/2 same | 26.0% | +1.6 |
-| Mixed | △ [2] †<br>57.35% repeat | 6.2–9.0% | Standard [2] †<br>12.55% repeat<br>1/1 unrated | 29.4% | +4.7 |
+| All | Standalone 4.2–11.0% [6] | × [6]<br>94.45% repeat | With screen · Standard [8] †<br>45.00% repeat<br>3/3 same<br>**No screen · Variable [10]** | 26.0% | +3.2 |
+| Continuous | Standalone 4.2–11.0% [4] | × [4]<br>92.65% repeat | With screen · Standard [6] †<br>45.10% repeat<br>2/2 same<br>**No screen · Variable [8]** | 26.0% | +1.6 |
+| Mixed | Standalone 6.2–9.0% [2] | △ [2] †<br>57.35% repeat | With screen · Standard [2] †<br>12.55% repeat<br>1/1 unrated<br>No screen · Standard [2] | 29.4% | +4.7 |
 
 **Power by design.** Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
@@ -53,10 +56,11 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 199 resamples. same half split and statistic as Gaussian CRT. training-half OLS shift with uniform nearest-neighbor residual weights, k=max(2,ceil(n_train**0.5)) on training-standardized Z, Gaussian response bandwidth k**(-1/5)*max(local residual sample SD, 0.05*global residual sample SD), unconditional KDE for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT. continuous X.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>98.75% repeat | 4.5–12.0% | Standard [2] †<br>55.15% repeat<br>1/1 unrated | 5.0% | -1.1 |
-| Mixed | △ [3] †<br>59.65% repeat | 6.2–8.2% | Standard [2] †<br>25.95% repeat<br>1/1 unrated | 24.4% | -0.3 |
+| All | Standalone 4.5–12.0% [7] | × [7]<br>98.90% repeat | With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** | 12.2% | -1.1 |
+| Continuous | Standalone 4.5–12.0% [4] | × [4]<br>98.75% repeat | With screen · Standard [2] †<br>55.15% repeat<br>1/1 unrated<br>**No screen · Variable [8]** | 5.0% | -1.1 |
+| Mixed | Standalone 6.2–8.2% [3] | △ [3] †<br>59.65% repeat | With screen · Standard [2] †<br>25.95% repeat<br>1/1 unrated<br>No screen · Standard [4] | 24.4% | -0.3 |
 
 **Power by design.** Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
@@ -84,9 +88,10 @@ See the [paired endpoint-order comparison](../../results/endpoint-order/README.m
 
 This oracle comparison requires a known conditional law for X given Z.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [4] †<br>49.00% repeat | 3.0–6.2% | — | — | — |
-| Mixed | △ [6]<br>80.00% repeat | 1.9–5.8% | — | — | — |
+| All | Standalone 1.9–6.2% [10] | △ [10]<br>88.05% repeat | With screen · Unrated [0]<br>No screen · Unrated [0] | — | — |
+| Continuous | Standalone 3.0–6.2% [4] | ○ [4] †<br>49.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [0] | — | — |
+| Mixed | Standalone 1.9–5.8% [6] | △ [6]<br>80.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [0] | — | — |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

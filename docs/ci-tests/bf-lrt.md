@@ -1,6 +1,6 @@
 # Basis-function likelihood-ratio test (BF-LRT)
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Include BF-LRT in a mixed-data comparison when a small nonlinear basis is plausi
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
@@ -36,11 +38,12 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Explicit basis truncation 2 and ridge 1e-6. nominal indicators for ordered and unordered factors.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] †<br>57.65% repeat | 7.5% | — [1] | 80.0% | -1.2 |
-| Categorical | △ [1] †<br>32.50% repeat | 8.8% | — | — | — |
-| Mixed | × [20]<br>100.00% repeat | 1.2–37.5% | Variable [18] †<br>35.40% repeat<br>2/6 changed | 49.7% | -0.4 |
+| All | Standalone 1.2–37.5% [7]<br>Network 1.4–33.3% [15] | × [22]<br>100.00% repeat | With screen · Variable [19] †<br>36.90% repeat<br>2/7 changed<br>No screen · Variable [22] | 50.0% | -0.5 |
+| Continuous | Standalone 7.5% [1] | ○ [1] †<br>57.65% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 80.0% | -1.2 |
+| Categorical | Standalone 8.8% [1] | △ [1] †<br>32.50% repeat | With screen · Unrated [0]<br>No screen · Unrated [1] | — | — |
+| Mixed | Standalone 1.2–37.5% [5]<br>Network 1.4–33.3% [15] | × [20]<br>100.00% repeat | With screen · Variable [18] †<br>35.40% repeat<br>2/6 changed<br>No screen · Variable [20] | 49.7% | -0.4 |
 
 **Power by design.** Omitting `healthcare` or `mixed_cont_nominal` changes the overall and mixed grades from Variable to Standard.
 

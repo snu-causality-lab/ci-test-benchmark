@@ -2,6 +2,8 @@
 
 **Only 2 of 29 overall power grades passed both checks below.** Seven used at least two designs and repeated in at least 80% of the 2,000 paired bootstrap samples. Five of those seven changed when we omitted a single design. The two that held up were both Standard. No Strong or Weak grade met both criteria.
 
+A separate [sensitivity analysis](../size-selection/README.md) removes the attained-size screen. Of the two grades that passed both checks above, OLS GCM stayed Standard on its 15 network comparisons. Asymptotic G² changed from Standard to Variable when its comparison count rose from 17 to 18. The omission and bootstrap checks below use the original screen.
+
 Nine of the 38 configurations had no overall power grade. For native Type I error, 10 of 34 observed symbols repeated in fewer than 80% of samples.
 
 [Ratings and frequencies](stability.csv) · [Individual conditions](conditions.csv) · [Omit one design](omit-design.csv) · [Comparison guide](../../docs/ci-tests/README.md) · [Input and output hashes](summary.json)

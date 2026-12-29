@@ -1,6 +1,6 @@
 # Conditional distance covariance
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Use this comparison for continuous queries with nonempty Z when kernel smoothing
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="cdcsis-author"></a>
 
@@ -34,9 +36,9 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 cdcov.test package V-statistic with 99 local bootstrap draws and a Gaussian conditioning kernel. Uses the package bandwidth (bw.nrd0 as the kernel variance for d=1, diag(ks::Hpi.diag) for d=2 or 3, coordinate-wise bw.nrd for d>=4). Euclidean distances, serial native bootstrap, inclusive add-one p-value.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [2]<br>99.95% repeat | 5.6–18.1% | Weak [2] †<br>33.10% repeat<br>1/1 unrated | 25.6% | -26.2 |
+| Continuous | Standalone 5.6–18.1% [2] | × [2]<br>99.95% repeat | With screen · Weak [2] †<br>33.10% repeat<br>1/1 unrated<br>**No screen · Variable [4]** | 25.6% | -26.2 |
 
 **Power by design.** Omitting `gaussian_copula` leaves too few comparisons to assign the continuous grade.
 

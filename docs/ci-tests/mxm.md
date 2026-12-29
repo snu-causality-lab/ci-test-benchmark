@@ -1,6 +1,6 @@
 # MXM symmetric mixed regressions
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Try this model-based comparison for nominal or ordinal endpoints when the native
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
@@ -36,11 +38,12 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Native symmetric directional p merge. linear, binomial, multinomial or ordinal fits.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] †<br>56.65% repeat | 2.5% | — [1] | 95.0% | +13.7 |
-| Categorical | △ [16] †<br>65.55% repeat | 3.0–8.1% | Standard [15]<br>100.00% repeat<br>3/3 same | 57.5% | +0.7 |
-| Mixed | × [20]<br>100.00% repeat | 3.8–21.6% | Standard [15]<br>82.70% repeat<br>5/5 same | 55.5% | +0.0 |
+| All | Standalone 2.5–8.1% [7]<br>Network 3.0–21.6% [30] | × [37]<br>100.00% repeat | With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** | 55.7% | +0.6 |
+| Continuous | Standalone 2.5% [1] | ○ [1] †<br>56.65% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 95.0% | +13.7 |
+| Categorical | Standalone 8.1% [1]<br>Network 3.0–7.8% [15] | △ [16] †<br>65.55% repeat | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] | 57.5% | +0.7 |
+| Mixed | Standalone 3.8–5.6% [5]<br>Network 4.2–21.6% [15] | × [20]<br>100.00% repeat | With screen · Standard [15]<br>82.70% repeat<br>5/5 same<br>No screen · Standard [19] | 55.5% | +0.0 |
 
 Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

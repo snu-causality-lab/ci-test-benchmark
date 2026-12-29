@@ -46,6 +46,8 @@ The [replay script](../extension/replay_release.py) also verifies a checksum pin
 | `queries.json.gz` | [Original rating inputs](../results/rating-stability/README.md), restricted to the query records used to compute the grades |
 | `entry-full/` | [External adapter example](add-a-test.md) on cases 0 and 4 with Fisher Z and OLS GCM, including the generated report |
 
+For the later [analysis of the size screen](../results/size-selection/README.md#reproduce), use the current checkout with this same v2.0.0 archive. The commands rebuild both sets of grades, the shared panels, paired resampling results and the unadjusted control. They also check the grades with an independent implementation.
+
 The raw archive covers the second release and the inputs needed to reproduce the original ratings. Earlier timing studies, dependency builds and unrelated historical logs are outside its scope. A new simulation regenerates the observations from seeds. Timing and memory measurements will vary. Use the bundled trial records to reproduce published measurements.
 
 ## Install the recorded backends

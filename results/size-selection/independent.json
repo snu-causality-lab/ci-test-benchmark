@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "376a86781fbec593a8f701bb3e2680de06a85a5a44861aee300db56bcc69a832",
+  "challenge_cells_sha256": "1ce4eee61c26dc9e2172e2f590219b2e9570c8e58aa21d06d886f3602cf08291",
+  "challenge_grades": 0,
+  "checker_sha256": "138fd84721f72588715c16e964ffdcbaee2f2c9cf1e12fc1047d987ba09ded2d",
+  "grade_policies": 4,
+  "rows": {
+    "conditions.csv": 115,
+    "exclusion.csv": 4,
+    "grades.csv": 90,
+    "nulls.csv": 257,
+    "panel-power.csv": 210
+  },
+  "tables": {
+    "conditions.csv": "140fd4fb2f5deac8e0831739b69d56b78c6bb8ca559d8c8af2d3ead58efc4a68",
+    "exclusion.csv": "a092ff2644fed146485a2715975600b4586c20fc6c841181f315fcbb9a464875",
+    "grades.csv": "f377a2176c7741a5ae394b7096f4b9f996d04e179e655686c0add9fdf14b6426",
+    "nulls.csv": "841673447c4f6648cd1f4d57d3a4b8a12cb16f0974a84f6ddde9a8777c09d582",
+    "panel-power.csv": "5a4b8780085d90618f1c17377210e6e7cf05c2927b4bb7bf859ff73d5e107fd3"
+  }
+}

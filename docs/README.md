@@ -4,6 +4,7 @@ Start with the [experimental protocol](protocol.md) to understand the designs, c
 
 | Looking for | Open |
 | --- | --- |
+| Selecting a test on comparable evidence | [Shared Type I error by setting](ci-tests/README.md#native-type-i-error-on-shared-data) · [Power with and without the size screen](../results/size-selection/README.md) |
 | KCI under a sign change and repeated tuning | [Design](kci-controls-plan.md) · [Results and replay](../results/kci-controls/README.md) |
 | KCI settings as dimension grows | [Sensitivity design](kci-dimension-plan.md) · [Replication design](kci-replication-plan.md) · [Measurements](../results/kci-dimension/README.md) |
 | Second release | [Prespecified plan](evaluation-plan-v2.md) · [Results](../results/README.md#second-release) · [Download and replay](reproduction.md#replay-the-second-release) |

@@ -1,6 +1,6 @@
 # CIml
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Consider it as a prediction-based comparison for continuous or mixed inputs when
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="ciml-author"></a>
 
@@ -34,10 +36,11 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 Author CIml_sym, default model and preprocessing grid and 1,000 prediction swaps. Ten folds through n=1,000 and five thereafter, native categorical type inference, both endpoint directions with the authors' p-value combination. One joblib worker, one XGBoost thread, and seeded NumPy legacy RNG.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | △ [2]<br>98.45% repeat | 1.2% | Standard [2] †<br>62.75% repeat<br>1/1 unrated | 4.4% | +1.2 |
-| Mixed | △ [1] †<br>29.40% repeat | 8.1% | Strong [2] †<br>13.25% repeat<br>1/1 unrated | 35.0% | +10.3 |
+| All | Standalone 1.2–8.1% [3] | △ [3] †<br>75.90% repeat | With screen · Standard [4] †<br>62.30% repeat<br>1/2 changed<br>**No screen · Variable [6]** | 5.6% | +1.2 |
+| Continuous | Standalone 1.2% [2] | △ [2]<br>98.45% repeat | With screen · Standard [2] †<br>62.75% repeat<br>1/1 unrated<br>No screen · Standard [4] | 4.4% | +1.2 |
+| Mixed | Standalone 8.1% [1] | △ [1] †<br>29.40% repeat | With screen · Strong [2] †<br>13.25% repeat<br>1/1 unrated<br>**No screen · Standard [2]** | 35.0% | +10.3 |
 
 **Power by design.** Omitting `tail_coupling` changes the overall grade from Standard to Strong. Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 

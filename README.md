@@ -2,13 +2,15 @@
 
 Compare conditional independence (CI) tests on shared continuous, categorical, and mixed datasets. The benchmark measures standalone Type I error, power, completion, time, and memory. Discovery results cover PC-Stable and FCI on designed graphs and PC-Stable on simulated draws from nine published fitted networks.
 
-[Compare 38 test configurations](docs/ci-tests/README.md) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [Results on nine external networks](results/networks/README.md) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
+[Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**How reliable are the power grades?** Of 29 overall grades, seven drew on at least two designs and repeated in at least 80% of paired bootstrap samples. Five of those seven changed from Variable to Standard when one design was removed. The two that held up were both Standard. [See which designs mattered](results/rating-stability/README.md#what-changes-when-one-design-is-omitted) · [Check a method by data type](docs/ci-tests/README.md#compare-configurations)
+**Start with Type I error in a setting like yours.** At 256 observations in a linear Gaussian model, OLS GCM rejected 7.1% of nulls with two conditioning variables and 19.2% with 100. Kernel ridge GCM rejected 8.8% and 13.8% on the same draws. [See all 17 settings](docs/ci-tests/README.md#native-type-i-error-on-shared-data)
+
+**Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. The guide shows both results. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
 [Add your own CI test](docs/add-a-test.md) · [Download trial records and reproduce the tables](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
 
-For a standalone test with continuous endpoints and mixed covariates, start with the [mixed-conditioning comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). Check Type I error and completion before comparing power and cost. For graph discovery, start with [PC-Stable and FCI recovery](results/README.md#causal-discovery).
+For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
 
 ## Results at a glance
 

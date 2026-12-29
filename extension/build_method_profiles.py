@@ -241,27 +241,41 @@ def validate(profiles, catalog):
 
 INTRO = """# CI test comparison guide
 
-Choose a query type, then open the method page to see which conditions were measured. Check Type I error and failed calls before comparing power and cost. Method pages include suggested use cases, limitations, benchmark settings, and links to the results.
+[Continuous](#continuous-inputs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [How to read the ratings](#how-to-read-the-ratings)
 
-**Native Type I error at 5%** uses ○ for near the target across eligible settings, △ for other patterns, and × for observed overrejection. **Calibrated power** uses inclusive reference ranks across all rating suites. The comparison is relative to other methods on the same alternative. Brackets count null settings for size and matched alternatives for power. A dash indicates insufficient evidence. [Rating rules](#how-to-read-the-ratings) · [How ties affect the comparison](../../results/networks/rank-calibration/README.md)
+Choose a row close to your data and compare rejection rates under conditional independence. Open a method name for assumptions, tuning, power and costs. Check whether the methods saw the same conditions before comparing their ranges.
 
 [Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Calibrated power on common conditions](../../results/common-panel-power/README.md) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
+
+## Native Type I error on shared data
+
+The target is **5%**. Within each row, every method received the same {draws} null datasets and completed every call. Rates use each test’s own p-values before reference calibration. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
+
+[Designs and assumptions](../evaluation-plan-v2.md#new-standalone-comparisons) · [Pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Paired differences from the first test in each table](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
+
+{shared}
+
+## Compare configurations
+
+**Read across a row to see where a configuration was tested.** The shared ranges link to the comparisons above. Earlier standalone simulations, [external network queries](../../results/networks/README.md) and [designed graph queries](../../results/discovery/recovery.csv) cover different conditions by method. Each range gives the lowest and highest native Type I error, with the number of settings in brackets. A dash means no eligible result here.
+
+**Example.** The earlier OLS GCM results cover three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. OLS GCM rejected more often than kernel ridge GCM under the null in [11 of the 12 shared continuous settings](#continuous-inputs).
+
+**Removing the size screen changes {changed} of {graded} overall power grades**, including {weak}. [CMIknnMixed](cmiknnmixed.md) gains enough comparisons for a first grade. The shared panels above and the [larger graph study](../../results/large-graphs/README.md) remain separate from both calculations.
+
+{screen}
 
 {stability}
 
 Of the 29 overall power grades, seven met both the repeat and design count thresholds. **Five of those seven changed from Variable to Standard when one design was omitted.** [See which designs mattered](../../results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
-The [new standalone panels](../../results/challenge-v2/README.md) and [larger graph comparisons](../../results/large-graphs/README.md) are separate evaluations. They do not contribute to these ratings.
-
-## Compare configurations
-
 """
 
 RUBRIC = """## How to read the ratings
 
-**Native size at nominal 5%.** ○ means every eligible null estimate was between 2.5% and 7.5%. × flags at least one setting where rejection was at least 10% even if every failed call is counted as a nonrejection, with a pointwise 95% lower interval above 5% among valid answers. △ covers other patterns, including conservative rates. An eligible row has at least 95% completion. A symbol can summarize a single setting. The designed-graph range comes from [fully completed fixed-query trials in the PC-Stable and FCI study](../../results/discovery/recovery.csv).
+**Historical native size at 5%.** Method pages retain the original symbols for the earlier standalone and external network studies. ○ means every eligible null estimate was between 2.5% and 7.5%. × flags at least one setting where rejection was at least 10% even if every failed call is counted as a nonrejection, with a pointwise 95% lower interval above 5% among valid answers. △ covers other patterns, including conservative rates. An eligible row has at least 95% completion. A symbol can summarize a single setting. The designed-graph range comes from [fully completed fixed-query trials in the PC-Stable and FCI study](../../results/discovery/recovery.csv).
 
-**Power after calibration.** We compare the same alternative at the same strength, sample size, and query workload within each run. A configuration needs complete null and alternative results and an attained calibrated Type I error from 2.5% to 7.5%. At least three eligible method families must be present. The reference is the median of their family medians. Strong and Weak mean the median power difference is at least +10 or at most −10 percentage points. Standard covers the middle. Variable takes precedence when both a gain and a loss reach 10 points across the comparisons. — means fewer than two comparisons or unavailable evidence. Oracle tests are excluded from the rankings. Relative power can be high when absolute power is low.
+**Power after calibration.** We compare the same alternative at the same strength, sample size, and query workload within each run. Both rules require complete null and alternative results and at least three eligible method families. The original screen also requires an attained calibrated Type I error from 2.5% to 7.5%. We recompute the reference under each rule as the median of the eligible family medians. Strong and Weak mean the median power difference is at least +10 or at most −10 percentage points. Standard covers the middle. Variable takes precedence when both a gain and a loss reach 10 points across the comparisons. Unrated means fewer than two comparisons. Oracle tests are excluded from the rankings. Relative power can be high when absolute power is low.
 
 **Ties and coverage.** A reference p-value tied with the test p-value counts against rejection. When many values tie at the minimum, the smallest attainable rank can exceed 5%. External networks use pooled reference queries from other draws of the same fitted network. These queries can share observations. The [comparison by calibration rule](power-by-rule.csv) shows grades and comparison counts under inclusive ranks and the original fractional boundary on networks.
 
@@ -303,6 +317,25 @@ def stability_rows(ratings, deletions):
         if removed[key] != int(row["power_comparisons"]) or len(row["omissions"]) != int(row["power_designs"]):
             raise ValueError(f"Incomplete power omissions for {key}")
     return rows
+
+
+def screening_rows(ratings, comparisons):
+    """Join the sensitivity results only if they reproduce the historical screen."""
+    joined = {}
+    for row in comparisons:
+        key = row["method"], row["input_type"]
+        if key not in ratings or key in joined:
+            raise ValueError(f"Unmatched or duplicate size comparison for {key}")
+        original = ratings[key]
+        count, complete = int(row["screened_comparisons"]), int(row["complete_comparisons"])
+        if (row["screened"] != original["observed_power_grade"] or count != int(original["power_comparisons"])
+                or complete < count or (complete < 2) != (row["complete"] == "—")
+                or row["complete"] not in {"—", "Standard", "Weak", "Strong", "Variable"}):
+            raise ValueError(f"Inconsistent power comparison for {key}")
+        joined[key] = dict(original, complete=row["complete"], complete_comparisons=complete)
+    if joined.keys() != ratings.keys():
+        raise ValueError("Incomplete size comparisons")
+    return joined
 
 
 def omission_label(row):
@@ -356,57 +389,153 @@ def annotate(size, power, row):
         flag = " †" if agreement < .80 or designs < 2 else ""
         return f"{value}{flag}<br>{agreement:.2%} repeat"
     result = label(power, "power")
-    if row["observed_power_grade"] != "—":
+    grade = row["observed_power_grade"]
+    complete = row["complete"]
+    if grade != "—":
         result += "<br>" + omission_label(row)
-    return label(size, "native"), result
+    else:
+        result = f"Unrated [{row['power_comparisons']}]"
+    alternative = f"No screen · {complete if complete != '—' else 'Unrated'} [{row['complete_comparisons']}]"
+    if grade != "—" and grade != complete:
+        alternative = f"**{alternative}**"
+    return label(size, "native"), f"With screen · {result}<br>{alternative}"
 
 
-STABILITY = ("**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. "
+SCREEN = ("**Calibrated power.** *With screen* requires an observed Type I error after calibration of "
+          "2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible "
+          "comparisons. Removing the screen can add alternatives. The reference median can change even "
+          "if a test keeps the same comparisons. Bold marks a change between two grades. "
+          "[How the screen affects coverage](../../results/size-selection/README.md) · "
+          "[Grades and counts](../../results/size-selection/grades.csv)")
+
+
+STABILITY = ("**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. "
              "**†** flags a rating based on one design or repeated in fewer than 80% of samples. "
-             "A high percentage can also reflect consistent overrejection.\n\n"
-             "**Power grades after omitting one design.** We remove each contributing generator group or fitted "
+             "A high percentage describes stability within the sampled designs.\n\n"
+             "**Screened power grades after omitting one design.** We remove each contributing generator group or fitted "
              "network in turn. Fractions count omissions that changed the grade or left too few comparisons "
              "(unrated). *Same* means every omission preserved the grade. "
              "[Results by design](../../results/rating-stability/omit-design.csv) · "
              "[How to interpret the counts](../../results/rating-stability/README.md)")
 
 
-def index(profiles, catalog, by_method, diffs, graph_rates, stability):
+def native_sources(nulls):
+    sources = defaultdict(list)
+    for r in nulls:
+        sources["Network" if r.source == "External networks" else "Standalone"].append(r.rate)
+    return "<br>".join(f"{label} {rate_range(rates)} [{len(rates)}]"
+                       for label, rates in sources.items()) or "—"
+
+
+def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh):
     rows = []
     for profile in profiles:
         for method in profile["ids"]:
             records = by_method[method]
-            measured = "/".join(kind for kind in PANELS if any(r.panel == kind for r in records)) or "—"
-            title = f"[{catalog[method]['label']}]({profile['slug']}.md)"
-            size, power, _, _ = scope(records, diffs)
-            size, power = annotate(size, power, stability[method, "All"])
+            measured = ", ".join(kind for kind in PANELS if any(r.panel == kind for r in records)) or "—"
+            title = f"[{catalog[method]['label']}]({profile['slug']}.md#{anchor(method)})"
+            size, power, nulls, _ = scope(records, diffs)
+            _, power = annotate(size, power, stability[method, "All"])
             sensitivity = profile.get("configuration_sensitivity", {}).get(method, profile["sensitivity"])
+            if method == "kci_rbf_median":
+                sensitivity = link("Sensitive in 40-setting study", "results/kci-dimension/README.md")
             settings = profile.get("configuration_settings", {}).get(method, profile["settings"])
-            rows.append((title, measured, profile["structure"], settings,
-                         sensitivity, size, rate_range(graph_rates[method]), power))
-    return INTRO.format(stability=STABILITY) + md_table(("Configuration", "Measured inputs", "Working model or statistic",
-                             "Settings to check", "Tuning sensitivity", "Native size in rating suites",
-                             "Type I on designed graphs",
-                             "Calibrated power"), rows) + "\n\n" + RUBRIC
+            tuning = sensitivity if method in ("fisher_z", "gcm_linear") else f"{settings}<br>{sensitivity}"
+            matched = "<br>".join(f"[{kind.title()} {rates}](#{slug}) [{count}]"
+                                  for kind, slug, rates, count in fresh[method])
+            graph = graph_rates[method]
+            rows.append((f"{title}<br>{measured}", matched or "—", native_sources(nulls),
+                         f"{rate_range(graph)} [{len(graph)}]" if graph else "—", power,
+                         tuning, profile["structure"]))
+    graded = [r for (_, kind), r in stability.items() if kind == "All" and r["observed_power_grade"] != "—"]
+    changed = [r for r in graded if r["observed_power_grade"] != r["complete"]]
+    weak = sum(r["observed_power_grade"] == "Weak" for r in graded)
+    moved = sum(r["observed_power_grade"] == "Weak" for r in changed)
+    weak_count = f"all {weak}" if moved == weak else f"{moved} of {weak}"
+    intro = INTRO.format(stability=STABILITY, shared=shared, draws=plan["evaluation"], screen=SCREEN,
+                         graded=len(graded), changed=len(changed),
+                         weak=f"{weak_count} Weak grades")
+    return intro + md_table(("Configuration and earlier inputs", "Shared Type I", "Earlier Type I",
+                             "Designed graph Type I", "Calibrated power", "Settings and sensitivity",
+                             "Working model or statistic"), rows) + "\n\n" + RUBRIC
 
 
-def fresh_panels():
-    """Keep the public evaluation separate from the original grading data."""
-    nulls = defaultdict(list)
-    for row in read_csv("results/challenge-v2/rates.csv"):
-        if row["split"] == "null":
-            nulls[row["method"], row["panel"]].append(row)
+DESIGNS = {
+    "linear": ("continuous", "Linear"),
+    "curved": ("continuous", "Curved"),
+    "small_noise": ("continuous", "Curved, small noise"),
+    "student": ("continuous", "Curved, Student t(3)"),
+    "binary": ("categorical", "Binary"),
+    "penguins_cc": ("mixed", "Continuous / continuous"),
+    "penguins_cn": ("mixed", "Continuous / binary"),
+    "penguins_nn": ("mixed", "Binary / binary"),
+}
+SHORT_NAMES = {
+    "fisher_z": "Fisher Z", "gcm_linear": "OLS GCM", "gcm_krr": "Kernel ridge GCM",
+    "rcot_causal_learn": "RCoT", "kci_rbf_median": "Dense median KCI",
+    "g2_stratified_asymptotic": "Asymptotic G²", "g2_stratified_perm": "Permutation G²",
+    "dg_lrt_tetrad": "DG LRT", "gfcm_author": "GFCM", "ffci_tetrad": "FFCI",
+    "kci_rbf_delta": "RBF × equality KCI",
+}
+SHARED_PANELS = {
+    "continuous": ("Continuous inputs", "Design",
+                   "Only two variables affect the endpoints. Additional columns are irrelevant. "
+                   "The two effects nearly cancel in the linear design. See the "
+                   "[sign reversal study](../../results/kci-controls/README.md) for a stronger marginal association."),
+    "categorical": ("Categorical inputs", "Design",
+                    "Both endpoints and all conditioning variables are binary. The number of possible "
+                    "conditioning strata rises from four to 64."),
+    "mixed": ("Mixed covariates", "X / Y",
+              "The endpoints are simulated. The conditioning variables are two measurements and two "
+              "nominal attributes from the [Palmer penguins data](../../extension/challenge-data/README.md)."),
+}
+
+
+def challenge_nulls(plan, rows):
+    """Require one complete evaluation null rate per planned case and configuration."""
+    expected = {(i, method): (family, n, d, DESIGNS[family][0])
+                for i, (family, n, d) in enumerate(plan["cases"])
+                for method in plan["panels"][DESIGNS[family][0]]}
+    rates = {}
+    for row in rows:
+        if row["split"] != "null":
+            continue
+        key = int(row["case"]), row["method"]
+        design = row["family"], int(row["n"]), int(row["dz"]), row["panel"]
+        rate = float(row["native_rate"])
+        if (key in rates or expected.get(key) != design or not 0 <= rate <= 1
+                or not int(row["scheduled"]) == int(row["completed"]) == plan["evaluation"]):
+            raise ValueError(f"Duplicate or invalid challenge null {key}")
+        rates[key] = rate
+    if rates.keys() != expected.keys() or plan["alpha"] != .05:
+        raise ValueError("Expected the complete challenge panel at 5%")
+    return rates
+
+
+def fresh_panels(plan, owners):
+    """Tables and ranges use the same rows, separate from the historical rating inputs."""
+    rates = challenge_nulls(plan, read_csv("results/challenge-v2/rates.csv"))
+    sections = []
     summaries = defaultdict(list)
-    for (method, panel), rows in sorted(nulls.items()):
-        rates = rate_range([float(r["native_rate"]) for r in rows])
-        summaries[method].append(f"{rates} across {len(rows)} {panel} settings")
-    return summaries
+    for kind, (heading, label, note) in SHARED_PANELS.items():
+        methods = plan["panels"][kind]
+        cases = [(i, DESIGNS[family][1], n, d) for i, (family, n, d) in enumerate(plan["cases"])
+                 if DESIGNS[family][0] == kind]
+        titles = [f"[{SHORT_NAMES[m]}]({owners[m]}.md#{anchor(m)})" for m in methods]
+        rows = [(name, n, d, *(f"{rates[i, m]:.1%}" for m in methods)) for i, name, n, d in cases]
+        sections.extend([f"### {heading}", note, md_table((label, "n", "d", *titles), rows)])
+        for method in methods:
+            span = rate_range([rates[i, method] for i, *_ in cases])
+            summaries[method].append((kind, heading.lower().replace(" ", "-"), span, len(cases)))
+    return "\n\n".join(sections), summaries
 
 
 def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh):
     body = [
         f"# {profile['title']}",
-        "[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)",
+        "[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · "
+        "[Compare all configurations](README.md#compare-configurations) · "
+        "[Rating rules](README.md#how-to-read-the-ratings)",
         "## When to try it",
         profile["fit"],
         f"**Working model or statistic.** {profile['structure'].rstrip('.')}.",
@@ -416,7 +545,11 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         " · ".join(link(item["label"], item["path"]) for item in profile["evidence"]),
         f"**Tuning.** {profile['sensitivity_note']}",
         "## Results by configuration and input type",
-        "The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.",
+        "The tables cover the earlier standalone simulations and external network queries. "
+        "The historical size symbol summarizes eligible null settings at 5%. The median power, difference "
+        "in percentage points from the matched family median, repeat percentages and omissions use "
+        "the original ratings. [Individual rates and completion counts](evidence.csv)",
+        SCREEN,
     ]
     body.append(STABILITY)
     if profile["slug"] == "kci":
@@ -451,30 +584,30 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         if config["oracle"] == "True":
             body.append("This oracle comparison requires a known conditional law for X given Z.")
         summary = []
-        for kind in PANELS:
-            rows = [r for r in records if r.panel == kind]
-            if not rows:
-                continue
+        scopes = [kind for kind in PANELS if any(r.panel == kind for r in records)]
+        if len(scopes) > 1:
+            scopes.insert(0, "All")
+        for kind in scopes:
+            rows = [r for r in records if kind == "All" or r.panel == kind]
             size, power, nulls, ranked = scope(rows, diffs)
             size, power = annotate(size, power, stability[method, kind])
-            native = rate_range([r.rate for r in nulls])
+            native = native_sources(nulls)
             actual_power = f"{100*median(r.rate for r in ranked):.1f}%" if ranked else "—"
             delta = f"{100*median(diffs[r.key] for r in ranked):+.1f}" if ranked else "—"
-            summary.append((kind, size, native, power, actual_power, delta))
+            summary.append((kind, native, size, power, actual_power, delta))
         if summary:
-            body.append(md_table(("Inputs", "Native size", "Native Type I error range", "Calibrated power",
+            body.append(md_table(("Inputs", "Native Type I by source", "Historical size", "Calibrated power",
                                   "Median calibrated power", "Median difference"), summary))
-            scopes = [r[0] for r in summary]
-            if len(scopes) > 1:
-                scopes.insert(0, "All")
             notes = omission_notes(stability[method, kind] for kind in scopes)
             if notes:
                 body.append("**Power by design.** " + notes)
         else:
             body.append("The rating sources have no comparable rows for this configuration.")
         if fresh[method]:
-            body.append("**New evaluation, excluded from the ratings.** Native Type I error was "
-                        + " and ".join(fresh[method]) + ". "
+            ranges = [f"[{span} across {count} {kind} settings](README.md#{slug})"
+                      for kind, slug, span, count in fresh[method]]
+            body.append("**Shared data, separate from the ratings.** Native Type I error was "
+                        + " and ".join(ranges) + ". "
                         "[Designs and findings](../../results/challenge-v2/README.md) · "
                         "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
         if graph_rates[method]:
@@ -555,11 +688,13 @@ def render(destination):
     destination.mkdir(parents=True, exist_ok=True)
     graph_rates = graph_null_rates()
     resources = resource_tables()
-    fresh = fresh_panels()
+    plan = json.loads((ROOT / "suites/challenge-v2.json").read_text(encoding="utf-8"))
+    shared, fresh = fresh_panels(plan, owners)
     stability = stability_rows(read_csv("results/rating-stability/stability.csv"),
                                read_csv("results/rating-stability/omit-design.csv"))
-    (destination / "README.md").write_text(index(profiles, catalog, by_method, diffs, graph_rates, stability),
-                                         encoding="utf-8")
+    stability = screening_rows(stability, read_csv("results/size-selection/grades.csv"))
+    guide = index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh)
+    (destination / "README.md").write_text(guide, encoding="utf-8")
     for profile in profiles:
         (destination / f"{profile['slug']}.md").write_text(
             profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh),

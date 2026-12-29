@@ -1,0 +1,22 @@
+{
+  "manifest_sha256": "ce59a592f81d78755fb0151cacb0547ec316f4d9dca0f88c410be32f25a061cc",
+  "archive_sha256": "376a86781fbec593a8f701bb3e2680de06a85a5a44861aee300db56bcc69a832",
+  "challenge_cells_sha256": "1ce4eee61c26dc9e2172e2f590219b2e9570c8e58aa21d06d886f3602cf08291",
+  "grade_rows": 90,
+  "guide_rates_verified": 1736,
+  "panel_rows": 115,
+  "sources": {
+    "size_selection.py": "56281250156adff8f1eebaf43c4bb4b5b1442e61be8c418167003dea0c435627",
+    "build_method_profiles.py": "bb00a4903354a6c485bd59ded9bb06284678087d96210a19b082cdfeedbe79cb",
+    "rating_stability.py": "76173354b45467ea11c3be6ead63095d4d03bbcc2a5f28506057c01ac4fbe371",
+    "rating_inputs.py": "ba5470663a8606c5b91d7f6b4f3d34562d01039bd1b26754eac7f4e9172bc475",
+    "common_panel_power.py": "edec657573b8f72afe3f1df2b64bb63877f3b241ec2b40dabaa82c5dff8831a6"
+  },
+  "tables": {
+    "grades.csv": "f377a2176c7741a5ae394b7096f4b9f996d04e179e655686c0add9fdf14b6426",
+    "conditions.csv": "140fd4fb2f5deac8e0831739b69d56b78c6bb8ca559d8c8af2d3ead58efc4a68",
+    "panel-power.csv": "5a4b8780085d90618f1c17377210e6e7cf05c2927b4bb7bf859ff73d5e107fd3",
+    "nulls.csv": "841673447c4f6648cd1f4d57d3a4b8a12cb16f0974a84f6ddde9a8777c09d582",
+    "exclusion.csv": "a092ff2644fed146485a2715975600b4586c20fc6c841181f315fcbb9a464875"
+  }
+}

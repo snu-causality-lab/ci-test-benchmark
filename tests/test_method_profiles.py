@@ -3,8 +3,8 @@ from dataclasses import replace
 import pytest
 
 from extension.build_method_profiles import (
-    Cell, omission_label, power_grade, rank_evidence, read_csv, reference_differences,
-    render, stability_rows,
+    Cell, GUIDE, challenge_nulls, omission_label, power_grade, rank_evidence, read_csv,
+    reference_differences, render, screening_rows, stability_rows,
 )
 
 
@@ -64,6 +64,32 @@ def test_design_sensitivity_in_the_overall_guide():
     assert omission_label(ratings["ciml_author", "Mixed"]) == "1/1 unrated"
 
 
+def test_screening_comparison_checks_each_historical_grade_and_count():
+    base = dict(method="demo", input_type="All", observed_power_grade="Weak", power_comparisons="2")
+    ratings = {("demo", "All"): base}
+    row = dict(method="demo", input_type="All", screened="Weak", screened_comparisons="2",
+               complete="Standard", complete_comparisons="4")
+    joined = screening_rows(ratings, [row])
+    assert joined["demo", "All"]["complete"] == "Standard"
+    for broken in ([], [row, row], [dict(row, input_type="Continuous")],
+                   [dict(row, screened="Variable")], [dict(row, screened_comparisons="3")],
+                   [dict(row, complete_comparisons="1")], [dict(row, complete="—")],
+                   [dict(row, complete="Unknown")]):
+        with pytest.raises(ValueError):
+            screening_rows(ratings, broken)
+
+
+def test_guide_separates_changed_power_grades_from_newly_rated_tests():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    assert "13 of 29" in guide and "all 4 Weak" in guide
+    assert guide.count("**No screen") == 13
+    assert "With screen · Unrated [1]<br>No screen · Standard [4]" in guide
+    split = (GUIDE / "splitkci.md").read_text(encoding="utf-8")
+    assert "With screen · Weak [4]" in split and "**No screen · Standard [8]**" in split
+    gfcm = (GUIDE / "gfcm.md").read_text(encoding="utf-8")
+    assert "**No screen · Variable [18]**" in gfcm and "No screen · Variable [60]" in gfcm
+
+
 def test_rank_evidence_only_replaces_calibrated_network_rows_on_identical_draw_counts():
     standalone = cell("a", "null", .05)
     original = replace(standalone, source="External networks")
@@ -77,9 +103,45 @@ def test_rank_evidence_only_replaces_calibrated_network_rows_on_identical_draw_c
             rank_evidence(cells, wrong)
 
 
-def test_all_profiles_rebuild_byte_for_byte(tmp_path):
-    from extension.build_method_profiles import GUIDE
+def test_shared_nulls_require_the_complete_matched_panel():
+    plan = dict(cases=[["linear", 100, 2]], panels={"continuous": ["a", "b"]},
+                evaluation=20, alpha=.05)
+    a = dict(case="0", family="linear", n="100", dz="2", panel="continuous", method="a",
+             split="null", scheduled="20", completed="20", native_rate="0.05")
+    b = dict(a, method="b", native_rate="0.25")
+    rows = [b, dict(a, split="local_3", native_rate="1.0"), a]
+    assert challenge_nulls(plan, rows) == {(0, "a"): .05, (0, "b"): .25}
+    for broken in ([a], [a, b, b], [a, dict(b, method="c")], [a, dict(b, split="reference")],
+                   [a, dict(b, completed="19")], [a, dict(b, panel="mixed")],
+                   [a, dict(b, dz="3")], [a, dict(b, native_rate="nan")]):
+        with pytest.raises(ValueError):
+            challenge_nulls(plan, broken)
 
+
+def test_guide_separates_matched_rates_from_historical_ratings():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    shared, configurations = guide.split("## Compare configurations")
+    table, _ = configurations.split("## How to read the ratings")
+    designs = [line for line in shared.splitlines() if line.startswith("| ") and "%" in line]
+    assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80
+    assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% |" in shared
+    assert "| Binary | 256 | 6 | 77.5% | 5.8% |" in shared
+    assert "| Binary / binary | 256 | 4 |" in shared
+    assert "○" not in table and "△" not in table
+    ols, krr, dense = [next(line for line in table.splitlines() if suffix in line) for suffix in
+                       ("gcm.md#gcm-linear)", "gcm.md#gcm-krr)", "kci.md#kci-rbf-median)")]
+    assert "7.1–100.0%" in ols and "Network 3.8–7.3% [15]" in ols
+    assert "5.4–36.7%" in krr and "Standalone 3.8–11.8% [8]" in krr
+    assert "2.9–100.0%" in dense and "results/kci-dimension" in dense
+    assert "Unmeasured" not in dense
+    gcm = (GUIDE / "gcm.md").read_text(encoding="utf-8")
+    assert "○ [15] †<br>31.60% repeat" in gcm and "× [8]<br>98.95% repeat" in gcm
+    assert "README.md#continuous-inputs" in gcm
+    gfcm = (GUIDE / "gfcm.md").read_text(encoding="utf-8")
+    assert "| All |" in gfcm and "Variable [51]<br>82.00% repeat<br>1/14 changed" in gfcm
+
+
+def test_all_profiles_rebuild_byte_for_byte(tmp_path):
     configs, profiles, evidence = render(tmp_path)
     assert configs > profiles > 0 and evidence > configs
     expected = {p.name for p in GUIDE.iterdir() if p.suffix in {".md", ".csv"}}

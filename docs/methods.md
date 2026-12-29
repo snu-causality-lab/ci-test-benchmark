@@ -1,6 +1,8 @@
 # Choosing a conditional independence test
 
-[Compare configurations](ci-tests/README.md) for Type I error, calibrated power, tuning sensitivity, and method-specific use cases. The guide uses inclusive reference ranks for power. To compare every candidate on the same eligible conditions, use the [external network panels](../results/networks/rank-calibration/README.md) or the [standalone panels](../results/common-panel-power/README.md).
+[Check Type I error on shared data](ci-tests/README.md#native-type-i-error-on-shared-data) or [browse all configurations](ci-tests/README.md#compare-configurations) for tuning, assumptions and costs. The earlier studies cover different settings for different methods. To hold the candidates fixed, use the [external network panels](../results/networks/rank-calibration/README.md) or [standalone panels](../results/common-panel-power/README.md).
+
+**Read the two power grades together.** The first uses alternatives for which the observed null rejection rate after calibration was 2.5–7.5%. The second uses all complete results. A change can reflect different competitors, different alternatives or both. If they disagree, inspect the [per-condition rates and coverage](../results/size-selection/README.md#which-comparisons-survive) before choosing a test.
 
 ## Choose a CI test
 

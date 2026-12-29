@@ -1,6 +1,6 @@
 # Kernel Conditional Independence (KCI)
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -22,11 +22,13 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 [`kci_rbf_median`](#kci-rbf-median) · [`kci_causal_learn`](#kci-causal-learn) · [`kci_causal_learn_0138`](#kci-causal-learn-0138) · [`kci_causal_learn_median`](#kci-causal-learn-median) · [`kci_causal_learn_gp`](#kci-causal-learn-gp) · [`kci_rbf_delta`](#kci-rbf-delta)
 
@@ -38,11 +40,11 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized Gram ridge 0.001, full dense gamma moments, HSIC for empty Z.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] †<br>59.00% repeat | 7.5% | — | — | — |
+| Continuous | Standalone 7.5% [1] | ○ [1] †<br>59.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [1] | — | — |
 
-**New evaluation, excluded from the ratings.** Native Type I error was 2.9–100.0% across 12 continuous settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Shared data, separate from the ratings.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)
 
@@ -54,9 +56,9 @@ standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized 
 
 Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [8]<br>100.00% repeat | 3.1–31.5% | Variable [12] †<br>68.60% repeat<br>1/2 changed | 9.8% | +0.8 |
+| Continuous | Standalone 3.1–31.5% [8] | × [8]<br>100.00% repeat | With screen · Variable [12] †<br>68.60% repeat<br>1/2 changed<br>No screen · Variable [16] | 9.8% | +0.8 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
@@ -82,9 +84,9 @@ The [Gaussian PC-Stable results](../../results/graph-gaussian/README.md) include
 
 Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [4]<br>99.40% repeat | 4.2–12.5% | Standard [8] †<br>59.70% repeat<br>1/2 changed | 39.0% | +6.7 |
+| Continuous | Standalone 4.2–12.5% [4] | × [4]<br>99.40% repeat | With screen · Standard [8] †<br>59.70% repeat<br>1/2 changed<br>No screen · Standard [8] | 39.0% | +6.7 |
 
 **Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Strong.
 
@@ -108,14 +110,15 @@ The [bandwidth sensitivity experiment](../../results/sensitivity/README.md#which
 
 Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal columns use equality.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | ○ [1] †<br>59.00% repeat | 7.5% | — | — | — |
-| Categorical | △ [1] †<br>33.40% repeat | 8.1% | — | — | — |
-| Mixed | × [5]<br>81.55% repeat | 5.6–11.2% | Weak [2] †<br>15.75% repeat<br>2/2 unrated | 55.6% | -11.9 |
+| All | Standalone 5.6–11.2% [7] | × [7]<br>86.75% repeat | With screen · Weak [2] †<br>14.55% repeat<br>2/2 unrated<br>**No screen · Standard [7]** | 55.6% | -11.9 |
+| Continuous | Standalone 7.5% [1] | ○ [1] †<br>59.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [1] | — | — |
+| Categorical | Standalone 8.1% [1] | △ [1] †<br>33.40% repeat | With screen · Unrated [0]<br>No screen · Unrated [1] | — | — |
+| Mixed | Standalone 5.6–11.2% [5] | × [5]<br>81.55% repeat | With screen · Weak [2] †<br>15.75% repeat<br>2/2 unrated<br>**No screen · Standard [5]** | 55.6% | -11.9 |
 
 **Power by design.** Omitting `mixed_cont_nominal` or `mixed_nominal_nominal` leaves too few comparisons to assign the overall and mixed grades.
 
-**New evaluation, excluded from the ratings.** Native Type I error was 7.9–10.4% across 3 mixed settings. [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Shared data, separate from the ratings.** Native Type I error was [7.9–10.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

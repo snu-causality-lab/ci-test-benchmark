@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+The [power sensitivity analysis](../results/size-selection/README.md#reproduce) uses [archived ranks and panel selection](size_selection.py), [challenge controls and paired resampling](challenge_diagnostics.py), and an [independent rank and grade check](check_size_selection.py).
+
 The [KCI follow-up](../results/kci-controls/README.md) pairs [linear sign changes](kci_controls.py) and estimates [rejection differences](kci_controls_summary.py). A [separate analysis](kci_reselection.py) repeats tuning on the archived grid. [Numerical checks](check_kci_controls.py) · [Scalar selection check](check_kci_reselection.py) · [Figure](plot_kci_controls.py) · [Trial replay](replay_kci_controls.py)
 
 The [KCI dimension study](../results/kci-dimension/README.md) uses the [paired grid](kci_dimension.py), [kernel settings](kci_grid.py), [selection and intervals](kci_inference.py), [independent numerical checks](check_kci_dimension.py), [replication](kci_replication.py) and [archive replay](replay_kci.py).

@@ -1,6 +1,6 @@
 # FastKCI
 
-[Compare all configurations](README.md) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -20,11 +20,13 @@ Consider the recorded implementation if dense KCI memory is the bottleneck. Comp
 
 ## Results by configuration and input type
 
-The native Type I error range covers eligible null settings. Calibrated power uses eligible matched comparisons. The difference is in percentage points from the matched family median. Brackets count settings. The [case-level CSV](evidence.csv) gives individual rates, completion counts, and source tables.
+The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Repeat** shows how often the rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage can also reflect consistent overrejection.
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
 
-**Power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
+**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
+
+**Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
 <a name="fastkci-author"></a>
 
@@ -34,9 +36,9 @@ The native Type I error range covers eligible null settings. Calibrated power us
 
 author package defaults: 10 mixture components, 8 partition draws, Dirichlet concentration 500 per component, empirical Gaussian widths, conditioning ridge 0.001, 5000 spectral null draws with a strict upper-tail count, no GP width tuning, and GP likelihoods for partition weights. Conditional blocks below six rows are skipped by the package. Empty Z uses FastKCI_UInd. The adapter sequences joblib tasks on one thread and supplies a legacy NumPy seed.
 
-| Inputs | Native size | Native Type I error range | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | × [2]<br>100.00% repeat | 19.4–32.5% | Weak [2] †<br>41.70% repeat<br>1/1 unrated | 13.1% | -38.7 |
+| Continuous | Standalone 19.4–32.5% [2] | × [2]<br>100.00% repeat | With screen · Weak [2] †<br>41.70% repeat<br>1/1 unrated<br>**No screen · Standard [4]** | 13.1% | -38.7 |
 
 **Power by design.** Omitting `gaussian_copula` leaves too few comparisons to assign the continuous grade.
 

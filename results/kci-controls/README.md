@@ -6,6 +6,8 @@
 
 [![CI-null rejection across three designs, with the paired difference between the two linear designs](controls.svg)](controls.csv)
 
+The [earlier dimension study](../challenge-v2/README.md#what-happens-if-we-ignore-z) uses near cancellation in each linear setting. Its unadjusted Fisher Z comparison provides context for interpreting performance on that design.
+
 ## What changed?
 
 Each of 12,000 fresh datasets has 256 observations and 100 independent Gaussian covariates. Only the first two, A and B, affect the conditional means. In both linear models the mean of X is 0.6A − 0.3B. For Y we used two equations.

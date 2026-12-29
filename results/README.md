@@ -4,10 +4,12 @@
 
 | Question | Evidence |
 | --- | --- |
-| What if each regression chooses its penalty by prediction error? | [Five-fold cross-validation and fixed penalties](paired-grid/cv/README.md) |
+| What if each regression chooses its penalty by prediction error? | [Five-fold cross-validation and fixed penalties](paired-grid/cv/README.md) · [Kernel widths and lasso](paired-grid/model/README.md) |
 | Does increasing n from 256 to 1,024 help? | [GCM and RCoT on paired nulls](paired-grid/size/README.md) · [PC-Stable on the same 48 graphs](frequency/size/README.md) |
 | Can column order change a decision? | [Tetrad FFCI on continuous inputs](sign-defaults/permutation/README.md) |
 | Does a choice from one linear null transfer to another? | [Four settings per method](paired-grid/README.md) · [Two high-dimensional nulls](high-dimensional/README.md) |
+| Does changing the KCI configuration alter PC-Stable recovery? | [Matched searches and false edges](frequency/balanced/README.md) |
+| Can fixed queries on training graphs select a test for evaluation graphs? | [Three procedures at three frequencies](frequency/queries/README.md) |
 | Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |
 | Do collider decisions improve on declaring every candidate a collider? | [Common triples and marginal-only baseline](collider-baselines/README.md) |
 | How does GFCM compare with KCI on curved graphs? | [48 paired searches per test](gfcm-graph/README.md) |
@@ -68,7 +70,7 @@ The [evaluation plan](../docs/evaluation-plan-v2.md) fixes the candidate sets. T
 
 The [KCI dimension study](kci-dimension/README.md) compares 40 settings and a separate GP pilot, then evaluates five fixed settings on new samples with 100 conditioning variables. [Native Type I error](kci-dimension/size.svg) · [Calibrated power](kci-dimension/power.svg) · [Fresh trials](kci-dimension/replication.csv)
 
-The [paired sensitivity study](sensitivity/README.md) compares kernel widths, GP fitting, random-feature counts and ridge penalties. The [large-sample check](sensitivity/README.md#random-features-at-1000-observations) compares the authors' R code with the Python port on shared data. The [earlier tuning study](tuning-budget/README.md) evaluated a separate rule for choosing a configuration on development data.
+The [tuning overview](sensitivity/coverage.md) distinguishes settings we varied from those we kept fixed across 25 method pages. The [paired sensitivity study](sensitivity/README.md) compares kernel widths, GP fitting, random-feature counts and ridge penalties. The [large-sample check](sensitivity/README.md#random-features-at-1000-observations) compares the authors' R code with the Python port on shared data. The [earlier tuning study](tuning-budget/README.md) evaluated a separate rule for choosing a configuration on development data.
 
 ### Time and memory
 

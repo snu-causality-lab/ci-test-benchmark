@@ -18,9 +18,9 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 **Tuning.** At n = 288 with seven conditioners, changing KRR ridge from 0.001 to 0.01 moved native Type I error from 8.5% to 91.25% in the copula design. The OLS configuration has no ridge or bandwidth.
 
-**PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) at the same search threshold and parent function. The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
+**PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) at the same search threshold and parent function. At n = 256 and frequency .4, [changing KCI configuration](../../results/frequency/balanced/README.md) changed the sign of the difference at α = .10. The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
 
-**Choosing a regression penalty.** At n = 256 and 100 covariates, [five-fold cross-validation](../../results/paired-grid/cv/README.md) gave 6.00% and 39.40% rejection under two linear Gaussian nulls. The [larger samples](../../results/paired-grid/size/README.md) compare two fixed penalties only.
+**Choosing a regression penalty.** At n = 256 and 100 covariates, [five-fold cross-validation](../../results/paired-grid/cv/README.md) gave 6.00% and 39.40% rejection under two linear Gaussian nulls. On the second null, [also choosing width](../../results/paired-grid/model/README.md) gave 34.35% and adding lasso to the candidate set gave 8.05%. The [larger samples](../../results/paired-grid/size/README.md) compare two fixed penalties only.
 
 **What dependence remains?** Kernel ridge GCM had high power for [correlated innovations](../../results/direction/README.md) after nonlinear adjustment. Even direct edges can have [weak residual covariance](../../results/residual-signal/README.md) when parent values enter through sine and cosine. [Four ridge penalties in PC-Stable](../../results/graph-penalty/README.md)
 

@@ -1,8 +1,12 @@
 # How do the parent function and search threshold affect PC-Stable?
 
-**At n = 256, changing the sine frequency reversed the ordering under the training rule.** With thresholds selected on training graphs, kernel ridge GCM had higher adjacency F1 at ω = 0.4. The interval included zero at 0.8. Empirical KCI had higher adjacency F1 at 1.6. Calling the model nonlinear is insufficient to choose between these tests.
+**The ordering depends on the KCI configuration, the parent function, sample size and α.** At n = 256 and ω = 0.4, [switching to balanced KCI](balanced/README.md) changed the F1 difference from GCM at α = .10 from −.029 to +.027. At n = 1,024, both KCI configurations retained more true edges and more false edges than GCM at that frequency. GCM had higher adjacency F1. At 1.6 both configurations led GCM across both sample sizes and thresholds.
+
+**The original comparison uses empirical KCI at n = 256.** With thresholds selected on training graphs, kernel ridge GCM had higher adjacency F1 at ω = 0.4. The interval included zero at 0.8. Empirical KCI had higher adjacency F1 at 1.6. Calling the model nonlinear is insufficient to choose between these tests.
 
 At a common α = .01, the point estimate at ω = 0.4 favored KCI. See [all six thresholds](shared-alpha/README.md). In a [paired extension to 1,024 observations](size/README.md), GCM led at 0.4 and KCI at 1.6 with common thresholds .05 and .10. At 1.6 and α = .10, the mean adjacency F1 difference fell from +.297 to +.190. The median search took 35.9 minutes for KCI and 72 seconds for GCM.
+
+The [fixed-query experiment](queries/README.md) tests d-separation questions chosen without looking at the data. At n = 256, α = .05 and ω = 0.4, mean null rejection across the 48 evaluation graphs was 7.25% for empirical KCI and 4.88% for kernel ridge GCM. The two procedures rejected 92.90% and 93.21% of the sampled direct-edge queries. An adaptive search tests a different mix of conditioning sets.
 
 The same 72 labeled graphs, edge weights and Gaussian innovations generate all three datasets per graph. A parent x contributes its weight times
 

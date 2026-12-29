@@ -242,7 +242,7 @@ def validate(profiles, catalog):
 
 INTRO = """# CI test comparison guide
 
-[Continuous](#continuous-inputs) · [Paired linear nulls](#linear-nulls-under-both-signs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
+[Tuning coverage](../../results/sensitivity/coverage.md) · [Continuous](#continuous-inputs) · [Paired linear nulls](#linear-nulls-under-both-signs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
 
 These tables show how rejection rates depend on the data generator and the choice of implementation. Open a method name for assumptions, tuning, power and costs. A rate close to 5% in one row gives little evidence about adjustment in a different design.
 
@@ -298,7 +298,7 @@ Each configuration can receive its rating from a different set of alternatives. 
 
 **Working assumptions and settings.** Read the working-model column for assumptions such as joint Gaussianity, a regression model, or a known conditional law. A Gaussian kernel specifies similarity between observations. The settings column shows choices the benchmark fixes or estimates automatically.
 
-**Sensitivity.** The labels summarize method-family evidence. Sensitive or Varies by scenario indicates observed changes across settings. Limited comparison means the guide has a narrow setting or implementation contrast. Unmeasured indicates a lack of controlled tuning evidence in this guide. No tuning refers to the measured configuration.
+**Sensitivity.** See [which settings we varied](../../results/sensitivity/coverage.md). The labels summarize the evidence for each method. Sensitive or Varies by scenario indicates observed changes across settings. Limited comparison means the guide has a narrow setting or implementation contrast. Unmeasured indicates a lack of controlled tuning evidence in this guide. No tuning refers to the measured configuration.
 
 The rating sources are the [frozen holdout](../../results/holdout-frozen/summary/README.md), [extension](../../results/extension-accuracy/accuracy/README.md), [corrected categorical replay](../../results/extension-categorical/accuracy/README.md), [GFCM/FFCI comparison](../../results/gfcm-ffci/accuracy/README.md), [typed scenarios](../../results/typed-mixed/accuracy/README.md), and [fixed queries from external networks](../../results/networks/README.md). The categorical replay replaces the corresponding extension rows. Matched-null and cross-fitted calibration use simulated reference nulls. Some settings share a generator or samples. The guide uses descriptive thresholds. The result pages provide uncertainty, design details, and additional studies.
 
@@ -795,13 +795,17 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "**PC-Stable on nonmonotone additive equations.** The [paired searches]"
                     "(../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the "
                     "same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) "
-                    "at the same search threshold and parent function. The [collider comparison]"
+                    "at the same search threshold and parent function. At n = 256 and frequency .4, "
+                    "[changing KCI configuration](../../results/frequency/balanced/README.md) changed "
+                    "the sign of the difference at α = .10. The [collider comparison]"
                     "(../../results/collider-baselines/README.md) addresses a separate decision.")
     if profile["slug"] == "gcm":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Choosing a regression penalty.** At n = 256 and 100 covariates, [five-fold "
                     "cross-validation](../../results/paired-grid/cv/README.md) gave 6.00% and 39.40% "
-                    "rejection under two linear Gaussian nulls. The [larger samples]"
+                    "rejection under two linear Gaussian nulls. On the second null, [also choosing width]"
+                    "(../../results/paired-grid/model/README.md) gave 34.35% and adding lasso to the "
+                    "candidate set gave 8.05%. The [larger samples]"
                     "(../../results/paired-grid/size/README.md) compare two fixed penalties only.")
         body.insert(body.index("## Results by configuration and input type"),
                     "**What dependence remains?** Kernel ridge GCM had high power for "
@@ -998,6 +1002,14 @@ def render(destination):
     fastkci["settings"] = fastkci["settings"].replace("author package defaults: ", "The port uses ")
     contents = json.loads((GUIDE / "profiles.json").read_text(encoding="utf-8"))
     profiles, extras = contents["families"], contents.get("configuration_notes", {})
+    # Earlier releases pin the original input for historical grade calculations.
+    crt = next(r for r in profiles if r["slug"] == "crt")
+    crt["configuration_sensitivity"]["crt_local_kde"] = "Four neighborhood settings"
+    crt["sensitivity_note"] = (
+        "The [local KDE comparison](../../results/sensitivity/coverage.md) varied the neighborhood "
+        "exponent from 0.3 to 0.9. The endpoint-order study changed the resampled endpoint and the "
+        "fitted conditional model together. Both used 199 resamples."
+    )
     owners = validate(profiles, catalog)
     if not extras.keys() <= catalog.keys():
         raise ValueError("A configuration note has no catalog entry")

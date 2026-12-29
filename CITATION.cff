@@ -4,10 +4,10 @@ title: "Conditional independence test benchmark"
 type: software
 authors:
   - name: SNU Causality Lab
-version: 2.11.0
+version: 2.12.0
 date-released: 2026-12-29
 repository-code: "https://github.com/snu-causality-lab/ci-test-benchmark"
-url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.11.0"
+url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.12.0"
 license: MIT
 keywords:
   - conditional independence
@@ -17,6 +17,6 @@ keywords:
 abstract: >-
   A benchmark of conditional independence tests on paired synthetic and
   semi-synthetic datasets and in causal discovery. This release compares
-  fixed and cross-validated penalties on paired linear nulls, tests sensitivity
-  to the order of conditioning variables, and examines how graph recovery
-  changes with sample size, parent function and search threshold.
+  hyperparameter sensitivity on shared designs, tests regression choices
+  under paired nulls, compares two KCI configurations in PC-Stable, and
+  evaluates whether fixed graph queries predict adjacency recovery.

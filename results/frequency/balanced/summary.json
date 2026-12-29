@@ -1,0 +1,30 @@
+{
+  "analysis": "f981674c5ac8fc89e63c2091eeb1174f636fdfe2d23b672f1bf1c26b5b321696",
+  "archive_sha256": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+  "calls": 470018,
+  "datasets": 192,
+  "distinct_structural_queries": 149838,
+  "kci_probes": 48,
+  "manifest": "700340e468ef0325a498182d9c9c76471de77130280e46bcd2e9e036329225ff",
+  "marginal_answers": {
+    "balanced_wide_1_gamma": 72960,
+    "gcm_krr": 72960,
+    "kci_causal_learn": 72960
+  },
+  "reference_searches": 768,
+  "reference_sha256": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "searches": 384,
+  "size_sha256": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9",
+  "source": "a25c1ccec087cc80e75f55aec439f172edafd18714a62f3775efe9ac1f48d26e",
+  "status": {
+    "ok": 384
+  },
+  "tables": {
+    "contrasts.csv": "85e6eeb0d9ca3cbe0c28642fb229b1bd79b6298f1c421a8d17d2ba554a1121ba",
+    "false.csv": "226792d0afb40e69789ad6aeb1d859283bf451afb3fbc0e74b51c3d848166637",
+    "fixed.csv": "4952cac982b4777aba94322f9c876eeb5f1f6386e4a7da998915ddbc29a13e42",
+    "nulls.csv": "e8955940089eada03cbbf069d68a1e07739cf1541a5e8656fe62c3eb208af668",
+    "paths.csv": "4c7340953bc40a736b8d911f224e61059026f1a28efa3fde2c6a3b1722d0470b",
+    "trials.csv": "7a8959e6336a802022eafec845206598fd89958c6cc571e23476926b92a6077c"
+  }
+}

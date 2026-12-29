@@ -1,6 +1,6 @@
 # Run the benchmark
 
-[Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.11.0. One command checks the reported tables and three figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
+[Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.12.0. One command checks the reported tables and three figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
 
 [Replay the expanded KCI comparison, kernel ridge GCM contrasts and HEALTHCARE selection](diagnostics-replay.md) using the recorded trial data.
 
@@ -44,9 +44,9 @@ work="$PWD/.runs/paired-replay"
 bash extension/replay-paired.sh "$ci_python" "$work"
 ```
 
-Choose a new output directory each time. The script downloads the [four v2.11.0 archives](../results/paired-grid/cv/SHA256SUMS), the [two v2.10.0 archives](../results/paired-grid/SHA256SUMS), the [three v2.9.0 archives](../results/paired-screen/SHA256SUMS) and [sign-dimensions-v2.7.0.tar.gz](../results/sign-dimensions/SHA256SUMS) into `$work/archives`. For offline use, pass a directory containing all ten files as the final argument. For example, after the first replay run `bash extension/replay-paired.sh "$ci_python" "$work-offline" "$work/archives"`.
+Choose a new output directory each time. The script downloads the [three v2.12.0 archives](../results/frequency/balanced/SHA256SUMS), the [four v2.11.0 archives](../results/paired-grid/cv/SHA256SUMS), the [two v2.10.0 archives](../results/paired-grid/SHA256SUMS), the [three v2.9.0 archives](../results/paired-screen/SHA256SUMS) and [sign-dimensions-v2.7.0.tar.gz](../results/sign-dimensions/SHA256SUMS) into `$work/archives`. For offline use, pass a directory containing all thirteen files as the final argument. For example, after the first replay run `bash extension/replay-paired.sh "$ci_python" "$work-offline" "$work/archives"`.
 
-After SHA-256 verification, the script reproduces 46 CSV and JSON files and three SVGs byte for byte. The outputs cover the [original sign comparison](../results/sign-dimensions/README.md), [two more defaults](../results/sign-defaults/README.md), [GP KCI](../results/gp-sign/README.md), [the nine-configuration comparison](../results/paired-screen/README.md), [graph recovery](../results/frequency/README.md), [paired tuning choices](../results/paired-grid/README.md), [high-dimensional comparisons](../results/high-dimensional/README.md) and [Fisher Z after HSIC](../results/frequency/fisher/README.md). The four latest studies add [cross-validation](../results/paired-grid/cv/README.md), [permuted covariates](../results/sign-defaults/permutation/README.md), [larger paired samples](../results/paired-grid/size/README.md) and [larger graph searches](../results/frequency/size/README.md). The 100-covariate rows of the original panel come from checked tables in the repository. Sample digests can depend on the numerical platform.
+After SHA-256 verification, the script reproduces 63 CSV and JSON files and three SVGs byte for byte. The outputs cover the [original sign comparison](../results/sign-dimensions/README.md), [two more defaults](../results/sign-defaults/README.md), [GP KCI](../results/gp-sign/README.md), [the nine-configuration comparison](../results/paired-screen/README.md), [graph recovery](../results/frequency/README.md), [paired tuning choices](../results/paired-grid/README.md), [high-dimensional comparisons](../results/high-dimensional/README.md) and [Fisher Z after HSIC](../results/frequency/fisher/README.md). The v2.11.0 studies add [cross-validation](../results/paired-grid/cv/README.md), [permuted covariates](../results/sign-defaults/permutation/README.md), [larger paired samples](../results/paired-grid/size/README.md) and [larger graph searches](../results/frequency/size/README.md). The v2.12.0 studies add [balanced KCI in PC-Stable](../results/frequency/balanced/README.md), [DAG-defined queries](../results/frequency/queries/README.md) and [regression model selection](../results/paired-grid/model/README.md). The 100-covariate rows of the original panel come from checked tables in the repository. Sample digests can depend on the numerical platform.
 
 ### Fresh trials for the paired studies
 
@@ -55,7 +55,7 @@ Use this setup in each compute task, including the final summary task. Set `work
 ```bash
 set -eu
 ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
-work="$PWD/.runs/fresh-2.11"
+work="$PWD/.runs/fresh-2.12"
 prior="$PWD/.runs/paired-replay/archives/sign-dimensions-v2.7.0.tar.gz"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
@@ -65,7 +65,7 @@ ci_trial() {
 }
 ```
 
-Continue with [GFCM and FFCI](../results/sign-defaults/README.md#reproduction), [GP KCI](../results/gp-sign/README.md#reproduction), [the four-setting grids](../results/paired-grid/README.md#reproduction), [PC-Stable](../results/frequency/README.md#reproduction) or [Fisher Z after HSIC](../results/frequency/fisher/README.md#reproduction). For v2.11.0 see the reproduction sections for [GCM cross-validation](../results/paired-grid/cv/README.md#reproduction), [FFCI column order](../results/sign-defaults/permutation/README.md#reproduction), [larger paired samples](../results/paired-grid/size/README.md#reproduction) and [larger graph searches](../results/frequency/size/README.md#reproduction). Each specifies which earlier archive to use. New timing and memory records change the archive hashes.
+Continue with [GFCM and FFCI](../results/sign-defaults/README.md#reproduction), [GP KCI](../results/gp-sign/README.md#reproduction), [the four-setting grids](../results/paired-grid/README.md#reproduction), [PC-Stable](../results/frequency/README.md#reproduction) or [Fisher Z after HSIC](../results/frequency/fisher/README.md#reproduction). For v2.11.0 see the reproduction sections for [GCM cross-validation](../results/paired-grid/cv/README.md#reproduction), [FFCI column order](../results/sign-defaults/permutation/README.md#reproduction), [larger paired samples](../results/paired-grid/size/README.md#reproduction) and [larger graph searches](../results/frequency/size/README.md#reproduction). For v2.12.0 follow [balanced KCI](../results/frequency/balanced/README.md#reproduction), [fixed graph queries](../results/frequency/queries/README.md#reproduction) and [regression model selection](../results/paired-grid/model/README.md#reproduction). Each study specifies the earlier archives it uses. New timing and memory records change the archive hashes.
 
 ## Replay the second release
 

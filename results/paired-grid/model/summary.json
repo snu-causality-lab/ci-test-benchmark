@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "6077193e0077903503e8800dec9a2dbe76a2650e38958d4dd267fb70b7ccb19d",
+  "batches": 12000,
+  "bootstrap": 2000,
+  "failed_batches": {},
+  "independent_batches": 6,
+  "manifest": "b2d6f0386b2d03f4d169976c23792a7dd9ce02c03c434c0ecd43b9b9b9faa961",
+  "prior_archive_sha256": "a4936bbfae3680b934a36346757e12faac5561fd469cf541c93813a1fc941241",
+  "prior_checks": 12000,
+  "shards": 150,
+  "source": "a9cdaaca0e43487dabaf79b07c1b04a3965ca1dc8088ce0062010b7498c85bb7",
+  "summary": "9506863a57ad402c2c49062d8d522f7706f0382a33d5128f834719f893290481",
+  "tables": {
+    "choices.csv": "2e2b02d77b35a7b70eac87215a5e0590caf020bc982f8bd1500c0107d2a52383",
+    "contrasts.csv": "2df7e5eb450f407a8c659e4fcd11a18b4607fa1f0858273cb835e120f8510336",
+    "costs.csv": "9c79825c6d1a6814a1af8aa6b8df697418cd674670dd6ccf8b84308fd1fa2994",
+    "rates.csv": "fe09d7dbc6d57bc4d3e9b3c11c84e33748a6aef213c372ec575348a295af299e"
+  }
+}

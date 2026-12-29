@@ -30,7 +30,8 @@ if (( $# == 2 )); then
     mkdir -- "$archives"
     url=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
     for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz \
-            v2.11.0/{ffci-permute,gcm-cv,size-sign,size-graph}-v2.11.0.tar.gz; do
+            v2.11.0/{ffci-permute,gcm-cv,size-sign,size-graph}-v2.11.0.tar.gz \
+            v2.12.0/{balanced-graph,gcm-model,graph-queries}-v2.12.0.tar.gz; do
         curl --fail --location --retry 3 "$url/$file" -o "$archives/${file##*/}"
     done
 fi
@@ -41,6 +42,7 @@ fi
     sha256sum -c "$root/results/paired-screen/SHA256SUMS"
     sha256sum -c "$root/results/paired-grid/SHA256SUMS"
     sha256sum -c "$root/results/paired-grid/cv/SHA256SUMS"
+    sha256sum -c "$root/results/frequency/balanced/SHA256SUMS"
 )
 
 "${run[@]}" extension.sign_dimensions_summary "$archives/$prior" "$out/sign-dimensions" --verify
@@ -77,4 +79,12 @@ cmp "$out/bounds.csv" results/high-dimensional/bounds.csv
 cmp "$out/transfer.svg" results/paired-grid/cv/transfer.svg
 "${run[@]}" extension.size_graph_summary "$archives/size-graph-v2.11.0.tar.gz" \
     "$out/size-graph" --reference "$archives/frequency-v2.9.0.tar.gz" --verify-dir results/frequency/size
-echo 'Verified ten archives, 46 CSV and JSON files, and three SVG figures.'
+"${run[@]}" extension.gcm_model_summary "$archives/gcm-model-v2.12.0.tar.gz" \
+    "$archives/gcm-cv-v2.11.0.tar.gz" "$out/gcm-model" --verify-dir results/paired-grid/model
+"${run[@]}" extension.graph_queries_summary "$archives/graph-queries-v2.12.0.tar.gz" "$out/graph-queries" \
+    --frequency "$archives/frequency-v2.9.0.tar.gz" --fisher "$archives/fisher-v2.10.0.tar.gz" \
+    --verify-dir results/frequency/queries
+"${run[@]}" extension.balanced_graph_summary "$archives/balanced-graph-v2.12.0.tar.gz" "$out/balanced-graph" \
+    --reference "$archives/frequency-v2.9.0.tar.gz" --size-archive "$archives/size-graph-v2.11.0.tar.gz" \
+    --verify-dir results/frequency/balanced
+echo 'Verified thirteen archives, 63 CSV and JSON files, and three SVG figures.'

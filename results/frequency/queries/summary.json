@@ -1,0 +1,21 @@
+{
+  "analysis": "1907b67ecb577320d924e420f8ad5a47a8076bb270d6af5bb16a518d90eeb686",
+  "archive_sha256": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+  "bootstrap": 4000,
+  "calls": 88785,
+  "failures": {},
+  "fisher_archive": "66adbba32fdc32cc2f5bc07b22aa55269befaefe3038470065b48e0fa0de74ab",
+  "frequency_archive": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "graphs": 72,
+  "largest_difference": 0.0,
+  "manifest": "bc0f9e2138982930ac31ac9edc35f5be84787775abe6af721e21db2e58c90e76",
+  "matched_answers": 6646,
+  "searches": 648,
+  "source": "9e9109a8914ad8fee6d9c16856198a98b37f6ca584d4cb32756bac168e9416fd",
+  "tables": {
+    "candidates.csv": "890e5be193518b8cc32a4eb2ae0b16a9370025c9e9665a0708921367fb2bbb7d",
+    "graphs.csv": "77421de8a60e7ede53f9851a894cfa72d8f9593408a66a1353f3ea05b98fa2ee",
+    "rates.csv": "eb64b46e726ad9f43b5c234d0f8045b06ac4c55a430f8de53711d44fb4a10af4",
+    "selection.csv": "34758e91bf18ce3ff368d0e451294dae551c20774b29d5a54e12540dfd13b081"
+  }
+}

@@ -14,6 +14,10 @@ Each rate uses 2,000 null datasets. Brackets show simultaneous 95% intervals for
 
 The simultaneous lower limit under reinforcement exceeded 10% at 50 and 100 covariates. At 20 the interval included 10%. Under near cancellation, the entire interval fell inside 2.5–7.5% at 20 and 50 covariates. At 100 the upper limit was just above 7.5%. Only the 50-covariate comparison met both criteria. These intervals describe Monte Carlo uncertainty for the six rates conditional on our retrospective choice of designs.
 
+## What if we change the regression model?
+
+With the [same folds and wider candidate sets](../model/README.md), the 100-covariate reinforcement rate fell to 34.35% when we varied both width and penalty. It fell to 8.05% when the candidate set also included lasso. These two linear nulls particularly favor sparse linear regression.
+
 ## Comparison with fixed penalties
 
 On the same 100-covariate samples under reinforcement, holding the penalty at .001 for both regressions gave 14.65% rejection and .01 gave 77.75%. Cross-validation raised rejection by 24.75 points [22.75, 26.70] relative to .001 and lowered it by 38.35 points [36.30, 40.45] relative to .01. It chose different penalties for X and Y on 1,044 of those 2,000 datasets. The intervals are pointwise paired bootstrap intervals.

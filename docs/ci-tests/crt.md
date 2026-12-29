@@ -16,7 +16,7 @@ Use the oracle only when the conditional law of the resampled endpoint is known,
 
 [Fitted and known-law holdout comparisons](../../results/holdout-frozen/summary/metrics.csv) · [Paired change of resampled endpoint](../../results/endpoint-order/summary.csv) · [Binary-dispersion design and assumptions](../../results/endpoint-order/manifest.json) · [Conditional sampler and statistic](../../ci_benchmark/flexible_crt.py)
 
-**Tuning.** The endpoint-order study changes both the resampled endpoint and its fitted conditional model without independently varying neighborhood size or bandwidth.
+**Tuning.** The [local KDE comparison](../../results/sensitivity/coverage.md) varied the neighborhood exponent from 0.3 to 0.9. The endpoint-order study changed the resampled endpoint and the fitted conditional model together. Both used 199 resamples.
 
 ## Results by configuration and input type
 

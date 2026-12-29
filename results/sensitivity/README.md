@@ -1,5 +1,7 @@
 # How much do CI test settings matter?
 
+[Which settings have we varied?](coverage.md) compares five four-setting grids on the same designs and lists the remaining methods by coverage.
+
 For conditioning sets with up to 100 variables, see the [KCI dimension study](../kci-dimension/README.md), including the ridge penalty, Gamma and spectral null distributions, the GP pilot and a replication on fresh samples.
 
 **In this sign-switching example, KCI and RCoT changed places when we changed KCI's bandwidth rule.** With seven conditioning variables, power after independent null calibration was 10.0% for empirical KCI, 63.0% for RCoT with 100 conditioning features and 84.5% for median KCI. Starting from empirical KCI and changing only the bandwidth rule for the Z kernel gave 85.0% power.

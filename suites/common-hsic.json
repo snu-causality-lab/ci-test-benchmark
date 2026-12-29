@@ -1,0 +1,9 @@
+{
+  "base": "nonlinear-graphs.json",
+  "sha256": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "marginal": "kci_causal_learn",
+  "raw_endpoints": true,
+  "rerun": ["rcot_causal_learn", "gcm_krr", "gcm_linear", "fisher_z", "normal_score_fisher_z"],
+  "primary": {"model": "curved", "method": "gcm_krr", "alpha": 0.10},
+  "selection": "Repeat the original training rule on the modified searches and also compare all three fixed thresholds."
+}

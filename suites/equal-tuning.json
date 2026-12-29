@@ -1,0 +1,48 @@
+{
+  "description": "Retrospective comparison with four settings and 320 development datasets per method and case. Evaluation and development samples reuse the KCI dimension study.",
+  "challenge_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+  "dimension_sha256": "3933ceba423ab19821f02b3c29eb14808688f7f5e26848da094670ef967e230a",
+  "budget_sha256": "0a99cf22270ccab71e1c5988d9888d6c5de004c2762e504886d994474efcf0b3",
+  "cases": [0, 1, 2, 3, 4, 5, 6, 7],
+  "seed": 2026122801,
+  "alpha": 0.05,
+  "band": [0.025, 0.075],
+  "bootstrap": 2000,
+  "counts": {
+    "dev_null": 160,
+    "dev_local_3": 80,
+    "dev_localized": 80,
+    "reference": 240,
+    "null": 240,
+    "local_1.5": 240,
+    "local_3": 240,
+    "localized": 240
+  },
+  "block": 80,
+  "grid": {
+    "kci": ["empirical", "median", "median_xy", "median_z"],
+    "rcot": [100, 25, 50, 200],
+    "gcm_krr": [0.001, 0.0001, 0.01, 0.1]
+  },
+  "groups": {
+    "kci": ["cl_empirical", "cl_median", "cl_median_xy", "cl_median_z"],
+    "rcot": ["rcot_100", "rcot_25", "rcot_50", "rcot_200"],
+    "gcm_krr": ["gcm_krr_0.001", "gcm_krr_0.0001", "gcm_krr_0.01", "gcm_krr_0.1"]
+  },
+  "methods": [
+    "cl_empirical", "cl_median", "cl_median_xy", "cl_median_z",
+    "rcot_100", "rcot_25", "rcot_50", "rcot_200",
+    "gcm_krr_0.001", "gcm_krr_0.0001", "gcm_krr_0.01", "gcm_krr_0.1"
+  ],
+  "selection": "Within each case and method require complete development calls and 4 to 12 native null rejections. Maximize pooled native power on both development alternatives. Break ties by grid order. Use the first entry and record fallback if none qualify.",
+  "versions": {
+    "python": "3.11.18",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.12.0",
+      "scikit-learn": "1.8.0",
+      "causal-learn": "0.1.4.8",
+      "momentchi2": "0.1.8"
+    }
+  }
+}

@@ -4,9 +4,11 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [Causal discovery](#causal-discovery-and-test-selection) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-## What can a 5% rejection rate hide?
+## How much can one coefficient change Type I error?
 
-**With 100 covariates, one KCI configuration implemented in this benchmark rejected 4.55% of nulls under near cancellation and 57.40% under reinforcement.** We changed the sign of one coefficient in a linear Gaussian model. Only two covariates affected the endpoints. Both designs satisfy conditional independence. Each cell gives the native rejection rate at nominal 5% across the same 2,000 paired draws of 256 observations.
+**At nominal 5%, Tetrad FFCI rose from 9.20% to 71.10% and causal-learn RCoT from 20.40% to 48.55% with 100 covariates.** We changed one sign in a linear Gaussian model. Two common causes nearly cancel in one design and reinforce each other in the other. Marginal covariance rises from .03 to .33. Conditional independence holds in both designs.
+
+Each cell shows native null rejection on 2,000 paired datasets of 256 observations. Only two covariates affect the endpoints. The remaining columns are independent noise. The two default settings above already exceeded 5% under near cancellation. Their increases were [61.90 percentage points](results/sign-defaults/README.md) and [28.15 points](results/sign-extension/README.md), with paired 95% intervals of [59.50, 64.20] and [25.25, 30.80].
 
 [![Native Type I error under cancellation and reinforcement for nine tests with 2, 3, 20, 50 and 100 conditioning variables](results/sign-defaults/rates.svg)](results/sign-defaults/README.md)
 
@@ -27,7 +29,9 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 </details>
 
-**Check tuning on more than one null design.** In [3 of 45 comparisons](results/paired-screen/README.md), near cancellation gave 2.5–7.5% rejection and reinforcement gave more than 10%. All three came from the same benchmark KCI configuration at 20, 50 and 100 covariates. Among the other eight configurations, **0 of 17** pairs starting inside that range exceeded 10%. Only six contributed eligible pairs. The highlighted KCI setting uses an unnormalized Gram ridge of 1, 1,000 times our usual dense median KCI value. Its kernel choices also differ. The largest increase, 61.90 points for [Tetrad FFCI](results/sign-defaults/README.md), started at 9.20%, already outside the range.
+**A near-nominal rate in one design can hide excess rejection in another.** We gave KCI, RCoT and kernel ridge GCM [four settings each](results/paired-grid/README.md) and selected on separate development draws. At 20 covariates the selected GCM penalty of .01 gave **4.80% → 14.95%**. At 50 covariates the selected RCoT with 25 features gave **7.15% → 64.70%**. After accounting for all 72 rates, GCM’s first interval lay within 2.5–7.5% and its second exceeded 10%. RCoT’s first interval extended to 9.30%.
+
+The benchmark KCI setting in the figure rose from 4.55% to 57.40% at 100 covariates. It came from a separate, larger grid. The [original panel](results/paired-screen/README.md) offered only three other high-dimensional, sign-sensitive comparisons that started within 2.5–7.5%. All three exceeded 7.5% under reinforcement.
 
 **A small change can still mean high error.** At two or three covariates no change exceeded 0.80 percentage points across these nine configurations. The frequency comparison below conditioned on at most three variables. The high-dimensional sign result does not demonstrate a loss in those searches. Yet with three covariates, empirical KCI and RCoT both rejected more than 10% of nulls under either sign. The [full comparison](docs/ci-tests/README.md#linear-nulls-under-both-signs) holds the two active covariates fixed and adds irrelevant columns.
 
@@ -36,7 +40,7 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 <details>
 <summary>How we chose the example and what calibration changed</summary>
 
-**How we chose the example.** The balanced configuration [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among [six settings](results/kci-screen/README.md) that rejected 2.5–7.5% of the earlier nulls. All six used our dense implementation with ridge 1, three kernel choices and two null approximations. The [registered dense median KCI](docs/ci-tests/kci.md#kci-rbf-median) uses .001. The causal-learn rows use separate implementations.
+**How we chose the example.** The balanced configuration [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among [six settings](results/kci-screen/README.md) that rejected 2.5–7.5% of the earlier nulls. All six used our dense implementation with ridge 1, three kernel choices and two null approximations. The [registered dense median KCI](docs/ci-tests/kci.md#kci-rbf-median) uses .001, a thousandfold smaller Gram ridge. Its kernels also differ. The causal-learn rows use separate implementations.
 
 **What about conservative settings?** We also tested all 16 below that range. For [15 of the combined 22](results/kci-conservative/README.md), the upper endpoints of the pointwise 95% Wilson intervals were at most 7.5% under both signs. Twelve had at most 0.30% power in either design. Median XY had 25.10% and 61.55% power at innovation correlation +3/16. Its null rejection exceeded 20% in two earlier designs with 20 covariates.
 
@@ -72,14 +76,14 @@ The [pairs above](results/sign-defaults/README.md) share the same noise and cond
 
 ## Find results for your data
 
-[Add your own CI test](docs/add-a-test.md) · [Download trial records and reproduce the tables](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
+[Add your own CI test](docs/add-a-test.md) · [Replay the paired nulls and graph searches](docs/reproduction.md#replay-paired-nulls-and-graph-searches) · [Earlier trials](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
 
 For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
 
 | Inputs or priority | Where to look |
 | --- | --- |
 | Binary data and sparse strata | [Stratified G² with two null references, DG LRT and GFCM](results/binary-sign/README.md) |
-| Many conditioning variables or weak dependence | [17 cases with up to 100 covariates, local alternatives and semi-synthetic data](results/challenge-v2/README.md) |
+| Many conditioning variables or weak dependence | [Which settings kept both upper limits below 10%?](results/high-dimensional/README.md) · [17 cases, local alternatives and semi-synthetic data](results/challenge-v2/README.md) |
 | Tuning under a time limit or running many queries | [Five tuning grids and throughput at 10,000 and 50,000 observations](results/budget-scale/README.md) |
 | Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
 | Continuous with nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
@@ -89,22 +93,24 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 ## Causal discovery and test selection
 
-**Changing the parent function reversed the ordering.** We generated 20-variable graphs with each parent entering through a sine and a cosine. Varying only the sine frequency ω kept the same graphs, edge weights and innovations. Both methods used HSIC for marginal tests. We chose α separately for each method and frequency on 24 training graphs, then compared adjacency F1 on 48 evaluation graphs. Intervals repeat selection.
+**Changing the parent function reversed the ordering.** We generated 20-variable graphs with each parent entering through a sine and a cosine. Varying only the sine frequency ω kept the same graphs, edge weights and innovations. All three procedures used HSIC for marginal tests. We chose α separately for each method and frequency on 24 training graphs, then compared adjacency F1 on 48 evaluation graphs. Intervals repeat selection.
 
-| ω | Selected α, KCI / GCM | Empirical KCI | Kernel ridge GCM | Difference [95% interval] |
+| ω | Empirical KCI | Kernel ridge GCM | Fisher Z | KCI minus GCM [95% interval] |
 | ---: | ---: | ---: | ---: | ---: |
-| 0.4 | .10 / .20 | .832 | .869 | −.037 [−.050, −.013] |
-| 0.8 | .10 / .10 | .912 | .903 | +.009 [−.005, +.021] |
-| 1.6 | .10 / .30 | .906 | .629 | +.277 [+.256, +.300] |
+| 0.4 | .832 | .869 | .866 | −.037 [−.050, −.013] |
+| 0.8 | .912 | .903 | .879 | +.009 [−.005, +.021] |
+| 1.6 | .906 | .629 | .574 | +.277 [+.256, +.300] |
 
-At ω = 1.6, expanding the original grid through .50 reduced KCI’s lead from .297 to .277. At ω = 0.4, GCM led even before expanding the grid. These [2,592 searches](results/frequency/README.md) illustrate sensitivity to the structural equation. [Fixed thresholds, cost and collider recovery](results/frequency/README.md#costs-and-collider-decisions)
+**Fisher Z was competitive at the lowest frequency.** GCM led [Fisher Z after HSIC](results/frequency/fisher/README.md) by .004 [−.007, +.028] at ω = 0.4. That leaves the ordering uncertain. Both KCI and GCM led Fisher Z at 0.8. At 1.6, KCI led Fisher Z by .333 [+.305, +.352]. KCI and Fisher Z chose α = .10 throughout. GCM chose .20, .10 and .30.
+
+These are whole procedures. Different thresholds also change which edges survive the initial HSIC tests. [Holding α at .10 for both](results/frequency/shared-alpha/README.md) gave differences of −.029, +.009 and +.297. The two outer intervals excluded zero even after accounting for all 18 fixed comparisons. At the conventional .05, the interval at ω = 0.4 included zero. [2,592 KCI and GCM searches](results/frequency/README.md) · [1,296 Fisher Z searches](results/frequency/fisher/README.md) · [Fixed thresholds, cost and collider recovery](results/frequency/README.md#costs-and-collider-decisions)
 
 <details>
 <summary>First-step screening and residual covariance on the original curved graphs</summary>
 
 **How much depends on the first step of PC-Stable?** On 48 curved evaluation graphs, [using the same HSIC test for every marginal query](results/common-hsic/README.md) raised kernel ridge GCM's adjacency F1 from .563 to .609. KCI already used HSIC and scored .906. At α = .10, the upper boundary of the original grid, the difference was .297 [95% interval .275, .320]. GCM lost only 9 of 1,418 true edges at the first step with HSIC, then lost 694 when conditioning on one variable. KCI lost 9 and 59. Of GCM's 426 original first-step misses, [420 moved to the next step](results/common-hsic/README.md#which-edges-changed) and six still failed immediately. The main gain was fewer false edges (300 to 129).
 
-**Why does the standalone comparison look different?** GCM targets residual covariance. In the graphs, a direct nonlinear edge can carry little of it. On new draws, [547 of GCM’s 694 stopping queries](results/residual-signal/README.md) had estimated standardized signal below 2. The same held for 100 of 714 first queries on true edges that survived that step. These groups depend on the original search. [Selecting the GCM penalty](results/graph-penalty/README.md) on 24 training graphs changed evaluation F1 from .609 to .613.
+**Why does the standalone comparison look different?** GCM targets residual covariance. In the graphs, a direct nonlinear edge can carry little of it. On new draws, [547 of GCM’s 694 stopping queries](results/residual-signal/README.md) had an estimated standardized signal below 2 in absolute value. The same held for 100 of 714 first queries on true edges that survived that step. These groups depend on the original search. [Selecting the GCM penalty](results/graph-penalty/README.md) on 24 training graphs changed evaluation F1 from .609 to .613.
 
 </details>
 

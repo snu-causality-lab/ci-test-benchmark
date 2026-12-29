@@ -74,7 +74,7 @@ The tables cover the earlier standalone simulations and external network queries
 
 199 resamples. same half split and statistic as Gaussian CRT. training-half nearest-neighbor Bernoulli probabilities with 0.5 pseudocount per label, k=max(2,ceil(n_train**0.5)) on training-standardized Z, pooled Bernoulli for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT. binary X coded 0/1.
 
-The rating sources have no comparable rows for this configuration.
+**Separate endpoint-order study.** At n = 240 the fitted binary CRT rejected [47 of 1,000 nulls and 112 of 600 alternatives](../../results/endpoint-order/summary.csv) at nominal 5%. These results do not enter the historical grades.
 
 See the [paired endpoint-order comparison](../../results/endpoint-order/README.md) for this fitted binary resampling law.
 

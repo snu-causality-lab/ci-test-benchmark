@@ -479,6 +479,9 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
                 matched = "[GP, d = 3, 5.20% / 4.75%](../../results/gp-sign/README.md)"
                 earlier = "[Sensitivity 3.25–6.75%](../../results/sensitivity/rates.csv) [7]"
                 structure = "Fits two Gaussian processes for the conditioning kernels and penalties."
+            elif method == "crt_local_binary":
+                measured = "Mixed (endpoint-order study)"
+                earlier = "[Binary X, 4.7%](../../results/endpoint-order/summary.csv) [1]<br>Outside the grades"
             rows.append((f"{title}<br>{measured}", matched or "—", earlier,
                          f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
                          tuning, structure))
@@ -772,6 +775,12 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         SCREEN,
     ]
     body.append(STABILITY)
+    if profile["slug"] == "fastkci":
+        body.insert(body.index("## Evidence from the benchmark") + 1,
+                    "**Implementation.** These results apply to causal-learn 0.1.4.8. It uses unnormalized "
+                    "within-partition traces and averages the spectral draws elementwise. "
+                    "[Section 4 of the manuscript](../../docs/implementation.md#what-the-packages-run) "
+                    "specifies a normalized trace and a mixture CDF. The benchmark did not evaluate that version.")
     if profile["slug"] in ("gfcm", "mxm"):
         body.insert(body.index("## Results by configuration and input type"),
                     "**Small mixed networks.** At n = 100 and 250, MXM MM recovered more true edges than "
@@ -907,6 +916,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             notes = omission_notes(stability[method, kind] for kind in scopes)
             if notes:
                 body.append("**Power by design.** " + notes)
+        elif method == "crt_local_binary":
+            body.append("**Separate endpoint-order study.** At n = 240 the fitted binary CRT rejected "
+                        "[47 of 1,000 nulls and 112 of 600 alternatives](../../results/endpoint-order/summary.csv) "
+                        "at nominal 5%. These results do not enter the historical grades.")
         elif method != "kci_causal_learn_gp":
             body.append("The rating sources have no comparable rows for this configuration.")
         if resources[method]:
@@ -963,6 +976,10 @@ def compare_ratings(path, by_method, rank_diffs, original_diffs):
 
 def render(destination):
     catalog = {r["id"]: r for r in read_csv("results/typed-mixed/catalog/implementations.csv")}
+    # Keep the historical configuration ID and link while labeling the measured implementation.
+    fastkci = catalog["fastkci_author"]
+    fastkci["label"] = "FastKCI (causal-learn 0.1.4.8)"
+    fastkci["settings"] = fastkci["settings"].replace("author package defaults: ", "The port uses ")
     contents = json.loads((GUIDE / "profiles.json").read_text(encoding="utf-8"))
     profiles, extras = contents["families"], contents.get("configuration_notes", {})
     owners = validate(profiles, catalog)

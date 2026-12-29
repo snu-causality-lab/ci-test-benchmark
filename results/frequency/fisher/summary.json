@@ -1,0 +1,25 @@
+{
+  "analysis": "d9f86036f169c67e1adbce170bf55ddff9f7395cc4aaaa398f8ad5e153238f33",
+  "archive_sha256": "66adbba32fdc32cc2f5bc07b22aa55269befaefe3038470065b48e0fa0de74ab",
+  "calls": 2237330,
+  "checks": {
+    "conditional": 1991090,
+    "earlier_trials": 216,
+    "marginal": 246240
+  },
+  "datasets": 216,
+  "manifest": "8d46db90826cc6cdca02d619475e5b1c805ab8e4aa1736d3518bc48bd1eedab6",
+  "reference_sha256": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "searches": 1296,
+  "source": "cbd8b2ee18068b46cbfd7be5b5f0b7295f74472ef78e48ad0a8f3b17f9b88308",
+  "status": {
+    "ok": 1296
+  },
+  "tables": {
+    "contrasts.csv": "af74587085f953c06da711314b140d51c16a88b631255291b16e7132b6f3aed1",
+    "fixed.csv": "11d78d462021656b125dd86c0d927d73e0d305b806a4f1d9a62aef0335261a95",
+    "frequencies.csv": "0e7f3e49bcce279772ba9aa6a3c7e6e9dc1b9f17431cdf6921e2fb4bffc21f94",
+    "selection.csv": "36b1ffe6767872c64f7bdc7e299982ca875db8c6fed1bbacf76d66e54d0651d8",
+    "trials.csv": "6f3a0973733b95afb392ebfa7fe979fee687d71f642c3e67e97e26e0ecdc768d"
+  }
+}

@@ -33,28 +33,23 @@ We use the GFCM authors' implementation and Tetrad FFCI with the registered defa
 
 ## Reproduction
 
-Use the [recorded environment](../../docs/reproduction.md#install-the-recorded-backends) and a fresh working directory on a Linux compute host. This command checks the archive digest, reconstructs the 20,000 datasets, verifies each trial and compares three output files byte for byte.
+[Replay the archived trials](../../docs/reproduction.md#replay-paired-nulls-and-graph-searches) to reconstruct the 20,000 datasets, check identifiers against all 112,000 earlier calls, compare three files with this directory and rebuild the heat map.
+
+For new measurements, [install GFCM and FFCI](../../docs/reproduction.md#run-the-gfcm-and-ffci-comparison) once. In each task, including the summary, use the [fresh trial setup](../../docs/reproduction.md#fresh-trials-for-the-paired-studies) and add the following exports.
 
 ```bash
-set -eu
-base=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
-file=sign-defaults-v2.9.0.tar.gz
-curl -fL "$base/v2.9.0/$file" -o "$work/$file"
-(cd "$work" && sha256sum -c "$OLDPWD/results/sign-defaults/SHA256SUMS")
-python -m extension.sign_defaults_summary "$work/$file" "$work/replay" --verify-dir results/sign-defaults
+ci_typed_runtime="$PWD/.runs/gfcm-ffci-runtime"
+export JAVA_HOME="$ci_typed_runtime/java" CI_BENCHMARK_FFCI_JAR="$ci_typed_runtime/tetrad.jar"
+export PYTHONPATH="$ci_typed_runtime/python${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
-For a fresh run, install the [two backends](../../docs/reproduction.md#run-the-gfcm-and-ffci-comparison) and set the Java, Python and Tetrad paths as in the [binary comparisons](../../docs/diagnostics-replay.md). Use one CPU per task and one thread per numerical library. Run indices 0 through 249, then summarize once. The optional checks below match earlier data identifiers and rerun the first replicate when it succeeded for each sign, dimension and method using explicit continuous flags.
+Run the first command for each index from 0 through 249. Run the second once after every task completes. The optional `--probe` repeats successful calls from replicate zero for each sign, dimension and method with explicit continuous flags.
 
 ```bash
-python -m extension.sign_defaults "$work/raw" "$index"
-# After all tasks finish
-prior=sign-dimensions-v2.7.0.tar.gz
-curl -fL "$base/v2.7.0/$prior" -o "$work/$prior"
-python -m extension.sign_defaults_summary "$work/raw" "$work/fresh" \
-    --archive "$work/fresh.tar.gz" --prior "$work/$prior" --probe
+ci_trial extension.sign_defaults "$work/defaults-raw" "$index"
+# After all 250 tasks finish
+ci_trial extension.sign_defaults_summary "$work/defaults-raw" "$work/sign-defaults" \
+    --archive "$work/sign-defaults.tar.gz" --prior "$prior" --probe
 ```
 
-The archived costs include backend initialization in the first call per worker. Resource measurements vary with the host. Peak resident memory is the worker's high-water mark. The checks on data, seeds and p-values are separate from the timing measurements.
-
-To rebuild the combined figure, run `python -m extension.plot_sign_dimensions "$work/full.svg" --defaults`.
+The first call in each worker includes backend initialization. Peak resident memory is the worker's high-water mark. Checks on data, seeds and p-values are separate from timing measurements.

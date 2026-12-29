@@ -215,6 +215,32 @@ def test_paired_nulls_require_both_signs_and_all_dimensions():
             paired_nulls(plan, bad)
 
 
+def test_fastkci_results_identify_the_measured_port():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    page = (GUIDE / "fastkci.md").read_text(encoding="utf-8")
+    label = "FastKCI (causal-learn 0.1.4.8)"
+    assert guide.count(f"[{label}](fastkci.md#fastkci-author)") == 2
+    assert f"### {label}" in page and "`fastkci_author`" in page
+    assert "unnormalized" in page and "mixture CDF" in page
+    assert "author package defaults" not in page
+
+
+def test_binary_crt_endpoint_study_is_visible_but_ungraded():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    page = (GUIDE / "crt.md").read_text(encoding="utf-8")
+    rows = [line for line in guide.splitlines() if "(crt.md#crt-local-binary)" in line]
+    assert len(rows) == 2 and "Mixed" in rows[0] and "Unrated" in rows[1]
+    binary = [r for r in read_csv("results/endpoint-order/summary.csv") if r["binary_x_method"] == "crt_local_binary"]
+    null, alt = binary
+    assert (null["split"], alt["split"]) == ("null", "alternative")
+    assert (null["binary_x_completed"], alt["binary_x_completed"]) == ("1000", "600")
+    assert all(r["alpha"] == "0.05" and r["attempted_pairs"] == r["binary_x_completed"] for r in binary)
+    assert f"{float(null['binary_x_nominal_rejection']):.1%}" in rows[0] and "endpoint-order" in rows[0]
+    counts = [round(float(r["binary_x_nominal_rejection"]) * int(r["binary_x_completed"])) for r in binary]
+    assert f"{counts[0]} of 1,000 nulls and {counts[1]} of 600 alternatives" in page
+    assert not any(r["method"] == "crt_local_binary" for r in read_csv("docs/ci-tests/evidence.csv"))
+
+
 def test_all_profiles_rebuild_byte_for_byte(tmp_path):
     configs, profiles, evidence = render(tmp_path)
     assert configs > profiles > 0 and evidence > configs

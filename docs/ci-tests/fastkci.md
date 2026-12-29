@@ -10,6 +10,8 @@ Consider the recorded implementation if dense KCI memory is the bottleneck. Comp
 
 ## Evidence from the benchmark
 
+**Implementation.** These results apply to causal-learn 0.1.4.8. It uses unnormalized within-partition traces and averages the spectral draws elementwise. [Section 4 of the manuscript](../../docs/implementation.md#what-the-packages-run) specifies a normalized trace and a mixture CDF. The benchmark did not evaluate that version.
+
 **Strengths.** On five cold null calls at n = 1,536, measured FastKCI used 155.5 MiB median peak RSS compared with 317.0 MiB for dense causal-learn RBF KCI.
 
 **Limitations.** On the same calls, FastKCI took 10.03 s median wall time and dense causal-learn RBF KCI took 5.41 s. On the n = 144 sign-switch alternative, FastKCI had 12.5% calibrated power at 6.2% attained Type I error.
@@ -30,11 +32,11 @@ The tables cover the earlier standalone simulations and external network queries
 
 <a name="fastkci-author"></a>
 
-### FastKCI (author)
+### FastKCI (causal-learn 0.1.4.8)
 
 `fastkci_author` · causal-learn==0.1.4.8 + joblib==1.3.2 · Minimum conditioning variables 0.
 
-author package defaults: 10 mixture components, 8 partition draws, Dirichlet concentration 500 per component, empirical Gaussian widths, conditioning ridge 0.001, 5000 spectral null draws with a strict upper-tail count, no GP width tuning, and GP likelihoods for partition weights. Conditional blocks below six rows are skipped by the package. Empty Z uses FastKCI_UInd. The adapter sequences joblib tasks on one thread and supplies a legacy NumPy seed.
+The port uses 10 mixture components, 8 partition draws, Dirichlet concentration 500 per component, empirical Gaussian widths, conditioning ridge 0.001, 5000 spectral null draws with a strict upper-tail count, no GP width tuning, and GP likelihoods for partition weights. Conditional blocks below six rows are skipped by the package. Empty Z uses FastKCI_UInd. The adapter sequences joblib tasks on one thread and supplies a legacy NumPy seed.
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

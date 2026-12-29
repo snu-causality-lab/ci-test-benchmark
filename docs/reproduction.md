@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.10.0. One command checks the reported tables and both figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
+
 [Replay the expanded KCI comparison, kernel ridge GCM contrasts and HEALTHCARE selection](diagnostics-replay.md) using the recorded trial data.
 
 [Replay network selection and the two sign comparisons](selection-replay.md) with the v2.5.0 assets and original KCI controls.
@@ -30,6 +32,40 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay paired nulls and graph searches
+
+Run from the repository root on a Linux x86-64 compute host. Use the [recorded Python environment](#install-the-recorded-backends). The [replay script](../extension/replay-paired.sh) checks the Python and package versions in [the dimension study](../suites/sign-dimensions.json), binds one logical CPU and sets numerical libraries to one thread. The replay runs numerical checks on earlier trials. It needs neither Java nor GFCM.
+
+```bash
+set -eu
+ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
+work="$PWD/.runs/paired-replay"
+bash extension/replay-paired.sh "$ci_python" "$work"
+```
+
+Choose a new output directory each time. The script downloads the [two v2.10.0 archives](../results/paired-grid/SHA256SUMS), the [three v2.9.0 archives](../results/paired-screen/SHA256SUMS) and [sign-dimensions-v2.7.0.tar.gz](../results/sign-dimensions/SHA256SUMS) into `$work/archives`. For offline use, pass a directory containing all six files as the final argument. For example, after the first replay run `bash extension/replay-paired.sh "$ci_python" "$work-offline" "$work/archives"`.
+
+After SHA-256 verification, the script reproduces 30 CSV and JSON files and two SVGs byte for byte. The outputs cover the [original sign comparison](../results/sign-dimensions/README.md), [two more defaults](../results/sign-defaults/README.md), [GP KCI](../results/gp-sign/README.md), [the nine-configuration comparison](../results/paired-screen/README.md), [graph recovery](../results/frequency/README.md), [paired tuning choices](../results/paired-grid/README.md), [high-dimensional comparisons](../results/high-dimensional/README.md) and [Fisher Z after HSIC](../results/frequency/fisher/README.md). The 100-covariate rows of the original panel come from checked tables in the repository. Sample digests can depend on the numerical platform.
+
+### Fresh trials for the paired studies
+
+Use this setup in each compute task, including the final summary task. Set `work` to the same fresh run location across tasks. For trial generation, set `index` to the zero-based task number, for example `index=$SLURM_ARRAY_TASK_ID` in a Slurm array. For both sign studies, `prior` should point to the verified v2.7.0 archive.
+
+```bash
+set -eu
+ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
+work="$PWD/.runs/fresh-2.9"
+prior="$PWD/.runs/paired-replay/archives/sign-dimensions-v2.7.0.tar.gz"
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0
+ci_cpu=$("$ci_python" -c 'import os; print(min(os.sched_getaffinity(0)))')
+ci_trial() {
+    taskset --cpu-list "$ci_cpu" "$ci_python" -m "$@"
+}
+```
+
+Continue with [GFCM and FFCI](../results/sign-defaults/README.md#reproduction), [GP KCI](../results/gp-sign/README.md#reproduction), [the four-setting grids](../results/paired-grid/README.md#reproduction), [PC-Stable](../results/frequency/README.md#reproduction) or [Fisher Z after HSIC](../results/frequency/fisher/README.md#reproduction). The trial and summary commands use separate paths for each study. New timing and memory records change the archive hashes.
 
 ## Replay the second release
 
@@ -161,9 +197,13 @@ Use the pinned release Python environment above. On a Linux x86-64 compute node,
 ```sh
 ci_python="$CI_BENCHMARK_RUNTIME/env/author-env/bin/python"
 ci_typed_runtime="$PWD/.runs/gfcm-ffci-runtime"
-ci_typed_results="$PWD/.runs/gfcm-ffci-results"
 bash environment/install-gfcm-ffci.sh "$ci_python" "$ci_typed_runtime"
+```
 
+For the original accuracy, cost and graph comparisons, use the launcher below. For the paired nulls, continue with [the sign comparison commands](../results/sign-defaults/README.md#reproduction).
+
+```sh
+ci_typed_results="$PWD/.runs/gfcm-ffci-results"
 ci_typed() {
     local workload="$1"
     shift

@@ -4,6 +4,8 @@
 
 | Question | Evidence |
 | --- | --- |
+| Does a choice from one linear null transfer to another? | [Four settings per method](paired-grid/README.md) · [Two high-dimensional nulls](high-dimensional/README.md) |
+| Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |
 | Do collider decisions improve on declaring every candidate a collider? | [Common triples and marginal-only baseline](collider-baselines/README.md) |
 | How does GFCM compare with KCI on curved graphs? | [48 paired searches per test](gfcm-graph/README.md) |
 | Which direct edges have little residual covariance? | [Estimated signal on 48 graphs](residual-signal/README.md) · [GCM penalty selection](graph-penalty/README.md) |

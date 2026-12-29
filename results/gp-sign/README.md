@@ -17,22 +17,13 @@ The change within GP KCI was −0.45 percentage points [−1.40, +0.55]. Of the 
 
 ## Reproduction
 
-Use the [recorded Linux environment](../../docs/reproduction.md#install-the-recorded-backends), a fresh working directory, one logical CPU per task and a single numerical thread. The summary checks the earlier archive, regenerates all sample identifiers, checks GP outcomes and seeds, and compares three regenerated files with this directory.
+[Replay the archived trials](../../docs/reproduction.md#replay-paired-nulls-and-graph-searches) to check the earlier comparison archive, regenerate all sample identifiers, verify GP outcomes and seeds, and compare three files with this directory.
+
+For new measurements, use the [fresh trial setup](../../docs/reproduction.md#fresh-trials-for-the-paired-studies) and run the first command for each index from 0 through 249. Run the second once after every task completes. The optional `--probe` repeats both signs of replicate zero with the GP implementation.
 
 ```bash
-set -eu
-base=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
-prior=sign-dimensions-v2.7.0.tar.gz
-file=gp-sign-v2.9.0.tar.gz
-curl -fL "$base/v2.7.0/$prior" -o "$work/$prior"
-curl -fL "$base/v2.9.0/$file" -o "$work/$file"
-(cd "$work" && sha256sum -c "$OLDPWD/results/gp-sign/SHA256SUMS")
-python -m extension.gp_sign_summary "$work/$file" "$work/$prior" "$work/replay" --verify-dir results/gp-sign
-```
-
-To generate new trials, run one task per index from 0 through 249. Then run the second command once. The optional probe calls the GP implementation directly for replicate zero of both signs.
-
-```bash
-python -m extension.gp_sign "$work/raw" "$index"
-python -m extension.gp_sign_summary "$work/raw" "$work/$prior" "$work/fresh" --archive "$work/fresh.tar.gz" --probe
+ci_trial extension.gp_sign "$work/gp-raw" "$index"
+# After all 250 tasks finish
+ci_trial extension.gp_sign_summary "$work/gp-raw" "$prior" "$work/gp-sign" \
+    --archive "$work/gp-sign.tar.gz" --probe
 ```

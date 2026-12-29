@@ -12,6 +12,8 @@ The original study used ω = 1.6. Here we also use 0.4 and 0.8. The graphs have 
 
 [Design and limits](../../docs/frequency-plan.md) · [Individual searches](trials.csv) · [All thresholds and timings](fixed.csv) · [Selected thresholds](selection.csv) · [Paired comparisons](contrasts.csv)
 
+The [Fisher Z comparison](fisher/README.md) adds a third procedure to the same searches. At the lowest frequency, the mean adjacency F1 difference between GCM and Fisher Z was only .004 [−.007, +.028].
+
 ## Choosing a threshold
 
 We chose α separately for each test and frequency by mean adjacency F1 on 24 training graphs. We then evaluated both choices on the other 48 graphs. Intervals below are paired 95% percentile intervals over 4,000 bootstrap samples of graphs within each density, with training selection repeated. All three frequencies share graph IDs in every resample.
@@ -23,6 +25,8 @@ We chose α separately for each test and frequency by mean adjacency F1 on 24 tr
 | 0.4 | .10 / .20 | .832 | .869 | −.037 [−.050, −.013] |
 | 0.8 | .10 / .10 | .912 | .903 | +.009 [−.005, +.021] |
 | 1.6 | .10 / .30 | .906 | .629 | +.277 [+.256, +.300] |
+
+Separate thresholds change the first step. At ω = 0.4, HSIC removed 116 true edges for KCI at .10 and 70 for GCM at .20. At ω = 1.6 the counts were nine at .10 and one at .30. The [shared-threshold comparison](shared-alpha/README.md) holds the initial skeleton fixed and gives simultaneous intervals across all 18 fixed comparisons.
 
 Both tests chose .10 at every frequency on the original grid of .01, .05 and .10. At that threshold the differences were −.029, +.009 and +.297. The reversal was already present. The expanded grid added .20, .30 and .50. All six selected thresholds are now interior. At ω = 1.6, the GCM choice of .30 repeated in 87.75% of training resamples. Relative to the original grid, the KCI advantage decreased by .020 (expanded minus original, −.020 [−.038, .000] with reselection).
 
@@ -68,25 +72,15 @@ The 432 searches shared with the earlier comparisons at ω = 1.6 reproduced all 
 
 ## Reproduction
 
-Use the [recorded Linux environment](../../docs/reproduction.md#install-the-recorded-backends). From the repository root set `work` to a fresh directory. The [replay](../../extension/frequency_summary.py) regenerates samples in the original node order, verifies digests, checks that marginal p-values agree across methods, and independently reconstructs PC-Stable's ordered decisions. Exact sample hashes can depend on the numerical platform.
+[Replay the archived trials](../../docs/reproduction.md#replay-paired-nulls-and-graph-searches) to verify the tables and figure. The [summary script](../../extension/frequency_summary.py) regenerates samples in the original node order, checks that marginal p-values agree across methods and independently reconstructs PC-Stable's ordered decisions. It compares the 432 overlapping searches with the earlier score table. The full cross-archive comparison of their p-values described above was a separate check.
+
+For new measurements use the [fresh trial setup](../../docs/reproduction.md#fresh-trials-for-the-paired-studies) and run the first command for each index from 0 through 863. Run the second once after every task completes.
 
 ```bash
-set -eu
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-file=frequency-v2.9.0.tar.gz
-base=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download/v2.9.0
-curl -fL "$base/$file" -o "$work/$file"
-(cd "$work" && sha256sum -c "$OLDPWD/results/frequency/SHA256SUMS")
-python -m extension.frequency_summary "$work/$file" "$work/replay" --verify-dir results/frequency
+ci_trial extension.frequency "$work/frequency-raw" "$index"
+# After all 864 tasks finish
+ci_trial extension.frequency_summary "$work/frequency-raw" "$work/frequency" \
+    --pack "$work/frequency.tar.gz"
 ```
-
-For fresh measurements use indices 0 through 863, one allocated CPU per task. After all jobs complete run the second command once. The new timing and memory observations change the archive digest.
-
-```bash
-python -m extension.frequency "$work/raw" "$index"
-python -m extension.frequency_summary "$work/raw" "$work/fresh" --pack "$work/fresh.tar.gz"
-```
-
-Rebuild the graph with `python -m extension.plot_frequency results/frequency/contrasts.csv "$work/adjacency.svg"`.
 
 [Execution counts and digests](summary.json) · [Archive checksum](SHA256SUMS) · [Generator](../../extension/frequency.py) · [Threshold selection](../../extension/frequency_scores.py)

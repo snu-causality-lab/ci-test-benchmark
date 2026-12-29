@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Verify archived calls, the paired null screen and the two figures.
+set -euo pipefail
+umask 077
+
+if (( $# < 2 || $# > 3 )); then
+    echo 'Usage: bash extension/replay-paired.sh PYTHON NEW_OUTPUT [ARCHIVE_DIRECTORY]' >&2
+    exit 2
+fi
+python=$1
+out=$2
+archives=${3:-"$out/archives"}
+prior=sign-dimensions-v2.7.0.tar.gz
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0
+cpu=$("$python" - <<'PY'
+import json, os, platform
+from importlib.metadata import version
+from pathlib import Path
+
+plan = json.loads(Path("suites/sign-dimensions.json").read_bytes())
+if platform.python_version() != plan["python"] or any(version(k) != v for k, v in plan["packages"].items()):
+    raise SystemExit("Use the Python and package versions in suites/sign-dimensions.json")
+print(min(os.sched_getaffinity(0)))
+PY
+)
+run=(taskset --cpu-list "$cpu" "$python" -m)
+mkdir -- "$out"
+if (( $# == 2 )); then
+    mkdir -- "$archives"
+    url=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
+    for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz; do
+        curl --fail --location --retry 3 "$url/$file" -o "$archives/${file##*/}"
+    done
+fi
+(
+    root=$PWD
+    cd -- "$archives"
+    awk -v file="$prior" '$2 == file' "$root/results/sign-dimensions/SHA256SUMS" | sha256sum -c -
+    sha256sum -c "$root/results/paired-screen/SHA256SUMS"
+    sha256sum -c "$root/results/paired-grid/SHA256SUMS"
+)
+
+"${run[@]}" extension.sign_dimensions_summary "$archives/$prior" "$out/sign-dimensions" --verify
+"${run[@]}" extension.sign_defaults_summary "$archives/sign-defaults-v2.9.0.tar.gz" \
+    "$out/sign-defaults" --prior "$archives/$prior" --verify
+"${run[@]}" extension.gp_sign_summary "$archives/gp-sign-v2.9.0.tar.gz" "$archives/$prior" \
+    "$out/gp-sign" --verify-dir results/gp-sign
+"${run[@]}" extension.frequency_summary "$archives/frequency-v2.9.0.tar.gz" \
+    "$out/frequency" --verify-dir results/frequency
+
+# The screen and heat map read the tracked rates, checked byte for byte above.
+"${run[@]}" extension.paired_screen "$out/paired-screen"
+for file in pairs.csv thresholds.csv; do
+    cmp "$out/paired-screen/$file" "results/paired-screen/$file"
+done
+"${run[@]}" extension.plot_sign_dimensions "$out/sign-defaults/rates.svg" --defaults
+"${run[@]}" extension.plot_frequency "$out/frequency/contrasts.csv" "$out/frequency/adjacency.svg"
+cmp "$out/sign-defaults/rates.svg" results/sign-defaults/rates.svg
+cmp "$out/frequency/adjacency.svg" results/frequency/adjacency.svg
+"${run[@]}" extension.fixed_alpha > "$out/fixed.csv"
+cmp "$out/fixed.csv" results/frequency/shared-alpha/contrasts.csv
+"${run[@]}" extension.paired_grid_summary "$archives/paired-grid-v2.10.0.tar.gz" "$out/paired-grid" --verify
+"${run[@]}" extension.high_dimensional "$out/bounds.csv"
+cmp "$out/bounds.csv" results/high-dimensional/bounds.csv
+"${run[@]}" extension.frequency_fisher_summary "$archives/fisher-v2.10.0.tar.gz" "$out/fisher" \
+    --reference "$archives/frequency-v2.9.0.tar.gz" --verify-dir results/frequency/fisher
+echo 'Verified six archives, 30 CSV and JSON files, and two SVG figures.'

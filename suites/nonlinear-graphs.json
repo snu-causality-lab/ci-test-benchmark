@@ -1,0 +1,20 @@
+{
+  "design": "Matched linear and nonmonotone additive structural equations on new layered DAGs",
+  "seed": 92820261229,
+  "nodes": [20],
+  "n": 256,
+  "layers": 5,
+  "density": {"sparse": 0.4, "dense": 0.7},
+  "training_per_density": 12,
+  "evaluation_per_density": 24,
+  "edge_weight_range": [0.55, 1.0],
+  "binary_logit_multiplier": 1.1,
+  "models": ["linear", "curved"],
+  "methods": ["normal_score_fisher_z", "fisher_z", "gcm_linear", "gcm_krr", "rcot_causal_learn", "kci_causal_learn"],
+  "alphas": [0.05, 0.01, 0.10],
+  "depth": 3,
+  "queries_per_search": 25000,
+  "paired_resamples": 4000,
+  "curved": "sin(1.6 x) + 0.7 (cos(x) - exp(-0.5)) on each parent value",
+  "selection": "Maximize mean training adjacency F1 per model and method across both densities, first alpha in listing breaks ties. Report adjacency and collider F1 against normal-score Fisher Z on evaluation graphs. Count failed searches as zero."
+}

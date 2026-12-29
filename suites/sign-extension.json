@@ -1,0 +1,16 @@
+{
+  "description": "Retrospective extension of the paired linear cases from kci-controls. No tuning or new data.",
+  "controls_manifest_sha256": "ee5707ee5ab1987476992a1902f6b283214981601375a503745cfd13699d0d3d",
+  "controls_receipt_sha256": "e19c76bddce9cc8f5e14838313bb3ddb956baea6c1e857f920f9311d30387ed3",
+  "seed": 2026122803,
+  "n": 256,
+  "dz": 100,
+  "cases": ["cancellation", "reinforcement"],
+  "counts": {"null": 2000, "local_3": 2000},
+  "block": 40,
+  "methods": ["gcm_linear", "gcm_krr", "rcot_causal_learn", "kci_causal_learn"],
+  "packages": {"causal-learn": "0.1.4.8", "momentchi2": "0.1.8", "numpy": "1.26.4", "scipy": "1.12.0"},
+  "alpha": 0.05,
+  "bootstrap": 2000,
+  "sign_margin": 0.05
+}

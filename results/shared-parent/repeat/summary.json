@@ -1,0 +1,18 @@
+{
+  "analysis": "e2aaa682478a0cff28c236de0a5bef9c2f433318ed77cf7aeda0f689c540b2e3",
+  "archive_sha256": "68de604493a7dde9a1f2f1ce765001c87e02d343109c929028cf17eb1021bcfe",
+  "bootstrap": 2000,
+  "calls": 8000,
+  "failed": 0,
+  "plan": "16cf1f85b3199f6f7e509b3375939dffa3ff18c82aa36ad57bdcabf9ffe78853",
+  "repeats": 24,
+  "replicated": true,
+  "scoring": "5fd24dd18d0c60b688dfacdde83e61c289b396c1a2148f9b995f636020be7be6",
+  "source": "24bd3f9f8e9bac66e126968ecc8622cfa65f8402863c70350a4aec8b6b5ad968",
+  "tables": {
+    "contrasts.csv": "3e856246ea5ac5095ea0d71a060ba7f10ed93113e3e703d2ddec794cb35e5e6e",
+    "costs.csv": "94c41961873bbb7bc76eb5967b573f06dbf1d68ef4393571fb4555f3cad63a17",
+    "rates.csv": "e3aacb013de99dca9b6ca53f271abf42e79d428ba72e38cd738112b17fde6d1b"
+  },
+  "warned": 0
+}

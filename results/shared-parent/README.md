@@ -67,7 +67,7 @@ The examples below use ω = 1.6 and d = 3. All entries are percentages. The firs
 
 **Direction matters.** With balanced KCI, native rejection was 99.8% for positive correlation and 7.4% for negative correlation, alongside 67.0% under the null. After calibration, the difference in power from empirical KCI was +23.8 points for positive correlation and −44.6 points for negative correlation. The paired pointwise 95% intervals were [+18.0, +34.4] and [−51.2, −37.0] points. Incomplete adjustment for a shared mean can leave a positive association that masks negative dependence. These results alone cannot isolate the cause. Zero observed rejections in 500 trials also leaves uncertainty about rare rejections.
 
-**The CRT reached its minimum p-value.** With 199 resamples the smallest possible p-value is .005. For exponent .5, 158 reference draws attained that value. The 50th smallest value was therefore .005, leaving no possible rejection under the strict rule. This happened for all four CRT settings at ω = 1.6 in both dimensions. The zero power here accompanies zero attained size.
+**The CRT reached its minimum p-value.** With 199 resamples the smallest possible p-value is .005. For exponent .5, 158 reference draws attained that value. The 50th smallest value was therefore .005, leaving no possible rejection under the strict rule. This happened for all four CRT settings at ω = 1.6 in both dimensions. The zero power here accompanies zero attained size. [Randomizing the ranks of tied p-values](ties/README.md) gives 5.72% expected null rejection and 20.25% power for positive correlation at exponent .5.
 
 ## Design and uncertainty
 

@@ -1,0 +1,27 @@
+{
+  "analysis": "4f9884e88ed95f575072154b348ecc00129dda645b7feae9dc379a1720cce25c",
+  "checked_rates": 250,
+  "crt_conditional_cells": 20,
+  "dependencies": {
+    "extension.direct_parent_summary": "fe847b5118a46e6a8b9d966e3fce4bc3183093fcb2d59653f727640341797ae4",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.shared_parent_scores": "5fd24dd18d0c60b688dfacdde83e61c289b396c1a2148f9b995f636020be7be6",
+    "extension.shared_parent_summary": "f8ea43dbec4515fc6a752dfca0e4c2649c8b92712497bdfc080cd95eca457e12",
+    "extension.weighted_parent_summary": "cbe17eb8706cd7c1aba72fd7fe55318df3e08ba6d8f70de6cd5ebbaaa274af0e"
+  },
+  "inputs": {
+    "direct-parent-v2.17.0.tar.gz": "bd81726eae819b7633ca96e907c92eb18b5aa21d56109cbe3531f31414f29234",
+    "gp-parent-v2.14.0.tar.gz": "5784489a840a7ef25f6fd0d99caf346c8c7aa11839d4fbdb0e8be79eb04437c1",
+    "shared-parent-v2.13.0.tar.gz": "13c213a1af01e439bac76b10154c494e9e0db215be087715b50029207741256f",
+    "weighted-parent-v2.18.0.tar.gz": "9e838245f13a88476e7093ddfe96449499ee6388cdf875dfd36ffd057a25168d"
+  },
+  "published_rates_sha256": {
+    "direct": "06047477a25dbeae7418cb5dffcd7aacdb021a248f9e9769c8be37885553b36a",
+    "weighted": "fd9e484d07e6e13304b5eb1e18234840c23916bb2e19b821264c2e5557754680"
+  },
+  "rank": 50,
+  "rows": 125,
+  "tables": {
+    "rates.csv": "6e1833765049b484f9626e196304ce6e276b8d6e936b82969504f75cfef80955"
+  }
+}

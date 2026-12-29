@@ -15,7 +15,7 @@ The middle columns give calibrated power in percent. The last two columns give p
 | β = +.55 | 45.4 | 83.8 | −40.8 | −38.4 [−45.9, −31.6] |
 | β = −.55 | 36.6 | 81.4 | −46.0 | −44.8 [−52.8, −36.5] |
 
-For the same 1,000 evaluation nulls, native rejection was 6.0% for GCM and 7.1% for median KCI. After calibration the rates were 5.8% and 5.6%. We selected these two settings after seeing their performance on the correlation alternatives and the graphs. The intervals do not account for this selection. [Compare all 24 settings](../../../README.md#when-both-endpoints-share-a-nonlinear-parent).
+For the same 1,000 evaluation nulls, native rejection was 6.0% for GCM and 7.1% for median KCI. After calibration the rates were 5.8% and 5.6%. We selected these two settings after seeing their performance on the correlation alternatives and the graphs. The intervals do not account for this selection. The direct effects reused innovations from the correlation comparison. A [replication with entirely new draws](../repeat/README.md) recovered all four directions with adjusted intervals excluding zero. [Compare all 24 settings](../../../README.md#when-both-endpoints-share-a-nonlinear-parent).
 
 **Why might the ordering change?** GCM tests a mean product of residuals. The correlation alternatives directly change the covariance of the innovations. A nonlinear effect can strongly change the conditional distribution while leaving a smaller average residual product. Both the mechanism and the effect size change in this experiment. The comparison demonstrates sensitivity to the alternative without estimating the contribution of each change.
 

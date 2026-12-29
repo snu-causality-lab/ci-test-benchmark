@@ -65,15 +65,36 @@ The GCM ordering depends on the OLS scale. A [degrees-of-freedom diagnostic](res
 
 The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
 
+### When both endpoints share a nonlinear parent
+
+**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table shows the five grid defaults and two follow-ups, with rates in percent.
+
+| Method | Native Type I | Calibrated Type I | Calibrated power +.20 | Calibrated power −.20 |
+| --- | ---: | ---: | ---: | ---: |
+| RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 |
+| RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 |
+| Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 |
+| Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 |
+| Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 |
+| Empirical KCI | 14.5 | 6.1 | 50.4 | 44.6 |
+| Balanced KCI | 67.0 | 5.5 | 74.2 | 0.0 |
+
+**Read power with the attained Type I error.** The local CRT hit its minimum p-value on 158 of 1,000 reference nulls. Conservative treatment of ties prevented any calibrated rejection. Balanced KCI rejected 55 of 1,000 evaluation nulls after calibration and none of 500 negative alternatives. These are finite counts. Each calibration uses independent simulations from the matching null, which may be unavailable in practice.
+
+[All 23 settings](results/shared-parent/README.md) · [Rates and intervals](results/shared-parent/rates.csv) · [Paired differences](results/shared-parent/paired.csv)
+
+**Which settings did we vary?** In a [four-setting comparison](results/sensitivity/coverage.md) at n = 160 on a transformed copula null, RCIT rejected 102, 53, 43 and 160 of 160 datasets with 25, 50, 100 and 200 conditioning features. The corresponding RCoT counts were 130, 59, 57 and 160. More features did not consistently improve size. In the same experiment, the local CRT rejected 12–16 datasets across four neighborhood sizes. The overview also lists the settings we left fixed.
+
+**Equal tuning budgets in datasets.** When KCI, RCoT and kernel ridge GCM each received [four settings and 320 development datasets](results/equal-tuning/README.md) per design, none of the four settings qualified in 11 of 24 comparisons. With the specified fallback, seven choices had native Type I error between 2.5% and 7.5% on separate evaluation draws.
+
+<details>
+<summary>Earlier power comparisons, grades and tuning stability</summary>
+
 **Power under opposite effects.** When two covariates entered the means nonlinearly and **dependence came from correlated innovations**, four tests had observed native null rejection at or below 7.5%. Kernel ridge GCM had the highest observed power among them for both positive and negative correlations (84.6% and 79.6%, with 5.4% null rejection). Empirical KCI had 55.0% power in both directions and 5.8% null rejection. The [graph experiment](results/residual-signal/README.md) changes the dependence itself by applying sine and cosine to each parent. With 20 covariates, all six tests exceeded 7.5% native null rejection. After separate null calibration there, kernel ridge GCM led empirical KCI by 29.58 points for positive correlation and trailed it by 10.00 points for negative correlation. [All six tests](results/direction/README.md) · [Paired differences](results/direction/pairs/README.md)
 
 **Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. When we [matched the comparison counts](results/grade-counts/README.md) by sampling uniformly from the expanded set, the expected number of changes was 10.26. The guide shows both grading rules. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
 Two controlled comparisons show why the configuration matters. In a sign-switching design, changing only KCI's conditioning bandwidth raised calibrated power from 10.0% to 85.0%. On 500 fresh mixed-conditioning nulls, FFCI rejected all 500 at its default settings. Allowing category-specific slopes and reducing the ridge penalty together cut that count to 27. Each change alone still gave 500 rejections. A second design tested the role of the X feature regression on fresh samples. [KCI bandwidth comparison](results/sensitivity/README.md#which-kci-bandwidth-mattered) · [FFCI on GFCM CC](results/mixed-replay/gfcm-cc-ffci-factors/README.md) · [FFCI on sawtooth data](results/mixed-replay/sawtooth-known-x/README.md)
-
-**Which settings did we vary?** In a [four-setting comparison](results/sensitivity/coverage.md) at n = 160 on a transformed copula null, RCIT rejected 102, 53, 43 and 160 of 160 datasets with 25, 50, 100 and 200 conditioning features. The corresponding RCoT counts were 130, 59, 57 and 160. More features did not consistently improve size. In the same experiment, the local CRT rejected 12–16 datasets across four neighborhood sizes. The overview also lists the settings we left fixed.
-
-**Equal tuning budgets in datasets.** When KCI, RCoT and kernel ridge GCM each received [four settings and 320 development datasets](results/equal-tuning/README.md) per design, none of the four settings qualified in 11 of 24 comparisons. With the specified fallback, seven choices had native Type I error between 2.5% and 7.5% on separate evaluation draws.
 
 ### When two common causes cancel
 
@@ -82,6 +103,8 @@ The [pairs above](results/sign-defaults/README.md) share the same noise and cond
 **How repeatable was tuning?** In a separate analysis of the earlier 40-setting grid, the rule repeated its original choice in 54.40% of resamples for the curved model with 100 covariates. No candidate qualified in 7.45%. Including the prescribed fallback, mean null rejection reached 15.49%. [How selection and evaluation varied](results/kci-controls/README.md#how-often-did-tuning-choose-the-same-setting)
 
 [All rates, power and paired differences](results/kci-controls/README.md) · [40 KCI settings](results/kci-dimension/README.md) · [Earlier independent replication](results/kci-dimension/README.md#fresh-replication) · [Adding irrelevant covariates](results/challenge-v2/README.md) · [Replay the trials](results/kci-controls/README.md#reproduction)
+
+</details>
 
 ## Find results for your data
 
@@ -102,7 +125,23 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 ## Causal discovery and test selection
 
-**The KCI configuration can change which procedure recovers more adjacencies.** At ω = 0.4 and n = 256, switching from empirical to balanced KCI changed the sign of its F1 difference from kernel ridge GCM at α = .10. At ω = 1.6, both led GCM across the matched grid.
+In this PC-Stable experiment each parent contributes a sine term with frequency ω and a cosine term. Tests use HSIC at order zero and condition on at most three variables. We compare mean adjacency F1 on 48 simulated 20-node graphs. The results concern [these structural equations](results/frequency/README.md).
+
+**Higher adjacency F1 can coexist with severe overrejection.** At ω = 1.6, two KCI configurations had higher adjacency F1 than fixed-penalty GCM on the matched grid below. Yet balanced KCI rejected 58 of 90 graph-defined nulls with three conditioning variables and a common parent at n = 256. Empirical KCI rejected 9. A high F1 alone gives no assurance of Type I error control.
+
+The [fixed nulls](results/frequency/nulls/README.md) were chosen by d-separation in the true graphs before testing the data. Entries show rejections at .05. The common-parent subsets are included in the totals.
+
+| Conditioning variables | Null queries | Balanced KCI | Empirical KCI | GCM .001 | GCM with CV | Fisher Z |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2, all | 1,785 | 229 | 154 | 108 | 89 | 264 |
+| 2, common parent | 290 | 146 | 24 | 30 | 13 | 193 |
+| 3, all | 916 | 95 | 98 | 74 | 67 | 109 |
+| 3, common parent | 90 | 58 | 9 | 29 | 20 | 61 |
+
+The 90 queries came from 27 graphs. On the other 826 three-variable queries, balanced KCI rejected 37 and empirical KCI rejected 89. Balanced minus empirical KCI was +54.4 percentage points [simultaneous 95% interval +38.4, +70.5] on this subset and −0.3 [−4.6, +4.0] over all 916 queries. The [queries reached during search](results/frequency/balanced/README.md#high-frequency-null-rejections-and-precision) depend on earlier decisions. The [standalone experiment](results/shared-parent/README.md) isolates a common parent using fresh data.
+
+<details>
+<summary>Threshold selection, Fisher Z and the original empirical KCI comparison</summary>
 
 **With thresholds selected on training graphs at n = 256.** We generated 20-variable graphs with each parent entering through a sine and a cosine. Varying only the sine frequency ω kept the same graphs, edge weights and innovations. All three procedures used HSIC for marginal tests. We chose α separately for each method and frequency on 24 training graphs, then compared adjacency F1 on 48 evaluation graphs. Intervals repeat selection.
 
@@ -116,7 +155,9 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 These are whole procedures. Different thresholds also change which edges survive the initial HSIC tests. [Holding α at .10 for both](results/frequency/shared-alpha/README.md) gave differences of −.029, +.009 and +.297. The two outer intervals excluded zero even after accounting for all 18 fixed comparisons. At ω = 0.4 and α = .05 the interval included zero. At .01, the point estimate favored KCI (+.018), with a pointwise interval excluding zero and a simultaneous interval including it. [2,592 KCI and GCM searches](results/frequency/README.md) · [1,296 Fisher Z searches](results/frequency/fisher/README.md) · [Fixed thresholds, cost and collider recovery](results/frequency/README.md#costs-and-collider-decisions)
 
-**With a common threshold and the same 48 graphs.** Each column gives the difference in mean adjacency F1 from kernel ridge GCM. The approximate 95% simultaneous intervals cover [all 24 pairwise comparisons](results/frequency/balanced/README.md) among the three procedures. Balanced KCI changes several implementation choices together, including how Z enters the joint kernel, the conditioning bandwidth and the ridge.
+</details>
+
+**A change of KCI configuration reversed the comparison with GCM at n = 256, ω = 0.4 and α = .10.** We fixed the search threshold for all methods, used HSIC for marginal tests and varied the conditional test on the same 48 evaluation graphs. Each column gives the difference in mean adjacency F1 from kernel ridge GCM. The approximate 95% simultaneous intervals cover [all 24 pairwise comparisons](results/frequency/balanced/README.md) among the three procedures. Balanced KCI changes several implementation choices together, including how Z enters the joint kernel, the conditioning bandwidth and the ridge.
 
 | n | ω | α | Empirical KCI − GCM | Balanced KCI − GCM |
 | ---: | ---: | ---: | ---: | ---: |
@@ -128,6 +169,8 @@ These are whole procedures. Different thresholds also change which edges survive
 | 1,024 | 0.4 | .10 | −.018 [−.030, −.007] | −.021 [−.035, −.008] |
 | 1,024 | 1.6 | .05 | +.212 [+.187, +.237] | +.142 [+.119, +.165] |
 | 1,024 | 1.6 | .10 | +.190 [+.166, +.214] | +.111 [+.090, +.132] |
+
+**What if GCM chooses its own penalty?** At n = 256 and ω = 0.4, [five-fold cross-validation](results/frequency/cv/README.md) improved mean adjacency F1 over penalty .001 by .012 at α = .05 and .010 at α = .10. Balanced KCI still led cross-validated GCM by .036 [.020, .051] and .017 [.002, .033], respectively, with simultaneous intervals over 12 comparisons. At 1.6 the differences between GCM settings were smaller and their intervals included zero. These contrasts cover two settings per test, with no attempt to optimize either method for graph recovery.
 
 **What drove F1?** At n = 1,024, ω = 0.4 and α = .05, GCM retained fewer true edges than either KCI configuration. It also left only 19 false edges, compared with 55 for empirical and 62 for balanced KCI. The searches tested a valid separator on [19, 54 and 61](results/frequency/balanced/false.csv) of those false edges, respectively. The queries depend on earlier decisions. Standalone linear null rejection cannot explain these counts by itself.
 
@@ -182,7 +225,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.12.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.12.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.13.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.13.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

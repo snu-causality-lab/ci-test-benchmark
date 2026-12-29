@@ -18,6 +18,8 @@ Consider for repeated continuous CI queries when dense KCI is expensive. Check t
 
 **Tuning.** At n = 288 with seven conditioners, calibrated sign-switch power rose from 8.0% at 25 features to 63.0% at 100 and fell to 42.0% at 200 in the sensitivity grid.
 
+**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
+
 **Conditioning features.** At n = 1,024 and 100 covariates, the causal-learn port rejected 99.75% of the reinforcement nulls with 25 features and 88.40% with 100. [Both signs and both sample sizes](../../results/paired-grid/size/README.md)
 
 ## Results by configuration and input type

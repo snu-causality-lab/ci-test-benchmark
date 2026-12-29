@@ -31,7 +31,8 @@ if (( $# == 2 )); then
     url=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
     for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz \
             v2.11.0/{ffci-permute,gcm-cv,size-sign,size-graph}-v2.11.0.tar.gz \
-            v2.12.0/{balanced-graph,gcm-model,graph-queries}-v2.12.0.tar.gz; do
+            v2.12.0/{balanced-graph,gcm-model,graph-queries}-v2.12.0.tar.gz \
+            v2.13.0/{cv-graph,graph-nulls,shared-parent}-v2.13.0.tar.gz; do
         curl --fail --location --retry 3 "$url/$file" -o "$archives/${file##*/}"
     done
 fi
@@ -43,6 +44,7 @@ fi
     sha256sum -c "$root/results/paired-grid/SHA256SUMS"
     sha256sum -c "$root/results/paired-grid/cv/SHA256SUMS"
     sha256sum -c "$root/results/frequency/balanced/SHA256SUMS"
+    sha256sum -c "$root/results/frequency/nulls/SHA256SUMS"
 )
 
 "${run[@]}" extension.sign_dimensions_summary "$archives/$prior" "$out/sign-dimensions" --verify
@@ -87,4 +89,12 @@ cmp "$out/transfer.svg" results/paired-grid/cv/transfer.svg
 "${run[@]}" extension.balanced_graph_summary "$archives/balanced-graph-v2.12.0.tar.gz" "$out/balanced-graph" \
     --reference "$archives/frequency-v2.9.0.tar.gz" --size-archive "$archives/size-graph-v2.11.0.tar.gz" \
     --verify-dir results/frequency/balanced
-echo 'Verified thirteen archives, 63 CSV and JSON files, and three SVG figures.'
+"${run[@]}" extension.cv_graph_summary "$archives/cv-graph-v2.13.0.tar.gz" "$out/cv-graph" \
+    --reference "$archives/frequency-v2.9.0.tar.gz" --balanced-archive "$archives/balanced-graph-v2.12.0.tar.gz" \
+    --verify-dir results/frequency/cv
+"${run[@]}" extension.graph_nulls_summary "$archives/graph-nulls-v2.13.0.tar.gz" "$out/graph-nulls" \
+    --queries "$archives/graph-queries-v2.12.0.tar.gz" --balanced "$archives/balanced-graph-v2.12.0.tar.gz" \
+    --verify-dir results/frequency/nulls
+"${run[@]}" extension.shared_parent_summary "$archives/shared-parent-v2.13.0.tar.gz" "$out/shared-parent" \
+    --verify-dir results/shared-parent
+echo 'Verified sixteen archives, 76 CSV and JSON files, and three SVG figures.'

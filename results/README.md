@@ -4,6 +4,8 @@
 
 | Question | Evidence |
 | --- | --- |
+| Do both endpoints share a nonlinear parent? | [Native rejection, calibrated power by direction and 23 settings](shared-parent/README.md) |
+| Do graph results reflect adjustment errors? | [Fixed nulls by order and shared parents](frequency/nulls/README.md) · [Cross-validated GCM in PC-Stable](frequency/cv/README.md) |
 | What if each regression chooses its penalty by prediction error? | [Five-fold cross-validation and fixed penalties](paired-grid/cv/README.md) · [Kernel widths and lasso](paired-grid/model/README.md) |
 | Does increasing n from 256 to 1,024 help? | [GCM and RCoT on paired nulls](paired-grid/size/README.md) · [PC-Stable on the same 48 graphs](frequency/size/README.md) |
 | Can column order change a decision? | [Tetrad FFCI on continuous inputs](sign-defaults/permutation/README.md) |

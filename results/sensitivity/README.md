@@ -1,6 +1,6 @@
 # How much do CI test settings matter?
 
-[Which settings have we varied?](coverage.md) compares five four-setting grids on the same designs and lists the remaining methods by coverage.
+[Which settings have we varied?](coverage.md) compares five four-setting grids on the same designs and lists the remaining methods by coverage. The [shared-parent study](../shared-parent/README.md) repeats those grids with positive and negative residual associations.
 
 For conditioning sets with up to 100 variables, see the [KCI dimension study](../kci-dimension/README.md), including the ridge penalty, Gamma and spectral null distributions, the GP pilot and a replication on fresh samples.
 

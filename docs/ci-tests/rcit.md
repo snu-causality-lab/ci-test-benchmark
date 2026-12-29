@@ -18,6 +18,8 @@ Consider for repeated continuous CI queries when random features and short per-q
 
 **Tuning.** At n = 288 and seven conditioners, increasing Z features from 25 to 100 raised calibrated sign-switch power from 6.0% to 49.0% in the sensitivity grid.
 
+**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
+
 ## Results by configuration and input type
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)

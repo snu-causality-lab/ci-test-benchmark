@@ -1,0 +1,40 @@
+{
+  "analysis": "ba2ebc6e97b296f79d0fd64afa0afb8d07b3c9925ee001808a125497b2c779af",
+  "archive_sha256": "417285c200076fa3051e584fd80b733b38babac82027e288d278df7ea09c4354",
+  "balanced_archive": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+  "bootstrap": 4000,
+  "calls": 30846,
+  "distinct_overlaps": 686,
+  "failures": {},
+  "graphs": 48,
+  "manifest": "1adb75a864849b2400163e3c5db18667a1b1c65c79d7138b95c1082a5bd6803f",
+  "matched_by_alpha": {
+    "0.05": 459,
+    "0.1": 679
+  },
+  "max_overlap_delta": 0.0,
+  "missed_overlaps": 0,
+  "probes": {
+    "balanced_wide_1_gamma": {
+      "count": 18,
+      "max_delta": 1.199040866595169e-14
+    },
+    "gcm_cv": {
+      "count": 18,
+      "max_delta": 1.9512169657787126e-14
+    }
+  },
+  "queries_archive": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+  "simultaneous": {
+    "critical": 3.305074491927391,
+    "estimable": 46
+  },
+  "source": "44c961da7139e71413229099b3a9ce5faeefd555c3d4d3cbae282fddd37faa96",
+  "tables": {
+    "contrasts.csv": "4d26f098490e56f1446a107d12d05c48722f95c901bb9c4c7a7fd17061710728",
+    "costs.csv": "ee2841102a63901793b138f84567e9c4f44e48e331eda1a74c2b958f881667be",
+    "graphs.csv": "f3882f85922058d666317d0a3648e3c2772c1cfb21a749c03abfeea492f8d763",
+    "rates.csv": "54f6bf4ad36483338bcb1ba60f8f734589da1e5eac24d3fa6b44afbde780be0f"
+  },
+  "tasks": 144
+}

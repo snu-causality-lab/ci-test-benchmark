@@ -1,0 +1,22 @@
+{
+  "analysis": "3fcc5dbad12ea557b862232ee86d0c00749f56dec4de111f6d7335aaa0781d3c",
+  "archive_sha256": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+  "balanced_archive": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+  "calls": 104190,
+  "cv_marginal_checks": 36480,
+  "cv_probes": 20,
+  "datasets": 96,
+  "frequency_archive": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "manifest": "ea73929de985dd46bbbbb0bfc3f37b526756431ee39e626f0453cff247f22705",
+  "reference_searches": 576,
+  "searches": 192,
+  "source": "22cce1819f7e77fb8d075366a6764d634f41228d9a3b70402d45def6001c4bdb",
+  "status": {
+    "ok": 192
+  },
+  "tables": {
+    "contrasts.csv": "2a2ae56571451314a2be77534fbf59c4da7cb9d8cd5cd453681f848f9ca4c660",
+    "fixed.csv": "b6f74a91881e92c01e796fa431e5bd37d496a5edca354c7e1976892a13904fc8",
+    "trials.csv": "075aaf58c2433921e07db82ab793352caef8e50c9f2a622f0580310cab6b1fdf"
+  }
+}

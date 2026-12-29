@@ -2,6 +2,8 @@
 
 The [25 method pages](../../docs/ci-tests/README.md#compare-configurations) cover 38 configurations. **Five methods share a four-setting study.** Four other pages describe narrower checks. Thirteen have no controlled comparison of tuning choices here. Three use a fixed procedure with no user tuning in this benchmark. Some studies cover only one implementation on a page.
 
+The [shared-parent experiment](../shared-parent/README.md) repeats all five grids with a common nonlinear cause. It uses separate null splits for calibration and evaluation and reports power against positive and negative conditional correlations.
+
 ## The same four designs
 
 Each cell shows the lowest and highest observed **native Type I error** across four settings of the same method. The nominal level was 5%. All 20 configurations used the same 160 null datasets per column, each with 160 observations. The extremes were selected after seeing the rates. Small differences may reflect Monte Carlo variation. These descriptive ranges exclude sampling uncertainty. We round percentages to two decimal places, with ties rounded up.

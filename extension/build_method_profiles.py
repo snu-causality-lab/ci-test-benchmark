@@ -790,6 +790,12 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "queries at both sizes. At n = 2,000 it completed only 18 of 48 searches there. "
                     "[Recall, null rejection and completion](../../results/networks/by-size/README.md"
                     "#what-changed-on-these-mixed-networks)")
+    if profile["slug"] in ("kci", "rcit", "rcot", "gcm", "crt"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Shared nonlinear parent.** Compare [native Type I error and power in both directions]"
+                    "(../../results/shared-parent/README.md) for four settings on the same samples. "
+                    "Check the attained null rejection after calibration. The [tuning overview]"
+                    "(../../results/sensitivity/coverage.md) covers four other designs.")
     if profile["slug"] in ("kci", "gcm"):
         body.insert(body.index("## Results by configuration and input type"),
                     "**PC-Stable on nonmonotone additive equations.** The [paired searches]"
@@ -797,7 +803,9 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) "
                     "at the same search threshold and parent function. At n = 256 and frequency .4, "
                     "[changing KCI configuration](../../results/frequency/balanced/README.md) changed "
-                    "the sign of the difference at α = .10. The [collider comparison]"
+                    "the sign of the difference at α = .10. Check [fixed nulls by conditioning order]"
+                    "(../../results/frequency/nulls/README.md) and [penalty selection in PC-Stable]"
+                    "(../../results/frequency/cv/README.md). The [collider comparison]"
                     "(../../results/collider-baselines/README.md) addresses a separate decision.")
     if profile["slug"] == "gcm":
         body.insert(body.index("## Results by configuration and input type"),

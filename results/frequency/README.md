@@ -2,6 +2,10 @@
 
 **The ordering depends on the KCI configuration, the parent function, sample size and α.** At n = 256 and ω = 0.4, [switching to balanced KCI](balanced/README.md) changed the F1 difference from GCM at α = .10 from −.029 to +.027. At n = 1,024, both KCI configurations retained more true edges and more false edges than GCM at that frequency. GCM had higher adjacency F1. At 1.6 both configurations led GCM across both sample sizes and thresholds.
 
+Higher adjacency F1 can accompany many false rejections. At n = 256 and ω = 1.6, balanced KCI rejected [58 of 90 fixed order-three nulls with a common parent](nulls/README.md) at α = .05. Empirical KCI rejected 9. See [a separate common-parent simulation](../shared-parent/README.md) and the [cross-validated GCM comparison](cv/README.md).
+
+At ω = 0.4 and n = 256, GCM with cross-validated penalties led fixed GCM by .012 at α = .05 and .010 at α = .10. Balanced KCI still led both. These findings describe adjacency F1 for the tested configurations. Results on [fixed nulls by order and shared parent](nulls/README.md) show why F1 alone cannot establish that the conditional tests have controlled size.
+
 **The original comparison uses empirical KCI at n = 256.** With thresholds selected on training graphs, kernel ridge GCM had higher adjacency F1 at ω = 0.4. The interval included zero at 0.8. Empirical KCI had higher adjacency F1 at 1.6. Calling the model nonlinear is insufficient to choose between these tests.
 
 At a common α = .01, the point estimate at ω = 0.4 favored KCI. See [all six thresholds](shared-alpha/README.md). In a [paired extension to 1,024 observations](size/README.md), GCM led at 0.4 and KCI at 1.6 with common thresholds .05 and .10. At 1.6 and α = .10, the mean adjacency F1 difference fell from +.297 to +.190. The median search took 35.9 minutes for KCI and 72 seconds for GCM.

@@ -1,0 +1,15 @@
+{
+  "description": "Retrospective follow-up of all configurations meeting the original native-size band in the linear high-dimensional null.",
+  "rates_sha256": "d8be855955fcd326f60f46c1e713039cb72b63bdebfc6c367437af6031518c5f",
+  "controls_sha256": "e19c76bddce9cc8f5e14838313bb3ddb956baea6c1e857f920f9311d30387ed3",
+  "grid_case": 3,
+  "grid_draws": 240,
+  "methods": [
+    "broad_1_gamma",
+    "broad_1_spectral",
+    "balanced_1_gamma",
+    "balanced_1_spectral",
+    "balanced_wide_1_gamma",
+    "balanced_wide_1_spectral"
+  ]
+}

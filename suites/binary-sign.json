@@ -1,0 +1,14 @@
+{
+  "description": "Paired fresh binary nulls with near cancellation and reinforcement of the two shared causes.",
+  "challenge_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+  "challenge_case": 13,
+  "seed": 20261229217,
+  "n": 256,
+  "dz": 6,
+  "cases": ["cancellation", "reinforcement"],
+  "methods": ["g2_stratified_asymptotic", "g2_stratified_perm", "dg_lrt_tetrad", "gfcm_author", "fisher_none"],
+  "replicates": 2000,
+  "block": 100,
+  "alpha": 0.05,
+  "bootstrap": 2000
+}

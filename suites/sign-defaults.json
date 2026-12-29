@@ -1,0 +1,21 @@
+{
+  "description": "Retrospective GFCM and FFCI defaults on the five dimensions of the paired linear CI nulls.",
+  "prior_manifest_sha256": "0a3a9d1a289ab49b0748b94d0a64156f7c4dfea6847aff4d770e085c296428e9",
+  "prior_archive_sha256": "09e57874b6120a80ad9e12fd3787d484033476ef7b4b888be7915484e66bdac0",
+  "seed": 2026122803,
+  "n": 256,
+  "dimensions": [2, 3, 20, 50, 100],
+  "cases": ["cancellation", "reinforcement"],
+  "null_draws": 2000,
+  "block": 40,
+  "methods": ["gfcm_author", "ffci_tetrad"],
+  "alpha": 0.05,
+  "band": [0.025, 0.075],
+  "reinforcement_threshold": 0.10,
+  "bootstrap": 2000,
+  "python": "3.11.18",
+  "packages": {"numpy": "1.26.4", "scipy": "1.12.0", "scikit-learn": "1.8.0", "JPype1": "1.6.0"},
+  "gfcm_revision": "87ef91def09b683b52ab04ddf505f2b407f41e53",
+  "tetrad_revision": "acd876e87223452709516bc9037a04087e92244b",
+  "tetrad_jar_sha256": "e2073ae80f6bb2fe33e531153575427e3570f2695dd71cbe558d4c086d8adc9e"
+}

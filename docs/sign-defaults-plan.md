@@ -1,0 +1,11 @@
+# GFCM and FFCI defaults under the paired sign change
+
+We chose these two additional implementations after reviewing the [seven earlier configurations](../results/sign-dimensions/README.md). We ask whether either default shows rejection between 2.5% and 7.5% under cancellation and above 10% under reinforcement. Apply this descriptive criterion to each complete paired comparison. Show both rates for all ten comparisons, irrespective of the criterion. These thresholds describe this retrospective comparison and supply no general test of validity.
+
+Use the [same linear designs](sign-dimensions-plan.md) and 2,000 paired conditional independence nulls with 256 observations each. Keep the first 2, 3, 20, 50 or 100 of the original 100 covariates, including both common causes in each case. The signs and dimensions share innovations and covariates. These are additional evaluations on existing draws.
+
+Use the pinned [GFCM](ci-tests/gfcm.md) author software and Tetrad [FFCI](ci-tests/ffci.md) with their default settings on continuous columns. Keep the original method seed convention across both signs and all dimensions. GFCM uses a seed from the supplied generator. FFCI uses the native seed of its continuous delegate and ignores the supplied generator. Apply each native p-value at 5%. No data-driven selection or tuning enters these results.
+
+Run [250 blocks](../suites/sign-defaults.json) of 40 paired draws each on one CPU per task. Start a separate worker for each method, alternate the order of the signs and include backend initialization in the first call. Record warnings, elapsed and CPU time, and the worker's peak resident memory. Keep incomplete calls in the scheduled counts and give rejection bounds counting all failures first as nonrejections, then as rejections.
+
+Give pointwise Wilson 95% intervals for rates among completed calls. For complete pairs report reinforcement minus cancellation, both discordance counts and a percentile interval from 2,000 bootstrap samples. Use the same replicate indices for both signs, methods and dimensions. For zero discordances also report the one-sided exact 95% upper bound on the discordance probability. Omit the paired effect and screening decision if any call in the comparison failed. These results cover native size on these two mechanisms. Power and adaptive searches require separate evidence.

@@ -1,0 +1,3 @@
+training_omega,evaluation_omega,chosen,pick_probability,best_observed,best_mean,selected_f1,selected_f1_lo,selected_f1_hi,shortfall,shortfall_lo,shortfall_hi,within_margin,stable
+1.6,0.4,kci_causal_learn,0.66425,balanced_wide_1_gamma,0.8715067155146166,0.8084155994975681,0.7944796355897552,0.8808101385964529,0.06309111601704842,0.0,0.07684258510666761,False,False
+0.4,1.6,balanced_wide_1_gamma,0.69725,kci_causal_learn,0.896700679483382,0.8539035612172313,0.8385678485084959,0.8758278963585983,0.042797118266150624,0.022219064674034002,0.056934766946494714,False,False

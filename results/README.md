@@ -14,7 +14,7 @@
 | Does lower null rejection predict better graph recovery? | [Median KCI, GCM penalties, RCIT and RCoT feature counts](frequency/settings/README.md) |
 | Can all collider decisions hold in one graph? | [Incompatible decisions](frequency/orientation/README.md) · [CPDAGs after conflict resolution](frequency/orientation/resolved/README.md) |
 | Does changing the KCI configuration alter PC-Stable recovery? | [Matched searches and false edges](frequency/balanced/README.md) |
-| Can fixed queries on training graphs select a test for evaluation graphs? | [Three procedures at three frequencies](frequency/queries/README.md) |
+| Can fixed queries on training graphs select a test for evaluation graphs? | [Ten settings and frequency transfer](frequency/selector/README.md) · [Three procedures at three frequencies](frequency/queries/README.md) · [Marginal HSIC control](frequency/settings/marginal/README.md) |
 | Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |
 | Do collider decisions improve on declaring every candidate a collider? | [Common triples and marginal-only baseline](collider-baselines/README.md) |
 | How does GFCM compare with KCI on curved graphs? | [48 paired searches per test](gfcm-graph/README.md) |

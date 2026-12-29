@@ -1,6 +1,8 @@
 # Does the adjacency advantage survive conflict resolution?
 
-**Balanced KCI's higher adjacency F1 at n = 1,024, ω = 1.6 and α = .10 did not establish a lower CPDAG error than fixed GCM.** It made 4.65 fewer adjacency errors per graph but 4.90 more orientation errors on shared edges. The difference in mean structural Hamming distance (SHD) was +0.25 edits per graph [simultaneous 95% interval −2.33, +2.83]. Reversing the tie priority gave +0.04 [−2.30, +2.39]. Both intervals leave the ordering unresolved.
+**At ω = 1.6, empirical KCI produced lower CPDAG structural Hamming distance (SHD) than fixed kernel ridge GCM under both tie priorities.** Across the [eight comparisons](contrasts.csv) combining n = 256 or 1,024, α = .05 or .10 and the two priorities, empirical KCI had lower SHD on 40–46 of the same 48 graphs per comparison. All eight simultaneous 95% intervals for empirical KCI minus GCM lay below zero. At ω = 0.4, all eight included zero.
+
+The planned main comparison used **balanced KCI** at n = 1,024, ω = 1.6 and α = .10. It made 4.65 fewer adjacency errors per graph than fixed GCM but 4.90 more orientation errors on shared edges. The mean SHD difference was +0.25 edits per graph [−2.33, +2.83]. Reversing the tie priority gave +0.04 [−2.30, +2.39]. Both intervals leave the ordering unresolved.
 
 The [original analysis](../README.md) found conflicting collider requests in 1,336 of 1,344 PC-Stable searches. We applied one [prespecified resolution rule](../../../../docs/resolved-orientation-plan.md) to each archived skeleton, with two tie priorities and no further CI tests. Both priorities produced valid completed partially directed acyclic graphs (CPDAGs) for every search and preserved all eight previously valid CPDAGs. **Changing only the tie priority changed the CPDAG in 1,270 of 1,344 searches.**
 
@@ -16,7 +18,7 @@ The table uses the primary rule, smallest label first, at n = 1,024, ω = 1.6 an
 
 F1 and error counts are means over the same 48 graphs. Rounded components may differ from the total by .01. Precision pools directed edges across graphs and counts a prediction as correct only if the target CPDAG compels that direction. A procedure that misses more adjacencies has fewer shared edges on which to make orientation errors.
 
-Balanced KCI had lower SHD than GCM on 22 graphs, tied on five and had higher SHD on 21. Empirical KCI had lower SHD on 40 graphs. Its mean difference from GCM was −7.52 [−9.93, −5.11] with the smallest label first and −7.69 [−10.04, −5.33] with the largest first. The [two KCI configurations](../../balanced/README.md) differ in multiple implementation choices.
+Balanced KCI had lower SHD than GCM on 22 graphs, tied on five and had higher SHD on 21. Empirical KCI made 10.46 fewer adjacency errors and 2.94 more orientation errors per graph than GCM. Its mean SHD difference from GCM was −7.52 [−9.93, −5.11] with the smallest label first and −7.69 [−10.04, −5.33] with the largest first. The [two KCI configurations](../../balanced/README.md) differ in multiple implementation choices.
 
 ## Sensitivity to the tie priority
 
@@ -49,7 +51,7 @@ In the main example, balanced KCI originally requested both directions on 25.19 
 
 We used 4,000 paired bootstrap draws of whole graphs within density, sharing graph indices across settings and both priorities. The intervals shown here use the maximum absolute standardized bootstrap deviation across all 72 SHD comparisons. The CSV also reports pointwise percentile intervals and recomputes pooled precision for each draw. We withhold intervals for constant draws or empty denominators.
 
-This retrospective analysis uses 48 evaluation DAGs with 20 nodes and the same graph samples as the [frequency study](../../README.md). We chose the rule after observing earlier skeleton and collider results and fixed it before computing the resolved scores. These results describe one heuristic and two ways to settle ties. They do not establish a generally preferable orientation rule or CI test.
+This retrospective analysis uses 48 evaluation DAGs with 20 nodes and the same graph samples as the [frequency study](../../README.md). We chose the rule after observing earlier skeleton and collider results and fixed it before computing the resolved scores. Only empirical and balanced KCI entered this analysis. [Median KCI](../../settings/README.md) reached .893 adjacency F1 at n = 256, ω = 0.4 and α = .10. Its CPDAG error and performance at n = 1,024 remain unmeasured here. These results describe one heuristic and two ways to settle ties. They do not establish a generally preferable orientation rule or CI test.
 
 ## Reproduction
 

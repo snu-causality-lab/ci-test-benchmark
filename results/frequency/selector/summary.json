@@ -1,0 +1,42 @@
+{
+  "analysis": "3cd262117c6e9f63fe82ec465d34e86071d343c267a486f70f1e158e7bba145e",
+  "archive_sha256": "5d2c0e5499ec07a25ebb4162228513b2e4768c9c4082522f0a8eabd8ff212989",
+  "bootstrap": 4000,
+  "checks": {
+    "evaluation_calls": 22688,
+    "probes": 96,
+    "search_matches": 3338,
+    "training_calls": 52896
+  },
+  "dependencies": {
+    "extension.graph_marginal": "2370b43034c7752b1da7d3650cb0cb89a8b6ec9ee5d519b9184fe264955a305a",
+    "extension.graph_selector_scores": "c198b7d78560a132110329f88e83ae0d685698144d09261592bf598f1be58679",
+    "extension.graph_settings_summary": "e6ee216fc9f3b551d5bb9a870229cd8e23adcd76ee1d998d95bf9c38a58f19bd",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17"
+  },
+  "failures": {},
+  "inputs": {
+    "balanced-graph-v2.12.0.tar.gz": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+    "balanced/trials.csv": "7a8959e6336a802022eafec845206598fd89958c6cc571e23476926b92a6077c",
+    "cv-graph-v2.13.0.tar.gz": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+    "cv/trials.csv": "075aaf58c2433921e07db82ab793352caef8e50c9f2a622f0580310cab6b1fdf",
+    "frequency-v2.9.0.tar.gz": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+    "graph-nulls-v2.13.0.tar.gz": "417285c200076fa3051e584fd80b733b38babac82027e288d278df7ea09c4354",
+    "graph-queries-v2.12.0.tar.gz": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+    "graph-settings-v2.15.0.tar.gz": "a8053bc7c8a4f8683d31934c5b55fe13ac8aac881c8ff69232b8cd638d00bfc1",
+    "nulls/graphs.csv": "f3882f85922058d666317d0a3648e3c2772c1cfb21a749c03abfeea492f8d763",
+    "queries/graphs.csv": "77421de8a60e7ede53f9851a894cfa72d8f9593408a66a1353f3ea05b98fa2ee",
+    "settings/counts.csv": "c36a03152fc2674ebfa2fa533fb3aeb3a17b1119205a6bf121c6280551ab2691",
+    "settings/trials.csv": "a622d25fa002abcfc5e5a0dc8950a0737a0614ef26115a887beb8d910d9e6048",
+    "trials.csv": "6aee3b4a1eb0bbdedef45e6d6bd620ce2364d212b78ba1ce7061ec39efb4358d"
+  },
+  "source": "30f89c44b52aa7cb992cce2d305454044237e4d41486f6ae393b4d3d86d6bf13",
+  "tables": {
+    "candidates.csv": "771aa4cdaecae59c4c636f70194000752616816e7c89bc6c3f09e3bd09309a32",
+    "contrasts.csv": "b375516af618d3389f589f946b321acc6eadb256e377f523f869137ea8361579",
+    "costs.csv": "4452223b41a29de930ad8ad904a441ee330a811850d8314e7ae8bdc5c9371856",
+    "graphs.csv": "dc435c7c8bba141cd496712498cf0aec7e4cbf33c75eee15e6b53519ef370103",
+    "selection.csv": "1a1ea8b1f284c4e26d16acbcf20ee40cfd8c558f848c6f9964f79170d461e305",
+    "transfer.csv": "f0cbf53cadcb50ddb0f7b8918158a2fcc64ea43bb2a3bf507dcf098547171284"
+  }
+}

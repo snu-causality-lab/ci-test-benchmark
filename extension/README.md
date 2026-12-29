@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Replay fixed-query selection](replay-selector.sh) across ten configurations with the [archived marginal controls](graph_marginal.py), [additional training and direct-edge queries](graph_selector.py), [data checks](graph_selector_summary.py) and [resampled choices](graph_selector_scores.py).
+
 [Reproduce the calibration and selection comparisons](../docs/diagnostics-replay.md#additional-comparisons) · [Render the typed comparison](typed_tables.py)
 
 [Replay the additional analyses](replay_diagnostics.py) for [KCI settings](kci_conservative.py), [paired power differences](direction_pairs.py) and [HEALTHCARE queries](healthcare_bank.py) and [16-query subsets](healthcare_subsets.py). The [KCI](kci_conservative_summary.py) and [HEALTHCARE](healthcare_summary.py) summaries support replay directly from the trial archives.

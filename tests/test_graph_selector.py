@@ -20,3 +20,17 @@ def test_missing_selection_tasks():
         assert {(a, b) for (a, b, _, _), null in queries if not null} == pairs
         assert any(null for _, null in queries) == (split == "training")
         assert all(1 <= len(q[2]) <= 3 for q, _ in queries)
+
+
+def test_merge_only_held_out_search_results():
+    from extension.graph_selector_summary import inputs, tally
+
+    fixed, nulls, scores, samples, _ = inputs()
+    assert len(fixed) == 2*144
+    assert all((g, w) in samples for g, w, _ in nulls)
+    assert {(g, w) for g, w, _ in scores} == set(samples)
+    assert all(12 <= g < 36 or 48 <= g < 72 for g, _ in samples)
+    c = dict(null=0, null_completed=0, null_rejected=0)
+    for status, p in (("ok", .05), ("ok", .051), ("ValueError", None)):
+        tally(c, dict(null=True, status=status, p=p))
+    assert c == dict(null=3, null_completed=2, null_rejected=1)

@@ -4,10 +4,10 @@ title: "Conditional independence test benchmark"
 type: software
 authors:
   - name: SNU Causality Lab
-version: 2.15.0
+version: 2.16.0
 date-released: 2026-12-30
 repository-code: "https://github.com/snu-causality-lab/ci-test-benchmark"
-url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.15.0"
+url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.16.0"
 license: MIT
 keywords:
   - conditional independence

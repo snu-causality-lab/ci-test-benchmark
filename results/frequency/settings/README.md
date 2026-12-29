@@ -2,6 +2,8 @@
 
 **The two bandwidth rules for causal-learn KCI give a counterexample.** At n = 256, median bandwidths gave native rejection closer to 5% than empirical bandwidths at both frequencies used in PC-Stable. Median bandwidths improved adjacency F1 at ω = 0.4 and reduced it at ω = 1.6. This comparison holds the implementation, regularization and Gamma reference fixed.
 
+[Marginal HSIC on the same pairs](marginal/README.md) · [Direct edges and training on fixed queries](../selector/README.md)
+
 ## Rejection on identical null questions
 
 The [48 evaluation DAGs](../nulls/README.md) determine 5,141 conditional nulls at each frequency. The 686 with a shared direct parent form a subset. Each entry is a percentage of p-values at or below .05, pooling questions across graphs. A graph with more questions has more weight here. We included the same number of observations, conditioning orders one through three and the same first nonempty separating sets for every test. The frequency changes the sine term in the structural equations.

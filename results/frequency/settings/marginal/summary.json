@@ -1,0 +1,35 @@
+{
+  "analysis": "2370b43034c7752b1da7d3650cb0cb89a8b6ec9ee5d519b9184fe264955a305a",
+  "archives": {
+    "balanced-graph-v2.12.0.tar.gz": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+    "cv-graph-v2.13.0.tar.gz": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+    "frequency-v2.9.0.tar.gz": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+    "graph-nulls-v2.13.0.tar.gz": "417285c200076fa3051e584fd80b733b38babac82027e288d278df7ea09c4354",
+    "graph-queries-v2.12.0.tar.gz": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+    "graph-settings-v2.15.0.tar.gz": "a8053bc7c8a4f8683d31934c5b55fe13ac8aac881c8ff69232b8cd638d00bfc1"
+  },
+  "bootstrap": 4000,
+  "dependencies": {
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.graph_nulls_summary": "b0fe9ab72845530646a65a386f9a4219fc69d90f5a362783c98c6de7f2c3eae5",
+    "extension.graph_queries_summary": "0786d5d4de7ef9ccc15c62ef96ad6e192fb3cd26ad53ffda5c4d928945f0bb06",
+    "extension.graph_settings": "96064e715065b388ab72a0e67b9dc854ae461496e8b03214b96354fc08cf837b",
+    "extension.graph_settings_scores": "26c81b7a1ecc456a3e35a07d7ba4405c672e6cb277d8af8b6a261995a08015d5",
+    "extension.graph_settings_summary": "e6ee216fc9f3b551d5bb9a870229cd8e23adcd76ee1d998d95bf9c38a58f19bd",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17"
+  },
+  "fixed_answers": 102820,
+  "hsic_calls": 364800,
+  "marginally_d_connected": 10282,
+  "max_hsic_delta": 0.0,
+  "new_ci_calls": 0,
+  "reference": "9668f0ced6f11c9bcadd0d3250767e14fcbedbeeab53583ed48a37ce1e7f946d",
+  "searches": 1920,
+  "tables": {
+    "contrasts.csv": "365a02aba9c81d7dd40df263e96cc0df2c2f15df568e72360b75ce5e23062949",
+    "graphs.csv": "3f541235cd224a4ab225da9c3170ea1044fd905296699e8c4eb5c72dd7f4d91d",
+    "rates.csv": "7e3a46bbd9277fff090c6e5a2e6a596f3143323e3271b2e32454c391fea4ae2b"
+  },
+  "unique_hsic": 18240
+}

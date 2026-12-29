@@ -29,6 +29,8 @@ For curved KCI the 48 evaluation graphs yielded 2,456 declared unshielded collid
 
 ## Did threshold choice explain the difference?
 
+A [separate comparison](../frequency/README.md) expands this grid through .50 for empirical KCI and kernel ridge GCM with a common marginal test. It uses the same graphs and changes only the sine frequency in the structural equation.
+
 | Fixed α on curved graphs | Normal-score Fisher Z | Empirical KCI |
 | --- | ---: | ---: |
 | .01 | .431 | .855 |

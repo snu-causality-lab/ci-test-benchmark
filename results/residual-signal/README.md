@@ -15,6 +15,8 @@ The [standalone alternatives](../direction/README.md) put the nonlinearity in th
 
 **Selection matters.** The groups depend on the original search. For 457 of the 694 removals, the first order-one query was decisive. A further 237 pairs had earlier opportunities to fail. One true edge survived without an order-one query and nine were lost at order zero. These counts describe selected queries, with arbitrary signal cutoffs. They do not measure power or establish why a particular fitted test failed. [Changing the ridge penalty](../graph-penalty/README.md) barely changed mean adjacency F1.
 
+Of the 694 stopping p-values at α = .10, 242 were below .20, 349 below .30 and 472 below .50. These cumulative counts tell us which individual decisions would change if that very query arose again. A new α changes the first HSIC decisions, the neighborhoods, the later queries and the number of opportunities to delete an edge. See the [full reruns](../frequency/README.md).
+
 [Per-query estimates and original p-values](signals.csv) · [Block sizes and Gaussian checks](counts.csv) · [Run record](summary.json) · [Estimator and design](../../docs/residual-signal-plan.md)
 
 ## Reproduction

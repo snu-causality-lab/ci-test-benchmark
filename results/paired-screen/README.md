@@ -2,6 +2,10 @@
 
 **Three of 45 comparisons passed the descriptive rule.** Of nine configurations at five dimensions, 22 had native null rejection between 2.5% and 7.5% inclusive under near cancellation. Three of those exceeded 10% under reinforcement. All three were the same implementation of balanced KCI at 20, 50 and 100 covariates.
 
+**What happened in the remaining eight configurations?** Six contributed 17 eligible pairs. None of the 17 exceeded 10% under reinforcement. The largest rate was 9.60% for causal-learn KCI with median XY at d = 50. Empirical KCI and GFCM contributed no eligible pairs. A configuration that always misses the first range cannot demonstrate a hidden increase under this rule.
+
+At d = 2 or 3 the largest absolute change across all nine configurations was 0.80 percentage points. The [frequency comparison](../frequency/README.md) conditions on at most three variables. The high-dimensional examples support testing a method on paired nulls. These examples do not establish a loss in graph recovery.
+
 **The largest observed increase was outside that rule.** At 100 covariates, Tetrad FFCI rose from 9.20% to 71.10%. Near cancellation had already exposed excess rejection. Causal-learn RCoT rose from 20.40% to 48.55%. The [full heat map](../sign-defaults/README.md) shows the levels as well as the changes.
 
 ## Sensitivity to the cutoffs
@@ -38,4 +42,4 @@ cmp "$work/screen/pairs.csv" results/paired-screen/pairs.csv
 cmp "$work/screen/thresholds.csv" results/paired-screen/thresholds.csv
 ```
 
-The [release checksums](SHA256SUMS) cover the additional GFCM, FFCI and GP trials. GP fitting was studied only at d = 3 here and is outside the 45 comparisons.
+The [release checksums](SHA256SUMS) cover the additional GFCM, FFCI and GP trials and the [graph searches](../frequency/README.md). GP fitting was studied only at d = 3 here and is outside the 45 comparisons.

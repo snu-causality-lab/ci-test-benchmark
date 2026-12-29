@@ -18,4 +18,5 @@ abstract: >-
   A benchmark of conditional independence tests on paired synthetic and
   semi-synthetic datasets and in causal discovery. This release compares nine configurations
   under paired linear nulls, evaluates GP fitting at three covariates,
-  and examines residual covariance and test selection in graph searches.
+  and examines how the structural equations, search threshold and
+  choice of CI queries affect graph recovery.

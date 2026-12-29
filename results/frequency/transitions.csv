@@ -1,0 +1,4 @@
+alpha,graphs,removed,below_or_equal,completed,repeated,repeated_and_rejected,survived_first,retained,retained_from_candidates,original_tp_lost,new_tp,new_fp,original_fp_lost
+0.2,48,694,242,48,638,234,115,62,62,6,92,120,11
+0.3,48,694,349,48,635,341,195,108,108,3,151,252,14
+0.5,48,694,472,48,632,454,304,196,196,3,249,649,16

@@ -18,6 +18,8 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 **Tuning.** At n = 288 with seven conditioners, changing KRR ridge from 0.001 to 0.01 moved native Type I error from 8.5% to 91.25% in the copula design. The OLS configuration has no ridge or bandwidth.
 
+**PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Check the parent function and the range of search thresholds before using the adjacency comparison. The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
+
 **What dependence remains?** Kernel ridge GCM had high power for [correlated innovations](../../results/direction/README.md) after nonlinear adjustment. Even direct edges can have [weak residual covariance](../../results/residual-signal/README.md) when parent values enter through sine and cosine. [Four ridge penalties in PC-Stable](../../results/graph-penalty/README.md)
 
 ## Results by configuration and input type

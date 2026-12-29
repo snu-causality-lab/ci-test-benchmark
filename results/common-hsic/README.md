@@ -21,6 +21,8 @@ We used causal-learn's HSIC test on each pair of raw variables when the conditio
 
 The difference between KCI and kernel ridge GCM narrowed from .343 to **.297 [.275, .320]**. The improvement for GCM fell .125 [.112, .139] short of half the original difference. At α = .01 and .05 the remaining differences were .400 and .336, respectively. Under **linear** equations and separately selected thresholds, kernel ridge GCM with HSIC led KCI by .052 [.040, .069]. The ordering depends on the structural equations.
 
+The difference fell as α increased. Between .05 and .10 GCM gained .048 in adjacency F1 and KCI gained .009. Both selected the upper boundary. [Extending the grid through .50](../frequency/README.md) reduced the difference to .277 with training selection. Reducing the frequency of the sine term to .4 reversed the ordering.
+
 ## When did the searches lose true edges?
 
 Of the 1,418 true edges across the curved evaluation graphs, kernel ridge GCM lost 417 fewer at order zero with HSIC but finished with only three more true edges. An order is the number of variables in the conditioning set. Each edge contributes once. The table pools counts across graphs, whereas the F1 table weights each graph equally and also reflects false positives.

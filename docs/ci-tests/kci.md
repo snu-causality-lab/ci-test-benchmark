@@ -18,6 +18,8 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 **Tuning.** In causal-learn 0.1.4.8 at n = 288 with seven conditioners, changing only the conditioning bandwidth rule from empirical to median raised calibrated sign-switch power from 10.0% to 85.0%.
 
+**PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Check the parent function and the range of search thresholds before using the adjacency comparison. The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
+
 **Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates the benchmark's dense balanced kernel with doubled Z width, ridge 1 and a Gamma reference rejected 4.55% of nulls under near cancellation and 57.40% under reinforcement. Empirical causal-learn KCI rejected 0.65% and 7.15% on those same draws. [Paired comparison and repeated tuning](../../results/kci-controls/README.md). These follow-up results are separate from the ratings.
 
 **Conservative settings.** With 100 covariates, causal-learn KCI with median widths on the joint input and Y and an empirical width on Z rejected 0.40% and 2.90% of nulls under cancellation and reinforcement. Power against a positive innovation correlation of 3/16 was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were 20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) · [Dimension comparison](../../results/kci-dimension/rates.csv)

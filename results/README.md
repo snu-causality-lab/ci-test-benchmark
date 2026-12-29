@@ -8,6 +8,7 @@
 | How does GFCM compare with KCI on curved graphs? | [48 paired searches per test](gfcm-graph/README.md) |
 | Which direct edges have little residual covariance? | [Estimated signal on 48 graphs](residual-signal/README.md) · [GCM penalty selection](graph-penalty/README.md) |
 | How close does each selection rule come to the best observed test? | [Nine fitted networks and query resampling](networks/regret/README.md) · [Sample sizes and five mixed comparators](networks/by-size/README.md) |
+| Does the comparison depend on the sine frequency or α? | [KCI and kernel ridge GCM at three frequencies and six thresholds](frequency/README.md) |
 | How much does the marginal test affect PC-Stable? | [HSIC at order zero and true edges lost at each step](common-hsic/README.md) |
 | What changes with the same tuning budget in datasets? | [Four settings each for KCI, RCoT and kernel ridge GCM](equal-tuning/README.md) |
 | How does the sign effect vary with the number of covariates? | [Nine configurations and five dimensions](sign-defaults/README.md) · [Threshold sensitivity](paired-screen/README.md) · [GP fitting at three covariates](gp-sign/README.md) · [KCI cutoff transfer](kci-rank-transfer/README.md) |

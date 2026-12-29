@@ -779,6 +779,13 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "queries at both sizes. At n = 2,000 it completed only 18 of 48 searches there. "
                     "[Recall, null rejection and completion](../../results/networks/by-size/README.md"
                     "#what-changed-on-these-mixed-networks)")
+    if profile["slug"] in ("kci", "gcm"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**PC-Stable on nonmonotone additive equations.** The [paired searches]"
+                    "(../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the "
+                    "same marginal test. Check the parent function and the range of search thresholds "
+                    "before using the adjacency comparison. The [collider comparison]"
+                    "(../../results/collider-baselines/README.md) addresses a separate decision.")
     if profile["slug"] == "gcm":
         body.insert(body.index("## Results by configuration and input type"),
                     "**What dependence remains?** Kernel ridge GCM had high power for "

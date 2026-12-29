@@ -4,6 +4,9 @@
 
 | Question | Evidence |
 | --- | --- |
+| Does changing the queries change the selected test? | [Oracle queries on HEALTHCARE](networks/healthcare-bank/README.md) |
+| What if conservative tests are eligible? | [Size and power across 22 KCI configurations](kci-conservative/README.md) |
+| Does one test lead for both directions? | [Paired comparisons against kernel ridge GCM](direction/pairs/README.md) |
 | Do fixed queries predict which test will work in PC-Stable? | [Training on the target or other networks](networks/local/README.md) and nine separate target omissions |
 | Can the same test look calibrated when adjustment is poor? | [Binary data with 64 strata](binary-sign/README.md) and [all six KCI settings qualifying on the earlier null](kci-screen/README.md) |
 | Can a test miss dependence in one direction? | [Positive and negative alternatives](direction/README.md) on the same draws |

@@ -1,0 +1,20 @@
+{
+  "both_upper_at_most_075": 15,
+  "datasets": 8000,
+  "failures": 0,
+  "manifest": "fdb1221300a5199e356979ddd34c1d6f272d1c25bb0ece822f33e609cdfc3af2",
+  "metadata_sha256": "86832c28be2a07efacd48f4100386ae099109528adcb9dca3ba79516e202a3fe",
+  "numerical_probes": 88,
+  "ordered_sha256": "4daf54576d84ba8a85343ddc1ab76f6887027aaf911c13ab87ad55166bf08975",
+  "shards": 100,
+  "source": "17b7545d9e545aedea2356b7a6de94e848c1831e1358ec0589d1b3954b705e64",
+  "summary": "df7f980848a3de3a89568811e294e86fd97cff6d10345a005b5662d1472ba10b",
+  "tables": {
+    "contrasts.csv": "f0615ddb4ae4ef992a21ac8197bdb286b6b855721fc054473e602f527dfe0354",
+    "overview.csv": "daca6fe73afc7b5c530a5bba3d1fc99ae359f7e9e4863d600b933e9b07c7f949",
+    "rates.csv": "a3dca7f6366af3a5f1cb644a49d7009dafaa40864882b057daf8f58618134f48"
+  },
+  "trials": 176000,
+  "v22_answers": 32000,
+  "v25_answers": 24000
+}

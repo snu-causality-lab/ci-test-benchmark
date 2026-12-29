@@ -1,6 +1,8 @@
 # How the direction of dependence changes power
 
-**The ordering of Fisher Z and empirical-width KCI reversed when the innovation correlation changed sign.** With curved conditional means and two covariates, rank-calibrated Fisher Z rejected 148 of 240 positive alternatives and 0 of 240 negative alternatives. The causal-learn KCI configuration rejected 93 and 97, respectively. A comparison using only positive correlations would favor Fisher Z here.
+**Kernel ridge GCM had the highest observed native power in both directions among the four configurations with native null rejection at or below 7.5% in the table below.** They kept the same order after rank calibration. The cutoff is a retrospective descriptive filter on 240 nulls. Correlated innovations favor procedures that detect residual covariance. [Paired comparisons against kernel ridge GCM](pairs/README.md)
+
+One specific comparison reversed. With curved conditional means and two covariates, rank-calibrated Fisher Z rejected 148 of 240 positive alternatives and 0 of 240 negative alternatives. Empirical-width KCI rejected 93 and 97. Fisher Z's native null rejection rate was 44.2% in this design.
 
 [All rates and intervals](rates.csv) · [Paired differences](contrasts.csv) · [Time and memory](resources.csv) · [Analysis plan](../../docs/direction-plan.md) · [Reproduce](../../docs/robustness-replay.md)
 

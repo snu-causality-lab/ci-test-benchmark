@@ -259,9 +259,9 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 {shared}
 
-**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. Among the four tests with observed native size at or below 7.5% there, [kernel ridge GCM](../../results/direction/pairs/README.md) had the highest observed power in both directions. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
 
-**Using CI tests in PC-Stable.** When choosing a test by fixed-query balanced accuracy on two other networks, mean adjacency F1 trailed the type-specific default by 1.10 and 0.96 points in two splits. Omitting HEALTHCARE as an evaluation target changed the differences to −0.17 and +0.26. Selection on separate target draws gave +0.15 and −0.33 across all nine networks. The [paired intervals](../../results/networks/local/README.md) include zero for the latter two comparisons with reselection. The [development simulations](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) gave +0.25 [−0.12, +0.61] points. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
+**Using CI tests in PC-Stable.** On HEALTHCARE, choosing a test by fixed-query balanced accuracy cost 8.54 and 10.73 adjacency F1 points relative to GFCM in the two splits when training on other networks. Training on the target still cost 9.10 and 11.90 points. Across the other eight targets, the intervals with reselection included zero under either rule. Changing [which 16 queries entered selection](../../results/networks/healthcare-bank/subsets/README.md) often recovered much of the loss on this target. [Both training sources and all target omissions](../../results/networks/local/README.md) · [Collider decisions](../../results/collider-rules/README.md)
 
 ## Compare configurations
 
@@ -504,7 +504,7 @@ SHARED_PANELS = {
                    "The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing "
                    "as well as bandwidth. "
                    "[Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · "
-                   "[40 configurations](../../results/kci-dimension/README.md) · [All six with near-nominal size under cancellation](../../results/kci-screen/README.md)"),
+                   "[40 configurations](../../results/kci-dimension/README.md) · [Six near 5%](../../results/kci-screen/README.md) · [Including conservative settings](../../results/kci-conservative/README.md)"),
     "categorical": ("Categorical inputs", "Design",
                     "All variables are binary. The number of possible strata rises from four to 64. "
                     "The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z "
@@ -661,6 +661,13 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "57.40% for Balanced KCI with doubled Z width and ridge 1. "
                     "[Paired comparison and repeated tuning](../../results/kci-controls/README.md). "
                     "These follow-up results are separate from the ratings.")
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Conservative settings.** With 100 covariates, causal-learn KCI with median widths on "
+                    "the joint input and Y and an empirical width on Z rejected 0.40% and 2.90% of nulls under "
+                    "cancellation and reinforcement. Power against a positive innovation correlation of 3/16 "
+                    "was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were "
+                    "20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) "
+                    "· [Dimension comparison](../../results/kci-dimension/rates.csv)")
     if profile["slug"] == "fisher-z":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Linear adjustment.** With all 100 covariates, Fisher Z rejected 5.40% of "

@@ -4,7 +4,7 @@
 
 Choosing on labeled draws from the target network improved the mean over choosing on the other networks. Both intervals included zero when we repeated selection in each bootstrap sample. The target-based rule also fell below the default at all five sample sizes on HEALTHCARE in both splits.
 
-[All networks and omissions](overview.csv) · [Selected tests](choices.csv) · [Paired differences by sample size](contrasts.csv) · [Analysis plan](../../../docs/network-local-plan.md)
+[HEALTHCARE with different queries](../healthcare-bank/README.md) · [All networks and omissions](overview.csv) · [Selected tests](choices.csv) · [Paired differences by sample size](contrasts.csv) · [Analysis plan](../../../docs/network-local-plan.md)
 
 ## Which data were available for selection?
 
@@ -17,6 +17,9 @@ For each network and sample size, **local** selection used balanced accuracy on 
 | Local − pilot | −1.19 [−2.89, −0.81] | −1.53 [−3.32, −1.23] |
 | Peer − default | −1.10 [−2.71, −0.12] | −0.96 [−2.38, −0.26] |
 | Peer − default, omitting HEALTHCARE | −0.17 [−1.80, +0.80] | +0.26 [−1.22, +0.85] |
+| Local − default, omitting HEALTHCARE | +1.31 [−0.66, +1.53] | +1.11 [−0.62, +1.42] |
+| Peer − default, HEALTHCARE only | −8.54 [−13.43, −3.50] | −10.73 [−13.79, −5.77] |
+| Local − default, HEALTHCARE only | −9.10 [−12.63, −7.03] | −11.90 [−13.80, −8.95] |
 
 Each of the 45 settings receives equal weight. Omission removes five evaluation settings and leaves the training sources unchanged. In the remaining 40 settings, peer selection scored higher than, tied with or fell below the default in 17/9/14 cases on the primary split and 18/6/16 on the reverse.
 

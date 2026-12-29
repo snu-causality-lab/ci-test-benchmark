@@ -4,6 +4,7 @@ Start with the [experimental protocol](protocol.md) to understand the designs, c
 
 | Looking for | Open |
 | --- | --- |
+| Further comparisons | [HEALTHCARE queries](healthcare-plan.md) · [Conservative KCI settings](kci-conservative-plan.md) · [Reproduction](diagnostics-replay.md) |
 | Test and setting selection | [Target simulations](network-local-plan.md) · [Binary signs](binary-sign-plan.md) · [KCI settings](kci-screen-plan.md) · [Reproduction](selection-replay.md) |
 | Sensitivity analyses | [Signal direction](direction-plan.md) · [Collider decisions](collider-rules-plan.md) · [Replay](robustness-replay.md) |
 | Paired comparisons | [Sign reversal](sign-extension-plan.md) · [Nonlinear graph recovery](nonlinear-graphs-plan.md) · [Trial replay](paired-replay.md) |

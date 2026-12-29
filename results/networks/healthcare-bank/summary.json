@@ -1,0 +1,23 @@
+{
+  "answers_sha256": "9cb1096718504b1bdb4665281fe1ac38c53d8c4ac32bfd658204d5de69332e3c",
+  "completed": 237600,
+  "manifest_sha256": "15315d31328177f445e11d86aea11f639a188fc4e8e6b6454c4ee1a4fd55aa87",
+  "new_searches": 0,
+  "nulls": 12,
+  "oracle_queries": 198,
+  "overlap": 10800,
+  "overlap_decision_changes": 0,
+  "overlap_p_changes": 0,
+  "overlap_valid": 10800,
+  "retained": 165,
+  "runner_sha256": "ad46e4e113e961de2c6a49fb6a744b36bd420453e3dc1e123f230b42988972b1",
+  "scheduled": 237600,
+  "summary_sha256": "5e0949beff3313f487079196940e2d164c7c78ddac8597e3744fcc777691c367",
+  "tables": {
+    "bank.csv": "875c5b79420e32de346388faa010f9074ed8d6571bfa3a3c9be4e7d26f23ea16",
+    "choices.csv": "2c1996ae164477208bcff19de283715026cac94530d973430a56334053108146",
+    "contrasts.csv": "6a37cd61f66e6310d2bd20a2d20535c30dc83073513d08071a2189cd558e8d80",
+    "resources.csv": "8d1bd92df1029a334f283234ad6361be914c32e6aef5ca6682e05bd8fa45280d",
+    "training.csv": "f4a50006f9d2e01974a5a784092738155a6e3d2bb0dd70970908fa792a148824"
+  }
+}

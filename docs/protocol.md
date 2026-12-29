@@ -1,5 +1,7 @@
 # Experimental protocol
 
+The [KCI comparison without a lower size limit](kci-conservative-plan.md) and [HEALTHCARE query comparison](healthcare-plan.md) extend the preceding studies after inspection of their results. [Kernel ridge GCM contrasts](../results/direction/pairs/README.md) reuse the entire direction study.
+
 Three follow-up analyses address [network selection and target omission](network-local-plan.md), [binary common causes](binary-sign-plan.md) and [every KCI configuration within a specified range on one earlier null](kci-screen-plan.md). Each plan states which outcomes were already known. [Reproduction](selection-replay.md)
 
 Two retrospective analyses vary the [direction of dependence](direction-plan.md) and the [rule for declaring colliders](collider-rules-plan.md). We identified the questions using previous results and recorded the new designs before computing the follow-ups. The [OLS scale comparison](../results/sign-extension/ols.md) is a diagnostic. These analyses leave the initial ratings and graph thresholds unchanged.

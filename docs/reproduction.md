@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the expanded KCI comparison, kernel ridge GCM contrasts and HEALTHCARE selection](diagnostics-replay.md) using the recorded trial data.
+
 [Replay network selection and the two sign comparisons](selection-replay.md) with the v2.5.0 assets and original KCI controls.
 
 [Replay the signal direction, collider and OLS comparisons](robustness-replay.md) from the v2.4.0 and v2.3.0 trial archives.

@@ -1,5 +1,7 @@
 # How did the six KCI settings near 5% respond to a sign change?
 
+The six rows here exclude 16 configurations that rejected less than 2.5% of the earlier nulls. See the [expanded comparison of size and power](../kci-conservative/README.md) for those settings.
+
 **All six stayed within 2.5–7.5% when the two common causes nearly cancelled. None stayed within that range when their effects reinforced each other.** Native rejection under conditional independence rose from 3.30–4.95% to 12.40–57.40%. The six settings use three related kernel choices, each with two null approximations.
 
 [Selection plan](../../docs/kci-screen-plan.md) · [Rates and costs](rates.csv) · [Paired differences](contrasts.csv) · [Replay instructions](../../docs/selection-replay.md)

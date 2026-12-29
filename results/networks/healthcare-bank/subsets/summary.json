@@ -1,0 +1,18 @@
+{
+  "answers_sha256": "9cb1096718504b1bdb4665281fe1ac38c53d8c4ac32bfd658204d5de69332e3c",
+  "banks_per_design": 2000,
+  "code_sha256": "b3c91c98fde8e547818a57efcf5e767b03681d93239ec71bbaad94f44f80c983",
+  "indices_sha256": {
+    "by_class": "21cfaf1141af070bdca6a808440eebbab035e10525703719eb7351c9b3a01130",
+    "by_order": "b686983163f664cf9f69b0c41e7fb7fa42f2136f165ee81784855084a5f5beb3"
+  },
+  "new_ci_calls": 0,
+  "paired_scores_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "percentiles": "Across sampled query banks with all simulation draws held fixed",
+  "seed": 2026122937,
+  "source_summary_sha256": "5c9b2d6954027de7937fcf294a207050f2ee410a56b3809f87d71517eef3cba1",
+  "tables": {
+    "contrasts.csv": "6ca9a1130ed7b0e2b779a804c9ad95fe30744e8ee3ebb5cc49b44d6e72bf1896",
+    "weights.csv": "c12f913fbd2e7aa4317e2d41a0b4d30026ef9c9fe16304f13712abd71f33775a"
+  }
+}

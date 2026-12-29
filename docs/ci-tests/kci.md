@@ -20,6 +20,8 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 **Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates, changing the sign of one linear coefficient raised Type I error from 4.55% to 57.40% for Balanced KCI with doubled Z width and ridge 1. [Paired comparison and repeated tuning](../../results/kci-controls/README.md). These follow-up results are separate from the ratings.
 
+**Conservative settings.** With 100 covariates, causal-learn KCI with median widths on the joint input and Y and an empirical width on Z rejected 0.40% and 2.90% of nulls under cancellation and reinforcement. Power against a positive innovation correlation of 3/16 was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were 20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) · [Dimension comparison](../../results/kci-dimension/rates.csv)
+
 ## Results by configuration and input type
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)

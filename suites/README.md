@@ -4,6 +4,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 
 | Workload | Manifest |
 | --- | --- |
+| Additional settings and queries | [KCI](kci-conservative.json) · [HEALTHCARE](healthcare-bank.json) · [Reproduction](../docs/diagnostics-replay.md) |
 | Selection and sign comparisons | [Network inputs](networks.json) · [Binary nulls](binary-sign.json) · [KCI settings](kci-screen.json) · [Reproduction](../docs/selection-replay.md) |
 | Sensitivity analyses | [Signal direction](direction.json) · [Collider decisions](collider-rules.json) · [Reproduction](../docs/robustness-replay.md) |
 | Paired simulations | [Sign controls](sign-extension.json) · [Linear and curved graphs](nonlinear-graphs.json) · [Reproduction](../docs/paired-replay.md) |

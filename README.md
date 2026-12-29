@@ -4,7 +4,7 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**A null rejection rate near 5% can conceal poor adjustment.** Six of 40 KCI settings met a 2.5–7.5% criterion when two common causes nearly cancelled. On 2,000 separate pairs of linear Gaussian datasets, [all six](results/kci-screen/README.md) stayed in that range under cancellation. **None did when the causes reinforced each other.** Changing one coefficient preserved conditional independence. The table compares selected configurations on the same pairs at a nominal 5%.
+**A null rejection rate near 5% can conceal poor adjustment.** We changed the sign of one coefficient in a linear Gaussian model with 256 observations and 100 covariates. Both versions satisfy conditional independence. On the same 2,000 pairs of datasets, the effect depended on the test and its settings. The nominal level was 5%.
 
 | CI test | Near cancellation | Reinforcement | Paired change in percentage points |
 | --- | ---: | ---: | ---: |
@@ -14,26 +14,25 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 | Kernel ridge GCM | 9.20% | 14.65% | +5.45 |
 | RCoT | 20.40% | 48.55% | +28.15 |
 | Empirical causal-learn KCI | 0.65% | 7.15% | +6.50 |
+| Causal-learn KCI, median XY | 0.40% | 2.90% | +2.50 |
 
-We highlighted the largest KCI change. That setting first drew attention [after we observed exactly 12 rejections in 240 nulls](docs/kci-replication-plan.md). The six qualifying settings combine three kernel choices with two null approximations. Their rates ranged from 3.30–4.95% under cancellation and 12.40–57.40% under reinforcement. The empirical-width causal-learn configuration fell below the original criterion.
+**How we chose the example.** Balanced KCI with doubled Z width [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among the [six of 40 settings](results/kci-screen/README.md) with earlier rates of 2.5–7.5%. On the separate paired samples above, those six rejected 3.30–4.95% under cancellation and 12.40–57.40% under reinforcement.
 
-The two GCM rows use different residual fits. The ordering depends on the OLS scale. A [diagnostic degrees-of-freedom adjustment](results/sign-extension/ols.md) moved the OLS rate to 5.30% in both designs.
+**What about conservative settings?** We also tested all 16 below that range. For [15 of the combined 22](results/kci-conservative/README.md), the upper endpoints of the pointwise 95% Wilson intervals were at most 7.5% under both signs. Twelve had at most 0.30% power in either design. Median XY had 25.10% and 61.55% power at innovation correlation +3/16. Its null rejection exceeded 20% in two earlier designs with 20 covariates.
 
-[Paired intervals and power](results/sign-extension/README.md) · [All six KCI settings](results/kci-screen/README.md) · [Binary data](results/binary-sign/README.md) · [Reproduction](docs/selection-replay.md)
+The GCM ordering depends on the OLS scale. A [degrees-of-freedom diagnostic](results/sign-extension/ols.md) moved the OLS rate to 5.30% in both designs.
 
-**Would you choose the same test for the opposite effect?** With two covariates in a curved model, reversing the innovation correlation from +3/16 to −3/16 changed Fisher Z's rejections after calibration from **148 to 0** out of 240. Empirical KCI went from **93 to 97**. Their native null rejection rates were 44.2% and 5.8%, respectively. Calibration used a separate sample from the exact null and yielded 2.5% and 2.1% on held-out nulls. [All six tests and paired intervals](results/direction/README.md)
-
-**Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. The guide shows both results. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
-
-[Add your own CI test](docs/add-a-test.md) · [Download trial records and reproduce the tables](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
-
-For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
+[Paired intervals and power](results/sign-extension/README.md) · [All 22 KCI settings](results/kci-conservative/README.md) · [Binary data](results/binary-sign/README.md) · [Reproduction](docs/diagnostics-replay.md)
 
 ## Results at a glance
 
 [![Selected typed-suite scenarios showing Type I error at nominal 5%, Type I error after calibration, and power after calibration](docs/figures/typed-overview.png)](docs/figures/typed-mixed.png)
 
 The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
+
+**Power under opposite effects.** In a curved model with two covariates, four tests had observed native null rejection at or below 7.5%. Kernel ridge GCM had the highest observed power among them for both positive and negative correlations (84.6% and 79.6%, with 5.4% null rejection). Fisher Z and empirical KCI traded places after separate null calibration. Fisher Z's native null rejection was 44.2%. [All six tests](results/direction/README.md) · [Paired differences](results/direction/pairs/README.md)
+
+**Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. The guide shows both results. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
 Two controlled comparisons show why the configuration matters. In a sign-switching design, changing only KCI's conditioning bandwidth raised calibrated power from 10.0% to 85.0%. On 500 fresh mixed-conditioning nulls, FFCI rejected all 500 at its default settings. Allowing category-specific slopes and reducing the ridge penalty together cut that count to 27. Each change alone still gave 500 rejections. A second design tested the role of the X feature regression on fresh samples. [KCI bandwidth comparison](results/sensitivity/README.md#which-kci-bandwidth-mattered) · [FFCI on GFCM CC](results/mixed-replay/gfcm-cc-ffci-factors/README.md) · [FFCI on sawtooth data](results/mixed-replay/sawtooth-known-x/README.md)
 
@@ -49,6 +48,10 @@ With 256 observations and 100 covariates, [the original paired comparisons](resu
 
 ## Find results for your data
 
+[Add your own CI test](docs/add-a-test.md) · [Download trial records and reproduce the tables](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
+
+For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
+
 | Inputs or priority | Where to look |
 | --- | --- |
 | Binary data and sparse strata | [Stratified G² with two null references, DG LRT and GFCM](results/binary-sign/README.md) |
@@ -62,20 +65,20 @@ With 256 observations and 100 covariates, [the original paired comparisons](resu
 
 ## Causal discovery and test selection
 
-On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z. KCI's collider F1 was only **0.377**. Of 2,456 declared unshielded colliders, 1,819 were false. Voting across separating sets raised KCI's collider precision from 25.9% to 33.6% but lowered recall from 65.5% to 49.7%. [Where the errors arose](results/collider-rules/README.md)
+On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z. KCI also had the highest mean collider F1 (**0.377**, compared with 0.128–0.296 for the other five). Of 2,456 declared unshielded colliders, 1,819 were false. Voting across separating sets raised KCI's collider precision from 25.9% to 33.6% but lowered recall from 65.5% to 49.7%. [Where the errors arose](results/collider-rules/README.md)
 
-**Can fixed CI queries guide test selection for PC-Stable?** The source of the training data mattered. The table shows mean adjacency F1 relative to the data-type default, in points on a 0–100 scale. Selection used balanced accuracy on labeled fixed queries. The columns reverse the training and evaluation halves.
+**Where did choosing a CI test by fixed-query accuracy go wrong?** Most of the loss relative to the type-specific defaults came from HEALTHCARE. The loss persisted there when we used separate labeled training data from the target network itself. Entries show mean adjacency F1 differences from the default, in points on a 0–100 scale. Each pair reverses the training and evaluation halves.
 
-| Training source and evaluation targets | Even draws train | Odd draws train |
-| --- | ---: | ---: |
-| Two other networks of the same type, all nine targets | −1.10 | −0.96 |
-| Same choices, omitting HEALTHCARE as a target | −0.17 | +0.26 |
-| Target network simulations, all nine targets | +0.15 | −0.33 |
+| Training data for fixed queries | All nine targets | HEALTHCARE alone | Other eight targets |
+| --- | ---: | ---: | ---: |
+| Two other networks of the same type | −1.10 / −0.96 | −8.54 / −10.73 | −0.17 / +0.26 |
+| Target network | +0.15 / −0.33 | −9.10 / −11.90 | +1.31 / +1.11 |
 
-The transferred choices lost most of their ground on HEALTHCARE. Training on the target requires labeled simulations, and its advantage over transfer was uncertain after repeating selection. Training on a separate development suite gave +0.25 [−0.12, +0.61] points. [Paired intervals and all omissions](results/networks/local/README.md) · [Rules, costs and defaults](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
+The intervals with reselection exclude zero on HEALTHCARE and include zero across the other eight targets for both rules. On HEALTHCARE, [replacing the 16 queries with 198 oracle queries](results/networks/healthcare-bank/README.md) improved target-trained selection by 7.71 and 9.22 points. GFCM still led by 1.38 and 2.68 points on average. [One repeated block](results/networks/healthcare-bank/README.md#completion-and-the-repeated-gfcm-block) affected the size of the improvement in the reverse split. A separate development suite gave +0.25 [−0.12, +0.61] points across all nine targets. [Paired intervals and all omissions](results/networks/local/README.md) · [Rules, costs and defaults](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
 
 | What you want to know | Results |
 | --- | --- |
+| How sensitive is HEALTHCARE selection to the queries? | [All 198 oracle queries](results/networks/healthcare-bank/README.md) · [Comparisons with 16 queries](results/networks/healthcare-bank/subsets/README.md) |
 | Does the test choice change with nonlinear structural equations or α? | [Six CI tests on 72 paired DAGs](results/nonlinear-graphs/README.md) |
 | Does the best test for finding edges also recover colliders? | [PC-Stable on 20, 50 and 100 variables](results/large-graphs/README.md) |
 | How do tests perform on published networks? | [Nine fitted networks and 2,160 simulated datasets](results/networks/README.md) · [Per-test error, power, time, and memory](results/networks/methods.csv) |
@@ -89,7 +92,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.2.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.2.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.6.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.6.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

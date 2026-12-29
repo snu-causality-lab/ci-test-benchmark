@@ -1,0 +1,22 @@
+{
+  "description": "Paired native null rejection with nested subsets of the original 100 covariates.",
+  "sign_manifest_sha256": "5ea1310605a38e932e03adda0683df31191ab44451412f7fb88c4ddaf02fc0cf",
+  "prior_tables": {
+    "kci-controls/controls.csv": "64998b7cbff1444a43eeacfb854d59503903f3a7bcde62884383f2235fbc7beb",
+    "kci-controls/contrasts.csv": "26cd2a5816585989b9a9d857843a4e96ee170283facae6b4eff74084223ef6f6",
+    "sign-extension/rates.csv": "7ceea909f3fb7a8321df7e923d707989aa8176b6958ed1d871f4d3324a2941a1",
+    "sign-extension/contrasts.csv": "506e111e81108ed9d8cceb8084fbbfb81d02e15e08911341a44d3d53ce230e6c"
+  },
+  "seed": 2026122803,
+  "n": 256,
+  "dimensions": [2, 3, 20, 50],
+  "prior_dz": 100,
+  "cases": ["cancellation", "reinforcement"],
+  "null_draws": 2000,
+  "block": 40,
+  "methods": ["fisher_all", "balanced_wide_1_gamma", "gcm_linear", "gcm_krr", "rcot_causal_learn", "kci_causal_learn", "cl_median_xy"],
+  "alpha": 0.05,
+  "bootstrap": 2000,
+  "python": "3.11.18",
+  "packages": {"causal-learn": "0.1.4.8", "momentchi2": "0.1.8", "numpy": "1.26.4", "scipy": "1.12.0", "scikit-learn": "1.8.0"}
+}

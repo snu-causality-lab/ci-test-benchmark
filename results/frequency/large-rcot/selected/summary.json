@@ -1,0 +1,38 @@
+{
+  "alpha": 0.0,
+  "analysis": "b59395d74f3ee5fde4edddf482968169cae3916117b559c83431c929ffadbbd7",
+  "bootstrap": 4000,
+  "dependencies": {
+    "extension.hsic_baseline": "e3a57ee5ec9bf59ee50cbae6c938bdd0777c1281f0180e8892eed929c1e1651c",
+    "extension.hsic_lower": "fed41dea3958a57525066c4c62f2bf38b715740cc6460f8dfdd18367b98b172c",
+    "extension.hsic_reselect": "15e66537fffe987a20670fa0d707fcbe9518149647ef3b3f79e8db026a050409",
+    "extension.large_rcot_summary": "63fc21fe476cec080f3cebaaefa61897b8d3e9affc2ef33e08a324d030f7b75c",
+    "extension.size_graph_summary": "fdc56b16a1379d83ed5bbfe59d10df84c70ca08748982125220a379467bcce23"
+  },
+  "evaluation": {
+    "adj_f1": 0.9458701389273667,
+    "fn": 29,
+    "fp": 138,
+    "graphs": 48,
+    "precision": 0.9096267190569745,
+    "recall": 0.9795486600846263,
+    "tp": 1389,
+    "true_edges": 1418
+  },
+  "plan": "dbebe60c8c401be20d1ab599eab9251ea53728c26e2fc597149439e4c837db8a",
+  "reference": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9",
+  "repeated": 24,
+  "source": "30b6572baf91b50806e47d8d7600c9b733a0b09253cbfe9dabe41c91c2e4b3c6",
+  "tables": {
+    "contrasts.csv": "32a48888b5bac163088cb8662c3389db6084e99db3170736168e19fc795700f8",
+    "costs.csv": "affe55d79624f709fbb7bb3bdd0d332395d85cff188f2de11aaa4924e49199ee",
+    "graphs.csv": "9329f7500f9b9ed914d551c189d4c1e665e5ddcaad1e4c0f2e4a8c09dcdf81bf",
+    "positive-contrasts.csv": "607ea46b44c4ea9082ddaff887480ce26c3a943623521a6101b51a2ab47fa376",
+    "positive.csv": "0cbf62d2bb7f5c52dfd7b1a1b4ce717d0e30e88cfb5967d215b7de7c3e6cc00a",
+    "thresholds.csv": "44afaf39851560b0a791ede495350311f0d982afb2084bdc1b93a7d784684d8a"
+  },
+  "training_calls": 4560,
+  "training_sha256": "80ecde48093d9f67e5524ac4be48393ac36385480e7e4ca374b751c4d62e6445",
+  "trials": "1d5b40e2485ba433405360f7255141321b4d748cc4c36ae7d5d26ad297b2ad67",
+  "worker": "96c310cecf63fd2881298c3af7eceebee50d31dca54957dfbf8196f96802d6da"
+}

@@ -1,0 +1,22 @@
+{
+  "analysis": "3d6fbc9d3b1024f8988b477e769928e918f8eefcd3b13feec6af1d9976a6a597",
+  "archive_sha256": "5784489a840a7ef25f6fd0d99caf346c8c7aa11839d4fbdb0e8be79eb04437c1",
+  "bootstrap": 2000,
+  "calls": 3000,
+  "dependencies": {
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.shared_parent_scores": "5fd24dd18d0c60b688dfacdde83e61c289b396c1a2148f9b995f636020be7be6",
+    "extension.shared_parent_summary": "f8ea43dbec4515fc6a752dfca0e4c2649c8b92712497bdfc080cd95eca457e12"
+  },
+  "failures": {},
+  "shared_parent_sha256": "13c213a1af01e439bac76b10154c494e9e0db215be087715b50029207741256f",
+  "source": "1196c68c27c9fb3cdc9903337d6cea3ea8c735c04c2d8b49ac179d7a6c619a36",
+  "tables": {
+    "costs.csv": "23b0233d18a82b86cb19004ccfc164a85c7a7ad0ee3e6611c8807ae02cb51ac2",
+    "paired.csv": "9d0502a85406c5cca27cf4e190f2d75825e1857cbe3bb5b96770e9f1d1172042",
+    "rates.csv": "30e31d209c69dfd45178fdb64938a2adc1b375d2db93644d17b0855e4b2cdf15"
+  },
+  "warnings": {
+    "ConvergenceWarning": 3409
+  }
+}

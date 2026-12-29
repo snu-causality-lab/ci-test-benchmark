@@ -6,13 +6,15 @@ Use this benchmark to diagnose failures in conditional independence (CI) tests. 
 
 ## Can a 5% rejection rate hide poor adjustment?
 
-**At n = 256, a kernel ridge GCM setting rejected 5.20% of nulls in one design and 77.75% in another.** Both designs satisfy conditional independence. We changed one coefficient sign so that two common causes reinforced each other instead of nearly cancelling. Marginal covariance rose from .03 to .33. At 100 covariates only two affect the endpoints. The other 98 are independent noise.
+**With 50 covariates, kernel ridge GCM rejected 5.15% of true nulls under near cancellation and 18.15% under reinforcement.** We changed the sign of one coefficient in paired linear Gaussian samples. The two common causes then reinforced each other, raising marginal covariance from .03 to .33. Conditional independence held in both designs.
+
+For each endpoint, [five-fold cross-validation](results/paired-grid/cv/README.md) chose the penalty by prediction error. The simultaneous 95% intervals were 3.93–6.59% and 15.93–20.53%, adjusted across six rates. Fisher Z rejected 4.95% under both signs on the same 2,000 pairs of samples at n = 256. A rate near 5% when the two effects nearly cancel gives limited evidence of adjustment.
 
 [![Native null rejection in near-cancellation and reinforcement designs for eight configurations, including fixed and cross-validated penalties, at 20, 50 and 100 covariates](results/paired-grid/cv/transfer.svg)](results/paired-grid/cv/README.md)
 
-**The penalty matters.** At 100 covariates the benchmark default .001 gave 9.20% and 14.65%. The .01 setting above came from [development data with 20 covariates](results/paired-grid/README.md). We held it fixed at all three dimensions. At each dimension, its 95% simultaneous interval fell within 2.5–7.5% under near cancellation and above 10% under reinforcement. The intervals account for all 72 rates in that grid.
+**A penalty selected at one dimension can behave differently at another.** In a [separate development study](results/equal-tuning/selection.csv), the rule selected .01 with 20 covariates and .001 with 50 or 100. At 100, the selected .001 gave 9.20% and 14.65%. Transferring .01 from 20 gave [5.20% and 77.75%](results/paired-grid/README.md). These are fixed penalties on the evaluation samples.
 
-**Tuning only the penalty of a median-width RBF regression left substantial excess rejection.** With [five-fold cross-validation](results/paired-grid/cv/README.md) for each regression and full-sample refitting, GCM rose from 5.15% to 18.15% at 50 covariates and from 6.00% to 39.40% at 100. With all 100 covariates Fisher Z gave 5.40% under both signs, as ordinary linear regression absorbs the change in coefficient.
+**At 100 covariates, prediction-based tuning gave 6.00% and 39.40%.** Only two covariates affect the endpoints. The other 98 are independent noise. The regression used a Gaussian kernel with a median-based width and refitted on the full sample after choosing the penalty.
 
 **Changing the regression model mattered more here.** At 100 covariates, [tuning the Gaussian width as well](results/paired-grid/model/README.md) reduced the reinforcement rate from 39.40% to 34.35%. Including lasso in the candidate set reduced it to 8.05% (simultaneous 95% interval 6.34–10.03%). These sparse linear equations favor lasso. The large error of one kernel ridge setting does not characterize GCM in general.
 
@@ -42,7 +44,7 @@ Tetrad used its continuous delegate with native seed 1729. [Permuting the covari
 
 **A small change can still mean high error.** At two or three covariates no change exceeded 0.80 percentage points in the [original nine configurations](results/sign-defaults/README.md). The frequency comparison below conditioned on at most three variables. The high-dimensional sign result does not demonstrate a loss in those searches. Yet with three covariates, empirical KCI and RCoT both rejected more than 10% of nulls under either sign. The [full comparison](docs/ci-tests/README.md#linear-nulls-under-both-signs) holds the two active covariates fixed and adds irrelevant columns.
 
-**For occasional low-dimensional queries.** At three covariates [GP-fitted causal-learn KCI](results/gp-sign/README.md) rejected 5.20% and 4.75% on the same draws. It took about 3.4 seconds per call at the median, versus 46 ms for empirical KCI in a separate run. GP fits gave convergence warnings on 2,072 of 4,000 calls. This follow-up covers only one dimension.
+**Two linear nulls cannot select a test for new data.** With three covariates, [GP-fitted KCI](results/gp-sign/README.md) rejected 5.20% and 4.75%. The benchmark's balanced KCI also passed the 2.5–7.5% screen with 4.85% and 4.75%, yet it rejected 67.0% of [nonlinear shared-parent nulls](results/shared-parent/README.md) at the same sample size and dimension. GP fitting took a median of about 3.4 seconds per call and raised convergence warnings on 2,072 of 4,000 calls.
 
 <details>
 <summary>The earlier KCI example and what calibration changed</summary>
@@ -67,21 +69,26 @@ The three columns per scenario show Type I error at nominal 5%, Type I error aft
 
 ### When both endpoints share a nonlinear parent
 
-**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table shows the five grid defaults and two follow-ups, with rates in percent.
+**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table shows the five grid defaults and three additional settings, with rates in percent.
 
 | Method | Native Type I | Calibrated Type I | Calibrated power +.20 | Calibrated power −.20 |
 | --- | ---: | ---: | ---: | ---: |
 | RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 |
 | RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 |
+| Kernel ridge GCM, .0001 | 6.0 | 5.8 | 87.6 | 84.0 |
 | Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 |
 | Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 |
 | Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 |
 | Empirical KCI | 14.5 | 6.1 | 50.4 | 44.6 |
 | Balanced KCI | 67.0 | 5.5 | 74.2 | 0.0 |
 
+**What about GP fitting?** A [separate GP-KCI comparison](results/shared-parent/gp/README.md) on these samples gave 5.2% native and 6.4% calibrated Type I error. Calibrated power reached 73.8% and 65.4% for positive and negative correlations. It exceeded empirical KCI by 23.4 and 20.8 percentage points and trailed GCM with penalty .0001 by 13.8 and 18.6 points. Fitting took a median of 2.54 process CPU seconds and raised convergence warnings on 2,416 of 3,000 calls.
+
 **Read power with the attained Type I error.** The local CRT hit its minimum p-value on 158 of 1,000 reference nulls. Conservative treatment of ties prevented any calibrated rejection. Balanced KCI rejected 55 of 1,000 evaluation nulls after calibration and none of 500 negative alternatives. These are finite counts. Each calibration uses independent simulations from the matching null, which may be unavailable in practice.
 
-[All 23 settings](results/shared-parent/README.md) · [Rates and intervals](results/shared-parent/rates.csv) · [Paired differences](results/shared-parent/paired.csv)
+**Implementation matters.** The Python RCIT and RCoT ports recorded a warning category on every call. [Replaying all 96,000 calls](results/shared-parent/README.md#random-feature-warnings) reproduced every p-value exactly and showed only deprecation warnings.
+
+[Original 23 settings](results/shared-parent/README.md) · [Rates and intervals](results/shared-parent/rates.csv) · [Paired differences](results/shared-parent/paired.csv)
 
 **Which settings did we vary?** In a [four-setting comparison](results/sensitivity/coverage.md) at n = 160 on a transformed copula null, RCIT rejected 102, 53, 43 and 160 of 160 datasets with 25, 50, 100 and 200 conditioning features. The corresponding RCoT counts were 130, 59, 57 and 160. More features did not consistently improve size. In the same experiment, the local CRT rejected 12–16 datasets across four neighborhood sizes. The overview also lists the settings we left fixed.
 
@@ -127,6 +134,8 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 In this PC-Stable experiment each parent contributes a sine term with frequency ω and a cosine term. Tests use HSIC at order zero and condition on at most three variables. We compare mean adjacency F1 on 48 simulated 20-node graphs. The results concern [these structural equations](results/frequency/README.md).
 
+**Orientation is a separate problem.** In [1,336 of 1,344 matched searches](results/frequency/orientation/README.md), the recorded collider decisions required opposite directions on at least one edge. No KCI and GCM pair gave two valid completed partially directed acyclic graphs (CPDAGs) when every decision had to hold. With the final skeleton fixed, [marginal HSIC decisions alone](results/frequency/orientation/README.md#which-decisions-conflict) support such a conflict in 1,323 searches. This problem cannot be attributed solely to the choice of conditional test. The comparisons below concern skeletons. Procedures that resolve conflicting decisions may yield different results.
+
 **Higher adjacency F1 can coexist with severe overrejection.** At ω = 1.6, two KCI configurations had higher adjacency F1 than fixed-penalty GCM on the matched grid below. Yet balanced KCI rejected 58 of 90 graph-defined nulls with three conditioning variables and a common parent at n = 256. Empirical KCI rejected 9. A high F1 alone gives no assurance of Type I error control.
 
 The [fixed nulls](results/frequency/nulls/README.md) were chosen by d-separation in the true graphs before testing the data. Entries show rejections at .05. The common-parent subsets are included in the totals.
@@ -138,7 +147,9 @@ The [fixed nulls](results/frequency/nulls/README.md) were chosen by d-separation
 | 3, all | 916 | 95 | 98 | 74 | 67 | 109 |
 | 3, common parent | 90 | 58 | 9 | 29 | 20 | 61 |
 
-The 90 queries came from 27 graphs. On the other 826 three-variable queries, balanced KCI rejected 37 and empirical KCI rejected 89. Balanced minus empirical KCI was +54.4 percentage points [simultaneous 95% interval +38.4, +70.5] on this subset and −0.3 [−4.6, +4.0] over all 916 queries. The [queries reached during search](results/frequency/balanced/README.md#high-frequency-null-rejections-and-precision) depend on earlier decisions. The [standalone experiment](results/shared-parent/README.md) isolates a common parent using fresh data.
+**Among the 90 common-parent queries from 27 graphs**, balanced minus empirical KCI was +54.4 percentage points [simultaneous 95% interval +38.4, +70.5]. Among the other 826 queries, balanced KCI rejected 37 and empirical KCI rejected 89. Over all 916 queries the difference was −0.3 points [−4.6, +4.0].
+
+The [queries reached during search](results/frequency/balanced/README.md#high-frequency-null-rejections-and-precision) depend on earlier decisions. The [standalone experiment](results/shared-parent/README.md) isolates a common parent using fresh data.
 
 <details>
 <summary>Threshold selection, Fisher Z and the original empirical KCI comparison</summary>
@@ -170,7 +181,7 @@ These are whole procedures. Different thresholds also change which edges survive
 | 1,024 | 1.6 | .05 | +.212 [+.187, +.237] | +.142 [+.119, +.165] |
 | 1,024 | 1.6 | .10 | +.190 [+.166, +.214] | +.111 [+.090, +.132] |
 
-**What if GCM chooses its own penalty?** At n = 256 and ω = 0.4, [five-fold cross-validation](results/frequency/cv/README.md) improved mean adjacency F1 over penalty .001 by .012 at α = .05 and .010 at α = .10. Balanced KCI still led cross-validated GCM by .036 [.020, .051] and .017 [.002, .033], respectively, with simultaneous intervals over 12 comparisons. At 1.6 the differences between GCM settings were smaller and their intervals included zero. These contrasts cover two settings per test, with no attempt to optimize either method for graph recovery.
+**What if GCM chooses its own penalty?** At n = 256 and ω = 0.4, [five-fold cross-validation](results/frequency/cv/README.md) improved mean adjacency F1 over penalty .001 by .012 at α = .05 and .010 at α = .10. Balanced KCI still led cross-validated GCM by .036 [.020, .051] and .017 [.002, .033], respectively, with simultaneous intervals over 12 comparisons. At 1.6 the differences between GCM settings were smaller and their intervals included zero. These contrasts cover two configurations per test. They omit GP-fitted KCI and GCM with penalty .0001. We did not optimize either test for graph recovery.
 
 **What drove F1?** At n = 1,024, ω = 0.4 and α = .05, GCM retained fewer true edges than either KCI configuration. It also left only 19 false edges, compared with 55 for empirical and 62 for balanced KCI. The searches tested a valid separator on [19, 54 and 61](results/frequency/balanced/false.csv) of those false edges, respectively. The queries depend on earlier decisions. Standalone linear null rejection cannot explain these counts by itself.
 
@@ -225,7 +236,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.13.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.13.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.14.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.14.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

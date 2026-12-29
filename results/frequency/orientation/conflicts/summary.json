@@ -1,0 +1,40 @@
+{
+  "analysis": "a07aeb043cf68618430779a3c392e84d88661f7b94fcd1b142b14734a9e219cd",
+  "archives": {
+    "balanced-graph-v2.12.0.tar.gz": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+    "cv-graph-v2.13.0.tar.gz": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+    "frequency-v2.9.0.tar.gz": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+    "size-graph-v2.11.0.tar.gz": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9"
+  },
+  "conflicts_edges": 24780,
+  "conflicts_searches": 1336,
+  "correct_triples_edges": 21746,
+  "correct_triples_searches": 1329,
+  "d_connected": 51574,
+  "d_connected_empty": 39679,
+  "declarations": 63756,
+  "dependencies": {
+    "ci_benchmark.graph": "95deb748c994cb8e03de62e6da56fcd94b768406bbf351a891fbe062fa54cfa3",
+    "extension.balanced_graph_summary": "f2b2de23e9dc6d27803a8c46a6b353caa603fda209df1bceb4280c8875ae33dd",
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.frequency_orientation": "a272d18a2fe09607b829730804798c9873cc449285cac391eae271942f75de61",
+    "extension.large_graphs": "7393706fecdacd9ec566fe4a5e6fffcece4b85e6d860b41ad192b8969abdaf1a",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17"
+  },
+  "empty_edges": 19842,
+  "empty_searches": 1323,
+  "exact_skeletons": 88,
+  "exact_with_conflict": 88,
+  "new_ci_calls": 0,
+  "orientation_trials": "678a2b0fa1638de0a7e3c1c1232a4ba08d51ffe07696f25605eb4f2ff6b563d3",
+  "searches": 1344,
+  "tables": {
+    "fixed.csv": "dbce318db70a394daba06783fca5b9b9f5b8192b751745c60d08bf092cabe861",
+    "trials.csv": "8aa52604169ebfbda7f5303a536e2ef5100df663319bbc957e3354d1b545c193",
+    "witness.csv": "c40095ed49c8e4e28caed2e9c700138552ed16de0fcece4469b9563ef84abe72"
+  },
+  "through_1_edges": 24273,
+  "through_1_searches": 1336,
+  "through_2_edges": 24725,
+  "through_2_searches": 1336
+}

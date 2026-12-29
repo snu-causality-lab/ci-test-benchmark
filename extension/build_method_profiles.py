@@ -892,10 +892,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                             "[Designs and findings](../../results/challenge-v2/README.md) · "
                             "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
         if method == "kci_causal_learn_gp":
-            body.append("**Occasional low-dimensional queries.** [At d = 3](../../results/gp-sign/README.md), "
+            body.append("**Two linear Gaussian nulls.** [At d = 3](../../results/gp-sign/README.md), "
                         "GP KCI rejected 5.20% and 4.75% in the two linear null designs, versus 12.40% and 12.95% "
                         "for empirical KCI. Allow for about 3.4 seconds per call in this run. Across 4,000 calls, "
-                        "2,072 raised convergence warnings.")
+                        "2,072 raised convergence warnings. [GP KCI and GCM on a shared nonlinear cause](../../results/shared-parent/gp/README.md) show how power depends on the regression setting and effect direction.")
             body.append("**GP fitting in seven continuous settings.** With 2, 3 or 7 covariates, GP KCI rejected "
                         "3.25–6.75% of 400 null draws per setting. Some sample sizes reused observations. "
                         "On the sign-switching copula at n = 288 and d = 7, GP and empirical KCI had native "

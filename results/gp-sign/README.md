@@ -1,6 +1,6 @@
 # Does GP fitting help on the same low-dimensional nulls?
 
-**With three covariates, GP KCI rejected 5.20% and 4.75% of the two nulls.** Empirical causal-learn KCI rejected 12.40% and 12.95% on the same samples. GP fitting is a candidate for an occasional query in this setting when its cost is acceptable. Both designs are linear Gaussian, where [Fisher Z also rejected 4.90% under either sign](../sign-dimensions/README.md).
+**With three covariates, GP KCI rejected 5.20% and 4.75% of the two nulls.** Empirical causal-learn KCI rejected 12.40% and 12.95% on the same samples. Both rates met the [planned screen](../../docs/gp-sign-plan.md). Balanced KCI met it too, yet rejected [67.0% under a nonlinear common cause](../shared-parent/README.md). A [separate GP fit on that nonlinear design](../shared-parent/gp/README.md) rejected 5.2%. Both sign designs here are linear Gaussian, where [Fisher Z also rejected 4.90% under either sign](../sign-dimensions/README.md).
 
 | Linear Gaussian null | GP KCI, rejections | GP KCI, 95% Wilson interval | Empirical KCI | GP minus empirical, points [95% paired interval] |
 | --- | ---: | ---: | ---: | ---: |

@@ -117,7 +117,7 @@ Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 
 Gaussian empirical endpoint bandwidths, GP-tuned conditioning kernels and ridge penalties, gamma null, default KCI unconditional fallback.
 
-**Occasional low-dimensional queries.** [At d = 3](../../results/gp-sign/README.md), GP KCI rejected 5.20% and 4.75% in the two linear null designs, versus 12.40% and 12.95% for empirical KCI. Allow for about 3.4 seconds per call in this run. Across 4,000 calls, 2,072 raised convergence warnings.
+**Two linear Gaussian nulls.** [At d = 3](../../results/gp-sign/README.md), GP KCI rejected 5.20% and 4.75% in the two linear null designs, versus 12.40% and 12.95% for empirical KCI. Allow for about 3.4 seconds per call in this run. Across 4,000 calls, 2,072 raised convergence warnings. [GP KCI and GCM on a shared nonlinear cause](../../results/shared-parent/gp/README.md) show how power depends on the regression setting and effect direction.
 
 **GP fitting in seven continuous settings.** With 2, 3 or 7 covariates, GP KCI rejected 3.25–6.75% of 400 null draws per setting. Some sample sizes reused observations. On the sign-switching copula at n = 288 and d = 7, GP and empirical KCI had native Type I error of 3.25% and 27.25%, with power of 93.0% and 49.5%. Independent calibration gave both 4.25% Type I error. Power was 93.5% versus 10.0%, a paired difference of 83.5 points [76.5, 90.0]. Median warm calls took 10.03 s and 47 ms. All 1,200 GP calls returned p-values, with convergence warnings on 318. [Rates](../../results/sensitivity/rates.csv) · [Costs](../../results/sensitivity/resources.csv)
 

@@ -58,7 +58,8 @@ def test_overview_reports_matched_power_and_achieved_size():
                   if (r["omega"], r["dz"]) == ("1.6", "3")}
     table = (root / "README.md").read_text().split("| Calibrated power −.20 |\n")[1]
     rows = table.split("\n\n")[0].splitlines()[1:]
-    methods = [("rcit", "100"), ("rcot", "100"), ("gcm_krr", "0.001"), ("gcm_krr", "cv"),
+    methods = [("rcit", "100"), ("rcot", "100"), ("gcm_krr", "0.0001"),
+               ("gcm_krr", "0.001"), ("gcm_krr", "cv"),
                ("crt_local_kde", "0.5"), ("kci", "empirical"), ("kci", "balanced_wide_1_gamma")]
     for line, (m, setting) in zip(rows, methods, strict=True):
         sequence = [("native", "null"), ("matched", "null"), ("matched", "positive"), ("matched", "negative")]

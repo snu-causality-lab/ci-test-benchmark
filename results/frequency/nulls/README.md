@@ -15,7 +15,7 @@ At ω = 1.6, the last column gives balanced minus empirical KCI in percentage po
 | All | 3 | 48 | 95/916 (10.4%) | 98/916 (10.7%) | 75 | 78 | −0.3 [−4.6, +4.0] |
 | Common parent | 3 | 27 | 58/90 (64.4%) | 9/90 (10.0%) | 52 | 3 | +54.4 [+38.4, +70.5] |
 
-**The pooled order-three rates hide opposite patterns.** Balanced KCI rejected 49 more nulls among the 90 pairs with a common parent and 52 fewer among the remaining 826. Only four sparse DAGs and 23 dense DAGs contributed to that subgroup. Other paths and the composition of the separators also vary. The [separate shared-parent experiment](../../shared-parent/README.md) isolates a single common cause on fresh data.
+**The pooled order-three rates hide opposite patterns.** Balanced KCI rejected 49 more nulls among the 90 pairs with a common parent and 52 fewer among the remaining 826. Only four sparse DAGs and 23 dense DAGs contributed to that subgroup. The pairs can have other active paths before conditioning. The recorded separator blocks all paths between the endpoints in the generating DAG. The [separate shared-parent experiment](../../shared-parent/README.md) isolates a single common cause on fresh data.
 
 ## How much does the average conceal?
 

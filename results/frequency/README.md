@@ -58,6 +58,8 @@ Across all pairs, moving from .10 to .30 added 151 true edges and removed three,
 
 ## Costs and collider decisions
 
+A high adjacency F1 does not imply that the collider decisions are compatible. [Replaying the orientation steps](orientation/README.md) with every recorded collider decision fixed gave only eight valid CPDAGs in 1,344 matched searches. The remaining searches contained conflicting requests on at least one edge.
+
 All 2,592 searches completed, with 3,720,343 CI calls. The table shows both methods at their selected thresholds on the expanded grid. Each pair lists KCI first and GCM second. Query counts, wall times and CPU times are medians per evaluation search. The memory column gives the maximum worker high-water mark in MiB.
 
 | ω | Collider F1 | Queries | Wall seconds | CPU seconds | Peak MiB |

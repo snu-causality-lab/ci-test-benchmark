@@ -32,7 +32,8 @@ if (( $# == 2 )); then
     for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz \
             v2.11.0/{ffci-permute,gcm-cv,size-sign,size-graph}-v2.11.0.tar.gz \
             v2.12.0/{balanced-graph,gcm-model,graph-queries}-v2.12.0.tar.gz \
-            v2.13.0/{cv-graph,graph-nulls,shared-parent}-v2.13.0.tar.gz; do
+            v2.13.0/{cv-graph,graph-nulls,shared-parent}-v2.13.0.tar.gz \
+            v2.14.0/gp-parent-v2.14.0.tar.gz; do
         curl --fail --location --retry 3 "$url/$file" -o "$archives/${file##*/}"
     done
 fi
@@ -45,6 +46,7 @@ fi
     sha256sum -c "$root/results/paired-grid/cv/SHA256SUMS"
     sha256sum -c "$root/results/frequency/balanced/SHA256SUMS"
     sha256sum -c "$root/results/frequency/nulls/SHA256SUMS"
+    sha256sum -c "$root/results/shared-parent/gp/SHA256SUMS"
 )
 
 "${run[@]}" extension.sign_dimensions_summary "$archives/$prior" "$out/sign-dimensions" --verify
@@ -97,4 +99,10 @@ cmp "$out/transfer.svg" results/paired-grid/cv/transfer.svg
     --verify-dir results/frequency/nulls
 "${run[@]}" extension.shared_parent_summary "$archives/shared-parent-v2.13.0.tar.gz" "$out/shared-parent" \
     --verify-dir results/shared-parent
-echo 'Verified sixteen archives, 76 CSV and JSON files, and three SVG figures.'
+"${run[@]}" extension.frequency_orientation "$archives" "$out/orientation" \
+    --verify-dir results/frequency/orientation
+"${run[@]}" extension.orientation_conflicts "$archives" "$out/conflicts" \
+    --verify-dir results/frequency/orientation/conflicts
+"${run[@]}" extension.gp_parent_summary "$archives/gp-parent-v2.14.0.tar.gz" \
+    "$archives/shared-parent-v2.13.0.tar.gz" "$out/gp-parent" --verify-dir results/shared-parent/gp
+echo 'Verified seventeen archives, 88 CSV and JSON files, and three SVG figures.'

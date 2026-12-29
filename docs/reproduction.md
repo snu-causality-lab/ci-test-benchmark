@@ -1,6 +1,6 @@
 # Run the benchmark
 
-[Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.13.0. One command checks the reported tables and three figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
+[Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.14.0. One command checks the reported tables and three figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
 
 [Replay the expanded KCI comparison, kernel ridge GCM contrasts and HEALTHCARE selection](diagnostics-replay.md) using the recorded trial data.
 
@@ -44,12 +44,13 @@ work="$PWD/.runs/paired-replay"
 bash extension/replay-paired.sh "$ci_python" "$work"
 ```
 
-Choose a new output directory each time. The script downloads sixteen archives to `$work/archives`, checks SHA-256 digests, and reproduces 76 CSV and JSON files and three SVGs byte for byte. The 100-covariate rows of the original panel come from checked tables in the repository. Sample digests can depend on the numerical platform.
+Choose a new output directory each time. The script downloads seventeen archives to `$work/archives`, checks SHA-256 digests, and reproduces 88 CSV and JSON files and three SVGs byte for byte. The 100-covariate rows of the original panel come from checked tables in the repository. Sample digests can depend on the numerical platform.
 
-For offline use, pass a directory containing all sixteen files as the final argument. After the first replay, run `bash extension/replay-paired.sh "$ci_python" "$work-offline" "$work/archives"`.
+For offline use, pass a directory containing all seventeen files as the final argument. After the first replay, run `bash extension/replay-paired.sh "$ci_python" "$work-offline" "$work/archives"`.
 
 | Release checksums | Archives used | Results and trial instructions |
 | --- | ---: | --- |
+| [v2.14.0](../results/shared-parent/gp/SHA256SUMS) | 1 | [GP fitting on a nonlinear common cause](../results/shared-parent/gp/README.md#reproduction) · [Orientation conflicts using earlier archives](../results/frequency/orientation/README.md#reproduction) |
 | [v2.13.0](../results/frequency/nulls/SHA256SUMS) | 3 | [Fixed graph nulls](../results/frequency/nulls/README.md#reproduction) · [GCM cross-validation in PC-Stable](../results/frequency/cv/README.md#reproduction) · [Shared nonlinear parent](../results/shared-parent/README.md#reproduction) |
 | [v2.12.0](../results/frequency/balanced/SHA256SUMS) | 3 | [Balanced KCI in PC-Stable](../results/frequency/balanced/README.md#reproduction) · [DAG-defined queries](../results/frequency/queries/README.md#reproduction) · [Regression model selection](../results/paired-grid/model/README.md#reproduction) |
 | [v2.11.0](../results/paired-grid/cv/SHA256SUMS) | 4 | [Cross-validation](../results/paired-grid/cv/README.md#reproduction) · [Permuted covariates](../results/sign-defaults/permutation/README.md#reproduction) · [Larger paired samples](../results/paired-grid/size/README.md#reproduction) · [Larger graph searches](../results/frequency/size/README.md#reproduction) |

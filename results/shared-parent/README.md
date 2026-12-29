@@ -4,6 +4,8 @@
 
 The [PC-Stable results](../frequency/balanced/README.md#high-frequency-null-rejections-and-precision) motivated this check. Here every test faced the same fixed question on fresh data, so earlier search decisions cannot explain the excess rejections in this experiment. The generator isolates one common cause. It cannot determine how much this mechanism contributed to graph recovery.
 
+[GP fitting on the same draws](gp/README.md) gave 5.2% native null rejection and calibrated power of 73.8% and 65.4% at frequency 1.6 with three covariates. This later comparison has its own uncertainty estimates.
+
 ## Native Type I error
 
 Each entry is the percentage of 1,000 evaluation nulls with a reported p-value at or below .05. Each dataset has 256 rows. The frequency ω controls the shared sine term and d counts all conditioning variables, including the common parent. **Bold** marks the 58 of 92 cells whose simultaneous 95% interval lies above 5%. An unmarked cell gives no guarantee of error control.
@@ -12,7 +14,7 @@ Each entry is the percentage of 1,000 evaluation nulls with a reported p-value a
 | --- | --- | ---: | ---: | ---: | ---: |
 | KCI | Empirical | **9.3** | **14.1** | **10.4** | **14.5** |
 | KCI | Median on all kernels | 6.2 | 7.1 | 6.8 | 7.1 |
-| KCI | Median on endpoints | **8.2** | **11.6** | 7.3 | **11.6** |
+| KCI | Median on (X, 0.5Z) and Y | **8.2** | **11.6** | 7.3 | **11.6** |
 | KCI | Median on Z | 6.4 | 6.9 | **7.8** | **8.4** |
 | KCI | Balanced | 5.1 | 5.9 | **50.4** | **67.0** |
 | RCIT | 25 features | 5.0 | 5.4 | 5.3 | **9.1** |
@@ -82,7 +84,17 @@ Calibrated rates and paired differences have pointwise 95% percentile intervals 
 
 All [276,000 calls on 12,000 datasets](summary.json) returned p-values. Four of the 120 Slurm blocks reached the initial 36-minute wall limit. We reran only those four blocks with the same code and seeds. [Costs](costs.csv) cover the completed attempts. They total 7,165 process CPU seconds and 56,753 elapsed seconds summed across calls. Each worker used one logical CPU and one numerical thread. Peak RSS reached 132.8 MiB for a worker that ran several methods.
 
-All 48,000 RCIT and 48,000 RCoT calls recorded one distinct warning category per call. Other calls recorded none. The archive stores category counts only, so the warning names, repeated occurrences and potential impact remain unknown. [Replay](../../extension/shared_parent_summary.py) checks every dataset hash and call order. It independently recomputes 32 balanced KCI and cross-validated GCM answers and reruns 336 other calls through the original implementations.
+[Replay](../../extension/shared_parent_summary.py) checks every dataset hash and call order. It independently recomputes 32 balanced KCI and cross-validated GCM answers and reruns 336 other calls through the original implementations.
+
+### Random feature warnings
+
+The archive records one distinct warning category on every RCIT and RCoT call and none on any other call. It preserves only the number of categories. In a [separate replay](../../extension/shared_parent_warnings.py) of all 48,000 calls per method, every p-value matched exactly. The replay produced 768,000 instances of `DeprecationWarning` at `utilities.py` line 61. This identifies the warnings in the replay. It cannot recover the original messages or establish calibration of the [Python approximation](../../ci_benchmark/rcit.py).
+
+To repeat this check, use the one-CPU setup below. Run the following command for each index from 0 to 23, using the unmodified shared-parent archive. Each output JSON records the two counts of exact matches, the warning sites and the number of occurrences.
+
+```bash
+ci_trial extension.shared_parent_warnings "$archives/shared-parent-v2.13.0.tar.gz" "$work/warnings" "$index"
+```
 
 ## Reproduction
 

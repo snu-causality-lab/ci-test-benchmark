@@ -4,12 +4,14 @@
 
 | Question | Evidence |
 | --- | --- |
+| How did GP KCI and kernel ridge GCM compare on the same nonlinear cause? | [Native error, power differences by sign and GP warnings](shared-parent/gp/README.md) |
 | Do both endpoints share a nonlinear parent? | [Native rejection, calibrated power by direction and 23 settings](shared-parent/README.md) |
 | Do graph results reflect adjustment errors? | [Fixed nulls by order and shared parents](frequency/nulls/README.md) · [Cross-validated GCM in PC-Stable](frequency/cv/README.md) |
 | What if each regression chooses its penalty by prediction error? | [Five-fold cross-validation and fixed penalties](paired-grid/cv/README.md) · [Kernel widths and lasso](paired-grid/model/README.md) |
 | Does increasing n from 256 to 1,024 help? | [GCM and RCoT on paired nulls](paired-grid/size/README.md) · [PC-Stable on the same 48 graphs](frequency/size/README.md) |
 | Can column order change a decision? | [Tetrad FFCI on continuous inputs](sign-defaults/permutation/README.md) |
 | Does a choice from one linear null transfer to another? | [Four settings per method](paired-grid/README.md) · [Two high-dimensional nulls](high-dimensional/README.md) |
+| Can all collider decisions hold in one graph? | [Conflicts and CPDAG comparisons](frequency/orientation/README.md) |
 | Does changing the KCI configuration alter PC-Stable recovery? | [Matched searches and false edges](frequency/balanced/README.md) |
 | Can fixed queries on training graphs select a test for evaluation graphs? | [Three procedures at three frequencies](frequency/queries/README.md) |
 | Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |

@@ -37,6 +37,8 @@ For each endpoint, [five-fold cross-validation](results/paired-grid/cv/README.md
 
 **The increase repeated on [2,000 new pairs with new folds](results/paired-grid/cv/fresh/README.md).** At 50 covariates, rejection rose from 5.35% to 17.15%, a paired change of 11.8 percentage points [95% interval 10.3, 13.4]. Fisher Z rejected 4.70% under each sign. We chose this dimension after seeing the original result and fixed the replication before drawing the new samples.
 
+In a [retrospective check](results/paired-grid/cv/fresh/swap/README.md), using the same Y penalty for both signs within each pair left an increase of 12.7 points with the first sign’s choice and 11.8 with the second’s.
+
 [![Native null rejection in near-cancellation and reinforcement designs for eight configurations, including fixed and cross-validated penalties, at 20, 50 and 100 covariates](results/paired-grid/cv/transfer.svg)](results/paired-grid/cv/README.md)
 
 <details>
@@ -126,7 +128,7 @@ All four power columns use the same independent null calibration for each settin
 | KCI, GP fit | 5.2 | 6.4 | 73.8 | 65.4 | 99.4 | 99.0 | 2485.21 |
 | Fisher Z, raw | 93.0 | 4.8 | 83.4 | 0.0 | 55.6 | 0.0 | 0.68 |
 
-**The ordering reversed for unweighted GCM.** Kernel ridge GCM .0001 exceeded median KCI by 9.6 and 17.2 percentage points for correlated innovations. For direct effects it trailed by 38.4 and 44.8 points. [All four paired intervals](results/shared-parent/direct/README.md) exclude zero after correction. The native comparisons had the same signs. At ω = 1.6 in [PC-Stable](results/frequency/selector/README.md), the same two settings gave .563 and .867 in adjacency F1 at α = .05. The graph searches used native p-values and asked different questions.
+**The ordering reversed for unweighted GCM.** Kernel ridge GCM .0001 exceeded median KCI by 9.6 and 17.2 percentage points for correlated innovations. For direct effects it trailed by 38.4 and 44.8 points. We picked the two settings after seeing correlation and graph results. [All four paired intervals](results/shared-parent/direct/README.md) exclude zero with correction for four contrasts. That correction leaves the choice of settings unaccounted for. The native comparisons had the same signs. At ω = 1.6 in [PC-Stable](results/frequency/selector/README.md), the same two settings gave .563 and .867 in adjacency F1 at α = .05. The graph searches used native p-values and asked different questions.
 
 **Could this experiment predict a change in graph recovery?** With median bandwidth on Z alone, the direct-effect power estimates were 99.4% and 97.8%, compared with 90.8% and 87.8% for empirical KCI. Native null rejection fell from 14.5% to 8.4%. We [published a directional prediction](https://github.com/snu-causality-lab/ci-test-benchmark/blob/00726d718b46b577887b6d010b6ff9d060e17ea7/docs/width-prediction-plan.md) before drawing 48 new graphs. At the same n, frequency and α = .05, [changing the bandwidth only on Z](results/frequency/width-prediction/README.md) increased mean adjacency F1 from .8940 to .9083. The paired difference was +.0144 [95% interval +.0070, +.0216]. The change retained 51 more true edges and 14 more false edges. This checks one prediction within KCI on the same type of equation. In a [retrospective comparison](results/frequency/width-prediction/transfer/README.md), HSIC alone reached .8970 using a threshold selected on earlier graphs. Neither KCI setting showed a clear advantage over that baseline.
 

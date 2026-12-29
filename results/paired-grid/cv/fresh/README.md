@@ -2,6 +2,8 @@
 
 **Yes. With 50 covariates, cross-validated kernel ridge GCM rejected 5.35% of true nulls under near cancellation and 17.15% under reinforcement.** The increase was 11.80 percentage points [pointwise 95% interval 10.30, 13.40]. The [earlier increase](../README.md#native-type-i-error-at-nominal-5) was 13.00 points on different samples. Fisher Z made the same decision within every fresh pair.
 
+In a [retrospective check](swap/README.md), using the same Y penalty for both signs within each pair left an increase of 12.7 points with the first sign’s choice and 11.8 with the second’s.
+
 ## Native Type I error at 5%
 
 Each rate uses 2,000 fresh datasets. Brackets give simultaneous 95% intervals in percent, using exact binomial intervals with Bonferroni correction across the four rates.

@@ -1,0 +1,14 @@
+{
+  "analysis": "1b44bc40b94a535dcbd7b6a14d1420a2b7d74cc569cb0ef7b48ad6fcc4ddc712",
+  "archive_sha256": "88d7e201428fe8e36339dbc3a30a8a4105b661f847c971685366f6162f60ce8d",
+  "bootstrap": 2000,
+  "changed_y": 586,
+  "original": "29b58b286f36a0d8f41af4ae09693f7b608cf569ebcfad61731faf17e9d8955b",
+  "original_checks": 4000,
+  "pairs": 2000,
+  "refits": 8000,
+  "tables": {
+    "changes.csv": "e501845ed80e5d5efa918b41ce6783a6383c9c661528aa2dcd1885d768df3dd2",
+    "rates.csv": "46c9d1d3f07e01caefca551b6a041d1a03d0043f86033dc4ebe58d8f299e826e"
+  }
+}

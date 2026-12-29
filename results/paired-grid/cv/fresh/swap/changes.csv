@@ -1,0 +1,5 @@
+contrast,mean,lo,hi,positive,negative
+observed,0.118,0.103,0.134,262,26
+hold_cancellation,0.127,0.1114875,0.143,275,21
+hold_reinforcement,0.118,0.1029875,0.134,263,27
+retuning,-0.0045,-0.00975,0.00075,46,64

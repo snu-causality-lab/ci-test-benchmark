@@ -1,0 +1,5 @@
+data,penalty_source,pairs,rejected,rate,decisions_changed
+cancellation,cancellation,2000,107,0.0535,0
+cancellation,reinforcement,2000,107,0.0535,16
+reinforcement,cancellation,2000,361,0.1805,96
+reinforcement,reinforcement,2000,343,0.1715,0

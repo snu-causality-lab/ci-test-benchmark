@@ -1,0 +1,7 @@
+# GP fitting with three conditioning variables
+
+Evaluate the registered causal-learn GP KCI on both signs for all 2,000 pairs of [the earlier linear null](sign-dimensions-plan.md) at d = 3 and n = 256. We chose this dimension after seeing the empirical bandwidth results and the earlier GP evidence on other designs. This is a retrospective addition at one dimension. Keep it separate from the complete five-dimension comparison.
+
+Use the registered implementation with empirical endpoint widths, fitted conditioning kernels and Gamma reference. Run 250 blocks of eight pairs on one CPU each. Alternate the order of the signs, use the same method seed within each pair and allow 60 process CPU seconds per call. Record numerical failures, timeouts, warnings, CPU and elapsed time, and peak memory. Use all scheduled calls for worst-case bounds on the rejection rates. Report complete-call rates with pointwise Wilson intervals. Use 2,000 shared bootstrap resamples of replicate IDs for paired changes where both streams are complete, including GP versus empirical KCI on exactly the same draws.
+
+If both rates, including any worst-case bounds, lie between 2.5% and 7.5%, list GP as a candidate for this low-dimensional setting with a warning about cost. If either exceeds 10%, flag it for that setting. Report all remaining cases without choosing between the configurations. This rule concerns size in these two null designs. It supplies no information about power or adaptive graph search.

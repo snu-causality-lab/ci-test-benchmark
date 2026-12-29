@@ -18,6 +18,8 @@ Try GFCM when a mixed query may involve conditional scale or category-probabilit
 
 **Tuning.** The GFCM benchmark arm fixes the published settings. The FFCI residualization and calibration replay does not vary the GFCM defaults.
 
+**Planned comparison.** [Paired cancellation and reinforcement](../sign-defaults-plan.md) at 2, 3, 20, 50 and 100 covariates.
+
 ## Results by configuration and input type
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)

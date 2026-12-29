@@ -26,6 +26,8 @@ In the [per-test results](methods.csv), filter to one `case` and `n` (for exampl
 
 ## Test selection for PC-Stable on held-out networks
 
+[How far each rule trailed the best observed test](regret/README.md) includes sensitivity to the choice of queries and the origins of the three comparators.
+
 Both rules select a CI test using labeled training simulations. The fixed-query rule ranks tests by balanced accuracy on shared CI queries. The pilot rule ranks tests by adjacency F1 in PC-Stable searches. In the primary comparison, even-numbered draws from two networks of the same type select the test, and odd-numbered draws from the third evaluate it. The reverse split swaps these halves. The development comparison [fixes choices on earlier simulations](development-choices.json).
 
 [Selected tests by target and sample size](choices.csv) · [Paired F1 differences](transfer.csv) · [Means by data type](transfer_overview.csv) · [Training costs](selection-cost.csv)

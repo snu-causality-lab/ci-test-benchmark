@@ -677,7 +677,7 @@ def paired_panel(owners):
 
 **The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
 
-[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Design](../sign-dimensions-plan.md)"""
+[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Plan for GFCM and FFCI defaults](../sign-defaults-plan.md) · [Design](../sign-dimensions-plan.md)"""
     return text, paired
 
 
@@ -749,6 +749,17 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         SCREEN,
     ]
     body.append(STABILITY)
+    if profile["slug"] == "gcm":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**What dependence remains?** Kernel ridge GCM had high power for "
+                    "[correlated innovations](../../results/direction/README.md) after nonlinear adjustment. "
+                    "Even direct edges can have [weak residual covariance](../../results/residual-signal/README.md) "
+                    "when parent values enter through sine and cosine. "
+                    "[Four ridge penalties in PC-Stable](../../results/graph-penalty/README.md)")
+    if profile["slug"] in ("gfcm", "ffci"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Planned comparison.** [Paired cancellation and reinforcement]"
+                    "(../sign-defaults-plan.md) at 2, 3, 20, 50 and 100 covariates.")
     if profile["slug"] == "kci":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Conditioning dimension.** Compare [40 width, ridge and null configurations]"

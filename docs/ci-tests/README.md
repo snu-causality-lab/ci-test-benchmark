@@ -57,7 +57,7 @@ Only two variables affect the endpoints. In the linear design their contribution
 
 **The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
 
-[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Design](../sign-dimensions-plan.md)
+[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Plan for GFCM and FFCI defaults](../sign-defaults-plan.md) · [Design](../sign-dimensions-plan.md)
 
 ### Categorical inputs
 

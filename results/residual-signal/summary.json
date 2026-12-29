@@ -1,0 +1,13 @@
+{
+  "analysis": "14ea6cc1bb073035050ec240797369781bb3c639314f3ae3aabc2b21769625ce",
+  "batch_size": 131072,
+  "batches": 8,
+  "graphs": 48,
+  "model_pairs": 50331648,
+  "seed": 29122651,
+  "source": "132f22cb48900fe926c82391b8b5205ae5f19ce357301a661f877ae0891acb1a",
+  "tables": {
+    "counts.csv": "d7111095c0ccd7729359e334a54f38ae1a542a022d8c988ebd78a6fb38ed869a",
+    "signals.csv": "b65862de87d03ef27194375b29b4f34d476964b08aac3dcc2b018d6023c1fd23"
+  }
+}

@@ -53,6 +53,8 @@ To see how the counts enter F1, substitute the new true-positive count in each g
 
 Changing the first step changes the candidate conditioning sets, the number of opportunities to remove an edge and the separating sets used to orient colliders. The comparison evaluates whole searches. It does not isolate a per-query power difference.
 
+[Residual covariance at the stopping queries](../residual-signal/README.md) · [Selection among four ridge penalties](../graph-penalty/README.md)
+
 ## Cost and scope
 
 For kernel ridge GCM, median elapsed time per curved search rose from 0.77 to 5.17 seconds and mean unshielded collider F1 rose from .202 to .251. KCI used 35.83 seconds with collider F1 .377. These times come from separate batches. Node load and import costs can vary. The normal-score lookup for the marginal substitution is built outside the search timer. [CPU, wall time, memory and counts](selection.csv)

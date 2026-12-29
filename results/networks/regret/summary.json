@@ -1,0 +1,59 @@
+{
+  "bank_sizes": {
+    "alarm": [
+      12,
+      12
+    ],
+    "arth150": [
+      12,
+      12
+    ],
+    "child": [
+      8,
+      8
+    ],
+    "ecoli70": [
+      12,
+      12
+    ],
+    "healthcare": [
+      8,
+      8
+    ],
+    "insurance": [
+      12,
+      12
+    ],
+    "magic-niab": [
+      12,
+      12
+    ],
+    "mehra": [
+      12,
+      12
+    ],
+    "sangiovese": [
+      4,
+      4
+    ]
+  },
+  "choices_checked": 360,
+  "code_sha256": "ec80330dfd17b06a8310fe45d726b903d35797f579c3a4b686caf4a784d1c22b",
+  "draws_checked": 10080,
+  "new_ci_calls": 0,
+  "new_searches": 0,
+  "plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "queries_sha256": "376a86781fbec593a8f701bb3e2680de06a85a5a44861aee300db56bcc69a832",
+  "query_counts": {
+    "completed": 203467,
+    "scheduled": 203520
+  },
+  "query_resampling_seed": 2026122953,
+  "resamples": 2000,
+  "scores_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "tables": {
+    "cells.csv": "424667c9efc698e10f48ef5e8345de5934cd6e0f49325961e3c4d753c64fee40",
+    "healthcare.csv": "1173b6ebf92fb4748985a9b63fcdcd188d498e6824b72f4198aec6fddb268eff",
+    "overview.csv": "e5e6f7fd60b987640e9135e6945ba484ab12f73666d94028a3a57472edf37052"
+  }
+}

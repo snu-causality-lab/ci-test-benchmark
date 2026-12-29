@@ -1,0 +1,10 @@
+{
+  "design": "Additional test on the previously examined curved evaluation graphs",
+  "base_sha256": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "model": "curved",
+  "split": "evaluation",
+  "method": "gfcm_author",
+  "revision": "87ef91def09b683b52ab04ddf505f2b407f41e53",
+  "alpha": 0.1,
+  "paired_resamples": 4000
+}

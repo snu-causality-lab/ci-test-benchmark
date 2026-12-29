@@ -1,0 +1,15 @@
+{
+  "description": "Matched positive and negative alternative on continuous challenge cases 0 through 7.",
+  "input_sha256": {
+    "suites/challenge-v2.json": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+    "suites/kci-dimension.json": "3933ceba423ab19821f02b3c29eb14808688f7f5e26848da094670ef967e230a",
+    "results/challenge-v2/rates.csv": "3547213cc61e7657617b9c1319ff2fa79408ead36e41a5d05ebac1439d002466",
+    "results/kci-dimension/rates.csv": "d8be855955fcd326f60f46c1e713039cb72b63bdebfc6c367437af6031518c5f"
+  },
+  "cases": [0,1,2,3,4,5,6,7],
+  "splits": ["reference", "null", "local_3", "negative_3"],
+  "methods": ["fisher_z", "gcm_linear", "gcm_krr", "rcot_causal_learn", "kci_rbf_median", "kci_causal_learn"],
+  "packages": {"numpy": "1.26.4", "scipy": "1.12.0", "causal-learn": "0.1.4.8", "momentchi2": "0.1.8"},
+  "block": 15,
+  "bootstrap": 2000
+}

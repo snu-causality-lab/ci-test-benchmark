@@ -1,0 +1,7 @@
+# First separating set or a majority of separating sets?
+
+This analysis follows inspection of unshielded collider errors in the [paired graph searches](../results/nonlinear-graphs/README.md). It keeps each test's chosen threshold and the resulting skeleton fixed on all 48 evaluation graphs per structural model. Compare the original first separator with the following rule. The [schedule](../suites/collider-rules.json) pins the original choices and data shards.
+
+For each unshielded triple i–v–j, list every subset of the final neighbors of i and every subset of the final neighbors of j through order three. Include the empty set and count a given set once. Use the original CI routine and query seed. Reuse its p-value when the original search already tested the same query. Collect sets with p above the chosen threshold. Declare a collider if fewer than half of these sets contain v. Abstain if exactly half do or there are no such sets. The original separator may have disappeared from these neighborhoods.
+
+This comparison changes the separator pool and the voting rule together. We score declarations on unshielded triples without propagation to a complete graph orientation. Report the extra CI calls, abstentions, precision and recall, paired change in collider F1 and the share of false declarations on triples with the correct local skeleton. Treat a failed orientation as zero F1. Use 4,000 paired bootstrap draws within graph density, conditional on the trained thresholds. No choice of test, threshold or skeleton uses the orientation outcomes.

@@ -1,0 +1,10 @@
+{
+  "design": "Retrospective reorientation of fixed held-out skeletons at the original training-selected thresholds.",
+  "shards_sha256": "0dfc3679af71b6a07276cb243e824fda65a93f96fb6ef2e7bf900c3b0e604bfb",
+  "selection_sha256": "731e03394935aa6bb0d07d7413fc7d2392365671cfd25b64658c7ebe37b6a554",
+  "depth": 3,
+  "pairs": 48,
+  "bootstrap": 4000,
+  "seed": 20261229183,
+  "rule": "Count distinct separating subsets of either endpoint's final neighbors up to order three, including the empty set. Declare a collider if strictly fewer than half contain the middle vertex. Abstain on a tie or no separators."
+}

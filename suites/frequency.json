@@ -1,0 +1,11 @@
+{
+  "description": "Paired PC-Stable searches at three sine frequencies and six thresholds",
+  "base": "nonlinear-graphs.json",
+  "sha256": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "omega": [0.4, 0.8, 1.6],
+  "methods": ["kci_causal_learn", "gcm_krr"],
+  "marginal": "kci_causal_learn",
+  "alpha": [0.05, 0.01, 0.10, 0.20, 0.30, 0.50],
+  "bootstrap": 4000,
+  "schedule_seed": 2026122917
+}

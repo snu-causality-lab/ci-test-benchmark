@@ -1,0 +1,18 @@
+{
+  "design": "Retrospective marginal controls on the mixed-covariate evaluation nulls in challenge-v2",
+  "manifest_sha256": "76977f6057ebfe78286f43bc7c569be2191bd8dfd77d32c827eccdbbb9f57de7",
+  "archive_summary_sha256": "10e2cba23befad831a1fa8fc56feeb5a2f9d970c73bccb59f243800359b276b3",
+  "cases": [
+    [14, "penguins_cc", "spearman_permutation"],
+    [15, "penguins_cn", "rank_sum_permutation"],
+    [16, "penguins_nn", "fisher_exact"]
+  ],
+  "n": 256,
+  "dz": 4,
+  "replicates": 240,
+  "split": "null",
+  "seed": 2026122951,
+  "alpha": 0.05,
+  "permutations": 1999,
+  "bootstrap": 2000
+}

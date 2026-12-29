@@ -6,6 +6,8 @@ The [PC-Stable results](../frequency/balanced/README.md#high-frequency-null-reje
 
 [GP fitting on the same draws](gp/README.md) gave 5.2% native null rejection and calibrated power of 73.8% and 65.4% at frequency 1.6 with three covariates. This later comparison has its own uncertainty estimates.
 
+[Compare WGCM with kernel ridge GCM and median KCI](weighted/README.md) on the same 4,000 samples at ω = 1.6 with three covariates.
+
 [Compare correlated innovations with nonlinear direct effects](direct/README.md) on the same covariate and noise draws at ω = 1.6 with three covariates.
 
 ## Native Type I error

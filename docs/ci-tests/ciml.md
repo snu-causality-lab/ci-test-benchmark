@@ -22,7 +22,9 @@ Consider it as a prediction-based comparison for continuous or mixed inputs when
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -36,11 +38,11 @@ The tables cover the earlier standalone simulations and external network queries
 
 Author CIml_sym, default model and preprocessing grid and 1,000 prediction swaps. Ten folds through n=1,000 and five thereafter, native categorical type inference, both endpoint directions with the authors' p-value combination. One joblib worker, one XGBoost thread, and seeded NumPy legacy RNG.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 1.2–8.1% [3] | △ [3] †<br>75.90% repeat | With screen · Standard [4] †<br>62.30% repeat<br>1/2 changed<br>**No screen · Variable [6]** | 5.6% | +1.2 |
-| Continuous | Standalone 1.2% [2] | △ [2]<br>98.45% repeat | With screen · Standard [2] †<br>62.75% repeat<br>1/1 unrated<br>No screen · Standard [4] | 4.4% | +1.2 |
-| Mixed | Standalone 8.1% [1] | △ [1] †<br>29.40% repeat | With screen · Strong [2] †<br>13.25% repeat<br>1/1 unrated<br>**No screen · Standard [2]** | 35.0% | +10.3 |
+| All | Standalone 1.2–8.1% [3] | △ [3] †<br>75.90% repeat | **Unstable grade** · With screen · Standard [4] †<br>62.30% repeat<br>1/2 changed<br>**No screen · Variable [6]** · Stability untested | 5.6% | +1.2 |
+| Continuous | Standalone 1.2% [2] | △ [2]<br>98.45% repeat | **Unstable grade** · With screen · Standard [2] †<br>62.75% repeat<br>1/1 unrated<br>No screen · Standard [4] · Stability untested | 4.4% | +1.2 |
+| Mixed | Standalone 8.1% [1] | △ [1] †<br>29.40% repeat | **Unstable grade** · With screen · Strong [2] †<br>13.25% repeat<br>1/1 unrated<br>**No screen · Standard [2]** · Stability untested | 35.0% | +10.3 |
 
 **Power by design.** Omitting `tail_coupling` changes the overall grade from Standard to Strong. Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 

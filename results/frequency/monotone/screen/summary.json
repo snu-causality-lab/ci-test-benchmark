@@ -1,0 +1,20 @@
+{
+  "analysis": "afd5aea30890049be4e2e4afc4ea6fae09af3733717cdaede50f68d05183b010",
+  "archive_sha256": "4549de9949a4ace039d217ed4b38e2f97c8beaa8ccfeccb4d84923cefd5ac6c8",
+  "bootstrap": 4000,
+  "dependencies": {
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.common_hsic_summary": "bf21d5837b794b3f1d99f1bb371a2c72bbd0948a8afead798ffda17bce32798e",
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.fixed_alpha": "5bc57382e415fe96c94d359d1adf559bc6da82b80679cf3a658f8bd9d7fcb7b4",
+    "extension.frequency_summary": "4c47191cde04a639dd4aa2c6508f114238b9c763ab51f6a03849ffa5b51df227",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.size_graph_summary": "fdc56b16a1379d83ed5bbfe59d10df84c70ca08748982125220a379467bcce23"
+  },
+  "inputs": "a8af6c4b8317db35230920b70af7cd41114b65a5096de7fea84cc706c47b1680",
+  "tables": {
+    "comparison.csv": "e56e3d791eb6ad8fc27c1492680e8150060a0cb0542ce5c41d3717121440f7f2",
+    "graphs.csv": "5a242a58dbfe325c5653ba24238641c0b2ce0010a2b32031045bfdfb76bb9921"
+  }
+}

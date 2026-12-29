@@ -90,6 +90,24 @@ def test_guide_separates_changed_power_grades_from_newly_rated_tests():
     assert "**No screen · Variable [18]**" in gfcm and "No screen · Variable [60]" in gfcm
 
 
+def test_historical_grades_show_stability_in_the_guide_and_profiles():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    section = guide.split("## Historical power grades")[1].split("## How to read the ratings")[0]
+    rows = [line for line in section.splitlines() if line.startswith("| [")]
+    assert len(rows) == 38
+    assert sum("**Unstable grade** · With screen" in line for line in rows) == 27
+    assert sum("**Passed both checks** · With screen" in line for line in rows) == 2
+    assert all(("Stability untested" in line) == ("No screen · Unrated" not in line) for line in rows)
+    assert all("**Unstable grade**" in line for line in rows if "With screen · Weak" in line)
+    fast = (GUIDE / "fastkci.md").read_text(encoding="utf-8")
+    assert "**Unstable grade** · With screen · Weak [2]" in fast
+    assert "**No screen · Standard [4]** · Stability untested" in fast
+    gfcm = (GUIDE / "gfcm.md").read_text(encoding="utf-8")
+    assert "**Unstable grade** · With screen · Variable [51]<br>82.00% repeat<br>1/14 changed" in gfcm
+    gcm = (GUIDE / "gcm.md").read_text(encoding="utf-8")
+    assert "**Passed both checks** · With screen · Standard [15]" in gcm
+
+
 def test_rank_evidence_only_replaces_calibrated_network_rows_on_identical_draw_counts():
     standalone = cell("a", "null", .05)
     original = replace(standalone, source="External networks")

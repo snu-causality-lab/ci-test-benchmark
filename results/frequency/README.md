@@ -1,5 +1,7 @@
 # How do the parent function and search threshold affect PC-Stable?
 
+[How much did conditioning add?](baseline/README.md) · [Stopping after HSIC on tanh graphs](monotone/screen/README.md) · [Selection by pilot searches](pilot/README.md)
+
 [Fresh graphs with monotone effects](monotone/README.md) · [Test a choice made on training graphs](selector/README.md) · [Check marginal HSIC detection](settings/marginal/README.md)
 
 [Compare ten settings](settings/README.md) on the same graph searches at n = 256. The median KCI rule came closer to nominal size than empirical KCI on the fixed nulls at both frequencies, but improved adjacency F1 only at ω = 0.4.

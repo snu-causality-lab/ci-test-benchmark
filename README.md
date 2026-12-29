@@ -126,7 +126,9 @@ All four power columns use the same independent null calibration for each settin
 | KCI, GP fit | 5.2 | 6.4 | 73.8 | 65.4 | 99.4 | 99.0 | 2485.21 |
 | Fisher Z, raw | 93.0 | 4.8 | 83.4 | 0.0 | 55.6 | 0.0 | 0.68 |
 
-**The ordering reversed.** GCM .0001 exceeded median KCI by 9.6 and 17.2 percentage points for correlated innovations. For direct effects it trailed by 38.4 and 44.8 points. [All four paired intervals](results/shared-parent/direct/README.md) exclude zero after correction. The native comparisons had the same signs. At ω = 1.6 in [PC-Stable](results/frequency/selector/README.md), the same two settings gave .563 and .867 in adjacency F1 at α = .05. The graph searches used native p-values and asked different questions.
+**The ordering reversed for unweighted GCM.** Kernel ridge GCM .0001 exceeded median KCI by 9.6 and 17.2 percentage points for correlated innovations. For direct effects it trailed by 38.4 and 44.8 points. [All four paired intervals](results/shared-parent/direct/README.md) exclude zero after correction. The native comparisons had the same signs. At ω = 1.6 in [PC-Stable](results/frequency/selector/README.md), the same two settings gave .563 and .867 in adjacency F1 at α = .05. The graph searches used native p-values and asked different questions.
+
+**Did weighted GCM close the difference?** [WGCM with additive regression](results/shared-parent/weighted/README.md) rejected 6.3% of evaluation nulls at nominal 5% and 6.6% after calibration. Its calibrated power was 71.6% and 70.4% for correlated innovations and 43.2% and 38.8% for the direct effects. For the latter, both paired intervals against unweighted GCM .0001 included zero. WGCM trailed median KCI by 40.6 and 42.6 percentage points. The WGCM comparison changes the regression model as well as the weights.
 
 **How many features?** RCoT with 50 conditioning features had 80.2% and 83.6% calibrated power for direct effects. With 200 features the corresponding rates were 63.8% and 62.4%. Attained Type I error changed from 6.7% to 3.8%. For GCM, increasing the penalty from .0001 to .1 raised native null rejection from 6.0% to 91.7%.
 
@@ -168,6 +170,19 @@ The [pairs above](results/sign-defaults/README.md) share the same noise and cond
 ## Causal discovery and test selection
 
 In this PC-Stable experiment each parent contributes a sine term with frequency ω and a cosine term. Tests use HSIC at order zero and condition on at most three variables. We compare mean adjacency F1 on 48 simulated 20-node graphs. The results concern [these structural equations](results/frequency/README.md).
+
+**What did conditioning add?** At n = 256 and ω = 1.6, [stopping after marginal HSIC](results/frequency/baseline/README.md) gave mean adjacency F1 of .754 at α = .05. Seven of ten conditional settings scored lower at that same threshold. On [separate graphs with tanh effects](results/frequency/monotone/screen/README.md), all ten improved on HSIC by .156 to .289. The graphs and equations both changed.
+
+**What if we tune the marginal baseline too?** We chose α separately on 24 labeled training graphs and evaluated on the other 48. At ω = 1.6, HSIC selected .01 and reached .855. The table shows differences in mean adjacency F1 from that baseline with simultaneous 95% intervals.
+
+| Procedure | α | F1 | Difference from tuned HSIC |
+| --- | --- | ---: | ---: |
+| Empirical KCI | Selected .10 | .906 | +.052 [+.025, +.078] |
+| Kernel ridge GCM .001 | Selected .30 | .629 | −.225 [−.267, −.183] |
+| Median KCI | Fixed .05 | .867 | +.013 [−.014, +.040] |
+| Median KCI | Fixed .10 | .882 | +.027 [−.001, +.055] |
+
+Only empirical KCI and GCM .001 had training searches at all six thresholds among the ten settings. At a shared .01 the empirical KCI gain was .001 [−.025, +.026]. See [all ten settings and the shared-threshold comparisons](results/frequency/baseline/README.md#which-settings-fell-below-hsic).
 
 **Orientation is a separate problem.** In [1,336 of 1,344 matched searches](results/frequency/orientation/README.md), the recorded collider decisions required opposite directions on at least one edge. No KCI and GCM pair gave two valid completed partially directed acyclic graphs (CPDAGs) when every decision had to hold. With the final skeleton fixed, [marginal HSIC decisions alone](results/frequency/orientation/README.md#which-decisions-conflict) support such a conflict in 1,323 searches. This problem cannot be attributed solely to the choice of conditional test. The comparisons below concern skeletons. [Resolving conflicts](results/frequency/orientation/resolved/README.md) changed the interpretation of the balanced KCI comparison.
 
@@ -239,6 +254,12 @@ These are whole procedures. Different thresholds also change which edges survive
 
 ### Choosing a setting on training graphs
 
+**When labeled graphs from the same mechanism are available**, [selecting by pilot PC-Stable F1](results/frequency/pilot/README.md) chose balanced KCI at ω = .4, empirical KCI at 1.6 and cross-validated GCM on the tanh graphs. At α = .05 these choices reached the highest observed evaluation F1 among the ten candidates in each setting. They repeated in 93.3%, 99.05% and 90.775% of resamples.
+
+Both selection rules chose the same settings on the sine graphs. On tanh graphs the pilot gained .0131 F1 over fixed queries [paired 95% interval .0000, .0231]. Pilot training used 444,575 calls across three mechanisms, compared with 99,210 fixed questions counting each configuration separately. We designed this comparison after seeing the evaluation results. It leaves performance on a new population uncertain.
+
+**A high fixed-query score can conceal a failure to adjust.** At ω = 1.6 and α = .05, [HSIC ignoring Z](results/frequency/baseline/README.md) had 92.0% balanced accuracy on the fixed evaluation questions. It found 98.6% of direct edges but rejected 14.6% of conditional nulls, averaging within graph first. On the tanh graphs, [fixed training recall](results/frequency/monotone/screen/README.md) spanned 96.5–98.9% across the ten settings. Recall after adaptive search on separate graphs spanned 69.9–91.1%.
+
 **A stable choice can still miss the target.** On [72 new DAGs with monotone effects](results/frequency/monotone/README.md) we froze the ten candidates and the selection rule before simulation. Balanced accuracy on fixed queries from 24 training graphs chose median KCI. It repeated in 85% of resamples. On 48 separate graphs its mean adjacency F1 was .9323, compared with .9453 for cross-validated GCM. The shortfall from the highest observed mean was .0131 [pointwise 95% interval .0018, .0242]. The estimate exceeded the .01 target and the interval spanned it. With 25 versus 100 conditioning features, mean F1 was .826 versus .812 for RCIT and .873 versus .860 for RCoT. These results concern additive hyperbolic tangent effects, n = 256 and α = .05.
 
 **Earlier sine and cosine simulations.** At n = 256 and α = .05 we used fixed nulls and direct edges from 24 training graphs to choose among [ten configurations](results/frequency/selector/README.md). Balanced KCI at ω = .4 and empirical KCI at 1.6 each matched the highest observed mean F1 on 48 evaluation graphs. Only 69.7% and 66.4% of resamples repeated those choices. Applying the choice from .4 at 1.6 cost .043 in F1 relative to the highest mean there. In the other direction it cost .063. The experiment was designed after inspecting the graph results.
@@ -296,7 +317,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.17.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.17.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.18.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.18.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

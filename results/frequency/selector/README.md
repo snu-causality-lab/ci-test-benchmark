@@ -1,5 +1,7 @@
 # Can fixed queries choose among ten CI configurations?
 
+[What if the test ignores Z?](../baseline/README.md) · [Choose by pilot F1](../pilot/README.md)
+
 **The choice matched the highest observed mean adjacency F1 at both frequencies. Neither choice reached 80% reselection.** At ω = .4, the two leading settings differed by less than .001 in F1. At 1.6, substituting median KCI for empirical KCI cost .029. We knew the graph scores before adding the eight sets of missing queries. This is a retrospective comparison.
 
 | ω | Choice on 24 training graphs | Chosen again | Mean F1 on 48 evaluation graphs | Shortfall from highest mean [95% interval] |

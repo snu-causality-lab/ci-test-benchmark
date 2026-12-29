@@ -1,5 +1,7 @@
 # Can fixed queries choose a CI test on new graphs with monotone effects?
 
+[What did conditional tests add after HSIC?](screen/README.md) · [Choose by pilot F1](../pilot/README.md)
+
 **The rule chose median KCI in both comparisons. Its mean adjacency F1 of .9323 fell just outside the planned .01 margin in each.** Both 95% intervals for the shortfall span .01. Frequent reselection did not guarantee the highest F1.
 
 | Candidate set | Median KCI chosen again | Highest observed mean F1 | Shortfall [95% interval] |

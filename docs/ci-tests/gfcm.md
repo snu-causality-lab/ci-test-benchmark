@@ -24,7 +24,9 @@ Try GFCM when a mixed query may involve conditional scale or category-probabilit
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -53,12 +55,12 @@ Published unified_test defaults: five-fold spline nuisance fit, rank-transformed
 
 Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 6.2–14.4% [12]<br>Network 4.7–28.3% [45] | × [57]<br>100.00% repeat | With screen · Variable [51]<br>82.00% repeat<br>1/14 changed<br>No screen · Variable [60] | 42.9% | -1.7 |
-| Continuous | Standalone 8.1–14.4% [3]<br>Network 4.9–8.7% [15] | × [18]<br>98.95% repeat | With screen · Standard [18]<br>99.75% repeat<br>5/5 same<br>No screen · Standard [20] | 28.9% | -1.8 |
-| Categorical | Standalone 6.2–11.2% [3]<br>Network 4.7–28.3% [15] | × [18]<br>100.00% repeat | With screen · Standard [17]<br>87.10% repeat<br>4/4 same<br>**No screen · Variable [18]** | 56.8% | -2.9 |
-| Mixed | Standalone 6.9–13.1% [6]<br>Network 5.9–20.7% [15] | × [21]<br>100.00% repeat | With screen · Variable [16] †<br>79.10% repeat<br>2/5 changed<br>No screen · Variable [22] | 50.3% | +0.0 |
+| All | Standalone 6.2–14.4% [12]<br>Network 4.7–28.3% [45] | × [57]<br>100.00% repeat | **Unstable grade** · With screen · Variable [51]<br>82.00% repeat<br>1/14 changed<br>No screen · Variable [60] · Stability untested | 42.9% | -1.7 |
+| Continuous | Standalone 8.1–14.4% [3]<br>Network 4.9–8.7% [15] | × [18]<br>98.95% repeat | **Passed both checks** · With screen · Standard [18]<br>99.75% repeat<br>5/5 same<br>No screen · Standard [20] · Stability untested | 28.9% | -1.8 |
+| Categorical | Standalone 6.2–11.2% [3]<br>Network 4.7–28.3% [15] | × [18]<br>100.00% repeat | **Passed both checks** · With screen · Standard [17]<br>87.10% repeat<br>4/4 same<br>**No screen · Variable [18]** · Stability untested | 56.8% | -2.9 |
+| Mixed | Standalone 6.9–13.1% [6]<br>Network 5.9–20.7% [15] | × [21]<br>100.00% repeat | **Unstable grade** · With screen · Variable [16] †<br>79.10% repeat<br>2/5 changed<br>No screen · Variable [22] · Stability untested | 50.3% | +0.0 |
 
 **Power by design.** Omitting `mixed_cont_nominal` changes the overall grade from Variable to Standard. Omitting `healthcare` or `mixed_cont_nominal` changes the mixed grade from Variable to Standard.
 

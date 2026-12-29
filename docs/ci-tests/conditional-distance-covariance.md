@@ -22,7 +22,9 @@ Use this comparison for continuous queries with nonempty Z when kernel smoothing
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -36,9 +38,9 @@ The tables cover the earlier standalone simulations and external network queries
 
 cdcov.test package V-statistic with 99 local bootstrap draws and a Gaussian conditioning kernel. Uses the package bandwidth (bw.nrd0 as the kernel variance for d=1, diag(ks::Hpi.diag) for d=2 or 3, coordinate-wise bw.nrd for d>=4). Euclidean distances, serial native bootstrap, inclusive add-one p-value.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 5.6–18.1% [2] | × [2]<br>99.95% repeat | With screen · Weak [2] †<br>33.10% repeat<br>1/1 unrated<br>**No screen · Variable [4]** | 25.6% | -26.2 |
+| Continuous | Standalone 5.6–18.1% [2] | × [2]<br>99.95% repeat | **Unstable grade** · With screen · Weak [2] †<br>33.10% repeat<br>1/1 unrated<br>**No screen · Variable [4]** · Stability untested | 25.6% | -26.2 |
 
 **Power by design.** Omitting `gaussian_copula` leaves too few comparisons to assign the continuous grade.
 

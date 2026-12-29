@@ -22,7 +22,9 @@ Use as a model-based comparison when Gaussian continuous variables within catego
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -36,9 +38,9 @@ The tables cover the earlier standalone simulations and external network queries
 
 micd::mixCItest, conditional Gaussian likelihood ratio and native chi-square reference. For small strata, micd uses the continuous covariance across all rows, with a Gaussian contribution of zero if its factorization fails. Continuous X, binary Y and alternating continuous/binary Z starting continuous.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Mixed | Standalone 13.8% [1] | × [1] †<br>93.70% repeat | With screen · Standard [2] †<br>17.55% repeat<br>1/1 unrated<br>No screen · Standard [2] | 16.2% | -8.4 |
+| Mixed | Standalone 13.8% [1] | × [1] †<br>93.70% repeat | **Unstable grade** · With screen · Standard [2] †<br>17.55% repeat<br>1/1 unrated<br>No screen · Standard [2] · Stability untested | 16.2% | -8.4 |
 
 **Power by design.** Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 

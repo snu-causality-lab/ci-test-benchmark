@@ -24,7 +24,9 @@ Start here for continuous data when joint Gaussianity is plausible and you need 
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -55,9 +57,9 @@ For power against opposite directions of dependence, see the [separate compariso
 
 Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 2.5–7.2% [7]<br>Network 4.0–6.9% [15] | ○ [22] †<br>7.75% repeat | With screen · Variable [26]<br>91.85% repeat<br>1/6 changed<br>No screen · Variable [28] | 31.7% | +1.4 |
+| Continuous | Standalone 2.5–7.2% [7]<br>Network 4.0–6.9% [15] | ○ [22] †<br>7.75% repeat | **Unstable grade** · With screen · Variable [26]<br>91.85% repeat<br>1/6 changed<br>No screen · Variable [28] · Stability untested | 31.7% | +1.4 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 

@@ -26,7 +26,9 @@ Compare as a Tetrad candidate for typed queries, especially when categories are 
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -53,11 +55,11 @@ Native FfCi defaults using declared column types, including its continuous-only 
 
 Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29/30 eligible] | × [41]<br>100.00% repeat | With screen · Standard [30] †<br>31.10% repeat<br>10/10 same<br>**No screen · Variable [40]** | 63.3% | +0.0 |
-| Continuous | Standalone 4.4–10.6% [3] | × [3] †<br>68.55% repeat | With screen · Unrated [1]<br>No screen · Variable [5] | 81.2% | +0.0 |
-| Categorical | Standalone 5.0–51.9% [3]<br>Network 4.2–9.9% [14/15 eligible] | × [17]<br>100.00% repeat | With screen · Standard [12]<br>100.00% repeat<br>4/4 same<br>No screen · Standard [13] | 68.1% | -0.1 |
-| Mixed | Standalone 0.6–100.0% [6]<br>Network 2.6–67.2% [15] | × [21]<br>100.00% repeat | With screen · Standard [17]<br>81.30% repeat<br>5/5 same<br>**No screen · Variable [22]** | 57.3% | +2.9 |
+| All | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29/30 eligible] | × [41]<br>100.00% repeat | **Unstable grade** · With screen · Standard [30] †<br>31.10% repeat<br>10/10 same<br>**No screen · Variable [40]** · Stability untested | 63.3% | +0.0 |
+| Continuous | Standalone 4.4–10.6% [3] | × [3] †<br>68.55% repeat | With screen · Unrated [1]<br>No screen · Variable [5] · Stability untested | 81.2% | +0.0 |
+| Categorical | Standalone 5.0–51.9% [3]<br>Network 4.2–9.9% [14/15 eligible] | × [17]<br>100.00% repeat | **Passed both checks** · With screen · Standard [12]<br>100.00% repeat<br>4/4 same<br>No screen · Standard [13] · Stability untested | 68.1% | -0.1 |
+| Mixed | Standalone 0.6–100.0% [6]<br>Network 2.6–67.2% [15] | × [21]<br>100.00% repeat | **Passed both checks** · With screen · Standard [17]<br>81.30% repeat<br>5/5 same<br>**No screen · Variable [22]** · Stability untested | 57.3% | +2.9 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

@@ -18,11 +18,15 @@ Consider WGCM for continuous endpoints and smooth additive conditional means whe
 
 **Tuning.** The benchmark used the authors' fixed weights and one nuisance-fitting configuration.
 
+**When does weighted GCM help?** Compare [WGCM, unweighted GCM and median KCI](../../results/shared-parent/weighted/README.md) on the same samples. WGCM uses additive regression and GCM uses kernel ridge regression here. Both the regression and the statistic change.
+
 ## Results by configuration and input type
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -36,8 +40,8 @@ The tables cover the earlier standalone simulations and external network queries
 
 authors' wgcm.fix, mgcv GAM conditional means, 7 sign weights per conditioning coordinate plus the constant weight, 499 null simulations. Requires at least one continuous conditioning variable.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 3.8–7.8% [5] | △ [5] †<br>69.10% repeat | With screen · Standard [10] †<br>72.30% repeat<br>1/2 changed<br>No screen · Standard [10] | 78.8% | +5.4 |
+| Continuous | Standalone 3.8–7.8% [5] | △ [5] †<br>69.10% repeat | **Unstable grade** · With screen · Standard [10] †<br>72.30% repeat<br>1/2 changed<br>No screen · Standard [10] · Stability untested | 78.8% | +5.4 |
 
 **Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Strong.

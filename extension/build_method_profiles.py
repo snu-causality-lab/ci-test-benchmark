@@ -400,6 +400,9 @@ def omission_notes(rows):
 
 def annotate(size, power, row):
     """Display agreement without changing any of the frozen descriptive grades."""
+    def repeated(metric):
+        return int(row[f"{metric}_designs"]) >= 2 and float(row[f"{metric}_same_grade"]) >= .80
+
     def label(value, metric):
         grade = row[f"observed_{metric}_grade"]
         if value.split()[0] != grade:
@@ -407,31 +410,39 @@ def annotate(size, power, row):
         if grade == "—":
             return value
         agreement = float(row[f"{metric}_same_grade"])
-        designs = int(row[f"{metric}_designs"])
-        flag = " †" if agreement < .80 or designs < 2 else ""
+        flag = "" if repeated(metric) else " †"
         return f"{value}{flag}<br>{agreement:.2%} repeat"
-    result = label(power, "power")
+    result = f"With screen · {label(power, 'power')}"
     grade = row["observed_power_grade"]
     complete = row["complete"]
     if grade != "—":
-        result += "<br>" + omission_label(row)
+        retained = repeated("power") and set(row["omissions"].values()) == {grade}
+        status = "Passed both checks" if retained else "Unstable grade"
+        result = f"**{status}** · {result}<br>{omission_label(row)}"
     else:
-        result = f"Unrated [{row['power_comparisons']}]"
+        result = f"With screen · Unrated [{row['power_comparisons']}]"
     alternative = f"No screen · {complete if complete != '—' else 'Unrated'} [{row['complete_comparisons']}]"
     if grade != "—" and grade != complete:
         alternative = f"**{alternative}**"
-    return label(size, "native"), f"With screen · {result}<br>{alternative}"
+    if complete != "—":
+        alternative += " · Stability untested"
+    return label(size, "native"), f"{result}<br>{alternative}"
 
 
 SCREEN = ("**Calibrated power.** *With screen* requires an observed Type I error after calibration of "
           "2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible "
           "comparisons. Removing the screen can add alternatives. The reference median can change even "
-          "if a test keeps the same comparisons. Bold marks a change between two grades. "
+          "if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. "
           "[How the screen affects coverage](../../results/size-selection/README.md) · "
           "[Grades and counts](../../results/size-selection/grades.csv)")
 
 
-STABILITY = ("**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. "
+STABILITY = ("**Unstable grade** means the screened power grade failed at least one of two descriptive checks. "
+             "A passing grade draws on at least two designs, repeats in at least 80% of resamples and "
+             "survives every single-design omission. "
+             "Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. "
+             "We checked stability only for grades with the size screen.\n\n"
+             "**Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. "
              "**†** flags a rating based on one design or repeated in fewer than 80% of samples. "
              "A high percentage describes stability within the sampled designs.\n\n"
              "**Screened power grades after omitting one design.** We remove each contributing generator group or fitted "
@@ -685,7 +696,7 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
                          "Graph queries", "Settings and sensitivity", "Working model or statistic"), rows)
     history = HISTORICAL.format(stability=STABILITY, screen=SCREEN, graded=len(graded),
                                 changed=len(changed), weak=f"{weak_count} Weak grades")
-    return "\n\n".join((intro + evidence, history + md_table(("Configuration", "Calibrated power"), grades), RUBRIC))
+    return "\n\n".join((intro + evidence, history + md_table(("Configuration", "Historical power grades"), grades), RUBRIC))
 
 
 DESIGNS = {
@@ -989,7 +1000,19 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) "
                     "on the same covariates. Check the attained null rejection after calibration. The [tuning overview]"
                     "(../../results/sensitivity/coverage.md) covers four other designs.")
+    if profile["slug"] in ("wgcm", "gcm", "kci"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**When does weighted GCM help?** Compare [WGCM, unweighted GCM and median KCI]"
+                    "(../../results/shared-parent/weighted/README.md) on the same samples. "
+                    "WGCM uses additive regression and GCM uses kernel ridge regression here. "
+                    "Both the regression and the statistic change.")
     if profile["slug"] in ("rcit", "rcot", "kci", "gcm"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**What does conditioning add?** Compare with stopping at HSIC on [sine and cosine]"
+                    "(../../results/frequency/baseline/README.md) and [tanh graphs]"
+                    "(../../results/frequency/monotone/screen/README.md). "
+                    "The [pilot comparison](../../results/frequency/pilot/README.md) selects a setting "
+                    "on separate labeled graphs.")
         body.insert(body.index("## Results by configuration and input type"),
                     "**Settings in graph search.** Compare [direct edge recall and fixed nulls]"
                     "(../../results/frequency/selector/README.md), [orientation errors]"
@@ -1146,7 +1169,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             delta = f"{100*median(diffs[r.key] for r in ranked):+.1f}" if ranked else "—"
             summary.append((kind, native, size, power, actual_power, delta))
         if summary:
-            body.append(md_table(("Inputs", "Native Type I by source", "Historical size", "Calibrated power",
+            body.append(md_table(("Inputs", "Native Type I by source", "Historical size", "Historical power grades",
                                   "Median calibrated power", "Median difference"), summary))
             notes = omission_notes(stability[method, kind] for kind in scopes)
             if notes:

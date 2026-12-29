@@ -20,6 +20,8 @@ Consider for repeated continuous CI queries when dense KCI is expensive. Check t
 
 **Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) on the same covariates. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
 
+**What does conditioning add?** Compare with stopping at HSIC on [sine and cosine](../../results/frequency/baseline/README.md) and [tanh graphs](../../results/frequency/monotone/screen/README.md). The [pilot comparison](../../results/frequency/pilot/README.md) selects a setting on separate labeled graphs.
+
 **Settings in graph search.** Compare [direct edge recall and fixed nulls](../../results/frequency/selector/README.md), [orientation errors](../../results/frequency/settings/orientation/README.md) and [new monotone graphs](../../results/frequency/monotone/README.md). The RCIT and RCoT comparisons use 25 and 100 conditioning features.
 
 **Conditioning features.** At n = 1,024 and 100 covariates, the causal-learn port rejected 99.75% of the reinforcement nulls with 25 features and 88.40% with 100. [Both signs and both sample sizes](../../results/paired-grid/size/README.md)
@@ -28,7 +30,9 @@ Consider for repeated continuous CI queries when dense KCI is expensive. Check t
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -61,9 +65,9 @@ For power against opposite directions of dependence, see the [separate compariso
 
 Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | × [22]<br>100.00% repeat | With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] | 28.3% | -0.3 |
+| Continuous | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | × [22]<br>100.00% repeat | **Unstable grade** · With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] · Stability untested | 28.3% | -0.3 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
@@ -79,8 +83,8 @@ causal-learn Python port, standardized Gaussian random Fourier features (25 for 
 
 **Native Type I error in separate follow-ups.** [Linear d ≥ 20 7.15–76.80%](../../results/paired-grid/README.md) [6] · [Four designs 8.13–81.25%](../../results/budget-scale/README.md) [4] · [Shared parent 6.80–10.00%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 7.5–95.2% [4] | × [4]<br>100.00% repeat | With screen · Standard [6] †<br>43.65% repeat<br>1/2 changed<br>**No screen · Variable [8]** | 7.3% | -2.1 |
+| Continuous | Standalone 7.5–95.2% [4] | × [4]<br>100.00% repeat | **Unstable grade** · With screen · Standard [6] †<br>43.65% repeat<br>1/2 changed<br>**No screen · Variable [8]** · Stability untested | 7.3% | -2.1 |
 
 **Power by design.** Omitting `tail_coupling` changes the continuous grade from Standard to Weak.

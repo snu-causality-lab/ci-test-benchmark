@@ -20,6 +20,10 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 **Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) on the same covariates. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
 
+**When does weighted GCM help?** Compare [WGCM, unweighted GCM and median KCI](../../results/shared-parent/weighted/README.md) on the same samples. WGCM uses additive regression and GCM uses kernel ridge regression here. Both the regression and the statistic change.
+
+**What does conditioning add?** Compare with stopping at HSIC on [sine and cosine](../../results/frequency/baseline/README.md) and [tanh graphs](../../results/frequency/monotone/screen/README.md). The [pilot comparison](../../results/frequency/pilot/README.md) selects a setting on separate labeled graphs.
+
 **Settings in graph search.** Compare [direct edge recall and fixed nulls](../../results/frequency/selector/README.md), [orientation errors](../../results/frequency/settings/orientation/README.md) and [new monotone graphs](../../results/frequency/monotone/README.md). The RCIT and RCoT comparisons use 25 and 100 conditioning features.
 
 **PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) at the same search threshold and parent function. At n = 256 and frequency .4, [changing KCI configuration](../../results/frequency/balanced/README.md) changed the sign of the difference at α = .10. Check [fixed nulls by conditioning order](../../results/frequency/nulls/README.md) and [penalty selection in PC-Stable](../../results/frequency/cv/README.md). The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
@@ -32,7 +36,9 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -63,9 +69,9 @@ For power against opposite directions of dependence, see the [separate compariso
 
 Native Type I error on designed-graph fixed queries was 1.7–28.7% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Network 3.8–7.3% [15] | ○ [15] †<br>31.60% repeat | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [15] | 33.3% | +1.6 |
+| Continuous | Network 3.8–7.3% [15] | ○ [15] †<br>31.60% repeat | **Passed both checks** · With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [15] · Stability untested | 33.3% | +1.6 |
 
 **Measured time and memory.** [External warm query and search phases](../../results/networks/methods.csv)
 
@@ -92,9 +98,9 @@ in-sample conditional means, centered RBF on standardized Z, nonzero median dist
 
 For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 3.8–11.8% [8] | × [8]<br>98.95% repeat | With screen · Variable [10]<br>97.30% repeat<br>1/2 changed<br>No screen · Variable [16] | 3.8% | -0.4 |
+| Continuous | Standalone 3.8–11.8% [8] | × [8]<br>98.95% repeat | **Unstable grade** · With screen · Variable [10]<br>97.30% repeat<br>1/2 changed<br>No screen · Variable [16] · Stability untested | 3.8% | -0.4 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
 
@@ -108,8 +114,8 @@ GCM-KRR with average-loss ridge 0.0001. otherwise identical to gcm_krr.
 
 **Native Type I error in separate follow-ups.** [Linear d ≥ 20 10.35–14.50%](../../results/paired-grid/README.md) [6] · [Four designs 6.25–11.25%](../../results/budget-scale/README.md) [4] · [Shared parent 6.00–6.60%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Continuous | Standalone 5.2–10.5% [4] | × [4] †<br>72.10% repeat | With screen · Variable [8]<br>93.25% repeat<br>1/2 changed<br>No screen · Variable [8] | 5.5% | -0.9 |
+| Continuous | Standalone 5.2–10.5% [4] | × [4] †<br>72.10% repeat | **Unstable grade** · With screen · Variable [8]<br>93.25% repeat<br>1/2 changed<br>No screen · Variable [8] · Stability untested | 5.5% | -0.9 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.

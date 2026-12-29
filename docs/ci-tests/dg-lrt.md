@@ -22,7 +22,9 @@ Use as a fast model-based comparison for mixed or categorical discovery. Check w
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -44,12 +46,12 @@ Tetrad default Gaussian likelihood-ratio reference with categorical indicator co
 
 Native Type I error on designed-graph fixed queries was 1.4–7.8% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 3.1–8.8% [7]<br>Network 1.4–22.9% [30] | × [37]<br>100.00% repeat | With screen · Variable [34]<br>85.60% repeat<br>1/10 changed<br>No screen · Variable [37] | 57.3% | +0.0 |
+| All | Standalone 3.1–8.8% [7]<br>Network 1.4–22.9% [30] | × [37]<br>100.00% repeat | **Unstable grade** · With screen · Variable [34]<br>85.60% repeat<br>1/10 changed<br>No screen · Variable [37] · Stability untested | 57.3% | +0.0 |
 | Continuous | Standalone 3.8% [1] | ○ [1] †<br>84.70% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 95.0% | +13.7 |
-| Categorical | Standalone 8.8% [1]<br>Network 1.9–5.9% [15] | △ [16] †<br>65.55% repeat | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] | 59.9% | +0.5 |
-| Mixed | Standalone 3.1–5.0% [5]<br>Network 1.4–22.9% [15] | × [20]<br>100.00% repeat | With screen · Variable [18]<br>85.60% repeat<br>2/6 changed<br>No screen · Variable [20] | 50.0% | +0.0 |
+| Categorical | Standalone 8.8% [1]<br>Network 1.9–5.9% [15] | △ [16] †<br>65.55% repeat | **Passed both checks** · With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] · Stability untested | 59.9% | +0.5 |
+| Mixed | Standalone 3.1–5.0% [5]<br>Network 1.4–22.9% [15] | × [20]<br>100.00% repeat | **Unstable grade** · With screen · Variable [18]<br>85.60% repeat<br>2/6 changed<br>No screen · Variable [20] · Stability untested | 50.0% | +0.0 |
 
 **Power by design.** Omitting `mehra` changes the overall grade from Variable to Standard. Omitting `healthcare` or `mehra` changes the mixed grade from Variable to Standard.
 

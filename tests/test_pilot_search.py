@@ -40,3 +40,59 @@ def test_pilot_refuses_a_changed_cutoff(monkeypatch):
     monkeypatch.setattr(pilot.mono, "ALPHA", .10)
     with pytest.raises(ValueError):
         pilot.schedule()
+
+
+def test_pilot_bootstrap_reselects_both_rules_on_the_same_draws():
+    from extension import pilot_summary as summary
+
+    pilot_f1 = np.zeros((10, 2))
+    fixed = np.zeros_like(pilot_f1)
+    held = np.zeros_like(pilot_f1)
+    pilot_f1[:2] = [[.9, .2], [.5, .5]]
+    fixed[:2] = [[.2, .6], [.9, .5]]
+    held[:2] = [[.7, .9], [.5, .6]]
+    train = np.array([[0, 0], [1, 1]])
+    test = np.array([[1, 1], [0, 0]])
+    delta = summary.paired_difference(pilot_f1, fixed, held, train, test)
+    assert delta["pilot_minus_fixed"] == pytest.approx(.25)
+    assert delta["pilot_minus_fixed_lo"] == pytest.approx(-.1875)
+    assert delta["pilot_minus_fixed_hi"] == pytest.approx(.2875)
+    fixed[:] = pilot_f1
+    assert set(summary.paired_difference(pilot_f1, fixed, held, train, test).values()) == {0.}
+
+
+def test_pilot_checks_comparable_original_training_searches():
+    from extension import pilot_summary as summary
+
+    fixed, evaluation, choices, old, pins = summary.references()
+    assert len(fixed) == 720 and len(evaluation) == 1440 and len(old) == 120
+    assert set(choices) == set(pilot.MECHANISMS)
+    assert all(g in {*range(12), *range(36, 48)} for _, g, _ in fixed)
+    assert len(pins) == 7
+    original = old["sine_1.6", 0, "rcot_100"]
+    replayed = {k: original[k] for k in summary.OVERLAP}
+    summary.check_overlap(replayed, original)
+    with pytest.raises(ValueError):
+        summary.check_overlap(dict(replayed, retained=int(original["retained"])+1), original)
+
+
+def test_published_pilot_choices_and_budgets():
+    import csv
+    from extension import pilot_summary as summary
+
+    def load(path):
+        with (summary.ROOT/"frequency"/path).open(newline="") as f:
+            return list(csv.DictReader(f))
+
+    choices = load("pilot/selection.csv")
+    assert len(choices) == 6
+    for row in choices:
+        assert (row["within_margin"] == row["stable"] == "True") == (row["rule"] == "pilot_f1")
+    fixed = [r for r in load("selector/graphs.csv") if r["split"] == "training"] + load("monotone/training.csv")
+    trials = load("pilot/trials.csv")
+    assert len(fixed) == len(trials) == 720
+    assert sum(int(r["null"]) + int(r["edge"]) for r in fixed) == 99210
+    assert sum(int(r["queries"]) for r in trials) == 444575
+    assert all(r["status"] == "ok" for r in trials)
+    assert all(float(r["pilot_minus_fixed_lo"]) <= 0 <= float(r["pilot_minus_fixed_hi"])
+               for r in load("pilot/paired.csv"))

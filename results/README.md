@@ -6,6 +6,9 @@
 | --- | --- |
 | How does power depend on the kind of alternative? | [Direct effects and correlated innovations across 24 settings](shared-parent/direct/README.md) |
 | Does the large sign effect replicate on new samples? | [Kernel ridge GCM and Fisher Z with 50 covariates](paired-grid/cv/fresh/README.md) |
+| How much did conditioning add after marginal HSIC? | [Three frequencies and threshold selection](frequency/baseline/README.md) · [Monotone effects](frequency/monotone/screen/README.md) |
+| Does selecting by pilot adjacency F1 help? | [720 training searches and two rules](frequency/pilot/README.md) |
+| How did weighted GCM perform on identical samples? | [Direct effects and correlated innovations](shared-parent/weighted/README.md) |
 | Does selection work on new graphs with monotone effects? | [Ten fixed configurations on 72 new DAGs](frequency/monotone/README.md) |
 | Do the adjacency results extend to CPDAGs? | [SHD differences for ten settings and two tie priorities](frequency/settings/orientation/README.md) |
 | How did GP KCI and kernel ridge GCM compare on the same nonlinear cause? | [Native error, power differences by sign and GP warnings](shared-parent/gp/README.md) |

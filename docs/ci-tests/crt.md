@@ -24,7 +24,9 @@ Use the oracle only when the conditional law of the resampled endpoint is known,
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -40,11 +42,11 @@ The tables cover the earlier standalone simulations and external network queries
 
 199 resamples, half-split fit, homoskedastic Gaussian X|Z, maximum weighted cross-moment of linear score residuals and their squares. Requires continuous X and numeric Z design.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 4.2–11.0% [6] | × [6]<br>94.45% repeat | With screen · Standard [8] †<br>45.00% repeat<br>3/3 same<br>**No screen · Variable [10]** | 26.0% | +3.2 |
-| Continuous | Standalone 4.2–11.0% [4] | × [4]<br>92.65% repeat | With screen · Standard [6] †<br>45.10% repeat<br>2/2 same<br>**No screen · Variable [8]** | 26.0% | +1.6 |
-| Mixed | Standalone 6.2–9.0% [2] | △ [2] †<br>57.35% repeat | With screen · Standard [2] †<br>12.55% repeat<br>1/1 unrated<br>No screen · Standard [2] | 29.4% | +4.7 |
+| All | Standalone 4.2–11.0% [6] | × [6]<br>94.45% repeat | **Unstable grade** · With screen · Standard [8] †<br>45.00% repeat<br>3/3 same<br>**No screen · Variable [10]** · Stability untested | 26.0% | +3.2 |
+| Continuous | Standalone 4.2–11.0% [4] | × [4]<br>92.65% repeat | **Unstable grade** · With screen · Standard [6] †<br>45.10% repeat<br>2/2 same<br>**No screen · Variable [8]** · Stability untested | 26.0% | +1.6 |
+| Mixed | Standalone 6.2–9.0% [2] | △ [2] †<br>57.35% repeat | **Unstable grade** · With screen · Standard [2] †<br>12.55% repeat<br>1/1 unrated<br>No screen · Standard [2] · Stability untested | 29.4% | +4.7 |
 
 **Power by design.** Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
@@ -60,11 +62,11 @@ The tables cover the earlier standalone simulations and external network queries
 
 **Native Type I error in separate follow-ups.** [Four designs 8.13–15.63%](../../results/budget-scale/README.md) [4] · [Shared parent 8.00–46.70%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 4.5–12.0% [7] | × [7]<br>98.90% repeat | With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** | 12.2% | -1.1 |
-| Continuous | Standalone 4.5–12.0% [4] | × [4]<br>98.75% repeat | With screen · Standard [2] †<br>55.15% repeat<br>1/1 unrated<br>**No screen · Variable [8]** | 5.0% | -1.1 |
-| Mixed | Standalone 6.2–8.2% [3] | △ [3] †<br>59.65% repeat | With screen · Standard [2] †<br>25.95% repeat<br>1/1 unrated<br>No screen · Standard [4] | 24.4% | -0.3 |
+| All | Standalone 4.5–12.0% [7] | × [7]<br>98.90% repeat | **Unstable grade** · With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** · Stability untested | 12.2% | -1.1 |
+| Continuous | Standalone 4.5–12.0% [4] | × [4]<br>98.75% repeat | **Unstable grade** · With screen · Standard [2] †<br>55.15% repeat<br>1/1 unrated<br>**No screen · Variable [8]** · Stability untested | 5.0% | -1.1 |
+| Mixed | Standalone 6.2–8.2% [3] | △ [3] †<br>59.65% repeat | **Unstable grade** · With screen · Standard [2] †<br>25.95% repeat<br>1/1 unrated<br>No screen · Standard [4] · Stability untested | 24.4% | -0.3 |
 
 **Power by design.** Omitting `tail_coupling` leaves too few comparisons to assign the continuous grade. Omitting `continuous_binary` leaves too few comparisons to assign the mixed grade.
 
@@ -92,7 +94,7 @@ See the [paired endpoint-order comparison](../../results/endpoint-order/README.m
 
 This oracle comparison requires a known conditional law for X given Z.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 1.9–6.2% [10] | △ [10]<br>88.05% repeat | With screen · Unrated [0]<br>No screen · Unrated [0] | — | — |
 | Continuous | Standalone 3.0–6.2% [4] | ○ [4] †<br>49.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [0] | — | — |

@@ -153,52 +153,54 @@ Only [two of 29 grades](../../results/rating-stability/README.md) met the repeat
 
 **Removing the size screen changes 13 of 29 overall power grades**, including all 4 Weak grades. [CMIknnMixed](cmiknnmixed.md) gains enough comparisons for a first grade. Calibrating power in this benchmark requires simulated reference nulls. [Rating rules](#how-to-read-the-ratings)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
 **Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
-| Configuration | Calibrated power |
+| Configuration | Historical power grades |
 | --- | --- |
-| [Fisher Z partial correlation](fisher-z.md#fisher-z) | With screen · Variable [26]<br>91.85% repeat<br>1/6 changed<br>No screen · Variable [28] |
-| [GCM with OLS](gcm.md#gcm-linear) | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [15] |
-| [GCM with Gaussian kernel ridge](gcm.md#gcm-krr) | With screen · Variable [10]<br>97.30% repeat<br>1/2 changed<br>No screen · Variable [16] |
-| [GCM with Gaussian kernel ridge, lower penalty](gcm.md#gcm-krr-low-ridge) | With screen · Variable [8]<br>93.25% repeat<br>1/2 changed<br>No screen · Variable [8] |
-| [WGCM fixed weights with GAM nuisance fits](wgcm.md#wgcm-gam-author) | With screen · Standard [10] †<br>72.30% repeat<br>1/2 changed<br>No screen · Standard [10] |
-| [GFCM (author)](gfcm.md#gfcm-author) | With screen · Variable [51]<br>82.00% repeat<br>1/14 changed<br>No screen · Variable [60] |
-| [Stratified G² with chi-square reference](g2.md#g2-stratified-asymptotic) | With screen · Standard [17]<br>100.00% repeat<br>4/4 same<br>**No screen · Variable [18]** |
-| [Stratified G² permutation](g2.md#g2-stratified-perm) | With screen · Standard [2] †<br>7.80% repeat<br>1/1 unrated<br>No screen · Standard [3] |
+| [Fisher Z partial correlation](fisher-z.md#fisher-z) | **Unstable grade** · With screen · Variable [26]<br>91.85% repeat<br>1/6 changed<br>No screen · Variable [28] · Stability untested |
+| [GCM with OLS](gcm.md#gcm-linear) | **Passed both checks** · With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [15] · Stability untested |
+| [GCM with Gaussian kernel ridge](gcm.md#gcm-krr) | **Unstable grade** · With screen · Variable [10]<br>97.30% repeat<br>1/2 changed<br>No screen · Variable [16] · Stability untested |
+| [GCM with Gaussian kernel ridge, lower penalty](gcm.md#gcm-krr-low-ridge) | **Unstable grade** · With screen · Variable [8]<br>93.25% repeat<br>1/2 changed<br>No screen · Variable [8] · Stability untested |
+| [WGCM fixed weights with GAM nuisance fits](wgcm.md#wgcm-gam-author) | **Unstable grade** · With screen · Standard [10] †<br>72.30% repeat<br>1/2 changed<br>No screen · Standard [10] · Stability untested |
+| [GFCM (author)](gfcm.md#gfcm-author) | **Unstable grade** · With screen · Variable [51]<br>82.00% repeat<br>1/14 changed<br>No screen · Variable [60] · Stability untested |
+| [Stratified G² with chi-square reference](g2.md#g2-stratified-asymptotic) | **Passed both checks** · With screen · Standard [17]<br>100.00% repeat<br>4/4 same<br>**No screen · Variable [18]** · Stability untested |
+| [Stratified G² permutation](g2.md#g2-stratified-perm) | **Unstable grade** · With screen · Standard [2] †<br>7.80% repeat<br>1/1 unrated<br>No screen · Standard [3] · Stability untested |
 | [Weighted U-statistic CI (wUCI)](wuci.md#wuci-author) | With screen · Unrated [0]<br>No screen · Unrated [0] |
-| [Conditional Gaussian LRT (micd)](cg-lrt.md#cg-lrt-micd) | With screen · Standard [2] †<br>17.55% repeat<br>1/1 unrated<br>No screen · Standard [2] |
-| [MXM symmetric mixed regressions](mxm.md#mxm-mm) | With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** |
-| [Degenerate Gaussian LRT (Tetrad)](dg-lrt.md#dg-lrt-tetrad) | With screen · Variable [34]<br>85.60% repeat<br>1/10 changed<br>No screen · Variable [37] |
-| [Basis function LRT, order 2 (Tetrad)](bf-lrt.md#bf-lrt-tetrad) | With screen · Variable [19] †<br>36.90% repeat<br>2/7 changed<br>No screen · Variable [22] |
+| [Conditional Gaussian LRT (micd)](cg-lrt.md#cg-lrt-micd) | **Unstable grade** · With screen · Standard [2] †<br>17.55% repeat<br>1/1 unrated<br>No screen · Standard [2] · Stability untested |
+| [MXM symmetric mixed regressions](mxm.md#mxm-mm) | **Unstable grade** · With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** · Stability untested |
+| [Degenerate Gaussian LRT (Tetrad)](dg-lrt.md#dg-lrt-tetrad) | **Unstable grade** · With screen · Variable [34]<br>85.60% repeat<br>1/10 changed<br>No screen · Variable [37] · Stability untested |
+| [Basis function LRT, order 2 (Tetrad)](bf-lrt.md#bf-lrt-tetrad) | **Unstable grade** · With screen · Variable [19] †<br>36.90% repeat<br>2/7 changed<br>No screen · Variable [22] · Stability untested |
 | [KCI with median-bandwidth RBF and gamma null](kci.md#kci-rbf-median) | With screen · Unrated [0]<br>No screen · Unrated [1] |
-| [KCI with causal-learn 0.1.4.8](kci.md#kci-causal-learn) | With screen · Variable [12] †<br>68.60% repeat<br>1/2 changed<br>No screen · Variable [16] |
+| [KCI with causal-learn 0.1.4.8](kci.md#kci-causal-learn) | **Unstable grade** · With screen · Variable [12] †<br>68.60% repeat<br>1/2 changed<br>No screen · Variable [16] · Stability untested |
 | [KCI with causal-learn 0.1.3.8](kci.md#kci-causal-learn-0138) | With screen · Unrated [0]<br>No screen · Unrated [0] |
-| [KCI with causal-learn median width](kci.md#kci-causal-learn-median) | With screen · Standard [8] †<br>59.70% repeat<br>1/2 changed<br>No screen · Standard [8] |
+| [KCI with causal-learn median width](kci.md#kci-causal-learn-median) | **Unstable grade** · With screen · Standard [8] †<br>59.70% repeat<br>1/2 changed<br>No screen · Standard [8] · Stability untested |
 | [KCI with causal-learn GP-tuned Z nuisance fits](kci.md#kci-causal-learn-gp) | With screen · Unrated [0]<br>No screen · Unrated [0] |
-| [Dense KCI with RBF × equality kernels](kci.md#kci-rbf-delta) | With screen · Weak [2] †<br>14.55% repeat<br>2/2 unrated<br>**No screen · Standard [7]** |
-| [SplitKCI fixed holdout](splitkci.md#splitkci-fixed) | With screen · Weak [4] †<br>41.90% repeat<br>1/2 changed<br>**No screen · Standard [8]** |
+| [Dense KCI with RBF × equality kernels](kci.md#kci-rbf-delta) | **Unstable grade** · With screen · Weak [2] †<br>14.55% repeat<br>2/2 unrated<br>**No screen · Standard [7]** · Stability untested |
+| [SplitKCI fixed holdout](splitkci.md#splitkci-fixed) | **Unstable grade** · With screen · Weak [4] †<br>41.90% repeat<br>1/2 changed<br>**No screen · Standard [8]** · Stability untested |
 | [SplitKCI fixed holdout with 1999 wild draws](splitkci.md#splitkci-fixed-1999) | With screen · Unrated [0]<br>No screen · Unrated [0] |
-| [FastKCI (causal-learn 0.1.4.8)](fastkci.md#fastkci-author) | With screen · Weak [2] †<br>41.70% repeat<br>1/1 unrated<br>**No screen · Standard [4]** |
-| [SDCIT author implementation (2026 correction revision)](sdcit.md#sdcit-author) | With screen · Standard [8] †<br>53.00% repeat<br>1/2 changed<br>**No screen · Variable [10]** |
-| [RCIT (causal-learn Python port)](rcit.md#rcit-causal-learn) | With screen · Standard [8] †<br>65.10% repeat<br>2/2 same<br>No screen · Standard [8] |
-| [RCoT (causal-learn Python port)](rcot.md#rcot-causal-learn) | With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] |
-| [RCoT with 25 conditioning features (causal-learn Python port)](rcot.md#rcot-causal-learn-rff25) | With screen · Standard [6] †<br>43.65% repeat<br>1/2 changed<br>**No screen · Variable [8]** |
-| [FFCI (Tetrad)](ffci.md#ffci-tetrad) | With screen · Standard [30] †<br>31.10% repeat<br>10/10 same<br>**No screen · Variable [40]** |
-| [MRCIT (author)](mrcit.md#mrcit-author) | With screen · Standard [5] †<br>60.50% repeat<br>4/4 same<br>**No screen · Variable [7]** |
+| [FastKCI (causal-learn 0.1.4.8)](fastkci.md#fastkci-author) | **Unstable grade** · With screen · Weak [2] †<br>41.70% repeat<br>1/1 unrated<br>**No screen · Standard [4]** · Stability untested |
+| [SDCIT author implementation (2026 correction revision)](sdcit.md#sdcit-author) | **Unstable grade** · With screen · Standard [8] †<br>53.00% repeat<br>1/2 changed<br>**No screen · Variable [10]** · Stability untested |
+| [RCIT (causal-learn Python port)](rcit.md#rcit-causal-learn) | **Unstable grade** · With screen · Standard [8] †<br>65.10% repeat<br>2/2 same<br>No screen · Standard [8] · Stability untested |
+| [RCoT (causal-learn Python port)](rcot.md#rcot-causal-learn) | **Unstable grade** · With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] · Stability untested |
+| [RCoT with 25 conditioning features (causal-learn Python port)](rcot.md#rcot-causal-learn-rff25) | **Unstable grade** · With screen · Standard [6] †<br>43.65% repeat<br>1/2 changed<br>**No screen · Variable [8]** · Stability untested |
+| [FFCI (Tetrad)](ffci.md#ffci-tetrad) | **Unstable grade** · With screen · Standard [30] †<br>31.10% repeat<br>10/10 same<br>**No screen · Variable [40]** · Stability untested |
+| [MRCIT (author)](mrcit.md#mrcit-author) | **Unstable grade** · With screen · Standard [5] †<br>60.50% repeat<br>4/4 same<br>**No screen · Variable [7]** · Stability untested |
 | [MixCIT analytic (Section 4.2 reference)](mixcit.md#mixcit-analytic) | With screen · Unrated [1]<br>No screen · Unrated [1] |
-| [BLITZ (author)](blitz.md#blitz-author) | With screen · Standard [4] †<br>61.50% repeat<br>1/2 changed<br>No screen · Standard [4] |
-| [CMIknn with local permutation](cmiknn.md#cmiknn-tigramite) | With screen · Standard [6] †<br>45.90% repeat<br>1/2 changed<br>No screen · Standard [6] |
-| [CMIknnMixed with local permutation](cmiknnmixed.md#cmiknn-mixed) | With screen · Unrated [1]<br>No screen · Standard [4] |
-| [Conditional distance covariance](conditional-distance-covariance.md#cdcsis-author) | With screen · Weak [2] †<br>33.10% repeat<br>1/1 unrated<br>**No screen · Variable [4]** |
-| [CRT with fitted linear Gaussian X\|Z](crt.md#crt-gaussian) | With screen · Standard [8] †<br>45.00% repeat<br>3/3 same<br>**No screen · Variable [10]** |
-| [CRT with locally estimated continuous conditional density](crt.md#crt-local-kde) | With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** |
+| [BLITZ (author)](blitz.md#blitz-author) | **Unstable grade** · With screen · Standard [4] †<br>61.50% repeat<br>1/2 changed<br>No screen · Standard [4] · Stability untested |
+| [CMIknn with local permutation](cmiknn.md#cmiknn-tigramite) | **Unstable grade** · With screen · Standard [6] †<br>45.90% repeat<br>1/2 changed<br>No screen · Standard [6] · Stability untested |
+| [CMIknnMixed with local permutation](cmiknnmixed.md#cmiknn-mixed) | With screen · Unrated [1]<br>No screen · Standard [4] · Stability untested |
+| [Conditional distance covariance](conditional-distance-covariance.md#cdcsis-author) | **Unstable grade** · With screen · Weak [2] †<br>33.10% repeat<br>1/1 unrated<br>**No screen · Variable [4]** · Stability untested |
+| [CRT with fitted linear Gaussian X\|Z](crt.md#crt-gaussian) | **Unstable grade** · With screen · Standard [8] †<br>45.00% repeat<br>3/3 same<br>**No screen · Variable [10]** · Stability untested |
+| [CRT with locally estimated continuous conditional density](crt.md#crt-local-kde) | **Unstable grade** · With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** · Stability untested |
 | [CRT with locally estimated binary conditional law](crt.md#crt-local-binary) | With screen · Unrated [0]<br>No screen · Unrated [0] |
 | [CRT with known X\|Z](crt.md#crt-oracle) | With screen · Unrated [0]<br>No screen · Unrated [0] |
-| [CIml symmetric (author)](ciml.md#ciml-author) | With screen · Standard [4] †<br>62.30% repeat<br>1/2 changed<br>**No screen · Variable [6]** |
+| [CIml symmetric (author)](ciml.md#ciml-author) | **Unstable grade** · With screen · Standard [4] †<br>62.30% repeat<br>1/2 changed<br>**No screen · Variable [6]** · Stability untested |
 
 ## How to read the ratings
 

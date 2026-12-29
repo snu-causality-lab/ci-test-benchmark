@@ -22,7 +22,9 @@ Try this nonparametric comparison when your query mixes continuous and categoric
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -36,8 +38,8 @@ The tables cover the earlier standalone simulations and external network queries
 
 Uses declared observed types for multitype suites. legacy standalone schema is continuous X, binary Y, and continuous/binary alternating Z starting continuous. MSinf estimator, global k=max(1,floor(0.2*n)), ranks, 5 local X-shuffle neighbors, 199 empirical surrogates, global i.i.d. X shuffle if Z is empty, one worker, seeded by the caller's generator.
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| Mixed | Standalone 1.9–8.8% [4] | △ [4] †<br>56.65% repeat | With screen · Unrated [1]<br>No screen · Standard [4] | 28.7% | -55.0 |
+| Mixed | Standalone 1.9–8.8% [4] | △ [4] †<br>56.65% repeat | With screen · Unrated [1]<br>No screen · Standard [4] · Stability untested | 28.7% | -55.0 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv)

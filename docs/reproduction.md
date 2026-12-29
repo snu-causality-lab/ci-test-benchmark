@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the marginal baselines and WGCM](#replay-the-marginal-baselines-and-wgcm) including pilot selection with v2.18.0 and earlier trials.
+
 [Replay the alternative mechanisms](#replay-the-alternative-mechanisms), fresh sign replication and expanded CPDAG comparison with v2.17.0 and earlier trials.
 
 [Replay training on fixed queries](#replay-the-ten-setting-selection) with v2.16.0 and six earlier archives.
@@ -38,6 +40,32 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay the marginal baselines and WGCM
+
+Run from the repository root with the [recorded Linux environment](#install-the-recorded-backends) and a fresh output directory. The [script](../extension/replay-baselines.sh) checks seven archives and reconstructs 17 CSV and JSON files. For offline replay, pass the directory with all seven archives as the third argument.
+
+```bash
+ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
+bash extension/replay-baselines.sh "$ci_python" "$PWD/.runs/baselines-replay"
+```
+
+[Archive checksums](../results/frequency/pilot/SHA256SUMS) · [Marginal HSIC](../results/frequency/baseline/README.md) · [Monotone graphs](../results/frequency/monotone/screen/README.md) · [Pilot selection](../results/frequency/pilot/README.md) · [Weighted GCM](../results/shared-parent/weighted/README.md)
+
+Replaying archived p-values does not require R. To collect new trials on the original samples, run each index once on one CPU with one BLAS thread. Use indices 0–71 for [pilot searches](pilot-search-plan.md) and 0–39 for [WGCM](weighted-parent-plan.md). Use the WGCM environment specified in the [trial code](../extension/weighted_parent.py) for collection and the [direct R checks](../extension/weighted_check.py). Set up [ci_trial](#fresh-trials-for-the-paired-studies) and [ci_run](#install-the-recorded-backends). Use separate arrays for the two commands, with a fresh shared work directory. For collection, the R packages must come from the locked author environment.
+
+```bash
+ci_trial extension.pilot_search "$work/pilot" "$index"            # 0–71
+ci_run -m extension.weighted_parent "$work/weighted" "$index"   # 0–39
+```
+
+After collection, check six saved p-values against direct R calls, pack both sets of records and generate new summaries. Set `archives` to the directory containing the verified earlier releases.
+
+```bash
+ci_run -m extension.weighted_check "$work/weighted"
+ci_trial extension.weighted_parent_summary "$work/weighted" "$work/weighted-summary" "$archives" --pack "$work/weighted.tar.gz"
+ci_trial extension.pilot_summary "$work/pilot" "$work/pilot-summary" --pack "$work/pilot.tar.gz"
+```
 
 ## Replay the alternative mechanisms
 

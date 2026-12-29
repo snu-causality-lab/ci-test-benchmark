@@ -24,7 +24,9 @@ Try this model-based comparison for nominal or ordinal endpoints when the native
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)
 
-**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. Bold marks a change between two grades. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+**Calibrated power.** *With screen* requires an observed Type I error after calibration of 2.5–7.5%. *No screen* keeps complete results regardless of this rate. Brackets count eligible comparisons. Removing the screen can add alternatives. The reference median can change even if a test keeps the same comparisons. A bold *No screen* grade differs from the screened grade. [How the screen affects coverage](../../results/size-selection/README.md) · [Grades and counts](../../results/size-selection/grades.csv)
+
+**Unstable grade** means the screened power grade failed at least one of two descriptive checks. A passing grade draws on at least two designs, repeats in at least 80% of resamples and survives every single-design omission. Use [power on shared conditions](../../results/common-panel-power/README.md) when comparing tests. We checked stability only for grades with the size screen.
 
 **Repeat** shows how often the original rating returned in 2,000 paired bootstrap samples. **†** flags a rating based on one design or repeated in fewer than 80% of samples. A high percentage describes stability within the sampled designs.
 
@@ -42,11 +44,11 @@ Native symmetric directional p merge. linear, binomial, multinomial or ordinal f
 
 Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
-| Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
+| Inputs | Native Type I by source | Historical size | Historical power grades | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
-| All | Standalone 2.5–8.1% [7]<br>Network 3.0–21.6% [30] | × [37]<br>100.00% repeat | With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** | 55.7% | +0.6 |
+| All | Standalone 2.5–8.1% [7]<br>Network 3.0–21.6% [30] | × [37]<br>100.00% repeat | **Unstable grade** · With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** · Stability untested | 55.7% | +0.6 |
 | Continuous | Standalone 2.5% [1] | ○ [1] †<br>56.65% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 95.0% | +13.7 |
-| Categorical | Standalone 8.1% [1]<br>Network 3.0–7.8% [15] | △ [16] †<br>65.55% repeat | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] | 57.5% | +0.7 |
-| Mixed | Standalone 3.8–5.6% [5]<br>Network 4.2–21.6% [15] | × [20]<br>100.00% repeat | With screen · Standard [15]<br>82.70% repeat<br>5/5 same<br>No screen · Standard [19] | 55.5% | +0.0 |
+| Categorical | Standalone 8.1% [1]<br>Network 3.0–7.8% [15] | △ [16] †<br>65.55% repeat | **Passed both checks** · With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] · Stability untested | 57.5% | +0.7 |
+| Mixed | Standalone 3.8–5.6% [5]<br>Network 4.2–21.6% [15] | × [20]<br>100.00% repeat | **Passed both checks** · With screen · Standard [15]<br>82.70% repeat<br>5/5 same<br>No screen · Standard [19] · Stability untested | 55.5% | +0.0 |
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

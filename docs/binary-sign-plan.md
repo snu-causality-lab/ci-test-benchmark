@@ -22,7 +22,7 @@ confounding and cannot establish performance on general categorical networks.
 
 Run both stratified G² tests, Tetrad DG-LRT and the authors' GFCM with the
 original settings. Use the same unadjusted Fisher Z calculation as the
-[marginal comparison](../size-selection/challenge-marginal.csv) as a diagnostic
+[marginal comparison](../results/size-selection/challenge-marginal.csv) as a diagnostic
 of marginal correlation. Its Gaussian reference has no nominal CI guarantee
 for these binary outcomes.
 

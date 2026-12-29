@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import csv
 from dataclasses import dataclass
+from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
@@ -241,7 +242,7 @@ def validate(profiles, catalog):
 
 INTRO = """# CI test comparison guide
 
-[Continuous](#continuous-inputs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
+[Continuous](#continuous-inputs) · [Paired linear nulls](#linear-nulls-under-both-signs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
 
 These tables show how rejection rates depend on the data generator and the choice of implementation. Open a method name for assumptions, tuning, power and costs. A rate close to 5% in one row gives little evidence about adjustment in a different design.
 
@@ -249,7 +250,7 @@ These tables show how rejection rates depend on the data generator and the choic
 
 ## Native Type I error on shared data
 
-The CI tests target **5%**. Within each row, the tests used the same {draws} null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
+The CI tests target **5%**. In the original panels, the tests in each row used the same {draws} null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation. A [separate comparison](#linear-nulls-under-both-signs) used 2,000 pairs per dimension.
 
 Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
 
@@ -265,7 +266,9 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 ## Compare configurations
 
-Each range gives the lowest and highest native Type I error. Brackets count settings. In the earlier studies, a setting enters the range if at least 95% of scheduled null calls completed and the rejection rate is available. Fractions give eligible settings out of those scheduled. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
+Each range gives the lowest and highest observed native Type I error **within the named study**. Brackets count settings. The shared column separates the original panels (240 datasets per setting) from the paired linear study (2,000 per sign, five dimensions). Only exact configuration matches receive a paired range.
+
+**The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. These ranges require an available estimate and at least 95% completion of scheduled null calls. Fractions give eligible settings out of those scheduled. A dash means no eligible result in that study.
 
 [Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
@@ -445,7 +448,7 @@ def native_sources(records):
     return "<br>".join(spans) or "—"
 
 
-def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh):
+def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired):
     rows = []
     grades = []
     for profile in profiles:
@@ -465,6 +468,9 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
                                   for kind, slug, rates, count in fresh[method])
             if method == "kci_causal_learn":
                 matched = f"Post hoc<br>{matched}"
+            if method in paired:
+                span = rate_range(paired[method].values(), 2)
+                matched += f"<br>[Paired {span}](#linear-nulls-under-both-signs) [{len(paired[method])}]"
             graph = graph_rates[method]
             rows.append((f"{title}<br>{measured}", matched or "—", native_sources(records),
                          f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
@@ -510,7 +516,8 @@ SHARED_PANELS = {
                    "The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing "
                    "as well as bandwidth. "
                    "[Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · "
-                   "[40 configurations](../../results/kci-dimension/README.md) · [Six near 5%](../../results/kci-screen/README.md) · [Including conservative settings](../../results/kci-conservative/README.md)"),
+                   "[40 configurations](../../results/kci-dimension/README.md) · [Six dense KCI settings near 5%]"
+                   "(../../results/kci-screen/README.md) · [Including conservative settings](../../results/kci-conservative/README.md)"),
     "categorical": ("Categorical inputs", "Design",
                     "All variables are binary. The number of possible strata rises from four to 64. "
                     "The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z "
@@ -603,6 +610,77 @@ def network_examples(panel, methods, design, rows):
             + " · ".join(maxima) + ". [Counts and intervals](../../results/networks/methods.csv)")
 
 
+# The balanced kernel and the median-XY hybrid have no matching catalog rows.
+SIGN_METHODS = {
+    "fisher_all": ("Fisher Z", "fisher_z"),
+    "gcm_linear": ("OLS GCM", "gcm_linear"),
+    "gcm_krr": ("Kernel ridge GCM", "gcm_krr"),
+    "rcot_causal_learn": ("RCoT", "rcot_causal_learn"),
+    "kci_causal_learn": ("Empirical causal-learn KCI", "kci_causal_learn"),
+    "cl_median_xy": ("Causal-learn KCI, median XY", None),
+    "balanced_wide_1_gamma": ("Benchmark KCI, balanced, Z width ×2, ridge 1", None),
+}
+
+
+def paired_nulls(plan, rows):
+    """Validate both signs at every dimension before associating any rates with a catalog ID."""
+    dimensions = [*plan["dimensions"], plan["prior_dz"]]
+    if (dimensions != [2, 3, 20, 50, 100] or plan["cases"] != ["cancellation", "reinforcement"]
+            or plan["n"] != 256 or plan["alpha"] != .05 or plan["null_draws"] != 2000
+            or set(plan["methods"]) != SIGN_METHODS.keys()):
+        raise ValueError("Unexpected paired linear design")
+    remaining = {(m, d, i) for m in SIGN_METHODS for d in dimensions for i in (0, 1)}
+    rates = {m: {} for m in SIGN_METHODS}
+    for row in rows:
+        m, d, i = row["method"], int(row["dz"]), int(row["case"])
+        key = m, d, i
+        rejected = int(row["rejections"])
+        if (key not in remaining or row["design"] != plan["cases"][i] or row["split"] != "null"
+                or not int(row["scheduled"]) == int(row["completed"]) == plan["null_draws"]
+                or int(row["failures"]) or not 0 <= rejected <= plan["null_draws"]
+                or float(row["rate"]) != rejected / plan["null_draws"]):
+            raise ValueError(f"Invalid paired null row {key}")
+        remaining.remove(key)
+        rates[m][d, i] = float(row["rate"])
+    if remaining:
+        raise ValueError("Incomplete paired null rates")
+    return rates
+
+
+def paired_panel(owners):
+    folder = ROOT / "results/sign-dimensions"
+    manifest = (ROOT / "suites/sign-dimensions.json").read_bytes()
+    source = folder / "rates.csv"
+    receipt = json.loads((folder / "summary.json").read_bytes())
+    if (sha256(manifest).hexdigest() != receipt["manifest"]
+            or sha256(source.read_bytes()).hexdigest() != receipt["tables"]["rates.csv"]):
+        raise ValueError("Paired null inputs differ from the published study")
+    plan = json.loads(manifest)
+    rows = read_csv(source)
+    rates = paired_nulls(plan, rows)
+    dimensions = [*plan["dimensions"], plan["prior_dz"]]
+    lines, paired = [], {}
+    for m, (name, method) in SIGN_METHODS.items():
+        if method is not None:
+            paired[method] = rates[m]
+            name = f"[{name}]({owners[method]}.md#{anchor(method)})"
+        lines.append([name, *(f"{rates[m][d, 0]:.2%} / {rates[m][d, 1]:.2%}" for d in dimensions)])
+    table = md_table(["Configuration", *(f"d = {d}" for d in dimensions)], lines)
+    example = next(r for r in rows if r["method"] == "kci_causal_learn" and r["dz"] == "3" and r["case"] == "0")
+    text = f"""#### Linear nulls under both signs
+
+**Each cell gives near cancellation / reinforcement.** In a separate study, each configuration used the same 2,000 pairs of linear Gaussian datasets per dimension at n = 256. Conditional independence holds under both signs. One coefficient changes sign within each pair. Only two covariates affect the endpoints. Adding columns leaves the endpoints fixed.
+
+{table}
+
+**Similar rates can both exceed 5%.** At d = 3, empirical causal-learn KCI rejected {example['rejections']} of 2,000 nulls under near cancellation (pointwise 95% Wilson interval {float(example['rate_lo']):.2%}–{float(example['rate_hi']):.2%}). These fixed queries do not measure errors in an adaptive graph search.
+
+**The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
+
+[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Design](../sign-dimensions-plan.md)"""
+    return text, paired
+
+
 def fresh_panels(plan, owners):
     """Tables and ranges use the same rows, separate from the historical rating inputs."""
     rates = challenge_nulls(plan, read_csv("results/challenge-v2/rates.csv"))
@@ -610,6 +688,7 @@ def fresh_panels(plan, owners):
                                              read_csv("results/size-selection/challenge-marginal.csv"))
     sections = []
     summaries = defaultdict(list)
+    sign_table, paired = paired_panel(owners)
     network_plan = json.loads((ROOT / "suites/networks.json").read_bytes())
     network_rows = read_csv(f"{NETWORKS}/methods.csv")
     for kind, (heading, label, note) in SHARED_PANELS.items():
@@ -638,20 +717,16 @@ def fresh_panels(plan, owners):
                     raise ValueError("Incomplete mixed control")
                 row.append(f"{int(r['rejections']) / 240:.1%}")
         sections.extend([f"### {heading}", note, md_table((label, "n", "d", *titles), rows)])
-        if kind == "continuous":
-            sections.append("**Do the linear results depend on near cancellation?** An additional "
-                            "[2,000 paired null draws](../../results/sign-dimensions/README.md) per dimension "
-                            "showed small sign effects at d = 2 and 3. The largest change reached 6.70 points "
-                            "at d = 20 and 52.85 points at d = 100. The study used seven configurations and "
-                            "reports both null rates alongside each difference.")
         sections.append(network_examples(kind, methods, network_plan, network_rows))
+        if kind == "continuous":
+            sections.append(sign_table)
         for method in methods:
             span = rate_range([rates[i, method] for i, *_ in cases])
             summaries[method].append((kind, slug, span, len(cases)))
-    return "\n\n".join(sections), summaries
+    return "\n\n".join(sections), summaries, paired
 
 
-def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh):
+def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired):
     body = [
         f"# {profile['title']}",
         "[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · "
@@ -677,9 +752,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
     if profile["slug"] == "kci":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Conditioning dimension.** Compare [40 width, ridge and null configurations]"
-                    "(../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates, "
-                    "changing the sign of one linear coefficient raised Type I error from 4.55% to "
-                    "57.40% for Balanced KCI with doubled Z width and ridge 1. "
+                    "(../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates the "
+                    "benchmark's dense balanced kernel with doubled Z width, ridge 1 and a Gamma reference "
+                    "rejected 4.55% of nulls under near cancellation and 57.40% under reinforcement. "
+                    "Empirical causal-learn KCI rejected 0.65% and 7.15% on those same draws. "
                     "[Paired comparison and repeated tuning](../../results/kci-controls/README.md). "
                     "These follow-up results are separate from the ratings.")
         body.insert(body.index("## Results by configuration and input type"),
@@ -722,7 +798,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             ranges = [f"[{span} across {count} {kind} settings](README.md#{slug})"
                       for kind, slug, span, count in fresh[method]]
             if method == "kci_causal_learn":
-                body.append(f"**Post hoc comparison on the same draws.** Native Type I error was {ranges[0]}. "
+                body.append(f"**Post hoc comparison on 240 nulls per setting.** Native Type I error was {ranges[0]}. "
                             "This empirical bandwidth configuration joined the comparison after the "
                             "original evaluation. At n = 256 with 50 conditioning variables in the linear "
                             "design, calibrated power against the stronger local alternative was 69.6% "
@@ -730,14 +806,24 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                             "calibration was 6.25% and 4.58%, respectively. "
                             "[Rates and intervals](../../results/kci-dimension/rates.csv)")
             else:
-                body.append("**Original shared panel, separate from the ratings.** Native Type I error was "
+                body.append("**Original shared panel with 240 nulls per setting.** Native Type I error was "
                             + " and ".join(ranges) + ". "
                             "[Designs and findings](../../results/challenge-v2/README.md) · "
                             "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
-            if any(kind == "continuous" for kind, *_ in fresh[method]):
-                body.append("In the shared linear design, the two common causes nearly cancel. "
-                            "[Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) "
-                            "or [reversing the direction of dependence](../../results/direction/README.md).")
+        if method in paired:
+            rates = paired[method]
+            dimensions = sorted({d for d, _ in rates})
+            body.append(f"**Paired linear nulls.** The observed range of native Type I error was "
+                        f"{rate_range(rates.values(), 2)} across both signs and five conditioning dimensions. "
+                        "This separate study used 2,000 pairs of datasets at n = 256 per dimension. "
+                        "[Compare configurations](README.md#linear-nulls-under-both-signs) · "
+                        "[Counts and intervals](../../results/sign-dimensions/rates.csv)")
+            body.append(md_table(["Design", *(f"d = {d}" for d in dimensions)],
+                                 [[label, *(f"{rates[d, i]:.2%}" for d in dimensions)]
+                                  for i, label in enumerate(("Near cancellation", "Reinforcement"))]))
+        if any(kind == "continuous" for kind, *_ in fresh[method]):
+            body.append("For power against opposite directions of dependence, see the "
+                        "[separate comparison of positive and negative alternatives](../../results/direction/README.md).")
         if graph_rates[method]:
             body.append(f"Native Type I error on designed-graph fixed queries was "
                         f"{rate_range(graph_rates[method])} across {len(graph_rates[method])} settings. "
@@ -837,15 +923,15 @@ def render(destination):
     graph_rates = graph_null_rates()
     resources = resource_tables()
     plan = json.loads((ROOT / "suites/challenge-v2.json").read_text(encoding="utf-8"))
-    shared, fresh = fresh_panels(plan, owners)
+    shared, fresh, paired = fresh_panels(plan, owners)
     stability = stability_rows(read_csv("results/rating-stability/stability.csv"),
                                read_csv("results/rating-stability/omit-design.csv"))
     stability = screening_rows(stability, read_csv("results/size-selection/grades.csv"))
-    guide = index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh)
+    guide = index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired)
     (destination / "README.md").write_text(guide, encoding="utf-8")
     for profile in profiles:
         (destination / f"{profile['slug']}.md").write_text(
-            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh),
+            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired),
             encoding="utf-8")
     # The frozen common-panel manifest pins this original evidence file.
     evidence_csv(destination / "evidence.csv", original, original_diffs)

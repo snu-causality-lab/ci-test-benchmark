@@ -4,21 +4,23 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**With many irrelevant covariates, a null rejection rate near 5% can conceal poor adjustment.** We changed the sign of one coefficient in a linear Gaussian model with 256 observations and 100 covariates. Both versions satisfy conditional independence. On the same 2,000 pairs of datasets, the effect depended on the test and its settings. The nominal level was 5%.
+## What can a 5% rejection rate hide?
 
-| CI test | Near cancellation | Reinforcement | Paired change in percentage points |
-| --- | ---: | ---: | ---: |
-| Fisher Z adjusting for all 100 covariates | 5.40% | 5.40% | 0.00 |
-| Balanced KCI, doubled Z width and ridge 1 | 4.55% | 57.40% | +52.85 |
-| OLS GCM | 13.10% | 13.10% | 0.00 |
-| Kernel ridge GCM | 9.20% | 14.65% | +5.45 |
-| RCoT | 20.40% | 48.55% | +28.15 |
-| Empirical causal-learn KCI | 0.65% | 7.15% | +6.50 |
-| Causal-learn KCI, median XY | 0.40% | 2.90% | +2.50 |
+**One KCI configuration implemented in this benchmark rejected 4.55% of nulls under near cancellation and 57.40% under reinforcement.** We changed the sign of one coefficient in a linear Gaussian model. Only two covariates affected the endpoints. Both designs satisfy conditional independence. Each cell gives the native rejection rate at nominal 5% across the same 2,000 paired draws of 256 observations.
 
-**Does this happen with few covariates?** With just two or three covariates, no change exceeded 0.80 percentage points in absolute value. For the balanced kernel the change reached +6.70 points with 20 and +27.35 with 50. The [paired comparison](results/sign-dimensions/README.md) adds irrelevant covariates to the same data. It does not explain errors in the graph searches below, which condition on at most three variables.
+| Configuration | 3 covariates<br>Cancel | 3 covariates<br>Reinforce | 100 covariates<br>Cancel | 100 covariates<br>Reinforce |
+| --- | ---: | ---: | ---: | ---: |
+| Fisher Z with all covariates | 4.90% | 4.90% | 5.40% | 5.40% |
+| Balanced KCI, Z width ×2, ridge 1, Gamma | 4.85% | 4.75% | 4.55% | 57.40% |
+| OLS GCM | 5.15% | 5.15% | 13.10% | 13.10% |
+| Kernel ridge GCM | 5.85% | 5.95% | 9.20% | 14.65% |
+| RCoT | 10.85% | 10.75% | 20.40% | 48.55% |
+| Empirical causal-learn KCI | 12.40% | 12.95% | 0.65% | 7.15% |
+| Causal-learn KCI, median XY | 11.45% | 10.65% | 0.40% | 2.90% |
 
-**How we chose the example.** Balanced KCI with doubled Z width [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among the [six of 40 settings](results/kci-screen/README.md) with earlier rates of 2.5–7.5%. On the separate paired samples above, those six rejected 3.30–4.95% under cancellation and 12.40–57.40% under reinforcement.
+**A small change can still mean high error.** At two or three covariates, no sign change exceeded 0.80 percentage points in absolute value. Yet with three covariates, empirical KCI and RCoT both rejected more than 10% of nulls under either sign. The [full comparison](docs/ci-tests/README.md#linear-nulls-under-both-signs) holds the two active covariates fixed and adds irrelevant columns.
+
+**How we chose the example.** The balanced configuration [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among [six settings](results/kci-screen/README.md) that rejected 2.5–7.5% of the earlier nulls. All six used our dense implementation with ridge 1, three kernel choices and two null approximations. The causal-learn rows are separate implementations.
 
 **What about conservative settings?** We also tested all 16 below that range. For [15 of the combined 22](results/kci-conservative/README.md), the upper endpoints of the pointwise 95% Wilson intervals were at most 7.5% under both signs. Twelve had at most 0.30% power in either design. Median XY had 25.10% and 61.55% power at innovation correlation +3/16. Its null rejection exceeded 20% in two earlier designs with 20 covariates.
 
@@ -71,9 +73,11 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 ## Causal discovery and test selection
 
-**How much depends on the first step of PC-Stable?** On 48 curved evaluation graphs, [using the same HSIC test for every marginal query](results/common-hsic/README.md) raised kernel ridge GCM's adjacency F1 from .563 to .609. KCI already used HSIC and scored .906. The remaining difference was .297 [95% interval .275, .320]. GCM lost only 9 of 1,418 true edges at the first step with HSIC, then lost 694 when conditioning on one variable. KCI lost 9 and 59. This comparison holds the first step fixed. Later steps can visit different queries.
+**How much depends on the first step of PC-Stable?** On 48 curved evaluation graphs, [using the same HSIC test for every marginal query](results/common-hsic/README.md) raised kernel ridge GCM's adjacency F1 from .563 to .609. KCI already used HSIC and scored .906. The remaining difference was .297 [95% interval .275, .320]. GCM lost only 9 of 1,418 true edges at the first step with HSIC, then lost 694 when conditioning on one variable. KCI lost 9 and 59. Of GCM's 426 original first-step misses, [420 moved to the next step](results/common-hsic/README.md#which-edges-changed) and six still failed immediately. The main gain was fewer false edges (300 to 129).
 
-On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z. KCI also had the highest mean collider F1 (**0.377**, compared with 0.128–0.296 for the other five). Of 2,456 declared unshielded colliders, 1,819 were false. Voting across separating sets raised KCI's collider precision from 25.9% to 33.6% but lowered recall from 65.5% to 49.7%. [Where the errors arose](results/collider-rules/README.md)
+**Which result applies to skeleton recovery?** On the [paired 20-variable graphs](results/nonlinear-graphs/README.md), KCI led normal-score Fisher Z on curved equations (.906 versus .504 adjacency F1). With linear equations the order reversed (.750 versus .802). On the curved graphs the median search took 35.83 and 0.27 seconds, respectively. [GFCM at the same threshold](results/gfcm-graph/README.md) reached .728 in 17.17 seconds. Stopping after the initial HSIC tests gave .677.
+
+**Collider decisions tell a different story.** On KCI's estimated skeletons, calling every candidate a collider already gave mean F1 of .337. The first separating set raised it to .377. On [369 triples where all six original methods got the local skeleton right](results/collider-baselines/README.md), KCI correctly classified 48.2% and kernel ridge GCM 54.7%. This intersection covered only 9.2% of the true unshielded triples. [Precision and recall under majority voting](results/collider-rules/README.md)
 
 **Where did choosing a CI test by fixed-query accuracy go wrong?** Most of the loss relative to the type-specific defaults came from HEALTHCARE. The loss persisted there when we used separate labeled training data from the target network itself. Entries show mean adjacency F1 differences from the default, in points on a 0–100 scale. Each pair reverses the training and evaluation halves.
 
@@ -100,7 +104,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.7.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.7.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.8.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.8.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

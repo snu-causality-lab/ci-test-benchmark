@@ -1,0 +1,19 @@
+{
+  "code_sha256": "ae528101fd286bcc2b04cea1b91462d442387a94c01574adf2d29d396e64b6a1",
+  "decomposition_sha256": "f9aaa4b09f0d235e804c68c1809122b76546a279b3defe41bf0b962b11e32aa0",
+  "evaluation_graphs": 48,
+  "first_counts_checked": 48,
+  "hsic_scores_checked": 576,
+  "hsic_sha256": "b5c6c7f6f5f248044cf6cc7f09ed71a3d41900430e190d87ab1a66c8afdde933",
+  "manifest_sha256": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "new_ci_calls": 0,
+  "prior_summary_sha256": "8d15270172b3c1181c75ee441a495ad41a57552b1448c91d20e7703acd9a1b64",
+  "resamples": 4000,
+  "searches_replayed": 2592,
+  "shards_sha256": "0dfc3679af71b6a07276cb243e824fda65a93f96fb6ef2e7bf900c3b0e604bfb",
+  "tables": {
+    "baselines.csv": "9a39dad28e73dee2ae420dd30dc00a385700f4c84f51ef74a6a7474751c6dab4",
+    "common.csv": "8ebe2d38427b6f7e70aac165b9d0f69f0d8e92759101ef79b3f93d1a45c74732",
+    "hsic.csv": "62de54a3cd250e128694f75e19c0162905ea7b840f519cedf85757b46ecb6016"
+  }
+}

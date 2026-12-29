@@ -40,9 +40,16 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 in-sample conditional means using OLS, studentized residual covariance, normal reference.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [7.1–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [7.1–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+**Paired linear nulls.** The observed range of native Type I error was 5.15–13.10% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 5.25% | 5.15% | 6.00% | 7.70% | 13.10% |
+| Reinforcement | 5.25% | 5.15% | 6.00% | 7.70% | 13.10% |
+
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 Native Type I error on designed-graph fixed queries was 1.7–28.7% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
@@ -62,9 +69,16 @@ The ridge sensitivity evidence on this page concerns kernel-ridge nuisance fits.
 
 in-sample conditional means, centered RBF on standardized Z, nonzero median distance width, ridge 0.001 in the average-loss objective, normal reference.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [5.4–36.7% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [5.4–36.7% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+**Paired linear nulls.** The observed range of native Type I error was 5.85–14.65% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 6.00% | 5.85% | 7.30% | 7.05% | 9.20% |
+| Reinforcement | 6.05% | 5.95% | 7.55% | 8.45% | 14.65% |
+
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

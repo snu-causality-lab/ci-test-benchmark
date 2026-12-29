@@ -40,9 +40,16 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+**Paired linear nulls.** The observed range of native Type I error was 6.10–48.55% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 6.10% | 10.85% | 18.00% | 19.05% | 20.40% |
+| Reinforcement | 6.75% | 10.75% | 18.70% | 27.55% | 48.55% |
+
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

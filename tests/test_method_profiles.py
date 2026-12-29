@@ -3,8 +3,8 @@ from dataclasses import replace
 import pytest
 
 from extension.build_method_profiles import (
-    Cell, GUIDE, challenge_followups, challenge_nulls, native_sources, omission_label, power_grade, rank_evidence, read_csv,
-    reference_differences, render, screening_rows, stability_rows,
+    Cell, GUIDE, challenge_followups, challenge_nulls, native_sources, omission_label, paired_nulls,
+    power_grade, rank_evidence, read_csv, reference_differences, render, screening_rows, stability_rows,
 )
 
 
@@ -143,8 +143,14 @@ def test_guide_separates_matched_rates_from_historical_ratings():
     shared, configurations = guide.split("## Compare configurations")
     table, grades = configurations.split("## Historical power grades")
     assert "With screen" not in table and "With screen" in grades
-    designs = [line for line in shared.splitlines() if line.startswith("| ") and "%" in line]
+    continuous, rest = shared.split("#### Linear nulls under both signs")
+    paired, other = rest.split("### Categorical inputs")
+    designs = [line for line in (continuous + other).splitlines() if line.startswith("| ") and "%" in line]
     assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80 + 8 + 6 + 3
+    split_rates = [line for line in paired.splitlines() if line.startswith("| ") and "%" in line]
+    assert len(split_rates) == 7 and all(line.count("%") == 10 for line in split_rates)
+    assert "8.80% / 8.60% | 12.40% / 12.95%" in paired and "11.03%–13.92%" in paired
+    assert "4.55% / 57.40%" in paired and "0.65% / 7.15%" in paired
     assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% | 1.25% | 10.0% |" in shared
     assert "| Binary | 256 | 6 | 77.5% | 5.8% | 4.2% | 3.8% | 5.0% |" in shared
     assert "| Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% | 15.0% |" in shared
@@ -167,6 +173,40 @@ def test_guide_separates_matched_rates_from_historical_ratings():
     assert "README.md#continuous-inputs" in gcm
     gfcm = (GUIDE / "gfcm.md").read_text(encoding="utf-8")
     assert "| All |" in gfcm and "Variable [51]<br>82.00% repeat<br>1/14 changed" in gfcm
+
+
+def test_sign_ranges_are_configuration_specific():
+    guide = (GUIDE / "README.md").read_text(encoding="utf-8")
+    table = guide.split("## Compare configurations")[1].split("## Historical power grades")[0]
+    paired = [line for line in table.splitlines() if "[Paired " in line]
+    assert len(paired) == 5
+    spans = {"fisher-z": "4.90–5.40%", "gcm-linear": "5.15–13.10%", "gcm-krr": "5.85–14.65%",
+             "rcot-causal-learn": "6.10–48.55%", "kci-causal-learn": "0.65–20.05%"}
+    for key, span in spans.items():
+        row = next(line for line in paired if f"#{key})" in line)
+        assert f"[Paired {span}](#linear-nulls-under-both-signs) [10]" in row
+    assert "57.40%" not in table
+    kci = (GUIDE / "kci.md").read_text(encoding="utf-8")
+    assert kci.count("**Paired linear nulls.**") == 1
+    assert "| Near cancellation | 8.80% | 12.40% | 19.40% | 7.65% | 0.65% |" in kci
+    assert "| Reinforcement | 8.60% | 12.95% | 20.05% | 10.80% | 7.15% |" in kci
+    rcot = (GUIDE / "rcot.md").read_text(encoding="utf-8")
+    assert rcot.count("**Paired linear nulls.**") == 1
+    assert "6.10–48.55%" in rcot and "10.85%" in rcot and "10.75%" in rcot
+
+
+def test_paired_nulls_require_both_signs_and_all_dimensions():
+    import json
+    from extension.build_method_profiles import ROOT
+    plan = json.loads((ROOT / "suites/sign-dimensions.json").read_bytes())
+    data = read_csv("results/sign-dimensions/rates.csv")
+    assert paired_nulls(plan, data[::-1])["fisher_all"][2, 0] == 101 / 2000
+    first, *rest = data
+    for bad in (rest, data + [first], [dict(first, completed="1999"), *rest],
+                [dict(first, design="reinforcement"), *rest], [dict(first, dz="100"), *rest],
+                [dict(first, method="kci_rbf_median"), *rest], [dict(first, rejections="120"), *rest]):
+        with pytest.raises(ValueError):
+            paired_nulls(plan, bad)
 
 
 def test_all_profiles_rebuild_byte_for_byte(tmp_path):

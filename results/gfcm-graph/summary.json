@@ -1,0 +1,17 @@
+{
+  "alpha": 0.1,
+  "archive_sha256": "1b843b48c9f30c116d55cda304e118306c76bb02316f86718c92ca9b1b4dde93",
+  "bootstrap": 4000,
+  "manifest": "37fe49ef7fed3028620026af353d7de40d931fe345ead118f1340e01bc497006",
+  "ordered_sha256": "58c84ea1d9eee261e55e53ffacc8fa2cd367eea34a35d830434e612f32d9fc41",
+  "paired_graphs": 48,
+  "prior_summary": "8d15270172b3c1181c75ee441a495ad41a57552b1448c91d20e7703acd9a1b64",
+  "replayed_gfcm_queries": 33912,
+  "source": "7ca0db5eb10012f40c5d15d978242143d1e3e6810961ad6e089924a8234cd099",
+  "summary": "01da1c4ca6ddd5753caca31ab4c29077e9f653f5d671f5a9dd7ec4f6ed7bc4b3",
+  "tables": {
+    "contrasts.csv": "358e298e3390cf4ab7d0619a03cf8ceaa2e512c2183aeb11bffd4e6c47c146de",
+    "scores.csv": "ef7a96236693a83bf5222d0a40658dc90386fff3c8c43938aca68260cb0065a8",
+    "trials.csv": "7adbd7694b85e2c0a625e0070336e1542516479fb87b64c5b60010ae3d327b3f"
+  }
+}

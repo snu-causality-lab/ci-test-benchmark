@@ -57,3 +57,16 @@ python -m extension.equal_tuning_summary "$work/equal-tuning-v2.7.0.tar.gz" "$wo
 ```
 
 To collect new timings, launch `python -m extension.equal_tuning "$work/tuning-raw" "$i"` for each index from 0 through 151. After all tasks finish, run `python -m extension.equal_tuning_summary "$work/tuning-raw" "$work/fresh-tuning" --archive "$work/fresh-tuning.tar.gz"`. Each candidate uses a separate process.
+
+## Follow individual edges
+
+The [edge transitions](../results/common-hsic/README.md#which-edges-changed) use the same archived traces. Each graph contributes all 190 possible edges, classified by truth and by the first removal order in each search. We retain only observed combinations in the table. An absent combination has count zero.
+
+```bash
+python -m extension.edge_changes "$work/ci-paired-v2.3.0.tar.gz" \
+    "$work/common-hsic-v2.7.0.tar.gz" "$work/changes"
+for f in changes.csv transitions.csv
+do
+    cmp "$work/changes/$f" "results/common-hsic/$f"
+done
+```

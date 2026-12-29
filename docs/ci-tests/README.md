@@ -1,6 +1,6 @@
 # CI test comparison guide
 
-[Continuous](#continuous-inputs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
+[Continuous](#continuous-inputs) · [Paired linear nulls](#linear-nulls-under-both-signs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
 
 These tables show how rejection rates depend on the data generator and the choice of implementation. Open a method name for assumptions, tuning, power and costs. A rate close to 5% in one row gives little evidence about adjustment in a different design.
 
@@ -8,7 +8,7 @@ These tables show how rejection rates depend on the data generator and the choic
 
 ## Native Type I error on shared data
 
-The CI tests target **5%**. Within each row, the tests used the same 240 null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
+The CI tests target **5%**. In the original panels, the tests in each row used the same 240 null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation. A [separate comparison](#linear-nulls-under-both-signs) used 2,000 pairs per dimension.
 
 Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
 
@@ -20,7 +20,7 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 Only two variables affect the endpoints. In the linear design their contributions to marginal covariance nearly cancel. Ignoring Z gives 24 rejections in 240 draws. All four dimensions reuse the same endpoints. See the [paired sign reversal](../../results/sign-extension/README.md) for stronger marginal association.
 
-**KCI depends on its configuration.** At 100 conditioning variables in the linear design, dense median KCI rejected 240 of 240 nulls and empirical causal-learn KCI rejected 3. The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing as well as bandwidth. [Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · [40 configurations](../../results/kci-dimension/README.md) · [Six near 5%](../../results/kci-screen/README.md) · [Including conservative settings](../../results/kci-conservative/README.md)
+**KCI depends on its configuration.** At 100 conditioning variables in the linear design, dense median KCI rejected 240 of 240 nulls and empirical causal-learn KCI rejected 3. The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing as well as bandwidth. [Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · [40 configurations](../../results/kci-dimension/README.md) · [Six dense KCI settings near 5%](../../results/kci-screen/README.md) · [Including conservative settings](../../results/kci-conservative/README.md)
 
 | Design | n | d | [Fisher Z](fisher-z.md#fisher-z) | [OLS GCM](gcm.md#gcm-linear) | [Kernel ridge GCM](gcm.md#gcm-krr) | [RCoT](rcot.md#rcot-causal-learn) | [Dense median KCI](kci.md#kci-rbf-median) | [Empirical KCI](kci.md#kci-causal-learn)<br>Post hoc | [Ignoring Z](../../results/size-selection/challenge-marginal.csv)<br>Control |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -37,9 +37,27 @@ Only two variables affect the endpoints. In the linear design their contribution
 | Curved, small noise | 256 | 2 | 100.0% | 100.0% | 30.8% | 12.5% | 5.8% | — | — |
 | Curved, Student t(3) | 256 | 2 | 14.2% | 12.1% | 6.7% | 5.0% | 5.4% | — | — |
 
-**Do the linear results depend on near cancellation?** An additional [2,000 paired null draws](../../results/sign-dimensions/README.md) per dimension showed small sign effects at d = 2 and 3. The largest change reached 6.70 points at d = 20 and 52.85 points at d = 100. The study used seven configurations and reports both null rates alongside each difference.
-
 **Highest observed null rejection on fitted networks.** Fisher Z 6.9% (ECOLI70, n = 100) · OLS GCM 7.3% (ECOLI70, n = 100) · RCoT 8.7% (ECOLI70, n = 500). [Counts and intervals](../../results/networks/methods.csv)
+
+#### Linear nulls under both signs
+
+**Each cell gives near cancellation / reinforcement.** In a separate study, each configuration used the same 2,000 pairs of linear Gaussian datasets per dimension at n = 256. Conditional independence holds under both signs. One coefficient changes sign within each pair. Only two covariates affect the endpoints. Adding columns leaves the endpoints fixed.
+
+| Configuration | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| [Fisher Z](fisher-z.md#fisher-z) | 5.05% / 5.05% | 4.90% / 4.90% | 5.15% / 5.15% | 4.95% / 4.95% | 5.40% / 5.40% |
+| [OLS GCM](gcm.md#gcm-linear) | 5.25% / 5.25% | 5.15% / 5.15% | 6.00% / 6.00% | 7.70% / 7.70% | 13.10% / 13.10% |
+| [Kernel ridge GCM](gcm.md#gcm-krr) | 6.00% / 6.05% | 5.85% / 5.95% | 7.30% / 7.55% | 7.05% / 8.45% | 9.20% / 14.65% |
+| [RCoT](rcot.md#rcot-causal-learn) | 6.10% / 6.75% | 10.85% / 10.75% | 18.00% / 18.70% | 19.05% / 27.55% | 20.40% / 48.55% |
+| [Empirical causal-learn KCI](kci.md#kci-causal-learn) | 8.80% / 8.60% | 12.40% / 12.95% | 19.40% / 20.05% | 7.65% / 10.80% | 0.65% / 7.15% |
+| Causal-learn KCI, median XY | 7.30% / 7.50% | 11.45% / 10.65% | 20.65% / 21.55% | 7.25% / 9.60% | 0.40% / 2.90% |
+| Benchmark KCI, balanced, Z width ×2, ridge 1 | 4.90% / 4.50% | 4.85% / 4.75% | 4.05% / 10.75% | 3.95% / 31.30% | 4.55% / 57.40% |
+
+**Similar rates can both exceed 5%.** At d = 3, empirical causal-learn KCI rejected 248 of 2,000 nulls under near cancellation (pointwise 95% Wilson interval 11.03%–13.92%). These fixed queries do not measure errors in an adaptive graph search.
+
+**The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
+
+[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Design](../sign-dimensions-plan.md)
 
 ### Categorical inputs
 
@@ -70,15 +88,17 @@ The endpoints are simulated. The conditioning variables are two measurements and
 
 ## Compare configurations
 
-Each range gives the lowest and highest native Type I error. Brackets count settings. In the earlier studies, a setting enters the range if at least 95% of scheduled null calls completed and the rejection rate is available. Fractions give eligible settings out of those scheduled. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
+Each range gives the lowest and highest observed native Type I error **within the named study**. Brackets count settings. The shared column separates the original panels (240 datasets per setting) from the paired linear study (2,000 per sign, five dimensions). Only exact configuration matches receive a paired range.
+
+**The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. These ranges require an available estimate and at least 95% completion of scheduled null calls. Fractions give eligible settings out of those scheduled. A dash means no eligible result in that study.
 
 [Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
 | Configuration and earlier inputs | Shared Type I | Earlier Type I | Designed graph Type I | Settings and sensitivity | Working model or statistic |
 | --- | --- | --- | --- | --- | --- |
-| [Fisher Z partial correlation](fisher-z.md#fisher-z)<br>Continuous | [Continuous 6.7–100.0%](#continuous-inputs) [12] | Standalone 2.5–7.2% [7]<br>Network 4.0–6.9% [15] | 2.0–30.4% [30] | No tuning | Partial correlation under joint Gaussianity |
-| [GCM with OLS](gcm.md#gcm-linear)<br>Continuous | [Continuous 7.1–100.0%](#continuous-inputs) [12] | Network 3.8–7.3% [15] | 1.7–28.7% [30] | No tuning | Studentized residual covariance with conditional mean fits |
-| [GCM with Gaussian kernel ridge](gcm.md#gcm-krr)<br>Continuous | [Continuous 5.4–36.7%](#continuous-inputs) [12] | Standalone 3.8–11.8% [8] | — | Median width, ridge 0.001<br>Sensitive | Studentized residual covariance with conditional mean fits |
+| [Fisher Z partial correlation](fisher-z.md#fisher-z)<br>Continuous | [Continuous 6.7–100.0%](#continuous-inputs) [12]<br>[Paired 4.90–5.40%](#linear-nulls-under-both-signs) [10] | Standalone 2.5–7.2% [7]<br>Network 4.0–6.9% [15] | 2.0–30.4% [30] | No tuning | Partial correlation under joint Gaussianity |
+| [GCM with OLS](gcm.md#gcm-linear)<br>Continuous | [Continuous 7.1–100.0%](#continuous-inputs) [12]<br>[Paired 5.15–13.10%](#linear-nulls-under-both-signs) [10] | Network 3.8–7.3% [15] | 1.7–28.7% [30] | No tuning | Studentized residual covariance with conditional mean fits |
+| [GCM with Gaussian kernel ridge](gcm.md#gcm-krr)<br>Continuous | [Continuous 5.4–36.7%](#continuous-inputs) [12]<br>[Paired 5.85–14.65%](#linear-nulls-under-both-signs) [10] | Standalone 3.8–11.8% [8] | — | Median width, ridge 0.001<br>Sensitive | Studentized residual covariance with conditional mean fits |
 | [GCM with Gaussian kernel ridge, lower penalty](gcm.md#gcm-krr-low-ridge)<br>Continuous | — | Standalone 5.2–10.5% [4] | — | Median width, ridge 0.0001<br>Sensitive | Studentized residual covariance with conditional mean fits |
 | [WGCM fixed weights with GAM nuisance fits](wgcm.md#wgcm-gam-author)<br>Continuous | — | Standalone 3.8–7.8% [5] | — | Fixed sign weights and 499 null simulations<br>Unmeasured | Weighted cross-moments after GAM conditional mean fits |
 | [GFCM (author)](gfcm.md#gfcm-author)<br>Continuous, Categorical, Mixed | [Categorical 2.5–3.8%](#categorical-inputs) [2]<br>[Mixed 7.9–10.0%](#mixed-covariates) [3] | Standalone 6.2–14.4% [12]<br>Network 4.7–28.3% [45] | 2.8–8.5% [50] | Published spline, feature, and block-calibration defaults<br>Unmeasured | Typed residual features and cross-fitted conditional models |
@@ -90,7 +110,7 @@ Each range gives the lowest and highest native Type I error. Brackets count sett
 | [Degenerate Gaussian LRT (Tetrad)](dg-lrt.md#dg-lrt-tetrad)<br>Continuous, Categorical, Mixed | [Categorical 3.8–4.2%](#categorical-inputs) [2]<br>[Mixed 6.7%](#mixed-covariates) [3] | Standalone 3.1–8.8% [7]<br>Network 1.4–22.9% [30] | 1.4–7.8% [20] | Tetrad's native indicator expansion and reference<br>No tuning | Gaussian likelihood ratios on numeric and indicator columns |
 | [Basis function LRT, order 2 (Tetrad)](bf-lrt.md#bf-lrt-tetrad)<br>Continuous, Categorical, Mixed | — | Standalone 1.2–37.5% [7]<br>Network 1.4–33.3% [15] | 1.6–7.6% [10] | Basis truncation 2 and ridge 1e-6<br>Unmeasured | Gaussian likelihood-ratio reference after basis expansion |
 | [KCI with median-bandwidth RBF and gamma null](kci.md#kci-rbf-median)<br>Continuous | [Continuous 2.9–100.0%](#continuous-inputs) [12] | Standalone 7.5% [1] | — | Median widths, Gram ridge 0.001<br>[Sensitive in 40-setting study](../../results/kci-dimension/README.md) | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
-| [KCI with causal-learn 0.1.4.8](kci.md#kci-causal-learn)<br>Continuous | Post hoc<br>[Continuous 1.25–24.58%](#continuous-inputs) [8] | Standalone 3.1–31.5% [8] | — | Empirical width rule<br>Sensitive | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
+| [KCI with causal-learn 0.1.4.8](kci.md#kci-causal-learn)<br>Continuous | Post hoc<br>[Continuous 1.25–24.58%](#continuous-inputs) [8]<br>[Paired 0.65–20.05%](#linear-nulls-under-both-signs) [10] | Standalone 3.1–31.5% [8] | — | Empirical width rule<br>Sensitive | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
 | [KCI with causal-learn 0.1.3.8](kci.md#kci-causal-learn-0138)<br>— | — | — | — | Empirical width rule<br>Unmeasured | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
 | [KCI with causal-learn median width](kci.md#kci-causal-learn-median)<br>Continuous | — | Standalone 4.2–12.5% [4] | — | Median width rule<br>Sensitive | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
 | [KCI with causal-learn GP-tuned Z nuisance fits](kci.md#kci-causal-learn-gp)<br>— | — | — | — | GP-fitted conditioning width and ridge<br>Sensitive | Kernel residualization and a Gamma reference. Dense RBF × equality handles categorical columns. |
@@ -100,7 +120,7 @@ Each range gives the lowest and highest native Type I error. Brackets count sett
 | [FastKCI (author)](fastkci.md#fastkci-author)<br>Continuous | — | Standalone 19.4–32.5% [2] | — | Mixture size, partition draws, empirical kernel widths, ridge, spectral draw count<br>Unmeasured | Partitioned kernel computations with a spectral reference in the measured causal-learn port. |
 | [SDCIT author implementation (2026 correction revision)](sdcit.md#sdcit-author)<br>Continuous | — | Standalone 3.2–61.0% [5] | — | Median RBF widths, 1,000 half-sample null draws, optional Blossom V backend<br>Unmeasured | Kernel self-discrepancy, with conditioning-based matching and permutation-error adjustment. |
 | [RCIT (causal-learn Python port)](rcit.md#rcit-causal-learn)<br>Continuous | — | Standalone 6.5–21.8% [4] | — | Median Gaussian widths, 100 Z features in the registered port, ridge and LPB4/HBE<br>Sensitive | Random Fourier features for a kernel CI statistic with residualization. |
-| [RCoT (causal-learn Python port)](rcot.md#rcot-causal-learn)<br>Continuous | [Continuous 5.0–36.2%](#continuous-inputs) [12] | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | 3.6–9.5% [30] | Median width rule, 100 Z features<br>Sensitive | Conditional correlation of finite Fourier feature maps. |
+| [RCoT (causal-learn Python port)](rcot.md#rcot-causal-learn)<br>Continuous | [Continuous 5.0–36.2%](#continuous-inputs) [12]<br>[Paired 6.10–48.55%](#linear-nulls-under-both-signs) [10] | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | 3.6–9.5% [30] | Median width rule, 100 Z features<br>Sensitive | Conditional correlation of finite Fourier feature maps. |
 | [RCoT with 25 conditioning features (causal-learn Python port)](rcot.md#rcot-causal-learn-rff25)<br>Continuous | — | Standalone 7.5–95.2% [4] | — | Median width rule, 25 Z features<br>Sensitive | Conditional correlation of finite Fourier feature maps. |
 | [FFCI (Tetrad)](ffci.md#ffci-tetrad)<br>Continuous, Categorical, Mixed | [Mixed 3.8–5.4%](#mixed-covariates) [3] | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29/30 eligible] | 2.4–40.3% [20] | Tetrad defaults with 10 XY and 100 Z features, ridge multiplier 1, categorical indicators<br>Limited comparison | Fourier feature residual cross-covariance with a Gamma reference. Tetrad uses a continuous delegate for all-continuous queries. |
 | [MRCIT (author)](mrcit.md#mrcit-author)<br>Continuous, Categorical, Mixed | — | Standalone 3.8–100.0% [7] | — | Author settings with 100 Z features and 10 XY features, no downsampling<br>Unmeasured | Fourier-feature residualization with native biweight preprocessing, one-hot encoding, and LPB4/HBE. |

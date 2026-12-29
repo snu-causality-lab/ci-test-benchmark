@@ -1,5 +1,7 @@
 # How much did the marginal test matter in PC-Stable?
 
+[Collider decisions on common triples](../collider-baselines/README.md) · [Additional GFCM comparison](../gfcm-graph/README.md)
+
 **Using the same marginal test removed about 14% of KCI's adjacency F1 advantage over kernel ridge GCM in the curved model.** Most of the difference remained when the two searches started from exactly the same edges. The [earlier comparison](../nonlinear-graphs/README.md) used each implementation's own marginal test.
 
 [Plan](../../docs/common-hsic-plan.md) · [Paired comparisons](contrasts.csv) · [Edge removal by order](edge-losses.csv) · [Threshold selection](selection.csv) · [Fixed thresholds](fixed.csv) · [Individual searches](trials.csv) · [Reproduction](../../docs/comparison-replay.md)
@@ -30,7 +32,26 @@ Of the 1,418 true edges across the curved evaluation graphs, kernel ridge GCM lo
 | HSIC then RCoT | 9 | 431 | 135 | 9 | 834 |
 | HSIC then empirical KCI | 9 | 59 | 72 | 54 | 1,224 |
 
-These are counts by removal stage. They cannot tell us which individual edges switched stages. Changing the first step changes the candidate conditioning sets, the number of opportunities to remove an edge and the separating sets used to orient colliders. The comparison evaluates whole searches. It does not isolate a per-query power difference.
+## Which edges changed?
+
+**None of the 426 true edges originally lost at order zero survived to the end after the switch.** Six still failed the marginal test and the other 420 disappeared at order one. All 13 true edges that the modified search recovered came from later original removal stages. It also lost ten edges that the original search had kept.
+
+The larger change was in false positives. Of 300 false edges in the original output, HSIC removed 124 immediately. The modified search removed another 54 at order one and added seven new false edges. The final count fell to 129.
+
+| Conditional test | True edges before → after | False edges before → after |
+| --- | ---: | ---: |
+| Normal-score Fisher Z | 684 → 704 | 660 → 417 |
+| Fisher Z | 699 → 719 | 654 → 424 |
+| OLS GCM | 697 → 712 | 672 → 425 |
+| Kernel ridge GCM | 657 → 660 | 300 → 129 |
+| RCoT | 827 → 834 | 75 → 67 |
+| Empirical KCI | 1,224 → 1,224 | 70 → 70 |
+
+To see how the counts enter F1, substitute the new true-positive count in each graph while retaining its original false-positive count. For kernel ridge GCM this added .0012 [−.0044, .0064] to mean F1. Substituting the new false-positive count next added .0453 [.0387, .0526]. Reversing the order gave .0453 for false positives and .0013 for true positives. This is arithmetic on the observed counts. The intermediate counts need not describe an attainable search.
+
+[Individual edge transitions pooled by stage](transitions.csv) · [Both substitution orders and paired intervals](changes.csv) · [Rebuild the tables](../../docs/comparison-replay.md#follow-individual-edges)
+
+Changing the first step changes the candidate conditioning sets, the number of opportunities to remove an edge and the separating sets used to orient colliders. The comparison evaluates whole searches. It does not isolate a per-query power difference.
 
 ## Cost and scope
 

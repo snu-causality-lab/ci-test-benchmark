@@ -4,10 +4,10 @@ title: "Conditional independence test benchmark"
 type: software
 authors:
   - name: SNU Causality Lab
-version: 2.7.0
+version: 2.8.0
 date-released: 2026-12-29
 repository-code: "https://github.com/snu-causality-lab/ci-test-benchmark"
-url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.7.0"
+url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.8.0"
 license: MIT
 keywords:
   - conditional independence
@@ -16,6 +16,6 @@ keywords:
   - simulation
 abstract: >-
   A benchmark of conditional independence tests on paired synthetic and
-  semi-synthetic datasets and in causal discovery. This release compares
-  a shared marginal test for PC-Stable, increasing conditioning dimensions
-  and equal numbers of tuning candidates for three tests.
+  semi-synthetic datasets and in causal discovery. This release separates
+  edge recovery from collider decisions and compares GFCM with KCI
+  on the same curved evaluation graphs.

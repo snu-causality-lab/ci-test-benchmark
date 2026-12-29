@@ -18,7 +18,7 @@ Use as a kernel comparison when nonlinear conditional dependence is plausible an
 
 **Tuning.** In causal-learn 0.1.4.8 at n = 288 with seven conditioners, changing only the conditioning bandwidth rule from empirical to median raised calibrated sign-switch power from 10.0% to 85.0%.
 
-**Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates, changing the sign of one linear coefficient raised Type I error from 4.55% to 57.40% for Balanced KCI with doubled Z width and ridge 1. [Paired comparison and repeated tuning](../../results/kci-controls/README.md). These follow-up results are separate from the ratings.
+**Conditioning dimension.** Compare [40 width, ridge and null configurations](../../results/kci-dimension/README.md) and the GP pilot. At 100 covariates the benchmark's dense balanced kernel with doubled Z width, ridge 1 and a Gamma reference rejected 4.55% of nulls under near cancellation and 57.40% under reinforcement. Empirical causal-learn KCI rejected 0.65% and 7.15% on those same draws. [Paired comparison and repeated tuning](../../results/kci-controls/README.md). These follow-up results are separate from the ratings.
 
 **Conservative settings.** With 100 covariates, causal-learn KCI with median widths on the joint input and Y and an empirical width on Z rejected 0.40% and 2.90% of nulls under cancellation and reinforcement. Power against a positive innovation correlation of 3/16 was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were 20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) · [Dimension comparison](../../results/kci-dimension/rates.csv)
 
@@ -42,9 +42,9 @@ The tables cover the earlier standalone simulations and external network queries
 
 standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized Gram ridge 0.001, full dense gamma moments, HSIC for empty Z.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
@@ -60,9 +60,16 @@ In the shared linear design, the two common causes nearly cancel. [Compare the e
 
 Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
-**Post hoc comparison on the same draws.** Native Type I error was [1.25–24.58% across 8 continuous settings](README.md#continuous-inputs). This empirical bandwidth configuration joined the comparison after the original evaluation. At n = 256 with 50 conditioning variables in the linear design, calibrated power against the stronger local alternative was 69.6% for empirical KCI and 32.1% for dense median KCI. Attained Type I error after calibration was 6.25% and 4.58%, respectively. [Rates and intervals](../../results/kci-dimension/rates.csv)
+**Post hoc comparison on 240 nulls per setting.** Native Type I error was [1.25–24.58% across 8 continuous settings](README.md#continuous-inputs). This empirical bandwidth configuration joined the comparison after the original evaluation. At n = 256 with 50 conditioning variables in the linear design, calibrated power against the stronger local alternative was 69.6% for empirical KCI and 32.1% for dense median KCI. Attained Type I error after calibration was 6.25% and 4.58%, respectively. [Rates and intervals](../../results/kci-dimension/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+**Paired linear nulls.** The observed range of native Type I error was 0.65–20.05% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 8.80% | 12.40% | 19.40% | 7.65% | 0.65% |
+| Reinforcement | 8.60% | 12.95% | 20.05% | 10.80% | 7.15% |
+
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
@@ -118,7 +125,7 @@ The [bandwidth sensitivity experiment](../../results/sensitivity/README.md#which
 
 Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal columns use equality.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [7.9–10.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [7.9–10.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

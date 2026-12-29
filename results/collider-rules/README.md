@@ -1,5 +1,7 @@
 # How much does the collider rule matter in PC-Stable?
 
+[Collider decisions on common triples](../collider-baselines/README.md) · [Additional GFCM comparison](../gfcm-graph/README.md)
+
 **On the curved graphs, empirical KCI achieved mean adjacency F1 of 0.906, yet only 637 of 2,456 declared colliders were correct.** Majority voting raised pooled precision from **25.9% to 33.6%** and lowered recall from **65.5% to 49.7%**. It improved mean collider F1 for KCI on these graphs. The other five tests had lower mean collider F1 under majority voting.
 
 [Original graph study](../nonlinear-graphs/README.md) · [Scores and intervals](scores.csv) · [Per-graph results](trials.csv) · [Reproduce](../../docs/robustness-replay.md)

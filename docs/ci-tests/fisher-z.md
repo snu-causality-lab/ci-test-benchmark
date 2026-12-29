@@ -40,9 +40,16 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 OLS on Z with intercept, normal-reference Fisher transform under joint Gaussianity.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [6.7–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [6.7–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
+**Paired linear nulls.** The observed range of native Type I error was 4.90–5.40% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 5.05% | 4.90% | 5.15% | 4.95% | 5.40% |
+| Reinforcement | 5.05% | 4.90% | 5.15% | 4.95% | 5.40% |
+
+For power against opposite directions of dependence, see the [separate comparison of positive and negative alternatives](../../results/direction/README.md).
 
 Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

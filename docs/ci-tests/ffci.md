@@ -40,7 +40,7 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Native FfCi defaults using declared column types, including its continuous-only delegate. one-hot categorical features, 10 XY and 100 Z features, ridge 1, gamma null, native seed. new test and dataset per query.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [3.8–5.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [3.8–5.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

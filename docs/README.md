@@ -1,6 +1,6 @@
 # Documentation
 
-[Paired dimensions, common HSIC and matched tuning](comparison-replay.md)
+[Paired dimensions, common HSIC and matched tuning](comparison-replay.md) · [Collider controls and GFCM](graph-comparisons.md)
 
 Start with the [experimental protocol](protocol.md) to understand the designs, comparability rules, and reported metrics.
 

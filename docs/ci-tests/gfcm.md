@@ -38,7 +38,7 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Published unified_test defaults: five-fold spline nuisance fit, rank-transformed Z, absolute scale residuals, quantiles .1/.5/.9, chi-square block calibration and p3 combination. declared column types and per-query seed.
 
-**Original shared panel, separate from the ratings.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+**Original shared panel with 240 nulls per setting.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

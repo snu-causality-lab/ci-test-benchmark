@@ -4,6 +4,8 @@
 
 | Question | Evidence |
 | --- | --- |
+| Do collider decisions improve on declaring every candidate a collider? | [Common triples and marginal-only baseline](collider-baselines/README.md) |
+| How does GFCM compare with KCI on curved graphs? | [48 paired searches per test](gfcm-graph/README.md) |
 | How much does the marginal test affect PC-Stable? | [HSIC at order zero and true edges lost at each step](common-hsic/README.md) |
 | What changes with the same tuning budget in datasets? | [Four settings each for KCI, RCoT and kernel ridge GCM](equal-tuning/README.md) |
 | How does the sign effect vary with the number of covariates? | [Two to 100 covariates](sign-dimensions/README.md) · [KCI cutoff transfer](kci-rank-transfer/README.md) |

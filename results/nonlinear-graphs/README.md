@@ -1,5 +1,7 @@
 # PC-Stable with nonlinear structural equations
 
+[Collider decisions on common triples](../collider-baselines/README.md) · [Additional GFCM comparison](../gfcm-graph/README.md)
+
 [Follow-up study · Same marginal test for all six configurations](../common-hsic/README.md)
 
 **The relative performance of empirical KCI and normal-score Fisher Z reversed across two models.** With nonlinear parent functions, KCI recovered more adjacencies at each of the three tested thresholds. After choosing a threshold for each test on separate training graphs, KCI had mean adjacency F1 **0.906** versus **0.504** for normal-score Fisher Z. With linear equations the same selection rule gave **0.750** and **0.802**, respectively.

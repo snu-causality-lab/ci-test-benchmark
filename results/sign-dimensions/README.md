@@ -22,6 +22,17 @@ Each entry is a difference in native null rejection rates in percentage points a
 | Empirical causal-learn KCI | −0.20 | +0.55 | +0.65 | +3.15 | +6.50 |
 | Causal-learn KCI, median XY | +0.20 | −0.80 | +0.90 | +2.35 | +2.50 |
 
+## How high were the rates with three covariates?
+
+| Configuration | Near cancellation | Reinforcement |
+| --- | ---: | ---: |
+| Fisher Z | 4.90% [4.04, 5.94] | 4.90% [4.04, 5.94] |
+| Kernel ridge GCM | 5.85% [4.90, 6.97] | 5.95% [5.00, 7.07] |
+| RCoT | 10.85% [9.56, 12.29] | 10.75% [9.47, 12.18] |
+| Empirical KCI | 12.40% [11.03, 13.92] | 12.95% [11.55, 14.49] |
+
+The brackets give pointwise 95% Wilson intervals. Empirical KCI rejected 248 and 259 of the 2,000 nulls. Both interval lower endpoints exceed 7.5%. The [full table](rates.csv) gives intervals for every test. These are unconditional Monte Carlo estimates on fixed linear queries. PC-Stable chooses which queries to run adaptively and uses other data here.
+
 A small difference need not mean both rates were close to 5%. For example, at 100 covariates OLS GCM rejected 13.10% in both designs. Fisher Z and OLS GCM had no discordant pairs. The [paired table](contrasts.csv) gives a one-sided upper bound on discordance in that case.
 
 For the balanced kernel the two rates were 4.90% and 4.50% at d = 2, then 4.05% and 10.75% at d = 20. At d = 50 they reached 3.95% and 31.30%. The paired 95% intervals for the differences at these three dimensions were [−1.45, 0.65], [5.25, 8.15] and [25.20, 29.40] points. Intervals are pointwise. The table also reports each new change relative to d = 2.

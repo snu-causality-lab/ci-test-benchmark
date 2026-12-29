@@ -1,0 +1,15 @@
+{
+  "description": "Separate five-fold prediction errors for X and Y followed by a full-sample GCM refit on paired linear CI nulls.",
+  "n": 256,
+  "dimensions": [20, 50, 100],
+  "cases": ["cancellation", "reinforcement"],
+  "seed": 2026122803,
+  "alpha": 0.05,
+  "null_draws": 2000,
+  "bootstrap": 2000,
+  "block": 40,
+  "folds": 5,
+  "penalties": [0.001, 0.0001, 0.01, 0.1],
+  "grid_manifest": "59e8dc2b2c70d972563465b30504354180e285184635fca79161548b91b3764b",
+  "grid_summary": "53f22f66013aa7249e25211914f636fe123cb4b2c2ba3550c8c76aa9d008f670"
+}

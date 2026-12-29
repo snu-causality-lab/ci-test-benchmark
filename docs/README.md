@@ -4,6 +4,7 @@ Start with the [experimental protocol](protocol.md) to understand the designs, c
 
 | Looking for | Open |
 | --- | --- |
+| Sensitivity analyses | [Signal direction](direction-plan.md) · [Collider decisions](collider-rules-plan.md) · [Replay](robustness-replay.md) |
 | Paired comparisons | [Sign reversal](sign-extension-plan.md) · [Nonlinear graph recovery](nonlinear-graphs-plan.md) · [Trial replay](paired-replay.md) |
 | Selecting a test on comparable evidence | [Shared Type I error by setting](ci-tests/README.md#native-type-i-error-on-shared-data) · [Power with and without the size screen](../results/size-selection/README.md) |
 | KCI under a sign change and repeated tuning | [Design](kci-controls-plan.md) · [Results and replay](../results/kci-controls/README.md) |

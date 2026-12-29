@@ -1,0 +1,36 @@
+{
+  "datasets": 7680,
+  "failures": {},
+  "helpers": {
+    "challenge_summary.py": "eb5eb169311f7c708044822363add21bf49e3b9967f016ea55c24370919cea58",
+    "check_challenge.py": "88894fb5a15159f6393b1df9778fd4d8f25daf75d1719ba5f5613de121b7de2c",
+    "kci_dimension_summary.py": "02a62bcee296b670137013195633a20a6ef7873f9f5c456965ac04e69044fef4",
+    "kci_inference.py": "ebbd8a62ee12013a0c0cb10aff35e672ebc28b934b5e561a62711056aedb5d7a"
+  },
+  "hosts": {
+    "redacted": 128
+  },
+  "manifest": "f98c220878e0df1c44cbfb5cb4063ffe031448f64af2123f7b705d8391fbe71c",
+  "metadata_sha256": "c9bac89ba030959f2e02c96e7cf273d1428a4a313b352ef876b180246ddc557a",
+  "ordered_sha256": "83387e9a8bcb62b050193f57caaab918c7a9fc564ae86a6c45d83651d393d708",
+  "published_rows_verified": 96,
+  "shards": 128,
+  "source": "3afe698ccecf058c06d5ce062e5aeb4e746a5198f10ebc728e0660eb5f84770b",
+  "summary": "35e864c547f403c5e336bc091ee9af2ac32e66a24a8adb9c7d97e60a166e3e0e",
+  "tables": {
+    "contrasts.csv": "c1d7eda7a3be6df37927f884674a91d852115a69d78cd680d8e1ad69f790e34c",
+    "rates.csv": "d08b6ae05b991b8a749bbdfb415adf45d4631eaf1ea1d1514c152bfbf8b0a377",
+    "resources.csv": "4a62d02cedc67725342b9877171f5fd1cf09de05c0f156d6db4c491cd2392e38"
+  },
+  "trials": 46080,
+  "versions": {
+    "packages": {
+      "causal-learn": "0.1.4.8",
+      "momentchi2": "0.1.8",
+      "numpy": "1.26.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.12.0"
+    },
+    "python": "3.11.18"
+  }
+}

@@ -21,6 +21,8 @@ Each 20-variable DAG has 256 observations. Within each equation type, we chose Î
 
 The primary comparison uses normal-score Fisher Z as the reference on the curved graphs. Its difference from raw Fisher Z was small. Moving to empirical KCI added **0.403** adjacency F1 [0.382, 0.423] compared with normal-score Fisher Z. RCoT added **0.221** [0.198, 0.243] and kernel ridge GCM added **0.059** [0.046, 0.073]. KCI took about 36 seconds per search. Even with high adjacency F1 its collider F1 was only 0.377.
 
+For curved KCI the 48 evaluation graphs yielded 2,456 declared unshielded colliders. Only 637 were correct. This pooled precision of 25.9% and the mean per-graph collider F1 of 0.377 address different questions. [Error sources and a second separator rule](../collider-rules/README.md)
+
 ## Did threshold choice explain the difference?
 
 | Fixed Î± on curved graphs | Normal-score Fisher Z | Empirical KCI |

@@ -1,5 +1,7 @@
 # Experimental protocol
 
+Two retrospective analyses vary the [direction of dependence](direction-plan.md) and the [rule for declaring colliders](collider-rules-plan.md). We identified the questions using previous results and recorded the new designs before computing the follow-ups. The [OLS scale comparison](../results/sign-extension/ols.md) is a diagnostic. These analyses leave the initial ratings and graph thresholds unchanged.
+
 The later [sign comparison](sign-extension-plan.md) adds four methods to the existing linear controls. The [nonlinear graph plan](nonlinear-graphs-plan.md) uses separate training graphs to choose among three thresholds per method. The original schedules below retain their original thresholds and rosters.
 
 ## KCI settings in high dimension

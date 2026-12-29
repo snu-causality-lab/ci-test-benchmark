@@ -1,0 +1,53 @@
+{
+  "additional_calls": 281063,
+  "curved_kci_first_alpha_010": {
+    "ambiguous": 0,
+    "completed": 48,
+    "declared": 2456,
+    "fn": 336,
+    "fn_ambiguous": 0,
+    "fn_orientation": 11,
+    "fn_skeleton": 325,
+    "fp": 1819,
+    "fp_orientation": 1635,
+    "fp_skeleton": 184,
+    "mean_collider_f1": 0.3767483800388678,
+    "pooled_precision": 0.25936482084690554,
+    "pooled_recall": 0.6546762589928058,
+    "scheduled": 48,
+    "tp": 637,
+    "true": 973
+  },
+  "graph_12": {
+    "alpha": 0.1,
+    "ambiguous": 0,
+    "collider_f1": 0.35294117647058826,
+    "declared": 55,
+    "density": "sparse",
+    "fn": 1,
+    "fn_ambiguous": 0,
+    "fn_orientation": 1,
+    "fn_skeleton": 0,
+    "fp": 43,
+    "fp_orientation": 39,
+    "fp_skeleton": 4,
+    "graph_id": 12,
+    "method": "kci_causal_learn",
+    "model": "curved",
+    "rule": "first",
+    "selected": true,
+    "status": "ok",
+    "tp": 12,
+    "true": 13
+  },
+  "majority_queries": 336871,
+  "majority_searches": 576,
+  "manifest": "c6407c2669103f1f55743d29127f9a137d34e4fc99238583630fdefa411bd7f9",
+  "original_searches": 2592,
+  "source": "494ae06c5734516c0c1e083891df1a5ed06f082dd388e05f520becdcb0931ca6",
+  "verified_tables": {
+    "scores.csv": "5f5c54e2ee2255ad5d9a02fa51ab5d274fa53a564bf7ac04368142a95af290d1",
+    "trials.csv": "b7ec5a07f29745fb9d3996060ea108f6de657924c56e9bdb0eb78430e41852d9"
+  },
+  "verifier": "e0f62fe1c4ed2e6fe0708c8bf34c88304b0c2a82079ef64eb02a79642328523f"
+}

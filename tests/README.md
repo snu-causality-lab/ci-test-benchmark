@@ -1,5 +1,7 @@
 # Tests
 
+The sensitivity analyses cover [opposite alternatives](test_direction.py), [OLS scaling](test_ols_sensitivity.py), [collider rules](test_collider_rules.py), [error counts](test_collider_checks.py) and [archive validation](test_robustness_archive.py).
+
 The paired follow-up checks [sign contrasts](test_sign_extension.py), [adaptive searches and threshold selection](test_nonlinear_graphs.py), [trace replay](test_check_nonlinear_graphs.py) and [archive validation](test_paired_archive.py).
 
 The paired KCI controls cover [shared innovations and contrasts](test_kci_controls.py), [independent numerical checks](test_check_kci_controls.py) and [resampling with reselection](test_kci_reselection.py).

@@ -4,6 +4,7 @@ Each manifest specifies its scenarios, seeds, method configurations, and schedul
 
 | Workload | Manifest |
 | --- | --- |
+| Sensitivity analyses | [Signal direction](direction.json) · [Collider decisions](collider-rules.json) · [Reproduction](../docs/robustness-replay.md) |
 | Paired simulations | [Sign controls](sign-extension.json) · [Linear and curved graphs](nonlinear-graphs.json) · [Reproduction](../docs/paired-replay.md) |
 | Power sensitivity to the attained-size criterion | [Retrospective analysis](size-selection.json) · [Results](../results/size-selection/README.md) |
 | KCI paired controls and repeated selection | [Settings and seeds](kci-controls.json) · [Design](../docs/kci-controls-plan.md) · [Results](../results/kci-controls/README.md) |

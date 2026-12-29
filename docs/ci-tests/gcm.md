@@ -42,7 +42,7 @@ in-sample conditional means using OLS, studentized residual covariance, normal r
 
 **Original shared panel, separate from the ratings.** Native Type I error was [7.1–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
 
 Native Type I error on designed-graph fixed queries was 1.7–28.7% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
@@ -64,7 +64,7 @@ in-sample conditional means, centered RBF on standardized Z, nonzero median dist
 
 **Original shared panel, separate from the ratings.** Native Type I error was [5.4–36.7% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

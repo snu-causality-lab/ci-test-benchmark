@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Replay the sensitivity analyses](replay_robustness.py) using the [archive reader](robustness_archive.py). The [direction study](direction.py) has a [summary](direction_summary.py) and [independent check](direction_check.py). The [collider comparison](collider_rules.py) has [scores](collider_summary.py) and [error counts](collider_checks.py). [OLS rescaling](ols_sensitivity.py) uses existing paired data.
+
 [Replay both paired studies](replay_paired.py) from the [checked archive](paired_archive.py). Sign controls use a [runner](sign_extension.py), [analysis](sign_extension_summary.py) and [numerical check](sign_extension_check.py). The nonlinear graph study has a [runner](nonlinear_graphs.py), [threshold selection and scoring](nonlinear_graphs_summary.py) and [independent trace replay](check_nonlinear_graphs.py).
 
 The [power sensitivity analysis](../results/size-selection/README.md#reproduce) uses [archived ranks and panel selection](size_selection.py), [challenge controls and paired resampling](challenge_diagnostics.py), and an [independent rank and grade check](check_size_selection.py).

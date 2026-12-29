@@ -1,0 +1,13 @@
+{
+  "bootstrap": 2000,
+  "checker_sha256": "2cdebb506a5db96673b7d3500fb4403905c6d56dae4289b1e3b06c49c3a531df",
+  "contrast_rows": 128,
+  "datasets": 7680,
+  "rate_rows": 144,
+  "rules": [
+    "native",
+    "rank"
+  ],
+  "summary_sha256": "b11ec06b8ee90b55d28d82868469fb85ea5f1576d5c18c76dbda48128cc38921",
+  "trials": 46080
+}

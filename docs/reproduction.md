@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the signal direction, collider and OLS comparisons](robustness-replay.md) from the v2.4.0 and v2.3.0 trial archives.
+
 [Replay the paired sign and graph comparisons](paired-replay.md) or run them with the recorded backends.
 
 [Test an installation](#quickstart) · [Replay v2.2.0 controls and selection](../results/kci-controls/README.md#reproduction) · [Replay v2.0.0 trials](#replay-the-second-release) · [Replay v2.1.0 KCI trials](../results/kci-dimension/README.md#reproduction) · [Add a test and generate a report](add-a-test.md)

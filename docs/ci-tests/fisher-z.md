@@ -42,7 +42,7 @@ OLS on Z with intercept, normal-reference Fisher transform under joint Gaussiani
 
 **Original shared panel, separate from the ratings.** Native Type I error was [6.7–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
 
 Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

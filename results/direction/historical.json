@@ -1,0 +1,13 @@
+{
+  "challenge": {
+    "matched_calls": 28800,
+    "max_abs_difference": 0.0,
+    "receipt_sha256": "1d7e0a9b4dcdf276789992eeabd0b6ed14954c090d7e73374f2a1149e7548b2b"
+  },
+  "grid": {
+    "matched_calls": 5760,
+    "max_abs_difference": 0.0,
+    "receipt_sha256": "cb01bf8f244ae76b7037f2e13f9935e575e0825f5825ab6785ceef4351206bc5"
+  },
+  "ordered_sha256": "83387e9a8bcb62b050193f57caaab918c7a9fc564ae86a6c45d83651d393d708"
+}

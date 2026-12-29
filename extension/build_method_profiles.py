@@ -257,7 +257,9 @@ The CI tests target **5%**. Within each row, the tests used the same {draws} nul
 
 {shared}
 
-**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. They leave out sign-changing associations, which can have zero average residual covariance. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+
+**Using CI tests in PC-Stable.** On nine fitted networks, choosing by fixed-query balanced accuracy trailed the data-type defaults by [1.10 adjacency F1 points](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) on a 0–100 scale. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
 
 ## Compare configurations
 
@@ -671,7 +673,8 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                             "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
             if any(kind == "continuous" for kind, *_ in fresh[method]):
                 body.append("In the shared linear design, the two common causes nearly cancel. "
-                            "[Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).")
+                            "[Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) "
+                            "or [reversing the direction of dependence](../../results/direction/README.md).")
         if graph_rates[method]:
             body.append(f"Native Type I error on designed-graph fixed queries was "
                         f"{rate_range(graph_rates[method])} across {len(graph_rates[method])} settings. "

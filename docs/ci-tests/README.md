@@ -54,7 +54,9 @@ The endpoints are simulated. The conditioning variables are two measurements and
 | Continuous / binary | 256 | 4 | 10.0% | 5.0% | 6.7% | 10.4% |
 | Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% |
 
-**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. They leave out sign-changing associations, which can have zero average residual covariance. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+
+**Using CI tests in PC-Stable.** On nine fitted networks, choosing by fixed-query balanced accuracy trailed the data-type defaults by [1.10 adjacency F1 points](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) on a 0–100 scale. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
 
 ## Compare configurations
 

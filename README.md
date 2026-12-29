@@ -4,17 +4,22 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**A single coefficient reversed the comparison between two tests.** At a nominal 5% level, kernel ridge GCM rejected fewer nulls than OLS GCM when two common causes nearly cancelled. It rejected more when they reinforced each other. The same 2,000 pairs of datasets gave the following native rejection rates.
+**An apparently well-calibrated result can depend on how the common causes combine.** Changing one coefficient in a linear Gaussian model raised the null rejection rate of one KCI setting from **4.55% to 57.40%**. RCoT went from **20.40% to 48.55%**. All tests below used the same 2,000 pairs of datasets. The target was 5%.
 
 | CI test | Near cancellation | Reinforcement | Paired change in percentage points |
 | --- | ---: | ---: | ---: |
 | Fisher Z adjusting for all 100 covariates | 5.40% | 5.40% | 0.00 |
+| Balanced KCI, doubled Z width and ridge 1 | 4.55% | 57.40% | +52.85 |
 | OLS GCM | 13.10% | 13.10% | 0.00 |
 | Kernel ridge GCM | 9.20% | 14.65% | +5.45 |
 | RCoT | 20.40% | 48.55% | +28.15 |
 | Empirical causal-learn KCI | 0.65% | 7.15% | +6.50 |
 
-[Paired intervals and power](results/sign-extension/README.md) · [KCI configurations on shared data](docs/ci-tests/README.md#continuous-inputs) · [PC-Stable on nonlinear graphs](results/nonlinear-graphs/README.md) · [Reproduce both studies](docs/paired-replay.md)
+The two GCM rows use different residual fits. The ordering depends on the OLS scale. A [diagnostic degrees-of-freedom adjustment](results/sign-extension/ols.md) moved the OLS rate to 5.30% in both designs.
+
+[Paired intervals and power](results/sign-extension/README.md) · [KCI configurations on shared data](docs/ci-tests/README.md#continuous-inputs) · [PC-Stable on nonlinear graphs](results/nonlinear-graphs/README.md) · [Replay the original comparisons](docs/paired-replay.md) · [Replay the sensitivity analyses](docs/robustness-replay.md)
+
+**Would you choose the same test for the opposite effect?** With two covariates in a curved model, reversing the innovation correlation from +3/16 to −3/16 changed Fisher Z's rejections after calibration from **148 to 0** out of 240. Empirical KCI went from **93 to 97**. Their native null rejection rates were 44.2% and 5.8%, respectively. Calibration used a separate sample from the exact null and yielded 2.5% and 2.1% on held-out nulls. [All six tests and paired intervals](results/direction/README.md)
 
 **Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. The guide shows both results. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
@@ -54,7 +59,9 @@ Changing the sign of one coefficient raised the Type I error of Balanced KCI wit
 
 ## Causal discovery and test selection
 
-On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z.
+On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z. KCI's collider F1 was only **0.377**. Of 2,456 declared unshielded colliders, 1,819 were false. Voting across separating sets raised KCI's collider precision from 25.9% to 33.6% but lowered recall from 65.5% to 49.7%. [Where the errors arose](results/collider-rules/README.md)
+
+**Can accuracy on fixed queries guide test selection for PC-Stable?** On nine fitted networks, selection by fixed-query balanced accuracy fell **1.10 adjacency F1 points below** the type-specific defaults on a 0–100 scale, and 0.96 points below with the split reversed. It beat uniform choice. [Selection rules and uncertainty](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
 
 | What you want to know | Results |
 | --- | --- |

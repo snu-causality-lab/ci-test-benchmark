@@ -4,10 +4,10 @@ title: "Conditional independence test benchmark"
 type: software
 authors:
   - name: SNU Causality Lab
-version: 2.3.0
+version: 2.4.0
 date-released: 2026-12-29
 repository-code: "https://github.com/snu-causality-lab/ci-test-benchmark"
-url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.3.0"
+url: "https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.4.0"
 license: MIT
 keywords:
   - conditional independence
@@ -17,5 +17,5 @@ keywords:
 abstract: >-
   A benchmark of conditional independence tests on paired synthetic and
   semi-synthetic datasets and in causal discovery. This release adds
-  paired tests of common cause effects and nonlinear graph recovery
-  with separate threshold selection and evaluation graphs.
+  comparisons of positive and negative dependence, OLS standardization
+  and collider decisions on held-out PC-Stable skeletons.

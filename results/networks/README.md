@@ -38,6 +38,8 @@ With the full archived training split from the other networks, pilot selection g
 | Other networks, reverse split | 73.43 | 75.59 | 72.10 | 74.39 | +2.16 [1.83, 2.50] |
 | Earlier development simulations | 74.80 | 74.75 | 72.10 | 74.56 | −0.06 [−0.38, 0.29] |
 
+**A fixed-query winner can lose to the default.** The fixed-query choice trailed the type-specific default by 1.10 adjacency F1 points [0.71, 1.46] in the primary split and 0.96 [0.62, 1.30] with the halves reversed. Repeating selection within each bootstrap gives shortfalls of 1.10 [0.12, 2.71] and 0.96 [0.26, 2.38]. Fixed queries still beat a uniform random choice on average. These contrasts condition on the nine fitted networks. [All comparisons](transfer_overview.csv)
+
 Values are adjacency F1 on a 0–100 scale, with equal weight for the 45 network and sample-size settings. Uniform choice gives every eligible test equal probability. Intervals hold the choices fixed and condition on these networks and sample sizes. Repeating test selection in each bootstrap sample gave a central 95% range of [1.21, 3.93] points for the primary pilot advantage. Pilot selection beat, tied, or lost to the type-specific default in 18, 17, and 10 settings. Its mean gain over that default was 1.34 points. The default uses Fisher Z, stratified G², or GFCM for continuous, categorical, or mixed data, respectively. [Contrasts and reselection ranges](transfer_overview.csv)
 
 The 10.5× ratio uses total worker seconds across all 45 target settings in the primary split, including both source networks, all candidate methods, and failed attempts. The median per-setting cost was 98 worker seconds for fixed queries and 585 for pilot search. Work across trials can overlap. [Training costs](selection-cost.csv)

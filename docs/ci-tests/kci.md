@@ -42,7 +42,7 @@ standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized 
 
 **Original shared panel, separate from the ratings.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
 **Post hoc comparison on the same draws.** Native Type I error was [1.25–24.58% across 8 continuous settings](README.md#continuous-inputs). This empirical bandwidth configuration joined the comparison after the original evaluation. At n = 256 with 50 conditioning variables in the linear design, calibrated power against the stronger local alternative was 69.6% for empirical KCI and 32.1% for dense median KCI. Attained Type I error after calibration was 6.25% and 4.58%, respectively. [Rates and intervals](../../results/kci-dimension/rates.csv)
 
-In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md) or [reversing the direction of dependence](../../results/direction/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

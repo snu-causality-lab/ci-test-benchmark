@@ -2,7 +2,13 @@
 
 ## Paired comparisons
 
-Changing one sign reversed the null rejection order of OLS and kernel ridge GCM. The [paired controls](sign-extension/README.md) add RCoT and empirical KCI to this comparison. The [graph study](nonlinear-graphs/README.md) puts six configurations through PC-Stable with thresholds selected on separate training DAGs. [Replay the two studies](../docs/paired-replay.md)
+| Question | Evidence |
+| --- | --- |
+| Can a test miss dependence in one direction? | [Positive and negative alternatives](direction/README.md) on the same draws |
+| Can a change in the common causes affect Type I error? | [Paired nulls](sign-extension/README.md) and [OLS degrees of freedom](sign-extension/ols.md) |
+| Does strong adjacency recovery imply accurate collider decisions? | [Linear and curved graphs](nonlinear-graphs/README.md) and [two ways to use separating sets](collider-rules/README.md) |
+
+[Replay the initial studies](../docs/paired-replay.md) · [Replay the follow-up comparisons](../docs/robustness-replay.md)
 
 [Compare CI tests](../docs/ci-tests/README.md) · [Standalone accuracy](#test-accuracy-and-cost) · [External networks](networks/README.md) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 

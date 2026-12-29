@@ -1,6 +1,8 @@
-# A sign change reverses the comparison between two GCM configurations
+# How common causes affect four CI configurations
 
-When the effects of two common causes nearly cancelled, kernel ridge GCM rejected **3.90 percentage points less often** than OLS GCM under the null. When the effects reinforced each other, it rejected **1.55 points more often**. Both configurations exceeded the 5% target in both models.
+When two common causes reinforced each other, RCoT rejected **48.55%** of nulls, up from **20.40%** under near cancellation. Kernel ridge GCM rose from **9.20%** to **14.65%**. We held the data and method randomness paired. A change in the outcome equation alone altered these rates.
+
+The kernel ridge rate crossed the original OLS GCM rate of 13.10%. This ordering depends on how the residual products are standardized. A [post hoc degrees-of-freedom diagnostic](ols.md) brought OLS GCM to 5.30% in both cases. We retain the original configurations below.
 
 [Design and analysis plan](../../docs/sign-extension-plan.md) · [Rates, intervals and resources](rates.csv) · [Paired contrasts](contrasts.csv) · [Earlier KCI controls](../kci-controls/README.md) · [Reproduce](../../docs/paired-replay.md)
 

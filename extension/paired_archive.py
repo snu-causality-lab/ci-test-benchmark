@@ -27,33 +27,39 @@ def version(text):
 
 
 def sign_data(data, task):
-    """Only the runner's columns and numeric observations may leave the compute host."""
     split, start = task
-    remaining = {(i, method, rep) for i in range(len(signs.PLAN["cases"])) for method in signs.PLAN["methods"]
-                 for rep in range(start, start + signs.PLAN["block"])}
+    expected = {(i, m, split, rep): signs.method_seed(m, split, rep)
+                for i in range(len(signs.PLAN["cases"])) for m in signs.PLAN["methods"]
+                for rep in range(start, start + signs.PLAN["block"])}
+    validate_trials(data, signs.HEADER, expected)
+
+
+def validate_trials(data, header, expected):
+    """Only the runner's columns and scheduled numeric observations may leave the compute host."""
+    remaining = expected.copy()
     rows = csv.DictReader(io.StringIO(data.decode("ascii")), quoting=csv.QUOTE_NONE)
-    require(tuple(rows.fieldnames) == signs.HEADER, "unknown sign columns")
+    require(tuple(rows.fieldnames) == header, "unknown trial columns")
     for row in rows:
-        require(None not in row and row["split"] == split, "unexpected sign data")
-        key = int(row["case"]), row["method"], int(row["rep"])
-        require(key in remaining, "unknown or duplicate sign trial")
-        remaining.remove(key)
+        require(None not in row and None not in row.values(), "unexpected trial data")
+        key = int(row["case"]), row["method"], row["split"], int(row["rep"])
+        require(key in remaining, "unknown or duplicate trial")
         require(re.fullmatch("[0-9a-f]{64}", row["data_sha256"])
-                and int(row["method_seed"]) == signs.method_seed(key[1], split, key[2]), "bad sign identifiers")
+                and int(row["method_seed"]) == remaining.pop(key), "bad trial identifiers")
         require((row["status"] == "ok" and 0 <= float(row["p"]) <= 1)
-                or (row["status"] in ERRORS and row["p"] == ""), "invalid sign outcome")
+                or (row["status"] in ERRORS and row["p"] == ""), "invalid trial outcome")
         for name in ("cpu_s", "wall_s", "peak_mib", "warnings", "convergence"):
-            require(0 <= float(row[name]) < float("inf"), "invalid sign resource record")
-    require(not remaining, "missing sign trials")
+            require(0 <= float(row[name]) < float("inf"), "invalid trial resource record")
+    require(not remaining, "missing trials")
 
 
-def sign_metadata(data, task, source, csv_hash, packing):
+def sign_metadata(data, task, source, csv_hash, packing, *, mode="sign-extension", pins=None):
+    pins = signs.PLAN["packages"] if pins is None else pins
     meta = json.loads(data)
     packages = meta["packages"]
-    require(set(packages) == {*signs.PLAN["packages"], "scikit-learn"}
-            and all(packages[k] == v for k, v in signs.PLAN["packages"].items())
-            and version(packages["scikit-learn"]) and version(meta["python"]), "invalid sign versions")
-    expected = dict(task=list(task), mode="sign-extension", source=source, sha256=csv_hash,
+    require(set(packages) == {*pins, "scikit-learn"}
+            and all(packages[k] == v for k, v in pins.items())
+            and version(packages["scikit-learn"]) and version(meta["python"]), "invalid package versions")
+    expected = dict(task=list(task), mode=mode, source=source, sha256=csv_hash,
                     python=meta["python"], packages=packages, host="redacted")
     require(set(meta) == set(expected) and dict(meta, host="redacted") == expected, "invalid sign metadata")
     clean = json.dumps(expected).encode()
@@ -67,15 +73,21 @@ def numeric(value):
     return value is None or (type(value) in (int, float) and isfinite(value))
 
 
-def graph_data(data, index, task, source, manifest):
+def graph_payload(data, index):
     """Keep the exact gzip bytes for the published hashes and reject private header fields."""
-    require(data[3] == 0 or (data[3] == 8 and data[10:].startswith(f"{index:04d}.json\0".encode())),
+    filename = f"{index:04d}.json\0".encode()
+    require(len(data) >= 10 and (data[3] == 0 or (data[3] == 8 and data.startswith(filename, 10))),
             "unexpected gzip metadata")
     decoder = zlib.decompressobj(31)
     raw = decoder.decompress(data, MAX_BYTES)
     require(decoder.eof and not decoder.unused_data, "oversized or concatenated graph record")
     record = json.loads(raw)
     require(json.dumps(record, separators=(",", ":"), allow_nan=False).encode() == raw, "noncanonical graph JSON")
+    return record
+
+
+def graph_data(data, index, task, source, manifest):
+    record = graph_payload(data, index)
     searches = record.pop("searches")
     require(numeric(record.pop("arcs")) and version(record.pop("python")), "unexpected graph metadata")
     fingerprint = record.pop("data_sha256")
@@ -130,8 +142,10 @@ def transfer(read, write, *, packing=False, results=None):
 
 
 def pack(sign, graph, archive, results=None):
-    roots = {"sign-raw": sign, "graph-raw": graph}
+    return pack_archive({"sign-raw": sign, "graph-raw": graph}, archive, transfer, results)
 
+
+def pack_archive(roots, archive, transfer, results=None):
     def read(name):
         suite, filename = name.split("/")
         path = roots[suite] / filename
@@ -154,6 +168,10 @@ def pack(sign, graph, archive, results=None):
 
 
 def verify(archive, output=None, results=None):
+    return verify_archive(archive, transfer, output, results)
+
+
+def verify_archive(archive, transfer, output=None, results=None):
     """Check every member before making an optional extraction visible."""
     def read(name):
         member = source.next()

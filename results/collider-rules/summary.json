@@ -1,0 +1,13 @@
+{
+  "ordered_sha256": "c3f06260296b71c743b134ab2ed4723dfee6a03e677d24d17a010be16ad6e2ee",
+  "manifest": "c6407c2669103f1f55743d29127f9a137d34e4fc99238583630fdefa411bd7f9",
+  "source": "494ae06c5734516c0c1e083891df1a5ed06f082dd388e05f520becdcb0931ca6",
+  "summary": "e48b46418a52cd9b50e5309cca45fe4c306de266dadd26595e7999be5314753f",
+  "tables": {
+    "scores.csv": "5f5c54e2ee2255ad5d9a02fa51ab5d274fa53a564bf7ac04368142a95af290d1",
+    "trials.csv": "b7ec5a07f29745fb9d3996060ea108f6de657924c56e9bdb0eb78430e41852d9"
+  },
+  "orientations": 576,
+  "extra": 281063,
+  "failures": 0
+}

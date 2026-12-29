@@ -1,6 +1,6 @@
 # How close did each rule come to the best observed CI test?
 
-**Pilot searches came closest on average.** Their mean shortfall was 1.95 and 2.30 adjacency F1 points across the two splits. The default trailed by 3.29 and 3.49 points. On HEALTHCARE, however, the default GFCM led in nine of ten comparisons, leaving almost no room for improvement. On MEHRA the same default trailed by 12.87 and 15.07 points.
+**Pilot searches came closest on average.** [Four small-sample cells](../by-size/README.md) account for more than the entire average gain over the defaults. Their mean shortfall was 1.95 and 2.30 adjacency F1 points across the two splits. The default trailed by 3.29 and 3.49 points. On HEALTHCARE, however, the default GFCM led in nine of ten comparisons, leaving almost no room for improvement. On MEHRA the same default trailed by 12.87 and 15.07 points.
 
 [All choices by sample size](cells.csv) · [Resampling by network](overview.csv) · [Replacing the HEALTHCARE queries](healthcare.csv) · [Run record](summary.json)
 

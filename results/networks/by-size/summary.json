@@ -1,0 +1,17 @@
+{
+  "bootstrap": 2000,
+  "choices_checked": 360,
+  "code_sha256": "cab58e6d9577584912f50d9f76998442d68ac8181e27fff3cf5762e4baf20024",
+  "comparisons_checked": 6,
+  "local_sha256": "0268a1656c02fd3123dafbbb45d68526e28e8d88df7b7aaf5d196d4eddff0f45",
+  "new_ci_calls": 0,
+  "new_searches": 0,
+  "plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "regret_sha256": "ec80330dfd17b06a8310fe45d726b903d35797f579c3a4b686caf4a784d1c22b",
+  "scores_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "tables": {
+    "cells.csv": "abd37e7f2dcd515e20a171849fe50b28b76033bac55a7bc4cebadc3c0bbfa9fe",
+    "contrasts.csv": "b9b2cfe092c6802aa80c847667a92361acde6b4762e94207f9aa5f4f2029123f",
+    "fixed.csv": "6db253635ef2027a5838612e5aacb40beb19ab92ea824903220f9a7dca41e87c"
+  }
+}

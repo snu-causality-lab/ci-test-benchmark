@@ -18,8 +18,6 @@ Compare as a Tetrad candidate for typed queries, especially when categories are 
 
 **Tuning.** On fresh GFCM CC draws, adding stratum-specific slopes and reducing the ridge multiplier together lowered native null rejection from 100% to 5.4%. Each change alone left it at 100%.
 
-**Planned comparison.** [Paired cancellation and reinforcement](../sign-defaults-plan.md) at 2, 3, 20, 50 and 100 covariates.
-
 **Search completion.** On ALARM, FFCI completed 15, 17, 37, 47 and 48 of 48 PC-Stable searches at n = 100, 250, 500, 1,000 and 2,000. At n = 100 it returned 544 of 576 fixed null answers (94.4%). This falls below the 95% completion threshold for the network range. [All search and fixed-query counts](../../results/networks/methods.csv)
 
 ## Results by configuration and input type
@@ -43,6 +41,13 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 Native FfCi defaults using declared column types, including its continuous-only delegate. one-hot categorical features, 10 XY and 100 Z features, ridge 1, gamma null, native seed. new test and dataset per query.
 
 **Original shared panel with 240 nulls per setting.** Native Type I error was [3.8–5.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+**Paired linear nulls.** The observed range of native Type I error was 5.90–71.10% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-defaults/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 5.90% | 6.20% | 8.20% | 8.90% | 9.20% |
+| Reinforcement | 6.20% | 6.05% | 17.70% | 56.70% | 71.10% |
 
 Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

@@ -1,0 +1,13 @@
+{
+  "analysis": "9802b1d8fe434e73c72f501e2bc92a4e4df4929cdb23a7067f30be50364ca683",
+  "archive_sha256": "da73eb6f7c7f2786f19b412eecd8c93e9e3c170b0d0736cdd560c0755b4c8d2a",
+  "bootstrap": 2000,
+  "failures": {},
+  "prior_archive_sha256": "09e57874b6120a80ad9e12fd3787d484033476ef7b4b888be7915484e66bdac0",
+  "source": "f258a8cf8cc37a3fb9e07266151b1ee272dcaf6422b5f5a5070f12773286effc",
+  "tables": {
+    "contrasts.csv": "2217acf810fc88ef9cd3d263513d351ab994243e54c6dbe9694b269aa5809fce",
+    "rates.csv": "7ad8495219411123d1f2d15ef99d3563ec8ced505d04213c930c4837f048c7ca"
+  },
+  "trials": 4000
+}

@@ -266,7 +266,7 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 ## Compare configurations
 
-Each range gives the lowest and highest observed native Type I error **within the named study**. Brackets count settings. The shared column separates the original panels (240 datasets per setting) from the paired linear study (2,000 per sign, five dimensions). Only exact configuration matches receive a paired range.
+Each range gives the lowest and highest observed native Type I error **within the named study**. Brackets count settings. The shared column separates the original panels (240 datasets per setting) from the paired linear study (2,000 per sign, five dimensions). Only exact configuration matches receive a paired range. The separate GP comparison covers d = 3 alone. Its earlier column shows the [sensitivity study](../../results/sensitivity/README.md), which did not contribute to the historical grades.
 
 **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. These ranges require an available estimate and at least 95% completion of scheduled null calls. Fractions give eligible settings out of those scheduled. A dash means no eligible result in that study.
 
@@ -472,9 +472,16 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
                 span = rate_range(paired[method].values(), 2)
                 matched += f"<br>[Paired {span}](#linear-nulls-under-both-signs) [{len(paired[method])}]"
             graph = graph_rates[method]
-            rows.append((f"{title}<br>{measured}", matched or "—", native_sources(records),
+            earlier = native_sources(records)
+            structure = profile["structure"]
+            if method == "kci_causal_learn_gp":
+                measured = "Continuous (sensitivity study)"
+                matched = "[GP, d = 3, 5.20% / 4.75%](../../results/gp-sign/README.md)"
+                earlier = "[Sensitivity 3.25–6.75%](../../results/sensitivity/rates.csv) [7]"
+                structure = "Fits two Gaussian processes for the conditioning kernels and penalties."
+            rows.append((f"{title}<br>{measured}", matched or "—", earlier,
                          f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
-                         tuning, profile["structure"]))
+                         tuning, structure))
     graded = [r for (_, kind), r in stability.items() if kind == "All" and r["observed_power_grade"] != "—"]
     changed = [r for r in graded if r["observed_power_grade"] != r["complete"]]
     weak = sum(r["observed_power_grade"] == "Weak" for r in graded)
@@ -622,15 +629,18 @@ SIGN_METHODS = {
 }
 
 
-def paired_nulls(plan, rows):
+SIGN_DEFAULTS = {"gfcm_author": ("GFCM", "gfcm_author"), "ffci_tetrad": ("FFCI", "ffci_tetrad")}
+
+
+def paired_nulls(plan, rows, methods=SIGN_METHODS):
     """Validate both signs at every dimension before associating any rates with a catalog ID."""
     dimensions = [*plan["dimensions"], plan["prior_dz"]]
     if (dimensions != [2, 3, 20, 50, 100] or plan["cases"] != ["cancellation", "reinforcement"]
             or plan["n"] != 256 or plan["alpha"] != .05 or plan["null_draws"] != 2000
-            or set(plan["methods"]) != SIGN_METHODS.keys()):
+            or set(plan["methods"]) != methods.keys()):
         raise ValueError("Unexpected paired linear design")
-    remaining = {(m, d, i) for m in SIGN_METHODS for d in dimensions for i in (0, 1)}
-    rates = {m: {} for m in SIGN_METHODS}
+    remaining = {(m, d, i) for m in methods for d in dimensions for i in (0, 1)}
+    rates = {m: {} for m in methods}
     for row in rows:
         m, d, i = row["method"], int(row["dz"]), int(row["case"])
         key = m, d, i
@@ -660,7 +670,18 @@ def paired_panel(owners):
     rates = paired_nulls(plan, rows)
     dimensions = [*plan["dimensions"], plan["prior_dz"]]
     lines, paired = [], {}
-    for m, (name, method) in SIGN_METHODS.items():
+    defaults = ROOT / "results/sign-defaults"
+    extra = json.loads((ROOT / "suites/sign-defaults.json").read_bytes())
+    pin = json.loads((defaults / "summary.json").read_bytes())
+    if (sha256((defaults / "rates.csv").read_bytes()).hexdigest() != pin["tables"]["rates.csv"]
+            or sha256((ROOT / "suites/sign-defaults.json").read_bytes()).hexdigest() != pin["manifest"]
+            or extra["prior_manifest_sha256"] != receipt["manifest"]
+            or extra["prior_archive_sha256"] != receipt["archive_sha256"]
+            or extra["dimensions"] != dimensions or extra["seed"] != plan["seed"]):
+        raise ValueError("Different paired data for the two defaults")
+    extra.update(dimensions=dimensions[:-1], prior_dz=dimensions[-1])
+    rates.update(paired_nulls(extra, read_csv(defaults / "rates.csv"), SIGN_DEFAULTS))
+    for m, (name, method) in (SIGN_DEFAULTS | SIGN_METHODS).items():
         if method is not None:
             paired[method] = rates[m]
             name = f"[{name}]({owners[method]}.md#{anchor(method)})"
@@ -675,9 +696,11 @@ def paired_panel(owners):
 
 **Similar rates can both exceed 5%.** At d = 3, empirical causal-learn KCI rejected {example['rejections']} of 2,000 nulls under near cancellation (pointwise 95% Wilson interval {float(example['rate_lo']):.2%}–{float(example['rate_hi']):.2%}). These fixed queries do not measure errors in an adaptive graph search.
 
+**With GP fitting**, causal-learn KCI rejected [5.20% / 4.75% at d = 3](../../results/gp-sign/README.md). This configuration was only evaluated at d = 3 in the paired study. Median elapsed time was about 3.4 seconds.
+
 **The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
 
-[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [Plan for GFCM and FFCI defaults](../sign-defaults-plan.md) · [Design](../sign-dimensions-plan.md)"""
+[Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [GFCM and FFCI defaults](../../results/sign-defaults/README.md) · [Design](../sign-dimensions-plan.md)"""
     return text, paired
 
 
@@ -749,6 +772,13 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         SCREEN,
     ]
     body.append(STABILITY)
+    if profile["slug"] in ("gfcm", "mxm"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Small mixed networks.** At n = 100 and 250, MXM MM recovered more true edges than "
+                    "GFCM on SANGIOVESE and MEHRA. On MEHRA, MXM MM rejected 10.6% of completed fixed null "
+                    "queries at both sizes. At n = 2,000 it completed only 18 of 48 searches there. "
+                    "[Recall, null rejection and completion](../../results/networks/by-size/README.md"
+                    "#what-changed-on-these-mixed-networks)")
     if profile["slug"] == "gcm":
         body.insert(body.index("## Results by configuration and input type"),
                     "**What dependence remains?** Kernel ridge GCM had high power for "
@@ -756,10 +786,6 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "Even direct edges can have [weak residual covariance](../../results/residual-signal/README.md) "
                     "when parent values enter through sine and cosine. "
                     "[Four ridge penalties in PC-Stable](../../results/graph-penalty/README.md)")
-    if profile["slug"] in ("gfcm", "ffci"):
-        body.insert(body.index("## Results by configuration and input type"),
-                    "**Planned comparison.** [Paired cancellation and reinforcement]"
-                    "(../sign-defaults-plan.md) at 2, 3, 20, 50 and 100 covariates.")
     if profile["slug"] == "kci":
         body.insert(body.index("## Results by configuration and input type"),
                     "**Conditioning dimension.** Compare [40 width, ridge and null configurations]"
@@ -821,14 +847,31 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                             + " and ".join(ranges) + ". "
                             "[Designs and findings](../../results/challenge-v2/README.md) · "
                             "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
+        if method == "kci_causal_learn_gp":
+            body.append("**Occasional low-dimensional queries.** [At d = 3](../../results/gp-sign/README.md), "
+                        "GP KCI rejected 5.20% and 4.75% in the two linear null designs, versus 12.40% and 12.95% "
+                        "for empirical KCI. Allow for about 3.4 seconds per call in this run. Across 4,000 calls, "
+                        "2,072 raised convergence warnings.")
+            body.append("**GP fitting in seven continuous settings.** With 2, 3 or 7 covariates, GP KCI rejected "
+                        "3.25–6.75% of 400 null draws per setting. Some sample sizes reused observations. "
+                        "On the sign-switching copula at n = 288 and d = 7, GP and empirical KCI had native "
+                        "Type I error of 3.25% and 27.25%, with power of 93.0% and 49.5%. Independent calibration "
+                        "gave both 4.25% Type I error. Power was 93.5% versus 10.0%, a paired difference of "
+                        "83.5 points [76.5, 90.0]. Median warm calls took 10.03 s and 47 ms. All 1,200 GP calls "
+                        "returned p-values, with convergence warnings on 318. "
+                        "[Rates](../../results/sensitivity/rates.csv) · [Costs](../../results/sensitivity/resources.csv)")
+            body.append("Calibrated GP power was 5.0% and 4.0% on two tail alternatives at d = 3. "
+                        "In a [separate linear pilot](../../results/kci-dimension/gp.csv) GP rejected 36 of 58 "
+                        "completed nulls at d = 20 (two timeouts) and 60 of 60 at d = 50.")
         if method in paired:
             rates = paired[method]
+            source = "sign-defaults" if method in SIGN_DEFAULTS else "sign-dimensions"
             dimensions = sorted({d for d, _ in rates})
             body.append(f"**Paired linear nulls.** The observed range of native Type I error was "
                         f"{rate_range(rates.values(), 2)} across both signs and five conditioning dimensions. "
                         "This separate study used 2,000 pairs of datasets at n = 256 per dimension. "
                         "[Compare configurations](README.md#linear-nulls-under-both-signs) · "
-                        "[Counts and intervals](../../results/sign-dimensions/rates.csv)")
+                        f"[Counts and intervals](../../results/{source}/rates.csv)")
             body.append(md_table(["Design", *(f"d = {d}" for d in dimensions)],
                                  [[label, *(f"{rates[d, i]:.2%}" for d in dimensions)]
                                   for i, label in enumerate(("Near cancellation", "Reinforcement"))]))
@@ -857,7 +900,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
             notes = omission_notes(stability[method, kind] for kind in scopes)
             if notes:
                 body.append("**Power by design.** " + notes)
-        else:
+        elif method != "kci_causal_learn_gp":
             body.append("The rating sources have no comparable rows for this configuration.")
         if resources[method]:
             body.append("**Measured time and memory.** " + " · ".join(resources[method]))

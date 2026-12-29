@@ -1,0 +1,11 @@
+dz,method,scheduled,complete_pairs,cancellation,reinforcement,in_band_then_above_10,left_only,right_only,diff,diff_lo,diff_hi,discordance_upper
+2,gfcm_author,2000,2000,0.08,0.079,False,2,4,-0.001,-0.0035,0.0015,
+2,ffci_tetrad,2000,2000,0.059,0.062,False,78,72,0.003,-0.009,0.015,
+3,gfcm_author,2000,2000,0.0985,0.099,False,8,7,0.0005,-0.0035,0.004012499999999932,
+3,ffci_tetrad,2000,2000,0.062,0.0605,False,76,79,-0.0015,-0.014,0.011,
+20,gfcm_author,2000,2000,0.1925,0.209,False,134,101,0.0165,0.0015,0.0325,
+20,ffci_tetrad,2000,2000,0.082,0.177,False,247,57,0.095,0.079,0.112,
+50,gfcm_author,2000,2000,0.1265,0.1275,False,36,34,0.001,-0.0075,0.009,
+50,ffci_tetrad,2000,2000,0.089,0.567,False,1005,49,0.478,0.4529875,0.5005124999999999,
+100,gfcm_author,2000,2000,0.13,0.132,False,74,70,0.002,-0.01,0.0135,
+100,ffci_tetrad,2000,2000,0.092,0.711,False,1281,43,0.619,0.595,0.6420125,

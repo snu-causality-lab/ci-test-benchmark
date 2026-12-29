@@ -1,0 +1,10 @@
+low,high,above,eligible,matches,configurations
+0.025,0.075,0.075,22,6,balanced_wide_1_gamma cl_median_xy gcm_krr
+0.025,0.075,0.1,22,3,balanced_wide_1_gamma
+0.025,0.075,0.15,22,2,balanced_wide_1_gamma
+0.02,0.08,0.075,25,9,balanced_wide_1_gamma cl_median_xy gcm_krr gcm_linear gfcm_author kci_causal_learn
+0.02,0.08,0.1,25,4,balanced_wide_1_gamma kci_causal_learn
+0.02,0.08,0.15,25,2,balanced_wide_1_gamma
+0.01,0.09,0.075,28,12,balanced_wide_1_gamma cl_median_xy ffci_tetrad gcm_krr gcm_linear gfcm_author kci_causal_learn
+0.01,0.09,0.1,28,6,balanced_wide_1_gamma ffci_tetrad kci_causal_learn
+0.01,0.09,0.15,28,4,balanced_wide_1_gamma ffci_tetrad

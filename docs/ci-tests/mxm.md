@@ -18,6 +18,8 @@ Try this model-based comparison for nominal or ordinal endpoints when the native
 
 **Tuning.** One MEHRA replay succeeded after raising the multinomial weight cap from 1,000 to 5,000. This tested feasibility on one query, and coverage of fitting choices remains limited.
 
+**Small mixed networks.** At n = 100 and 250, MXM MM recovered more true edges than GFCM on SANGIOVESE and MEHRA. On MEHRA, MXM MM rejected 10.6% of completed fixed null queries at both sizes. At n = 2,000 it completed only 18 of 48 searches there. [Recall, null rejection and completion](../../results/networks/by-size/README.md#what-changed-on-these-mixed-networks)
+
 ## Results by configuration and input type
 
 The tables cover the earlier standalone simulations and external network queries. The historical size symbol summarizes eligible null settings at 5%. The median power, difference in percentage points from the matched family median, repeat percentages and omissions use the original ratings. [Individual rates and completion counts](evidence.csv)

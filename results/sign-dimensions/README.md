@@ -8,6 +8,8 @@
 
 [Rebuild the figure](../../extension/plot_sign_dimensions.py) with `python -m extension.plot_sign_dimensions "$work/rates.svg"`.
 
+The [expanded comparison](../sign-defaults/README.md) adds default GFCM and FFCI at all five dimensions. [GP KCI](../gp-sign/README.md) uses the same three-covariate pairs.
+
 ## Reinforcement minus near cancellation
 
 Each entry is a difference in native null rejection rates in percentage points at nominal 5%. The two active covariates are always present. The other columns are independent standard normal draws. Each configuration used 2,000 pairs of datasets with 256 observations.

@@ -23,8 +23,7 @@ SIGNS = ("cancellation", "reinforcement")
 RESULTS = Path(__file__).resolve().parents[1] / "results/sign-dimensions"
 
 
-def render(path):
-    cells = {}
+def add_rates(path, cells):
     with path.open(newline="") as f:
         for row in csv.DictReader(f):
             key = row["method"], int(row["dz"]), row["design"]
@@ -33,13 +32,22 @@ def render(path):
                     or row["scheduled"] != "2000" or row["completed"] != "2000"):
                 raise ValueError("Invalid or incomplete rate")
             cells[key] = p
-    if set(cells) != set(product(LABELS, DIMS, SIGNS)):
+
+
+def render(path, defaults=None):
+    cells, labels = {}, LABELS.copy()
+    add_rates(path, cells)
+    if defaults is not None:
+        labels.update(gfcm_author="GFCM", ffci_tetrad="FFCI")
+        add_rates(defaults, cells)
+    if set(cells) != set(product(labels, DIMS, SIGNS)):
         raise ValueError("Unexpected grid")
 
-    result = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 432" role="img">',
+    height = 180 + 36 * len(labels)
+    result = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 {height}" role="img">',
               '<title>Native Type I error for each sign and conditioning dimension</title>',
               '<desc>Each pair shows near cancellation on the left and reinforcement on the right.</desc>',
-              '<rect width="1090" height="432" fill="white"/>',
+              f'<rect width="1090" height="{height}" fill="white"/>',
               '<g font-family="Arial,Helvetica,sans-serif" font-variant-numeric="tabular-nums">']
 
     def text(x, y, label, size=16, color="#162c44", weight=400, anchor="middle"):
@@ -58,7 +66,7 @@ def render(path):
         text(x + 81, 92, f"d = {dim}", weight=700)
         for side, name in enumerate(("Cancel", "Reinforce")):
             text(x + 40 + side * 82, 114, name, 14, "#47637d")
-    for i, (method, label) in enumerate(LABELS.items()):
+    for i, (method, label) in enumerate(labels.items()):
         y = 124 + i * 36
         text(20, y + 22, label, anchor="start")
         for j, (dim, design) in enumerate(product(DIMS, SIGNS)):
@@ -67,17 +75,19 @@ def render(path):
             fill, ink = value_color(p)
             box(x, y, 80, 32, fill)
             text(x + 40, y + 22, f"{p:.2%}", 16, ink, 600)
-    text(20, 408, "Observed rejection", 15, "#47637d", anchor="start")
+    text(20, height - 24, "Observed rejection", 15, "#47637d", anchor="start")
     for i, (label, fill, ink) in enumerate(CATEGORIES):
         x = 227 + 170 * i
-        box(x, 387, 162, 31, fill)
-        text(x + 81, 408, label, 15, ink)
+        box(x, height - 45, 162, 31, fill)
+        text(x + 81, height - 24, label, 15, ink)
     return "\n".join([*result, "</g></svg>", ""])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="a new SVG file")
+    parser.add_argument("--defaults", action="store_true", help="include the two additional default tests")
     args = parser.parse_args()
     with args.output.open("x") as f:
-        f.write(render(RESULTS / "rates.csv"))
+        more = RESULTS.parent / "sign-defaults/rates.csv" if args.defaults else None
+        f.write(render(RESULTS / "rates.csv", more))

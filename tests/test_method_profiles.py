@@ -148,7 +148,7 @@ def test_guide_separates_matched_rates_from_historical_ratings():
     designs = [line for line in (continuous + other).splitlines() if line.startswith("| ") and "%" in line]
     assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80 + 8 + 6 + 3
     split_rates = [line for line in paired.splitlines() if line.startswith("| ") and "%" in line]
-    assert len(split_rates) == 7 and all(line.count("%") == 10 for line in split_rates)
+    assert len(split_rates) == 9 and all(line.count("%") == 10 for line in split_rates)
     assert "8.80% / 8.60% | 12.40% / 12.95%" in paired and "11.03%–13.92%" in paired
     assert "4.55% / 57.40%" in paired and "0.65% / 7.15%" in paired
     assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% | 1.25% | 10.0% |" in shared
@@ -179,7 +179,11 @@ def test_sign_ranges_are_configuration_specific():
     guide = (GUIDE / "README.md").read_text(encoding="utf-8")
     table = guide.split("## Compare configurations")[1].split("## Historical power grades")[0]
     paired = [line for line in table.splitlines() if "[Paired " in line]
-    assert len(paired) == 5
+    assert len(paired) == 7
+    for name in ("gfcm", "ffci"):
+        text = (GUIDE / f"{name}.md").read_text()
+        assert text.count("**Paired linear nulls.**") == 1
+        assert "results/sign-defaults/rates.csv" in text
     spans = {"fisher-z": "4.90–5.40%", "gcm-linear": "5.15–13.10%", "gcm-krr": "5.85–14.65%",
              "rcot-causal-learn": "6.10–48.55%", "kci-causal-learn": "0.65–20.05%"}
     for key, span in spans.items():
@@ -188,6 +192,8 @@ def test_sign_ranges_are_configuration_specific():
     assert "57.40%" not in table
     kci = (GUIDE / "kci.md").read_text(encoding="utf-8")
     assert kci.count("**Paired linear nulls.**") == 1
+    assert "Sensitivity 3.25–6.75%" in table and "5.20% / 4.75%" in table
+    assert "93.5% versus 10.0%" in kci and "36 of 58" in kci
     assert "| Near cancellation | 8.80% | 12.40% | 19.40% | 7.65% | 0.65% |" in kci
     assert "| Reinforcement | 8.60% | 12.95% | 20.05% | 10.80% | 7.15% |" in kci
     rcot = (GUIDE / "rcot.md").read_text(encoding="utf-8")

@@ -16,11 +16,17 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 | Kernel ridge GCM | 5.85% | 5.95% | 9.20% | 14.65% |
 | RCoT | 10.85% | 10.75% | 20.40% | 48.55% |
 | Empirical causal-learn KCI | 12.40% | 12.95% | 0.65% | 7.15% |
+| GFCM | 9.85% | 9.90% | 13.00% | 13.20% |
+| FFCI | 6.20% | 6.05% | 9.20% | 71.10% |
 | Causal-learn KCI, median XY | 11.45% | 10.65% | 0.40% | 2.90% |
 
-**A small change can still mean high error.** At two or three covariates, no sign change exceeded 0.80 percentage points in absolute value. Yet with three covariates, empirical KCI and RCoT both rejected more than 10% of nulls under either sign. The [full comparison](docs/ci-tests/README.md#linear-nulls-under-both-signs) holds the two active covariates fixed and adds irrelevant columns.
+**A tuning caution.** In [3 of 45 comparisons](results/paired-screen/README.md), near cancellation gave 2.5–7.5% rejection and reinforcement gave more than 10%. All three came from the same benchmark KCI configuration at 20, 50 and 100 covariates. The largest increase, 61.90 points for [Tetrad FFCI](results/sign-defaults/README.md), started at 9.20%, already outside the range.
 
-**How we chose the example.** The balanced configuration [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among [six settings](results/kci-screen/README.md) that rejected 2.5–7.5% of the earlier nulls. All six used our dense implementation with ridge 1, three kernel choices and two null approximations. The causal-learn rows are separate implementations. This six-setting result applies only to our own KCI variants. [Planned check of GFCM and FFCI defaults](docs/sign-defaults-plan.md)
+**A small change can still mean high error.** Among the seven configurations in the [first comparison](results/sign-dimensions/README.md), no change exceeded 0.80 percentage points at two or three covariates. Yet with three covariates, empirical KCI and RCoT both rejected more than 10% of nulls under either sign. The [full comparison](docs/ci-tests/README.md#linear-nulls-under-both-signs) holds the two active covariates fixed and adds irrelevant columns.
+
+**For occasional low-dimensional queries.** At three covariates [GP-fitted causal-learn KCI](results/gp-sign/README.md) rejected 5.20% and 4.75% on the same draws. It took about 3.4 seconds per call at the median, versus 46 ms for empirical KCI in a separate run. GP fits gave convergence warnings on 2,072 of 4,000 calls. This follow-up covers only one dimension.
+
+**How we chose the example.** The balanced configuration [stood out after 12 rejections in 240 nulls](docs/kci-replication-plan.md). It showed the largest change among [six settings](results/kci-screen/README.md) that rejected 2.5–7.5% of the earlier nulls. All six used our dense implementation with ridge 1, three kernel choices and two null approximations. This ridge is 1,000 times the [registered dense median KCI](docs/ci-tests/kci.md#kci-rbf-median) value of .001. Both refer to the unnormalized Gram matrix. The kernel choices also differ. The causal-learn rows use separate implementations.
 
 **What about conservative settings?** We also tested all 16 below that range. For [15 of the combined 22](results/kci-conservative/README.md), the upper endpoints of the pointwise 95% Wilson intervals were at most 7.5% under both signs. Twelve had at most 0.30% power in either design. Median XY had 25.10% and 61.55% power at innovation correlation +3/16. Its null rejection exceeded 20% in two earlier designs with 20 covariates.
 
@@ -48,7 +54,7 @@ Two controlled comparisons show why the configuration matters. In a sign-switchi
 
 The left and right entries use the same noise and conditioning variables. Each additional column of Z is independent of the endpoints. The [original 100-covariate study](results/kci-controls/README.md) also includes a control that ignores Z.
 
-[![Native Type I error under cancellation and reinforcement for seven tests with 2, 3, 20, 50 and 100 conditioning variables](results/sign-dimensions/rates.svg)](results/sign-dimensions/README.md)
+[![Native Type I error under cancellation and reinforcement for nine tests with 2, 3, 20, 50 and 100 conditioning variables](results/sign-defaults/rates.svg)](results/sign-defaults/README.md)
 
 **How repeatable was tuning?** In a separate analysis of the earlier 40-setting grid, the rule repeated its original choice in 54.40% of resamples for the curved model with 100 covariates. No candidate qualified in 7.45%. Including the prescribed fallback, mean null rejection reached 15.49%. [How selection and evaluation varied](results/kci-controls/README.md#how-often-did-tuning-choose-the-same-setting)
 
@@ -81,6 +87,8 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 **Collider decisions tell a different story.** On KCI's estimated skeletons, calling every candidate a collider already gave mean F1 of .337. The first separating set raised it to .377. On [369 triples where all six original methods got the local skeleton right](results/collider-baselines/README.md), KCI correctly classified 48.2%, kernel ridge GCM 54.7% and declaring no colliders 62.6%. Balanced accuracy was 58.4%, 63.0% and 50.0%, respectively. This intersection covered only 9.2% of the true unshielded triples. [Precision and recall under majority voting](results/collider-rules/README.md)
 
+**When did pilot searches help?** Compared with fixed tests by data type, selecting by PC-Stable F1 on two peer networks gained 1.34 / 1.20 points across 45 cells. [Four cells](results/networks/by-size/README.md) accounted for more than the full gain. At n = 100 and 250 on SANGIOVESE and MEHRA the pilot picked MXM MM over GFCM. In the other 41 cells it averaged −0.51 / −0.58. At n ≥ 500 even the direction depended on the mixed comparator. Pilot training took 10.5 times the summed worker time of peer queries in the primary split.
+
 **How much does the query set matter?** On HEALTHCARE, the mixed-data comparator GFCM had the highest adjacency F1 in nine of ten evaluation cells. The original 16 labeled queries often selected another test. On MEHRA the same comparator trailed the best observed test by 12.87 and 15.07 points on average. The [nine-network comparison](results/networks/regret/README.md) reports each rule’s shortfall and resamples queries as well as simulated draws. Entries show mean adjacency F1 differences from the default, in points on a 0–100 scale. Each pair reverses the training and evaluation halves.
 
 | Training data for fixed queries | All nine targets | HEALTHCARE alone | Other eight targets |
@@ -106,7 +114,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.8.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.8.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.9.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.9.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

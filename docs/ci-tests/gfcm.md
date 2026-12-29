@@ -18,7 +18,7 @@ Try GFCM when a mixed query may involve conditional scale or category-probabilit
 
 **Tuning.** The GFCM benchmark arm fixes the published settings. The FFCI residualization and calibration replay does not vary the GFCM defaults.
 
-**Planned comparison.** [Paired cancellation and reinforcement](../sign-defaults-plan.md) at 2, 3, 20, 50 and 100 covariates.
+**Small mixed networks.** At n = 100 and 250, MXM MM recovered more true edges than GFCM on SANGIOVESE and MEHRA. On MEHRA, MXM MM rejected 10.6% of completed fixed null queries at both sizes. At n = 2,000 it completed only 18 of 48 searches there. [Recall, null rejection and completion](../../results/networks/by-size/README.md#what-changed-on-these-mixed-networks)
 
 ## Results by configuration and input type
 
@@ -41,6 +41,13 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 Published unified_test defaults: five-fold spline nuisance fit, rank-transformed Z, absolute scale residuals, quantiles .1/.5/.9, chi-square block calibration and p3 combination. declared column types and per-query seed.
 
 **Original shared panel with 240 nulls per setting.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+**Paired linear nulls.** The observed range of native Type I error was 7.90–20.90% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-defaults/rates.csv)
+
+| Design | d = 2 | d = 3 | d = 20 | d = 50 | d = 100 |
+| --- | --- | --- | --- | --- | --- |
+| Near cancellation | 8.00% | 9.85% | 19.25% | 12.65% | 13.00% |
+| Reinforcement | 7.90% | 9.90% | 20.90% | 12.75% | 13.20% |
 
 Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 

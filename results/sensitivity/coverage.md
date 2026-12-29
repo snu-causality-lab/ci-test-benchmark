@@ -2,7 +2,7 @@
 
 The [25 method pages](../../docs/ci-tests/README.md#compare-configurations) cover 38 configurations. **Five methods share a four-setting study.** Four other pages describe narrower checks. Thirteen have no controlled comparison of tuning choices here. Three use a fixed procedure with no user tuning in this benchmark. Some studies cover only one implementation on a page.
 
-The [shared-parent experiment](../shared-parent/README.md) repeats all five grids with a common nonlinear cause. It uses separate null splits for calibration and evaluation and reports power against positive and negative conditional correlations.
+The [shared-parent experiment](../shared-parent/README.md) repeats all five grids with a common nonlinear cause. It uses separate null splits for calibration and evaluation and reports power against positive and negative conditional correlations. The [direct-effect comparison](../shared-parent/direct/README.md) changes the dependence between X and Y on the same draws. For graph search, compare [ten configurations](../frequency/settings/README.md) and [new graphs with monotone effects](../frequency/monotone/README.md).
 
 ## The same four designs
 

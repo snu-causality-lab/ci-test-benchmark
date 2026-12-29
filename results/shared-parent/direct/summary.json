@@ -1,0 +1,32 @@
+{
+  "analysis": "fe847b5118a46e6a8b9d966e3fce4bc3183093fcb2d59653f727640341797ae4",
+  "archive_sha256": "bd81726eae819b7633ca96e907c92eb18b5aa21d56109cbe3531f31414f29234",
+  "bootstrap": 2000,
+  "calls": 24000,
+  "checks": {
+    "independent": 4,
+    "repeat": 44
+  },
+  "dependencies": {
+    "extension.gp_parent_summary": "3d6fbc9d3b1024f8988b477e769928e918f8eefcd3b13feec6af1d9976a6a597",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.shared_parent_scores": "5fd24dd18d0c60b688dfacdde83e61c289b396c1a2148f9b995f636020be7be6",
+    "extension.shared_parent_summary": "f8ea43dbec4515fc6a752dfca0e4c2649c8b92712497bdfc080cd95eca457e12"
+  },
+  "failures": {},
+  "inputs": {
+    "gp-parent-v2.14.0.tar.gz": "5784489a840a7ef25f6fd0d99caf346c8c7aa11839d4fbdb0e8be79eb04437c1",
+    "shared-parent-v2.13.0.tar.gz": "13c213a1af01e439bac76b10154c494e9e0db215be087715b50029207741256f"
+  },
+  "previous_rates": 144,
+  "source": "a47fa7245733503fb1e0c01021264c5ff14b0a93d2790d031fa766fb818f5cfa",
+  "tables": {
+    "contrasts.csv": "683a4ac69789120df2a531380263ee4c351847d49d89f11772f69c6a0c07244b",
+    "costs.csv": "0874ed1e2dc01ff9b11d890350a24a5fb5768924637233f8ec9129a057ac2908",
+    "rates.csv": "06047477a25dbeae7418cb5dffcd7aacdb021a248f9e9769c8be37885553b36a"
+  },
+  "warnings": {
+    "ConvergenceWarning": 1057,
+    "DeprecationWarning": 64000
+  }
+}

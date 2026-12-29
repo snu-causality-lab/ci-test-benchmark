@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Replay the alternative mechanisms](replay-mechanisms.sh) using [fresh signs](fresh_sign.py), [direct effects](direct_parent.py), [monotone graphs](monotone_graph.py) and [CPDAG comparisons](settings_orientation.py).
+
 [Replay fixed-query selection](replay-selector.sh) across ten configurations with the [archived marginal controls](graph_marginal.py), [additional training and direct-edge queries](graph_selector.py), [data checks](graph_selector_summary.py) and [resampled choices](graph_selector_scores.py).
 
 [Reproduce the calibration and selection comparisons](../docs/diagnostics-replay.md#additional-comparisons) · [Render the typed comparison](typed_tables.py)

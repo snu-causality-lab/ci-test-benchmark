@@ -4,6 +4,10 @@
 
 | Question | Evidence |
 | --- | --- |
+| How does power depend on the kind of alternative? | [Direct effects and correlated innovations across 24 settings](shared-parent/direct/README.md) |
+| Does the large sign effect replicate on new samples? | [Kernel ridge GCM and Fisher Z with 50 covariates](paired-grid/cv/fresh/README.md) |
+| Does selection work on new graphs with monotone effects? | [Ten fixed configurations on 72 new DAGs](frequency/monotone/README.md) |
+| Do the adjacency results extend to CPDAGs? | [SHD differences for ten settings and two tie priorities](frequency/settings/orientation/README.md) |
 | How did GP KCI and kernel ridge GCM compare on the same nonlinear cause? | [Native error, power differences by sign and GP warnings](shared-parent/gp/README.md) |
 | Do both endpoints share a nonlinear parent? | [Native rejection, calibrated power by direction and 23 settings](shared-parent/README.md) |
 | Do graph results reflect adjustment errors? | [Fixed nulls by order and shared parents](frequency/nulls/README.md) · [Cross-validated GCM in PC-Stable](frequency/cv/README.md) |

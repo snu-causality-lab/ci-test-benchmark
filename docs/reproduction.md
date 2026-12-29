@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the alternative mechanisms](#replay-the-alternative-mechanisms), fresh sign replication and expanded CPDAG comparison with v2.17.0 and earlier trials.
+
 [Replay training on fixed queries](#replay-the-ten-setting-selection) with v2.16.0 and six earlier archives.
 
 [Replay the six graph settings, network controls and orientation analysis](#replay-graph-settings-and-network-controls) from v2.15.0 and four earlier archives.
@@ -36,6 +38,16 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay the alternative mechanisms
+
+From the repository root, use the [recorded Linux environment](#install-the-recorded-backends). The [script](../extension/replay-mechanisms.sh) checks 11 archives and regenerates 20 CSV and JSON files. Supply an existing archive directory as the optional third argument for offline replay.
+
+```bash
+bash extension/replay-mechanisms.sh "$ci_python" "$PWD/.runs/mechanisms-replay"
+```
+
+[Release checksums](../results/frequency/monotone/SHA256SUMS) · [Fresh signs](../results/paired-grid/cv/fresh/README.md) · [Common-parent alternatives](../results/shared-parent/direct/README.md) · [Monotone graphs](../results/frequency/monotone/README.md) · [CPDAG comparisons](../results/frequency/settings/orientation/README.md)
 
 ## Replay the ten-setting selection
 

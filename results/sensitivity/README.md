@@ -1,6 +1,6 @@
 # How much do CI test settings matter?
 
-[Which settings have we varied?](coverage.md) compares five four-setting grids on the same designs and lists the remaining methods by coverage. The [shared-parent study](../shared-parent/README.md) repeats those grids with positive and negative residual associations.
+[Which settings have we varied?](coverage.md) compares five four-setting grids on the same designs and lists the remaining methods by coverage. The [shared-parent study](../shared-parent/README.md) repeats those grids with positive and negative residual associations. Compare the [same configurations with nonlinear direct effects](../shared-parent/direct/README.md), including all four settings of RCIT, RCoT, local KDE CRT, kernel ridge GCM and KCI.
 
 For conditioning sets with up to 100 variables, see the [KCI dimension study](../kci-dimension/README.md), including the ridge penalty, Gamma and spectral null distributions, the GP pilot and a replication on fresh samples.
 

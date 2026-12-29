@@ -986,8 +986,16 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         body.insert(body.index("## Results by configuration and input type"),
                     "**Shared nonlinear parent.** Compare [native Type I error and power in both directions]"
                     "(../../results/shared-parent/README.md) for four settings on the same samples. "
-                    "Check the attained null rejection after calibration. The [tuning overview]"
+                    "Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) "
+                    "on the same covariates. Check the attained null rejection after calibration. The [tuning overview]"
                     "(../../results/sensitivity/coverage.md) covers four other designs.")
+    if profile["slug"] in ("rcit", "rcot", "kci", "gcm"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Settings in graph search.** Compare [direct edge recall and fixed nulls]"
+                    "(../../results/frequency/selector/README.md), [orientation errors]"
+                    "(../../results/frequency/settings/orientation/README.md) and "
+                    "[new monotone graphs](../../results/frequency/monotone/README.md). "
+                    "The RCIT and RCoT comparisons use 25 and 100 conditioning features.")
     if profile["slug"] in ("kci", "gcm"):
         body.insert(body.index("## Results by configuration and input type"),
                     "**PC-Stable on nonmonotone additive equations.** The [paired searches]"

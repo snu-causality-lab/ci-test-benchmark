@@ -18,7 +18,9 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 **Tuning.** At n = 288 with seven conditioners, changing KRR ridge from 0.001 to 0.01 moved native Type I error from 8.5% to 91.25% in the copula design. The OLS configuration has no ridge or bandwidth.
 
-**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
+**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) on the same covariates. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
+
+**Settings in graph search.** Compare [direct edge recall and fixed nulls](../../results/frequency/selector/README.md), [orientation errors](../../results/frequency/settings/orientation/README.md) and [new monotone graphs](../../results/frequency/monotone/README.md). The RCIT and RCoT comparisons use 25 and 100 conditioning features.
 
 **PC-Stable on nonmonotone additive equations.** The [paired searches](../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) at the same search threshold and parent function. At n = 256 and frequency .4, [changing KCI configuration](../../results/frequency/balanced/README.md) changed the sign of the difference at α = .10. Check [fixed nulls by conditioning order](../../results/frequency/nulls/README.md) and [penalty selection in PC-Stable](../../results/frequency/cv/README.md). The [collider comparison](../../results/collider-baselines/README.md) addresses a separate decision.
 

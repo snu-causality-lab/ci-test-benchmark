@@ -2,7 +2,32 @@
 
 Use this benchmark to diagnose failures in conditional independence (CI) tests. Compare Type I error, power, completion, time and memory on shared continuous, categorical and mixed data. Check how test choices affect PC-Stable and FCI separately. The fitted-network experiments did not establish a reliable rule for choosing a test on a new network.
 
-[Compare native error rates](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Tuning coverage](results/sensitivity/coverage.md) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Find evidence by data type](docs/methods.md#choose-a-ci-test) · [Causal discovery](#causal-discovery-and-test-selection) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
+[Compare native error rates](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Tuning coverage](#which-hyperparameters-did-we-vary) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Find evidence by data type](docs/methods.md#choose-a-ci-test) · [Causal discovery](#causal-discovery-and-test-selection) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
+
+## Results at a glance
+
+[![Selected typed-suite scenarios showing Type I error at nominal 5%, Type I error after calibration, and power after calibration](docs/figures/typed-overview.png)](docs/figures/typed-mixed.png)
+
+The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
+
+## Find results for your data
+
+[Add your own CI test](docs/add-a-test.md) · [Replay the paired nulls and graph searches](docs/reproduction.md#replay-paired-nulls-and-graph-searches) · [Earlier trials](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
+
+For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
+
+| Inputs or priority | Where to look |
+| --- | --- |
+| Correlated errors or a nonlinear direct effect | [Compare power on the same draws](#when-both-endpoints-share-a-nonlinear-parent) |
+| PC-Stable and FCI | [Fixed queries and new monotone graphs](results/frequency/monotone/README.md) · [Orientation errors](results/frequency/settings/orientation/README.md) · [FCI on two latent structures](results/discovery/README.md) |
+| Binary data and sparse strata | [Stratified G² with two null references, DG LRT and GFCM](results/binary-sign/README.md) |
+| Many conditioning variables or weak dependence | [Which settings kept both upper limits below 10%?](results/high-dimensional/README.md) · [17 cases, local alternatives and semi-synthetic data](results/challenge-v2/README.md) |
+| Tuning under a time limit or running many queries | [Five tuning grids and throughput at 10,000 and 50,000 observations](results/budget-scale/README.md) |
+| Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
+| Continuous with nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
+| Categorical | [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
+| Mixed or ordinal | [Choose by the types of X, Y, and the conditioning variables](docs/methods.md#mixed-data) · [Type I error and power](results/typed-mixed/accuracy/README.md) |
+| Runtime, memory, or hyperparameters | [Single-CPU profiles](results/README.md#time-and-memory) · [Sensitivity to kernel width, feature count, and ridge](results/sensitivity/README.md) |
 
 ## Can a 5% rejection rate hide poor adjustment?
 
@@ -10,7 +35,12 @@ Use this benchmark to diagnose failures in conditional independence (CI) tests. 
 
 For each endpoint, [five-fold cross-validation](results/paired-grid/cv/README.md) chose the penalty by prediction error. The simultaneous 95% intervals were 3.93–6.59% and 15.93–20.53%, adjusted across six rates. Fisher Z rejected 4.95% under both signs on the same 2,000 pairs of samples at n = 256. A rate near 5% when the two effects nearly cancel gives limited evidence of adjustment.
 
+**The increase repeated on [2,000 new pairs with new folds](results/paired-grid/cv/fresh/README.md).** At 50 covariates, rejection rose from 5.35% to 17.15%, a paired change of 11.8 percentage points [95% interval 10.3, 13.4]. Fisher Z rejected 4.70% under each sign. We chose this dimension after seeing the original result and fixed the replication before drawing the new samples.
+
 [![Native null rejection in near-cancellation and reinforcement designs for eight configurations, including fixed and cross-validated penalties, at 20, 50 and 100 covariates](results/paired-grid/cv/transfer.svg)](results/paired-grid/cv/README.md)
+
+<details>
+<summary>What happens when the penalty, regression model or sample size changes?</summary>
 
 **A penalty selected at one dimension can behave differently at another.** In a [separate development study](results/equal-tuning/selection.csv), the rule selected .01 with 20 covariates and .001 with 50 or 100. At 100, the selected .001 gave 9.20% and 14.65%. Transferring .01 from 20 gave [5.20% and 77.75%](results/paired-grid/README.md). These are fixed penalties on the evaluation samples.
 
@@ -19,6 +49,8 @@ For each endpoint, [five-fold cross-validation](results/paired-grid/cv/README.md
 **Changing the regression model mattered more here.** At 100 covariates, [tuning the Gaussian width as well](results/paired-grid/model/README.md) reduced the reinforcement rate from 39.40% to 34.35%. Including lasso in the candidate set reduced it to 8.05% (simultaneous 95% interval 6.34–10.03%). These sparse linear equations favor lasso. The large error of one kernel ridge setting does not characterize GCM in general.
 
 **More data helped some settings.** At 50 covariates, [increasing n from 256 to 1,024](results/paired-grid/size/README.md) lowered rejection under reinforcement from 8.45% to 6.35% with penalty .001. With .01 it rose from 48.75% to 96.55%. We tested only fixed penalties at the larger size.
+
+</details>
 
 <details>
 <summary>Read all plotted values and check what the examples cover</summary>
@@ -61,54 +93,56 @@ The GCM ordering depends on the OLS scale. A [degrees-of-freedom diagnostic](res
 
 </details>
 
-## Results at a glance
+## When both endpoints share a nonlinear parent
 
-[![Selected typed-suite scenarios showing Type I error at nominal 5%, Type I error after calibration, and power after calibration](docs/figures/typed-overview.png)](docs/figures/typed-mixed.png)
+**Which dependence do you need to detect?** With a common nonlinear cause, the [correlation alternatives](results/shared-parent/README.md) link the two innovations at ρ = ±.20. The [direct alternatives](results/shared-parent/direct/README.md) instead add a sine and cosine of X to the equation for Y with coefficient β = ±.55. Both use n = 256, three covariates and frequency 1.6. The alternatives differ in signal strength as well as shape.
 
-The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
+All four power columns use the same independent null calibration for each setting. Rates are percentages. The CPU column gives median milliseconds per evaluation null on one logical CPU. GP nulls ran in a separate batch.
 
-### When both endpoints share a nonlinear parent
+| Method and setting | Native Type I | Calibrated Type I | Corr. +.20 | Corr. −.20 | Direct +.55 | Direct −.55 | CPU (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| RCIT, 25 features | 9.1 | 6.3 | 68.2 | 32.2 | 83.4 | 66.6 | 17.12 |
+| RCIT, 50 features | 7.8 | 5.5 | 59.6 | 48.8 | 78.8 | 75.6 | 17.85 |
+| RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 | 72.2 | 69.2 | 20.27 |
+| RCIT, 200 features | 12.5 | 5.7 | 43.6 | 41.6 | 69.0 | 63.6 | 31.45 |
+| RCoT, 25 features | 10.0 | 6.0 | 69.8 | 36.8 | 84.8 | 74.6 | 17.06 |
+| RCoT, 50 features | 7.6 | 6.7 | 62.4 | 55.2 | 80.2 | 83.6 | 17.71 |
+| RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 | 70.2 | 72.8 | 20.20 |
+| RCoT, 200 features | 11.7 | 3.8 | 44.4 | 36.0 | 63.8 | 62.4 | 31.33 |
+| Kernel ridge GCM, .0001 | 6.0 | 5.8 | 87.6 | 84.0 | 45.4 | 36.6 | 3.50 |
+| Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 | 57.2 | 23.0 | 3.44 |
+| Kernel ridge GCM, .01 | 40.7 | 5.4 | 91.2 | 1.0 | 63.4 | 0.2 | 3.46 |
+| Kernel ridge GCM, .1 | 91.7 | 5.7 | 85.0 | 0.0 | 68.2 | 0.0 | 3.43 |
+| Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 | 53.6 | 18.2 | 22.99 |
+| Local KDE CRT, exponent .3 | 42.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 27.61 |
+| Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 29.10 |
+| Local KDE CRT, exponent .7 | 54.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 28.96 |
+| Local KDE CRT, exponent .9 | 60.5 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 29.93 |
+| KCI, empirical | 14.5 | 6.1 | 50.4 | 44.6 | 90.8 | 87.8 | 74.33 |
+| KCI, median on all kernels | 7.1 | 5.6 | 78.0 | 66.8 | 83.8 | 81.4 | 75.13 |
+| KCI, median on (X, 0.5Z) and Y | 11.6 | 5.6 | 56.6 | 54.4 | 56.6 | 62.0 | 52.39 |
+| KCI, median on Z | 8.4 | 5.5 | 73.8 | 53.8 | 99.4 | 97.8 | 54.48 |
+| KCI, balanced | 67.0 | 5.5 | 74.2 | 0.0 | 91.2 | 0.0 | 16.35 |
+| KCI, GP fit | 5.2 | 6.4 | 73.8 | 65.4 | 99.4 | 99.0 | 2485.21 |
+| Fisher Z, raw | 93.0 | 4.8 | 83.4 | 0.0 | 55.6 | 0.0 | 0.68 |
 
-**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table covers all 24 settings, including the later GP fit. Rates are percentages. Power uses independent null calibration. CPU time is the median per evaluation null on one logical CPU. GP ran in a separate batch.
+**The ordering reversed.** GCM .0001 exceeded median KCI by 9.6 and 17.2 percentage points for correlated innovations. For direct effects it trailed by 38.4 and 44.8 points. [All four paired intervals](results/shared-parent/direct/README.md) exclude zero after correction. The native comparisons had the same signs. At ω = 1.6 in [PC-Stable](results/frequency/selector/README.md), the same two settings gave .563 and .867 in adjacency F1 at α = .05. The graph searches used native p-values and asked different questions.
 
-| Method and setting | Native Type I | Calibrated Type I | Power +.20 | Power −.20 | CPU (ms) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| RCIT, 25 features | 9.1 | 6.3 | 68.2 | 32.2 | 17.12 |
-| RCIT, 50 features | 7.8 | 5.5 | 59.6 | 48.8 | 17.85 |
-| RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 | 20.27 |
-| RCIT, 200 features | 12.5 | 5.7 | 43.6 | 41.6 | 31.45 |
-| RCoT, 25 features | 10.0 | 6.0 | 69.8 | 36.8 | 17.06 |
-| RCoT, 50 features | 7.6 | 6.7 | 62.4 | 55.2 | 17.71 |
-| RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 | 20.20 |
-| RCoT, 200 features | 11.7 | 3.8 | 44.4 | 36.0 | 31.33 |
-| Kernel ridge GCM, .0001 | 6.0 | 5.8 | 87.6 | 84.0 | 3.50 |
-| Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 | 3.44 |
-| Kernel ridge GCM, .01 | 40.7 | 5.4 | 91.2 | 1.0 | 3.46 |
-| Kernel ridge GCM, .1 | 91.7 | 5.7 | 85.0 | 0.0 | 3.43 |
-| Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 | 22.99 |
-| Local KDE CRT, exponent .3 | 42.7 | 0.0 | 0.0 | 0.0 | 27.61 |
-| Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 | 29.10 |
-| Local KDE CRT, exponent .7 | 54.7 | 0.0 | 0.0 | 0.0 | 28.96 |
-| Local KDE CRT, exponent .9 | 60.5 | 0.0 | 0.0 | 0.0 | 29.93 |
-| KCI, empirical | 14.5 | 6.1 | 50.4 | 44.6 | 74.33 |
-| KCI, median on all kernels | 7.1 | 5.6 | 78.0 | 66.8 | 75.13 |
-| KCI, median on (X, 0.5Z) and Y | 11.6 | 5.6 | 56.6 | 54.4 | 52.39 |
-| KCI, median on Z | 8.4 | 5.5 | 73.8 | 53.8 | 54.48 |
-| KCI, balanced | 67.0 | 5.5 | 74.2 | 0.0 | 16.35 |
-| KCI, GP fit | 5.2 | 6.4 | 73.8 | 65.4 | 2485.21 |
-| Fisher Z, raw | 93.0 | 4.8 | 83.4 | 0.0 | 0.68 |
+**How many features?** RCoT with 50 conditioning features had 80.2% and 83.6% calibrated power for direct effects. With 200 features the corresponding rates were 63.8% and 62.4%. Attained Type I error changed from 6.7% to 3.8%. For GCM, increasing the penalty from .0001 to .1 raised native null rejection from 6.0% to 91.7%.
 
-**Do we need a GP fit here?** Median bandwidths on all three KCI kernels gave 78.0% and 66.8% calibrated power. [GP KCI](results/shared-parent/gp/README.md) gave 73.8% and 65.4%, with lower observed native rejection. These point estimates do not establish equivalence. GP fitting raised convergence warnings on 2,416 of 3,000 calls.
+**What did GP fitting change?** [GP KCI](results/shared-parent/gp/README.md) raised convergence warnings on 2,416 of 3,000 earlier calls and on 751 of 1,000 direct-effect calls. For the latter, calibrated power was 99.4% and 99.0%. A median width on Z alone gave 99.4% and 97.8%, with higher native Type I error (8.4% versus 5.2%). These estimates do not establish equivalence.
 
-**GCM also depends on the setting.** With a kernel ridge penalty of .0001, native rejection was 6.0% and calibrated power was 87.6% and 84.0%. With .1, native rejection reached 91.7%. The three larger penalties and the CV rule all gave lower power for negative correlation. The [linear results](results/paired-grid/README.md) also show why the .0001 result should stay specific to this example.
-
-**Read power with the attained Type I error.** The local CRT hit its minimum p-value on 158 of 1,000 reference nulls. Conservative treatment of ties prevented any calibrated rejection. Balanced KCI rejected 55 of 1,000 evaluation nulls after calibration and none of 500 negative alternatives. These are finite counts. Each calibration uses independent simulations from the matching null, which may be unavailable in practice.
+**Read power with the attained Type I error.** The local CRT hit its minimum p-value on 158 of 1,000 reference nulls. Conservative treatment of ties prevented any calibrated rejection. Balanced KCI rejected 55 of 1,000 evaluation nulls after calibration and none of 500 alternatives with ρ = −.20. These are finite counts. Each calibration uses independent simulations from the matching null, which may be unavailable in practice.
 
 **Implementation matters.** The Python RCIT and RCoT ports recorded a warning category on every call. [Replaying all 96,000 calls](results/shared-parent/README.md#random-feature-warnings) reproduced every p-value exactly and showed only deprecation warnings.
 
-[Original 23 settings](results/shared-parent/README.md) · [Rates and intervals](results/shared-parent/rates.csv) · [Paired differences](results/shared-parent/paired.csv)
+[Both alternatives with paired intervals](results/shared-parent/direct/README.md) · [Original 23 settings](results/shared-parent/README.md) · [Rates and intervals](results/shared-parent/rates.csv) · [Paired differences](results/shared-parent/paired.csv)
 
-**Which settings did we vary?** In a [four-setting comparison](results/sensitivity/coverage.md) at n = 160 on a transformed copula null, RCIT rejected 102, 53, 43 and 160 of 160 datasets with 25, 50, 100 and 200 conditioning features. The corresponding RCoT counts were 130, 59, 57 and 160. More features did not consistently improve size. In the same experiment, the local CRT rejected 12–16 datasets across four neighborhood sizes. The overview also lists the settings we left fixed.
+## Which hyperparameters did we vary?
+
+Five methods share the same four-setting design. We varied the kernel ridge penalty for GCM, the number of conditioning features for RCIT and RCoT, the neighborhood size for local KDE CRT and bandwidth rules for KCI. Of [25 method pages](results/sensitivity/coverage.md), four more have narrower checks, 13 lack a controlled tuning comparison and three use fixed procedures here. KCI has an additional 40-setting study. The number of settings affects the chance of finding an extreme result.
+
+In a [four-setting comparison](results/sensitivity/coverage.md) at n = 160 on a transformed copula null, RCIT rejected 102, 53, 43 and 160 of 160 datasets with 25, 50, 100 and 200 conditioning features. The corresponding RCoT counts were 130, 59, 57 and 160. More features did not consistently improve size. In the same experiment, the local CRT rejected 12–16 datasets across four neighborhood sizes. The overview also lists the settings we left fixed.
 
 **Equal tuning budgets in datasets.** When KCI, RCoT and kernel ridge GCM each received [four settings and 320 development datasets](results/equal-tuning/README.md) per design, none of the four settings qualified in 11 of 24 comparisons. With the specified fallback, seven choices had native Type I error between 2.5% and 7.5% on separate evaluation draws.
 
@@ -131,23 +165,6 @@ The [pairs above](results/sign-defaults/README.md) share the same noise and cond
 
 </details>
 
-## Find results for your data
-
-[Add your own CI test](docs/add-a-test.md) · [Replay the paired nulls and graph searches](docs/reproduction.md#replay-paired-nulls-and-graph-searches) · [Earlier trials](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
-
-For continuous endpoints and mixed covariates, see the [comparison at n = 1,000](results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning). For causal discovery, see [nine fitted networks](results/networks/README.md) and [PC-Stable and FCI recovery](results/README.md#causal-discovery).
-
-| Inputs or priority | Where to look |
-| --- | --- |
-| Binary data and sparse strata | [Stratified G² with two null references, DG LRT and GFCM](results/binary-sign/README.md) |
-| Many conditioning variables or weak dependence | [Which settings kept both upper limits below 10%?](results/high-dimensional/README.md) · [17 cases, local alternatives and semi-synthetic data](results/challenge-v2/README.md) |
-| Tuning under a time limit or running many queries | [Five tuning grids and throughput at 10,000 and 50,000 observations](results/budget-scale/README.md) |
-| Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
-| Continuous with nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
-| Categorical | [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
-| Mixed or ordinal | [Choose by the types of X, Y, and the conditioning variables](docs/methods.md#mixed-data) · [Type I error and power](results/typed-mixed/accuracy/README.md) |
-| Runtime, memory, or hyperparameters | [Single-CPU profiles](results/README.md#time-and-memory) · [Sensitivity to kernel width, feature count, and ridge](results/sensitivity/README.md) |
-
 ## Causal discovery and test selection
 
 In this PC-Stable experiment each parent contributes a sine term with frequency ω and a cosine term. Tests use HSIC at order zero and condition on at most three variables. We compare mean adjacency F1 on 48 simulated 20-node graphs. The results concern [these structural equations](results/frequency/README.md).
@@ -155,6 +172,9 @@ In this PC-Stable experiment each parent contributes a sine term with frequency 
 **Orientation is a separate problem.** In [1,336 of 1,344 matched searches](results/frequency/orientation/README.md), the recorded collider decisions required opposite directions on at least one edge. No KCI and GCM pair gave two valid completed partially directed acyclic graphs (CPDAGs) when every decision had to hold. With the final skeleton fixed, [marginal HSIC decisions alone](results/frequency/orientation/README.md#which-decisions-conflict) support such a conflict in 1,323 searches. This problem cannot be attributed solely to the choice of conditional test. The comparisons below concern skeletons. [Resolving conflicts](results/frequency/orientation/resolved/README.md) changed the interpretation of the balanced KCI comparison.
 
 **A lower null rejection rate did not reliably predict higher adjacency F1.** In [ten matched settings](results/frequency/settings/README.md), median KCI rejected 140 fewer of 5,141 fixed nulls than empirical KCI at each of two frequencies. At α = .10, median minus empirical F1 was +.060 [+.042, +.078] at ω = .4 and −.024 [−.042, −.006] at ω = 1.6. The approximate 95% intervals cover all 20 paired F1 differences. The eight RCIT and RCoT intervals comparing 25 with 100 conditioning features all included zero.
+
+<details>
+<summary>Fixed nulls, marginal screening and common parents</summary>
 
 **How many null pairs showed detectable marginal dependence?** At α = .05, [HSIC without conditioning](results/frequency/settings/marginal/README.md) flagged 562 of 5,141 pairs at ω = .4 and 743 at 1.6. Among those 743, median KCI rejected 74 conditional nulls and empirical KCI rejected 152. This subset depends on the observations. Its rejection rates describe what happened after marginal screening.
 
@@ -172,6 +192,8 @@ The [fixed nulls](results/frequency/nulls/README.md) were chosen by d-separation
 **Among the 90 common-parent queries from 27 graphs**, balanced minus empirical KCI was +54.4 percentage points [simultaneous 95% interval +38.4, +70.5]. Among the other 826 queries, balanced KCI rejected 37 and empirical KCI rejected 89. Over all 916 queries the difference was −0.3 points [−4.6, +4.0].
 
 The [queries reached during search](results/frequency/balanced/README.md#high-frequency-null-rejections-and-precision) depend on earlier decisions. The [standalone experiment](results/shared-parent/README.md) isolates a common parent using fresh data.
+
+</details>
 
 <details>
 <summary>Threshold selection, Fisher Z and the original empirical KCI comparison</summary>
@@ -207,11 +229,19 @@ These are whole procedures. Different thresholds also change which edges survive
 
 **What drove F1?** At n = 1,024 and ω = 0.4, fixed GCM led the two KCI settings tested, empirical and balanced, at both thresholds. Median KCI was absent at this sample size. At α = .05, GCM retained fewer true edges than either comparator but left only 19 false edges, compared with 55 for empirical and 62 for balanced KCI. The searches tested a valid separator on [19, 54 and 61](results/frequency/balanced/false.csv) of those false edges, respectively. At [n = 256 under the same frequency and threshold](results/frequency/settings/search.csv), median KCI retained 34 false edges, empirical 55 and balanced 49. The queries depend on earlier decisions. Standalone linear null rejection cannot explain these counts by itself.
 
+### From adjacencies to edge directions
+
 **What if every search must return a CPDAG?** We kept the estimated adjacencies and chose a vertex order that greedily minimizes disagreement with the original collider decisions. At n = 1,024, ω = 1.6 and α = .10, empirical KCI reduced mean CPDAG structural Hamming distance (SHD) from 20.00 edits per graph for fixed GCM to 12.48. The difference was −7.52 [−9.93, −5.11], or −7.69 [−10.04, −5.33] with tie priority reversed. Under the primary rule, balanced KCI made 4.65 fewer adjacency errors and 4.90 more orientation errors per graph than fixed GCM. Its SHD difference was unresolved under both priorities at +0.25 [−2.33, +2.83] and +0.04 [−2.30, +2.39]. The approximate 95% intervals cover [all 72 SHD comparisons under this rule](results/frequency/orientation/resolved/README.md).
+
+**Did the F1 reversal at ω = .4 extend to CPDAG error?** At n = 256 and α = .10, the answer remains uncertain. Relative to fixed GCM .001, the mean SHD differences were +.77 for empirical KCI, −1.52 for balanced KCI and −1.63 for median KCI. All three simultaneous intervals included zero with either tie priority. For median KCI the intervals were [−3.46, +.21] and [−3.32, +.28]. Median KCI did reduce SHD relative to empirical KCI under both priorities. These [64 comparisons across ten settings](results/frequency/settings/orientation/README.md) use a separate multiplicity adjustment.
 
 **Costs and collider recovery.** At n = 1,024, ω = 1.6 and α = .10, balanced KCI led GCM by .111 in adjacency F1 but trailed by .049 in collider F1. Median process CPU time per search was [764 seconds for balanced KCI, 2,110 for empirical KCI and 66 for GCM](results/frequency/balanced/fixed.csv). Node load differed across experiments. The [sample-size comparison](results/frequency/size/README.md) traces the true edges GCM lost.
 
-**Can fixed queries pick the test for a graph search?** At n = 256 and α = .05 we used fixed nulls and direct edges from 24 training graphs to choose among [ten configurations](results/frequency/selector/README.md). Balanced KCI at ω = .4 and empirical KCI at 1.6 each matched the highest observed mean F1 on 48 evaluation graphs. Only 69.7% and 66.4% of resamples repeated those choices. Applying the choice from .4 at 1.6 cost .043 in F1 relative to the highest mean there. In the other direction it cost .063. The experiment was designed after inspecting the graph results.
+### Choosing a setting on training graphs
+
+**A stable choice can still miss the target.** On [72 new DAGs with monotone effects](results/frequency/monotone/README.md) we froze the ten candidates and the selection rule before simulation. Balanced accuracy on fixed queries from 24 training graphs chose median KCI. It repeated in 85% of resamples. On 48 separate graphs its mean adjacency F1 was .9323, compared with .9453 for cross-validated GCM. The shortfall from the highest observed mean was .0131 [pointwise 95% interval .0018, .0242]. The estimate exceeded the .01 target and the interval spanned it. With 25 versus 100 conditioning features, mean F1 was .826 versus .812 for RCIT and .873 versus .860 for RCoT. These results concern additive hyperbolic tangent effects, n = 256 and α = .05.
+
+**Earlier sine and cosine simulations.** At n = 256 and α = .05 we used fixed nulls and direct edges from 24 training graphs to choose among [ten configurations](results/frequency/selector/README.md). Balanced KCI at ω = .4 and empirical KCI at 1.6 each matched the highest observed mean F1 on 48 evaluation graphs. Only 69.7% and 66.4% of resamples repeated those choices. Applying the choice from .4 at 1.6 cost .043 in F1 relative to the highest mean there. In the other direction it cost .063. The experiment was designed after inspecting the graph results.
 
 **The candidates matter.** We also selected among empirical KCI, kernel ridge GCM and Fisher Z by balanced accuracy on [queries defined by the 24 training DAGs](results/frequency/queries/README.md). At n = 256 and α = .05, the selection matched the highest observed evaluation F1 among those three at ω = 0.8 and 1.6. At 0.4 it selected GCM (.824) over Fisher Z (.843). The paired shortfall was .018 [0, .029], exceeding the .01 target in the point estimate. At 0.8, resampling the training graphs selected KCI only 55.7% of the time. This retrospective comparison does not establish a general selection rule.
 
@@ -227,6 +257,8 @@ These are whole procedures. Different thresholds also change which edges survive
 **Comparisons with other tests at ω = 1.6.** On the original [paired 20-variable graphs](results/nonlinear-graphs/README.md), KCI led normal-score Fisher Z on curved equations (.906 versus .504 adjacency F1). With linear equations the order reversed (.750 versus .802). On the curved graphs the median search took 35.83 and 0.27 seconds, respectively. [GFCM at the same threshold](results/gfcm-graph/README.md) reached .728 in 17.17 seconds. Stopping after the initial HSIC tests gave .677.
 
 **Collider decisions tell a different story.** On KCI's estimated skeletons, calling every candidate a collider already gave mean F1 of .337. The first separating set raised it to .377. On [369 triples where all six original methods got the local skeleton right](results/collider-baselines/README.md), KCI correctly classified 48.2%, kernel ridge GCM 54.7% and declaring no colliders 62.6%. Balanced accuracy was 58.4%, 63.0% and 50.0%, respectively. This intersection covered only 9.2% of the true unshielded triples. [Precision and recall under majority voting](results/collider-rules/README.md)
+
+### Transfer across fitted networks
 
 **What do the nine fitted networks establish?** The [continuous networks](results/networks/README.md) are all linear Gaussian. Their four candidates omit KCI and kernel ridge GCM, so these networks provide no external check on the nonlinear ordering above. All nine networks use simulated observations from fitted models.
 
@@ -264,7 +296,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.16.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.16.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.17.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.17.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

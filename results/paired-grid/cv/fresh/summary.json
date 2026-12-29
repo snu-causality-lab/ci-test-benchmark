@@ -1,0 +1,33 @@
+{
+  "analysis": "29b58b286f36a0d8f41af4ae09693f7b608cf569ebcfad61731faf17e9d8955b",
+  "archive_sha256": "88d7e201428fe8e36339dbc3a30a8a4105b661f847c971685366f6162f60ce8d",
+  "bootstrap": 2000,
+  "calls": 8000,
+  "checks": {
+    "fisher_z": 4000,
+    "gcm_cv": 6
+  },
+  "dependencies": {
+    "ci_benchmark.metrics": "17f77f7b751219e0eb49735d5346647fb635ace3b0e5b56562cabaa1a1a94a84",
+    "extension.check_challenge": "88894fb5a15159f6393b1df9778fd4d8f25daf75d1719ba5f5613de121b7de2c",
+    "extension.check_kci_controls": "9968a0789c99b466d5619ff71e990eddd11b681ad6cd4bf0fb2dbffae9e37a0d",
+    "extension.check_kci_dimension": "35376c6ada9d41809a43278d7f805be19217ba6b821416c6576a929e4aa88fcc",
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.kci_conservative_summary": "df7f980848a3de3a89568811e294e86fd97cff6d10345a005b5662d1472ba10b",
+    "extension.kci_dimension_summary": "02a62bcee296b670137013195633a20a6ef7873f9f5c456965ac04e69044fef4",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.sign_extension_check": "408077727b3e06cb9f040c78a5a7fde84360d7f13eec8dff76392e889784d13b",
+    "extension.sign_extension_summary": "7dd905b287efd93824c957327948d588aa8217fe9a0d1eab129798af485a573a"
+  },
+  "dz": 50,
+  "failures": {},
+  "n": 256,
+  "pairs": 2000,
+  "source": "4a521843863cbba3a49f9708faf732cf75ce9a76bb06882982126d3bd9a2e3ad",
+  "tables": {
+    "choices.csv": "1a8c9f553c9209fc80d2e63d68ef92fd50484dafe4ced077b712ef6a88d8661c",
+    "contrasts.csv": "86872bdc29db6a421ad5a6a55697a62344ef53388ff5957c927a87466443ef77",
+    "rates.csv": "f9ac836256c3bf2cfa8191ccd872d28e6d96938d372d3ef0487f7767a7f2057f"
+  },
+  "warnings": {}
+}

@@ -11,6 +11,8 @@ The .01 margin held for both point estimates. At the higher frequency the interv
 
 **Does the choice transfer?** Holding the graph split fixed, training at .4 and evaluating at 1.6 gave F1 .8539, a shortfall of .0428 [.0222, .0569]. In the opposite direction F1 was .8084, a shortfall of .0631 [.0000, .0768]. The choice assumes access to labeled graphs that match the target mechanism. See also [transfer across fitted networks](../../networks/README.md).
 
+The [monotone comparison](../monotone/README.md) applies the same rule at .05 to new training and evaluation graphs with hyperbolic tangent effects.
+
 ## What did the fixed questions miss?
 
 Each training graph contributes equally to the mean balanced accuracy (BA). The evaluation columns show graph means for null rejection and recall on direct edges, both in percent, and adjacency F1 from PC-Stable. Per frequency, training uses 2,613 nulls and 693 direct edges and evaluation uses 5,141 nulls and 1,418 direct edges. The [pooled null rates](../settings/README.md) give equal weight to questions, so the rates differ slightly here.

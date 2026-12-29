@@ -64,7 +64,11 @@ def test_overview_reports_matched_power_and_achieved_size():
                if (r["omega"], r["dz"], r["split"]) == ("1.6", "3", "null")}
     with (root / "results/shared-parent/gp/costs.csv").open(newline="") as f:
         cpu["kci", "gp"] = next(r["median_cpu_s"] for r in csv.DictReader(f) if r["split"] == "null")
-    table = (root / "README.md").read_text().split("| Power −.20 | CPU (ms) |\n")[1]
+    with (root / "results/shared-parent/direct/rates.csv").open(newline="") as f:
+        direct = {(r["method"], r["setting"], r["split"]): r for r in csv.DictReader(f)
+                  if r["mechanism"] == "direct" and r["rule"] == "matched"}
+    assert len(direct) == 48
+    table = (root / "README.md").read_text().split("| Direct +.55 | Direct −.55 | CPU (ms) |\n")[1]
     rows = table.split("\n\n")[0].splitlines()[1:]
     labels = {
         "RCIT, 25 features": ("rcit", "25"),
@@ -94,9 +98,13 @@ def test_overview_reports_matched_power_and_achieved_size():
     }
     assert set(labels.values()) == set(cpu) == set(study.SETTINGS) | {("kci", "gp")}
     for line in rows:
-        label, *values, cost = [v.strip() for v in line.strip("|").split("|")]
+        label, *values, positive, negative, cost = [v.strip() for v in line.strip("|").split("|")]
         m, setting = labels.pop(label)
         assert cost == f"{float(cpu[m, setting])*1000:.2f}"
+        for split, col in (("positive", positive), ("negative", negative)):
+            cell = direct[m, setting, split]
+            assert cell["completed"] == cell["scheduled"] == "500"
+            assert col == f"{int(cell['rejections']) / 5:.1f}"
         sequence = [("native", "null"), ("matched", "null"), ("matched", "positive"), ("matched", "negative")]
         for col, (rule, split) in zip(values, sequence, strict=True):
             cell = lookup[m, setting, rule, split]

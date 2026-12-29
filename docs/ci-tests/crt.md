@@ -18,7 +18,7 @@ Use the oracle only when the conditional law of the resampled endpoint is known,
 
 **Tuning.** The [local KDE comparison](../../results/sensitivity/coverage.md) varied the neighborhood exponent from 0.3 to 0.9. The endpoint-order study changed the resampled endpoint and the fitted conditional model together. Both used 199 resamples.
 
-**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
+**Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) on the same covariates. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
 
 ## Results by configuration and input type
 

@@ -1,0 +1,9 @@
+mechanism,split,rule,left,right,scheduled,worst_low,worst_high,left_only,right_only,diff,lo,hi,simultaneous_lo,simultaneous_hi
+correlation,positive,native,gcm_krr_0.0001,kci_median,500,0.066,0.066,39,6,0.066,0.042,0.092,,
+correlation,positive,matched,gcm_krr_0.0001,kci_median,500,0.096,0.096,52,4,0.096,0.064,0.132,0.056,0.14101250000000026
+correlation,negative,native,gcm_krr_0.0001,kci_median,500,0.15,0.15,80,5,0.15,0.118,0.184,,
+correlation,negative,matched,gcm_krr_0.0001,kci_median,500,0.172,0.172,92,6,0.172,0.12995,0.22,0.116,0.23
+direct,positive,native,gcm_krr_0.0001,kci_median,500,-0.408,-0.408,0,204,-0.408,-0.45005,-0.366,,
+direct,positive,matched,gcm_krr_0.0001,kci_median,500,-0.384,-0.384,0,192,-0.384,-0.434,-0.328,-0.45901250000000005,-0.316
+direct,negative,native,gcm_krr_0.0001,kci_median,500,-0.46,-0.46,4,234,-0.46,-0.506,-0.416,,
+direct,negative,matched,gcm_krr_0.0001,kci_median,500,-0.448,-0.448,4,228,-0.448,-0.51,-0.382,-0.528,-0.36498749999999974

@@ -1,0 +1,43 @@
+{
+  "analysis": "eb45c10f1f4f10cfd3e69613309383bf2fadec3fcacd59c778136523e468e3a9",
+  "archives": {
+    "balanced-graph-v2.12.0.tar.gz": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+    "cv-graph-v2.13.0.tar.gz": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+    "frequency-v2.9.0.tar.gz": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+    "graph-nulls-v2.13.0.tar.gz": "417285c200076fa3051e584fd80b733b38babac82027e288d278df7ea09c4354",
+    "graph-queries-v2.12.0.tar.gz": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+    "graph-settings-v2.15.0.tar.gz": "a8053bc7c8a4f8683d31934c5b55fe13ac8aac881c8ff69232b8cd638d00bfc1"
+  },
+  "bootstrap": 4000,
+  "changed_with_tie_priority": 1809,
+  "comparisons": 64,
+  "cpdags_verified": 3840,
+  "dependencies": {
+    "ci_benchmark.graph": "95deb748c994cb8e03de62e6da56fcd94b768406bbf351a891fbe062fa54cfa3",
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.fixed_alpha": "5bc57382e415fe96c94d359d1adf559bc6da82b80679cf3a658f8bd9d7fcb7b4",
+    "extension.frequency_orientation": "a272d18a2fe09607b829730804798c9873cc449285cac391eae271942f75de61",
+    "extension.graph_marginal": "2370b43034c7752b1da7d3650cb0cb89a8b6ec9ee5d519b9184fe264955a305a",
+    "extension.graph_settings": "96064e715065b388ab72a0e67b9dc854ae461496e8b03214b96354fc08cf837b",
+    "extension.graph_settings_scores": "26c81b7a1ecc456a3e35a07d7ba4405c672e6cb277d8af8b6a261995a08015d5",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.resolved_orientation": "d4d615a80139331e0b9bb3dc6cddbd3648546aa23b027349ba42471853597c53"
+  },
+  "design": "7b0284fd0d4405e2060866edeb856bd2b52fc89a297919625d28b4466d4f5395",
+  "new_ci_calls": 0,
+  "original_valid_preserved": 16,
+  "previous_cpdags_matched": 1536,
+  "references": {
+    "orientation": "78b7597827bb3a7eb8e1f7858079613b43d9511f60e254449428cf8284549158",
+    "orientation/resolved": "5c3760431316f7ab60509908e3db57ceba438f1622351e00e015fd0bb390aaf9",
+    "settings": "5fd634197f5693e466b08632ad36c7661e2eb752ffce5125c65569bb2a8ebd0b",
+    "settings/marginal": "a8a188a9070c960bd78ef5fbcb20f00e0172a5093c5fff5fad1853cfeebed773"
+  },
+  "searches": 1920,
+  "tables": {
+    "contrasts.csv": "2c3040b69c65b445fb229fd96bbbc3b0150585afc264922cf97115f64a7e6de0",
+    "fixed.csv": "888cde7cc21bdb106071433d07292a3c041c2b588a52616f6053a96219791f07",
+    "trials.csv": "9377f9f73b1bdca90769dd74889158e144681d9152ae4a8c878a9f66011cc019"
+  }
+}

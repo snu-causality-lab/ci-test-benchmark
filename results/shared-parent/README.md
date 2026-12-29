@@ -6,6 +6,8 @@ The [PC-Stable results](../frequency/balanced/README.md#high-frequency-null-reje
 
 [GP fitting on the same draws](gp/README.md) gave 5.2% native null rejection and calibrated power of 73.8% and 65.4% at frequency 1.6 with three covariates. This later comparison has its own uncertainty estimates.
 
+[Compare correlated innovations with nonlinear direct effects](direct/README.md) on the same covariate and noise draws at ω = 1.6 with three covariates.
+
 ## Native Type I error
 
 Each entry is the percentage of 1,000 evaluation nulls with a reported p-value at or below .05. Each dataset has 256 rows. The frequency ω controls the shared sine term and d counts all conditioning variables, including the common parent. **Bold** marks the 58 of 92 cells whose simultaneous 95% interval lies above 5%. An unmarked cell gives no guarantee of error control.

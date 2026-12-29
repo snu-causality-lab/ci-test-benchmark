@@ -1,5 +1,7 @@
 # Does prediction-based tuning prevent excess rejection in kernel ridge GCM?
 
+The [fresh replication](fresh/README.md) tests the 50-covariate comparison on 2,000 new pairs with new folds.
+
 **At 100 covariates, GCM with cross-validated penalties rejected 6.00% of nulls under near cancellation and 39.40% under reinforcement.** The increase persisted when each regression chose its penalty by prediction error alone. In 704 pairs the test rejected only under reinforcement. In 36 it rejected only under near cancellation.
 
 ## Native Type I error at nominal 5%

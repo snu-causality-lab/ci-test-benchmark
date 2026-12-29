@@ -1,0 +1,8 @@
+{
+  "base": "frequency.json",
+  "sha256": "32667ba5a97bf20a8cad8c913fb667c4f2dcfb7ad9162845c8077bd6f18d308b",
+  "reference_archive_sha256": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "method": "fisher_z",
+  "marginal": "kci_causal_learn",
+  "schedule_from": "gcm_krr"
+}

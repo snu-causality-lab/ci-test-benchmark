@@ -1,0 +1,37 @@
+{
+  "analysis": "e6ee216fc9f3b551d5bb9a870229cd8e23adcd76ee1d998d95bf9c38a58f19bd",
+  "archive_sha256": "a8053bc7c8a4f8683d31934c5b55fe13ac8aac881c8ff69232b8cd638d00bfc1",
+  "bootstrap": 4000,
+  "checks": {
+    "fixed_matches": 4942,
+    "fixed_probes": 108,
+    "marginal_calls": 218880,
+    "search_calls": 624742
+  },
+  "dependencies": {
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.graph_nulls_summary": "b0fe9ab72845530646a65a386f9a4219fc69d90f5a362783c98c6de7f2c3eae5",
+    "extension.graph_settings_scores": "26c81b7a1ecc456a3e35a07d7ba4405c672e6cb277d8af8b6a261995a08015d5",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17"
+  },
+  "failures": {},
+  "fixed_calls": 92538,
+  "fixed_warning_calls": {
+    "DeprecationWarning": 61692
+  },
+  "inputs": {
+    "cv/trials.csv": "075aaf58c2433921e07db82ab793352caef8e50c9f2a622f0580310cab6b1fdf",
+    "nulls/graphs.csv": "f3882f85922058d666317d0a3648e3c2772c1cfb21a749c03abfeea492f8d763"
+  },
+  "searches": 1152,
+  "source": "d69829b38c7d321ab8eb96c250cacb163bb5da7c15cd8ad4eddf991417a30feb",
+  "tables": {
+    "costs.csv": "34bb10c60c5d7d8a2b06f96e2c10cb0a9a19b893c1b95f6cfe666ef6a89b9f3c",
+    "counts.csv": "c36a03152fc2674ebfa2fa533fb3aeb3a17b1119205a6bf121c6280551ab2691",
+    "null_contrasts.csv": "1f46dbfcfae8eddfb72c686f8e6f3c920fb049987ae5cf8ef1d264422cad650b",
+    "nulls.csv": "9668f0ced6f11c9bcadd0d3250767e14fcbedbeeab53583ed48a37ce1e7f946d",
+    "search.csv": "c5c0b88401dc814bbc6795d3b86656a1b193e5b6b0a1afc06bb7672087c7a3e5",
+    "search_contrasts.csv": "dcaa58a2d2ea5dac070efd52612caa36a77c99b510619f476ec4b072ba5f4de9",
+    "trials.csv": "a622d25fa002abcfc5e5a0dc8950a0737a0614ef26115a887beb8d910d9e6048"
+  }
+}

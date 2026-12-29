@@ -56,14 +56,50 @@ def test_overview_reports_matched_power_and_achieved_size():
     with (root / "results/shared-parent/rates.csv").open(newline="") as f:
         lookup = {(r["method"], r["setting"], r["rule"], r["split"]): r for r in csv.DictReader(f)
                   if (r["omega"], r["dz"]) == ("1.6", "3")}
-    table = (root / "README.md").read_text().split("| Calibrated power −.20 |\n")[1]
+    with (root / "results/shared-parent/gp/rates.csv").open(newline="") as f:
+        lookup.update({("kci", "gp", r["rule"], r["split"]): r for r in csv.DictReader(f)
+                       if r["setting"] == "gp"})
+    with (root / "results/shared-parent/costs.csv").open(newline="") as f:
+        cpu = {(r["method"], r["setting"]): r["median_cpu_s"] for r in csv.DictReader(f)
+               if (r["omega"], r["dz"], r["split"]) == ("1.6", "3", "null")}
+    with (root / "results/shared-parent/gp/costs.csv").open(newline="") as f:
+        cpu["kci", "gp"] = next(r["median_cpu_s"] for r in csv.DictReader(f) if r["split"] == "null")
+    table = (root / "README.md").read_text().split("| Power −.20 | CPU (ms) |\n")[1]
     rows = table.split("\n\n")[0].splitlines()[1:]
-    methods = [("rcit", "100"), ("rcot", "100"), ("gcm_krr", "0.0001"),
-               ("gcm_krr", "0.001"), ("gcm_krr", "cv"),
-               ("crt_local_kde", "0.5"), ("kci", "empirical"), ("kci", "balanced_wide_1_gamma")]
-    for line, (m, setting) in zip(rows, methods, strict=True):
+    labels = {
+        "RCIT, 25 features": ("rcit", "25"),
+        "RCIT, 50 features": ("rcit", "50"),
+        "RCIT, 100 features": ("rcit", "100"),
+        "RCIT, 200 features": ("rcit", "200"),
+        "RCoT, 25 features": ("rcot", "25"),
+        "RCoT, 50 features": ("rcot", "50"),
+        "RCoT, 100 features": ("rcot", "100"),
+        "RCoT, 200 features": ("rcot", "200"),
+        "Kernel ridge GCM, .0001": ("gcm_krr", "0.0001"),
+        "Kernel ridge GCM, .001": ("gcm_krr", "0.001"),
+        "Kernel ridge GCM, .01": ("gcm_krr", "0.01"),
+        "Kernel ridge GCM, .1": ("gcm_krr", "0.1"),
+        "Kernel ridge GCM, penalty by CV": ("gcm_krr", "cv"),
+        "Local KDE CRT, exponent .3": ("crt_local_kde", "0.3"),
+        "Local KDE CRT, exponent .5": ("crt_local_kde", "0.5"),
+        "Local KDE CRT, exponent .7": ("crt_local_kde", "0.7"),
+        "Local KDE CRT, exponent .9": ("crt_local_kde", "0.9"),
+        "KCI, empirical": ("kci", "empirical"),
+        "KCI, median on all kernels": ("kci", "median"),
+        "KCI, median on (X, 0.5Z) and Y": ("kci", "median_xy"),
+        "KCI, median on Z": ("kci", "median_z"),
+        "KCI, balanced": ("kci", "balanced_wide_1_gamma"),
+        "KCI, GP fit": ("kci", "gp"),
+        "Fisher Z, raw": ("fisher_z", "ols"),
+    }
+    assert set(labels.values()) == set(cpu) == set(study.SETTINGS) | {("kci", "gp")}
+    for line in rows:
+        label, *values, cost = [v.strip() for v in line.strip("|").split("|")]
+        m, setting = labels.pop(label)
+        assert cost == f"{float(cpu[m, setting])*1000:.2f}"
         sequence = [("native", "null"), ("matched", "null"), ("matched", "positive"), ("matched", "negative")]
-        for col, (rule, split) in zip(line.strip("|").split("|")[1:], sequence, strict=True):
+        for col, (rule, split) in zip(values, sequence, strict=True):
             cell = lookup[m, setting, rule, split]
             assert cell["completed"] == cell["scheduled"]
-            assert col.strip() == f"{int(cell['rejections']) * 100 / int(cell['scheduled']):.1f}"
+            assert col == f"{int(cell['rejections']) * 100 / int(cell['scheduled']):.1f}"
+    assert not labels

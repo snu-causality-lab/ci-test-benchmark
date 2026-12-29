@@ -69,20 +69,38 @@ The three columns per scenario show Type I error at nominal 5%, Type I error aft
 
 ### When both endpoints share a nonlinear parent
 
-**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table shows the five grid defaults and three additional settings, with rates in percent.
+**Even near 5% after calibration, power can depend strongly on the direction of association.** On [fresh samples](results/shared-parent/README.md) at n = 256 with three covariates, both endpoints shared a sine and cosine of the first covariate (ω = 1.6). Given the covariates, their innovations had correlation zero under the null and ±.20 under the alternatives. The table covers all 24 settings, including the later GP fit. Rates are percentages. Power uses independent null calibration. CPU time is the median per evaluation null on one logical CPU. GP ran in a separate batch.
 
-| Method | Native Type I | Calibrated Type I | Calibrated power +.20 | Calibrated power −.20 |
-| --- | ---: | ---: | ---: | ---: |
-| RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 |
-| RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 |
-| Kernel ridge GCM, .0001 | 6.0 | 5.8 | 87.6 | 84.0 |
-| Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 |
-| Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 |
-| Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 |
-| Empirical KCI | 14.5 | 6.1 | 50.4 | 44.6 |
-| Balanced KCI | 67.0 | 5.5 | 74.2 | 0.0 |
+| Method and setting | Native Type I | Calibrated Type I | Power +.20 | Power −.20 | CPU (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RCIT, 25 features | 9.1 | 6.3 | 68.2 | 32.2 | 17.12 |
+| RCIT, 50 features | 7.8 | 5.5 | 59.6 | 48.8 | 17.85 |
+| RCIT, 100 features | 10.0 | 5.7 | 52.4 | 49.0 | 20.27 |
+| RCIT, 200 features | 12.5 | 5.7 | 43.6 | 41.6 | 31.45 |
+| RCoT, 25 features | 10.0 | 6.0 | 69.8 | 36.8 | 17.06 |
+| RCoT, 50 features | 7.6 | 6.7 | 62.4 | 55.2 | 17.71 |
+| RCoT, 100 features | 9.7 | 5.7 | 51.8 | 48.4 | 20.20 |
+| RCoT, 200 features | 11.7 | 3.8 | 44.4 | 36.0 | 31.33 |
+| Kernel ridge GCM, .0001 | 6.0 | 5.8 | 87.6 | 84.0 | 3.50 |
+| Kernel ridge GCM, .001 | 9.0 | 6.6 | 91.4 | 70.0 | 3.44 |
+| Kernel ridge GCM, .01 | 40.7 | 5.4 | 91.2 | 1.0 | 3.46 |
+| Kernel ridge GCM, .1 | 91.7 | 5.7 | 85.0 | 0.0 | 3.43 |
+| Kernel ridge GCM, penalty by CV | 9.7 | 5.6 | 90.8 | 63.6 | 22.99 |
+| Local KDE CRT, exponent .3 | 42.7 | 0.0 | 0.0 | 0.0 | 27.61 |
+| Local KDE CRT, exponent .5 | 46.7 | 0.0 | 0.0 | 0.0 | 29.10 |
+| Local KDE CRT, exponent .7 | 54.7 | 0.0 | 0.0 | 0.0 | 28.96 |
+| Local KDE CRT, exponent .9 | 60.5 | 0.0 | 0.0 | 0.0 | 29.93 |
+| KCI, empirical | 14.5 | 6.1 | 50.4 | 44.6 | 74.33 |
+| KCI, median on all kernels | 7.1 | 5.6 | 78.0 | 66.8 | 75.13 |
+| KCI, median on (X, 0.5Z) and Y | 11.6 | 5.6 | 56.6 | 54.4 | 52.39 |
+| KCI, median on Z | 8.4 | 5.5 | 73.8 | 53.8 | 54.48 |
+| KCI, balanced | 67.0 | 5.5 | 74.2 | 0.0 | 16.35 |
+| KCI, GP fit | 5.2 | 6.4 | 73.8 | 65.4 | 2485.21 |
+| Fisher Z, raw | 93.0 | 4.8 | 83.4 | 0.0 | 0.68 |
 
-**What about GP fitting?** A [separate GP-KCI comparison](results/shared-parent/gp/README.md) on these samples gave 5.2% native and 6.4% calibrated Type I error. Calibrated power reached 73.8% and 65.4% for positive and negative correlations. It exceeded empirical KCI by 23.4 and 20.8 percentage points and trailed GCM with penalty .0001 by 13.8 and 18.6 points. Fitting took a median of 2.54 process CPU seconds and raised convergence warnings on 2,416 of 3,000 calls.
+**Do we need a GP fit here?** Median bandwidths on all three KCI kernels gave 78.0% and 66.8% calibrated power. [GP KCI](results/shared-parent/gp/README.md) gave 73.8% and 65.4%, with lower observed native rejection. These point estimates do not establish equivalence. GP fitting raised convergence warnings on 2,416 of 3,000 calls.
+
+**GCM also depends on the setting.** With a kernel ridge penalty of .0001, native rejection was 6.0% and calibrated power was 87.6% and 84.0%. With .1, native rejection reached 91.7%. The three larger penalties and the CV rule all gave lower power for negative correlation. The [linear results](results/paired-grid/README.md) also show why the .0001 result should stay specific to this example.
 
 **Read power with the attained Type I error.** The local CRT hit its minimum p-value on 158 of 1,000 reference nulls. Conservative treatment of ties prevented any calibrated rejection. Balanced KCI rejected 55 of 1,000 evaluation nulls after calibration and none of 500 negative alternatives. These are finite counts. Each calibration uses independent simulations from the matching null, which may be unavailable in practice.
 
@@ -134,7 +152,9 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 
 In this PC-Stable experiment each parent contributes a sine term with frequency ω and a cosine term. Tests use HSIC at order zero and condition on at most three variables. We compare mean adjacency F1 on 48 simulated 20-node graphs. The results concern [these structural equations](results/frequency/README.md).
 
-**Orientation is a separate problem.** In [1,336 of 1,344 matched searches](results/frequency/orientation/README.md), the recorded collider decisions required opposite directions on at least one edge. No KCI and GCM pair gave two valid completed partially directed acyclic graphs (CPDAGs) when every decision had to hold. With the final skeleton fixed, [marginal HSIC decisions alone](results/frequency/orientation/README.md#which-decisions-conflict) support such a conflict in 1,323 searches. This problem cannot be attributed solely to the choice of conditional test. The comparisons below concern skeletons. Procedures that resolve conflicting decisions may yield different results.
+**Orientation is a separate problem.** In [1,336 of 1,344 matched searches](results/frequency/orientation/README.md), the recorded collider decisions required opposite directions on at least one edge. No KCI and GCM pair gave two valid completed partially directed acyclic graphs (CPDAGs) when every decision had to hold. With the final skeleton fixed, [marginal HSIC decisions alone](results/frequency/orientation/README.md#which-decisions-conflict) support such a conflict in 1,323 searches. This problem cannot be attributed solely to the choice of conditional test. The comparisons below concern skeletons. [Resolving conflicts](results/frequency/orientation/resolved/README.md) changed the interpretation of the balanced KCI comparison.
+
+**A lower null rejection rate did not reliably predict higher adjacency F1.** In [ten matched settings](results/frequency/settings/README.md), median KCI rejected 140 fewer of 5,141 fixed nulls than empirical KCI at each of two frequencies. At α = .10, median minus empirical F1 was +.060 [+.042, +.078] at ω = .4 and −.024 [−.042, −.006] at ω = 1.6. The approximate 95% intervals cover all 20 paired F1 differences. The eight RCIT and RCoT intervals comparing 25 with 100 conditioning features all included zero.
 
 **Higher adjacency F1 can coexist with severe overrejection.** At ω = 1.6, two KCI configurations had higher adjacency F1 than fixed-penalty GCM on the matched grid below. Yet balanced KCI rejected 58 of 90 graph-defined nulls with three conditioning variables and a common parent at n = 256. Empirical KCI rejected 9. A high F1 alone gives no assurance of Type I error control.
 
@@ -181,9 +201,11 @@ These are whole procedures. Different thresholds also change which edges survive
 | 1,024 | 1.6 | .05 | +.212 [+.187, +.237] | +.142 [+.119, +.165] |
 | 1,024 | 1.6 | .10 | +.190 [+.166, +.214] | +.111 [+.090, +.132] |
 
-**What if GCM chooses its own penalty?** At n = 256 and ω = 0.4, [five-fold cross-validation](results/frequency/cv/README.md) improved mean adjacency F1 over penalty .001 by .012 at α = .05 and .010 at α = .10. Balanced KCI still led cross-validated GCM by .036 [.020, .051] and .017 [.002, .033], respectively, with simultaneous intervals over 12 comparisons. At 1.6 the differences between GCM settings were smaller and their intervals included zero. These contrasts cover two configurations per test. They omit GP-fitted KCI and GCM with penalty .0001. We did not optimize either test for graph recovery.
+**What if GCM chooses its own penalty?** At n = 256 and ω = 0.4, [five-fold cross-validation](results/frequency/cv/README.md) improved mean adjacency F1 over penalty .001 by .012 at α = .05 and .010 at α = .10. Balanced KCI still led cross-validated GCM by .036 [.020, .051] and .017 [.002, .033], respectively, with simultaneous intervals over 12 comparisons. At 1.6 the differences between GCM settings were smaller and their intervals included zero. These contrasts cover two configurations per test. [Additional searches](results/frequency/settings/README.md) included median KCI and GCM with penalty .0001. At ω = .4 and α = .10, median KCI exceeded GCM .001 by .031 [.014, .048]. We did not run GP-fitted KCI in these searches.
 
 **What drove F1?** At n = 1,024, ω = 0.4 and α = .05, GCM retained fewer true edges than either KCI configuration. It also left only 19 false edges, compared with 55 for empirical and 62 for balanced KCI. The searches tested a valid separator on [19, 54 and 61](results/frequency/balanced/false.csv) of those false edges, respectively. The queries depend on earlier decisions. Standalone linear null rejection cannot explain these counts by itself.
+
+**What if every search must return a CPDAG?** We kept the estimated adjacencies and chose a vertex order that greedily minimizes disagreement with the original collider decisions. At n = 1,024, ω = 1.6 and α = .10, balanced KCI made 4.65 fewer adjacency errors than fixed GCM but 4.90 more orientation errors per graph. The mean difference in CPDAG structural Hamming distance was +0.25 [−2.33, +2.83]. Reversing tie priority gave +0.04 [−2.30, +2.39]. Neither result established an advantage. [The prespecified rule and all 72 contrasts](results/frequency/orientation/resolved/README.md) describe one way to resolve conflicts.
 
 **Costs and collider recovery.** At n = 1,024, ω = 1.6 and α = .10, balanced KCI led GCM by .111 in adjacency F1 but trailed by .049 in collider F1. Median process CPU time per search was [764 seconds for balanced KCI, 2,110 for empirical KCI and 66 for GCM](results/frequency/balanced/fixed.csv). Node load differed across experiments. The [sample-size comparison](results/frequency/size/README.md) traces the true edges GCM lost.
 
@@ -203,6 +225,8 @@ These are whole procedures. Different thresholds also change which edges survive
 **Collider decisions tell a different story.** On KCI's estimated skeletons, calling every candidate a collider already gave mean F1 of .337. The first separating set raised it to .377. On [369 triples where all six original methods got the local skeleton right](results/collider-baselines/README.md), KCI correctly classified 48.2%, kernel ridge GCM 54.7% and declaring no colliders 62.6%. Balanced accuracy was 58.4%, 63.0% and 50.0%, respectively. This intersection covered only 9.2% of the true unshielded triples. [Precision and recall under majority voting](results/collider-rules/README.md)
 
 **What do the nine fitted networks establish?** The [continuous networks](results/networks/README.md) are all linear Gaussian. Their four candidates omit KCI and kernel ridge GCM, so these networks provide no external check on the nonlinear ordering above. All nine networks use simulated observations from fitted models.
+
+**Which nulls require adjustment?** Among 92 fixed null queries, 68 had a nonempty conditioning set. Only [24 required conditioning to block a path](results/networks/adjustment/README.md) in the generating graph. Three networks supplied 20 of those 24. The three linear Gaussian networks supplied two. GFCM covered all 24 questions and rejected 556 of 5,760 nulls (9.7%). A paired permutation control that ignored the conditioning variables rejected 3,127 (54.3%). On the other 44 conditional nulls the control rejected 5.1%. These questions recur across sample sizes and draws. The method panels cover different networks.
 
 **When did pilot searches help?** Compared with fixed tests by data type, selecting by PC-Stable F1 on two peer networks gained 1.34 / 1.20 points across 45 cells. [Four cells](results/networks/by-size/README.md) accounted for more than the full gain. At n = 100 and 250 on SANGIOVESE and MEHRA the pilot picked MXM MM over GFCM. In the other 41 cells it averaged −0.51 / −0.58. At n ≥ 500 even the direction depended on the mixed comparator. Pilot training took 10.5 times the summed worker time of peer queries in the primary split.
 
@@ -236,7 +260,7 @@ The SNU Causality Lab led this project and used an AI-driven workflow for develo
 
 ## Citation
 
-SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.14.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.14.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
+SNU Causality Lab (2026). *Conditional independence test benchmark*, [version 2.15.0](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.15.0). [Citation metadata](CITATION.cff) · [Original test papers](docs/literature.md) · [Data sources](docs/data.md)
 
 ## License
 

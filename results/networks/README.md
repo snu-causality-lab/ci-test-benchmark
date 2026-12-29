@@ -4,6 +4,8 @@ Compare conditional independence (CI) tests on 2,160 datasets simulated from pub
 
 [Compare individual tests](#compare-tests-by-network) · [Test selection and cost](#test-selection-for-pc-stable-on-held-out-networks) · [Calibration and failures](#calibration-failures-and-search-depth) · [Reproduce](../../docs/reproduction.md#external-fitted-networks)
 
+[Did conditioning block a path?](adjustment/README.md) In 24 of 92 fixed null questions, the endpoints were marginally d-connected. The comparison separates these queries from marginally d-separated ones and tests the same endpoints without adjustment.
+
 ## Compare tests by network
 
 | Data type | Networks | Original variables | Test configurations per network |

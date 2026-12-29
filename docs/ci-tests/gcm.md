@@ -38,7 +38,7 @@ The tables cover the earlier standalone simulations and external network queries
 
 [`gcm_linear`](#gcm-linear) · [`gcm_krr`](#gcm-krr) · [`gcm_krr_low_ridge`](#gcm-krr-low-ridge)
 
-For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+Network rates include order 0 where available. For nonempty conditioning sets, compare [orders 1–2](README.md#compare-configurations) with [marginally d-connected pairs](../../results/networks/adjustment/README.md). Network power summaries use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="gcm-linear"></a>
 
@@ -77,6 +77,8 @@ The ridge sensitivity evidence on this page concerns kernel-ridge nuisance fits.
 
 in-sample conditional means, centered RBF on standardized Z, nonzero median distance width, ridge 0.001 in the average-loss objective, normal reference.
 
+**Native Type I error in separate follow-ups.** [Four designs 6.88–10.00%](../../results/budget-scale/README.md) [4] · [Shared parent 6.00–9.00%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
+
 **Original shared panel with 240 nulls per setting.** Native Type I error was [5.4–36.7% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Paired linear nulls.** The observed range of native Type I error was 5.85–14.65% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
@@ -101,6 +103,8 @@ For power against opposite directions of dependence, see the [separate compariso
 `gcm_krr_low_ridge` · NumPy/SciPy · Minimum conditioning variables 0.
 
 GCM-KRR with average-loss ridge 0.0001. otherwise identical to gcm_krr.
+
+**Native Type I error in separate follow-ups.** [Linear d ≥ 20 10.35–14.50%](../../results/paired-grid/README.md) [6] · [Four designs 6.25–11.25%](../../results/budget-scale/README.md) [4] · [Shared parent 6.00–6.60%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

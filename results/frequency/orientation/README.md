@@ -4,6 +4,8 @@
 
 This retrospective analysis replays [PC-Stable](../README.md) on the same 48 evaluation DAGs with 20 nodes. It uses frequencies 0.4 and 1.6, α = .05 and .10, and at most three conditioning variables. It makes no new CI calls. Every search completed. Invalidity here means the declarations cannot all hold in a single DAG with the estimated skeleton.
 
+[Resolving conflicts with a vertex order](resolved/README.md) gives a second analysis. It keeps every skeleton but allows individual collider decisions to change. All 1,344 searches then yield valid CPDAGs under both tie priorities.
+
 ## When adjacency and collider F1 disagree
 
 At n = 1,024, ω = 1.6 and α = .10, [balanced KCI led fixed GCM in adjacency F1 and trailed it in unshielded collider F1](../balanced/README.md). We compared the edge states with the true CPDAG on all 48 graphs, keeping conflicts visible. Each entry below is a mean over graphs except the last column. Lower counts of errors favor the procedure.

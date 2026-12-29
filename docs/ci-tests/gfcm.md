@@ -30,7 +30,7 @@ The tables cover the earlier standalone simulations and external network queries
 
 **Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
-For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+Network rates include order 0 where available. For nonempty conditioning sets, compare [orders 1–2](README.md#compare-configurations) with [marginally d-connected pairs](../../results/networks/adjustment/README.md). Network power summaries use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="gfcm-author"></a>
 
@@ -39,6 +39,8 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 `gfcm_author` · GFCM author Python source at 87ef91def09b683b52ab04ddf505f2b407f41e53 · Minimum conditioning variables 0.
 
 Published unified_test defaults: five-fold spline nuisance fit, rank-transformed Z, absolute scale residuals, quantiles .1/.5/.9, chi-square block calibration and p3 combination. declared column types and per-query seed.
+
+**Native Type I error in separate follow-ups.** [Binary signs 5.45–5.70%](../../results/binary-sign/README.md) [2]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 **Original shared panel with 240 nulls per setting.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 

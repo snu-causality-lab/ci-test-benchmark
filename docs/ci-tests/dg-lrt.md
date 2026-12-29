@@ -28,7 +28,7 @@ The tables cover the earlier standalone simulations and external network queries
 
 **Screened power grades after omitting one design.** We remove each contributing generator group or fitted network in turn. Fractions count omissions that changed the grade or left too few comparisons (unrated). *Same* means every omission preserved the grade. [Results by design](../../results/rating-stability/omit-design.csv) · [How to interpret the counts](../../results/rating-stability/README.md)
 
-For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+Network rates include order 0 where available. For nonempty conditioning sets, compare [orders 1–2](README.md#compare-configurations) with [marginally d-connected pairs](../../results/networks/adjustment/README.md). Network power summaries use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="dg-lrt-tetrad"></a>
 
@@ -37,6 +37,8 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 `dg_lrt_tetrad` · Tetrad IndTestDegenerateGaussianLrt, JAR from py-tetrad acd876e87223452709516bc9037a04087e92244b · Minimum conditioning variables 0.
 
 Tetrad default Gaussian likelihood-ratio reference with categorical indicator columns.
+
+**Native Type I error in separate follow-ups.** [Binary signs 5.05–5.75%](../../results/binary-sign/README.md) [2]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 **Original shared panel with 240 nulls per setting.** Native Type I error was [3.8–4.2% across 2 categorical settings](README.md#categorical-inputs) and [6.7% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 

@@ -1,0 +1,32 @@
+{
+  "analysis": "d4d615a80139331e0b9bb3dc6cddbd3648546aa23b027349ba42471853597c53",
+  "archives": {
+    "balanced-graph-v2.12.0.tar.gz": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+    "cv-graph-v2.13.0.tar.gz": "51a32e1767e99dd4d6207a55e8400fc2321274c781fb4c1d50de4d80bea2c386",
+    "frequency-v2.9.0.tar.gz": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+    "size-graph-v2.11.0.tar.gz": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9"
+  },
+  "bootstrap": 4000,
+  "changed_with_tie_priority": 1270,
+  "cpdags_verified": 2688,
+  "dependencies": {
+    "ci_benchmark.graph": "95deb748c994cb8e03de62e6da56fcd94b768406bbf351a891fbe062fa54cfa3",
+    "extension.balanced_graph_scores": "c7c1cd0a0465eb949dffa3757be0c1fc43634d6ec2428f63f0d65b0fc47448f9",
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.fixed_alpha": "5bc57382e415fe96c94d359d1adf559bc6da82b80679cf3a658f8bd9d7fcb7b4",
+    "extension.frequency_orientation": "a272d18a2fe09607b829730804798c9873cc449285cac391eae271942f75de61",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.size_graph_scores": "af02fd4ccde30d9444cd1ea0ac8fc02f9fc5c27084eb94c735c2cc2b8ec4a13c"
+  },
+  "design": "7b0284fd0d4405e2060866edeb856bd2b52fc89a297919625d28b4466d4f5395",
+  "new_ci_calls": 0,
+  "orientation": "78b7597827bb3a7eb8e1f7858079613b43d9511f60e254449428cf8284549158",
+  "original_valid_preserved": 8,
+  "searches": 1344,
+  "tables": {
+    "contrasts.csv": "ec559f221fd78e6bb04a689c19adfa8ae1bd5730298c2aa73572bd363ef9ded9",
+    "fixed.csv": "44f21abacf895727ebe204adc6c6acd491e6f9721f207ec7074f038edff3aa6a",
+    "trials.csv": "f401d6fbb198bd23e9a4ab377f95ec786a756c04eec2f542ffe8a63da090f8da"
+  }
+}

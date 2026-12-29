@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 import csv
 from dataclasses import dataclass
+from decimal import Decimal, ROUND_HALF_UP
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -252,7 +253,7 @@ These tables show how rejection rates depend on the data generator and the choic
 
 The CI tests target **5%**. In the original panels, the tests in each row used the same {draws} null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation. A [separate comparison](#linear-nulls-under-both-signs) used 2,000 pairs per dimension.
 
-Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
+Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) across three networks and five sample sizes. These rates include marginal queries where available. [Queries that require adjustment in the graph](../../results/networks/adjustment/README.md) form a smaller subset.
 
 **Follow-ups on the same draws.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. For mixed data we used [rank permutation and exact tests](../../results/mixed-marginal/README.md). Controls test marginal association. They can reject when conditional independence holds. A dash marks an untested case.
 
@@ -266,11 +267,17 @@ Each table also gives the highest observed rate on [fixed queries from fitted ne
 
 ## Compare configurations
 
-Each range gives the lowest and highest observed native Type I error **within the named study**. Brackets count settings. The shared column separates the original panels (240 datasets per setting) from the paired linear study (2,000 per sign, five dimensions). Only exact configuration matches receive a paired range. The separate GP comparison covers d = 3 alone. Its earlier column shows the [sensitivity study](../../results/sensitivity/README.md), which did not contribute to the historical grades.
+Each range shows native null rejection at 5% **within one study and one configuration**. Brackets count settings. A dash means no eligible result in the studies shown. Designs and sample sizes differ across studies. Compare tests on shared settings before interpreting a range.
 
-**The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. These ranges require an available estimate and at least 95% completion of scheduled null calls. Fractions give eligible settings out of those scheduled. A dash means no eligible result in that study.
+- **Shared simulations.** Continuous, categorical and mixed panels used 240 datasets per setting. Paired linear nulls used 2,000 per sign and dimension. The [additional linear settings](../../results/paired-grid/README.md) cover d = 20, 50 and 100 only. The [binary signs](../../results/binary-sign/README.md) use 2,000 per sign at d = 6.
+- **Four designs** shows the same setting on [four evaluation mechanisms](../../results/sensitivity/coverage.md) with n = 160 and 160 datasets each. **Shared parent** uses [1,000 nulls per setting](../../results/shared-parent/README.md) at n = 256, two frequencies and d = 2 or 3. GP KCI covers only ω = 1.6 and d = 3 there.
+- **Graph queries.** Network includes all available orders, including order 0 (empty Z). The range for orders 1–2 excludes marginal queries. **Connected** restricts those orders to pairs that are d-connected before conditioning and d-separated given Z. Designed graphs use a separate query bank.
 
-[Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
+For Connected, [10/15 cells] means that 10 of the 15 network and sample size combinations had at least one such question and at least 95% completion. **0.0% means zero observed rejections.** A cell with no such questions contributes no rate. The continuous panel has just two distinct connected questions across five sample sizes. Marginal association can be weak even for d-connected pairs. Check the [control ignoring Z and the paired differences](../../results/networks/adjustment/README.md) before interpreting low rejection as successful adjustment.
+
+Other simulations and fitted networks also require at least 95% completion per setting, checked separately for each query subset. The original ratings exclude the shared studies and GP sensitivity results.
+
+[Other simulations and network queries](evidence.csv) · [By conditioning order](../../results/networks/strata.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
 """
 
@@ -434,6 +441,180 @@ STABILITY = ("**Repeat** shows how often the original rating returned in 2,000 p
              "[How to interpret the counts](../../results/rating-stability/README.md)")
 
 
+def published_table(study, name="rates.csv"):
+    folder = ROOT / "results" / study
+    receipt = json.loads((folder / "summary.json").read_bytes())
+    path = folder / name
+    if sha256(path.read_bytes()).hexdigest() != receipt["tables"][name]:
+        raise ValueError(f"Changed published table {study}/{name}")
+    return read_csv(path)
+
+
+# Match the measured configuration, including port, feature count, width and penalty.
+GRID_IDS = {
+    ("kci", "empirical"): "kci_causal_learn",
+    ("kci", "median"): "kci_causal_learn_median",
+    ("rcit", "100"): "rcit_causal_learn",
+    ("rcot", "100"): "rcot_causal_learn",
+    ("rcot", "25"): "rcot_causal_learn_rff25",
+    ("gcm_krr", "0.001"): "gcm_krr",
+    ("gcm_krr", "0.0001"): "gcm_krr_low_ridge",
+    ("crt_local_kde", "0.5"): "crt_local_kde",
+}
+
+
+def fixed_null_ranges(rows, ids, cases, total, *, attempted="scheduled", rejected="rejections"):
+    """Accept one complete native evaluation per specified setting and design."""
+    expected = {(key, case) for key in ids for case in cases}
+    counts = defaultdict(list)
+    for key, case, row in rows:
+        if key not in ids:
+            continue
+        count = int(row[rejected])
+        if ((key, case) not in expected or not 0 <= count <= total
+                or not int(row[attempted]) == int(row["completed"]) == total
+                or float(row["rate"]) != count / total):
+            raise ValueError(f"Invalid fixed null rate for {key}, {case}")
+        expected.remove((key, case))
+        counts[ids[key]].append(count)
+    if expected or len(counts) != len(ids):
+        raise ValueError("Incomplete or ambiguous fixed null panel")
+
+    def percent(count):
+        return str((Decimal(count * 100) / total).quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
+
+    return {method: ("–".join(dict.fromkeys(map(percent, (min(ns), max(ns))))) + "%", len(ns))
+            for method, ns in counts.items()}
+
+
+def additional_nulls():
+    """Keep each follow-up separate from the historical grades and from other panels."""
+    panels = defaultdict(list)
+
+    def add(study, name, spans):
+        for method, (span, count) in spans.items():
+            panels[method].append(f"[{name} {span}](../../results/{study}/README.md) [{count}]")
+
+    # The five-dimension paired panel already covers empirical KCI, RCoT 100 and GCM .001.
+    linear = {"cl_median": "kci_causal_learn_median", "rcot_25": "rcot_causal_learn_rff25",
+              "gcm_krr_0.0001": "gcm_krr_low_ridge"}
+    signs = ("cancellation", "reinforcement")
+    rows = ((r["method"], (int(r["dz"]), r["design"]), r) for r in published_table("paired-grid")
+            if r["split"] == "null")
+    add("paired-grid", "Linear d ≥ 20", fixed_null_ranges(
+        rows, linear, [(d, sign) for d in (20, 50, 100) for sign in signs], 2000))
+    binary = ("g2_stratified_asymptotic", "g2_stratified_perm", "dg_lrt_tetrad", "gfcm_author")
+    rows = ((r["method"], r["design"], r) for r in published_table("binary-sign"))
+    add("binary-sign", "Binary signs", fixed_null_ranges(rows, {m: m for m in binary}, signs, 2000))
+
+    rows = (((r["method"], r["setting"]), r["case"], r) for r in published_table("budget-scale")
+            if (r["stage"], r["split"], r["mode"]) == ("evaluation", "null", "native"))
+    cases = ("heteroskedastic", "nonlinear_holdout", "gaussian_copula", "tail_coupling")
+    add("budget-scale", "Four designs", fixed_null_ranges(
+        rows, GRID_IDS, cases, 160, attempted="attempted", rejected="rejected"))
+
+    rows = (((r["method"], r["setting"]), (float(r["omega"]), int(r["dz"])), r)
+            for r in published_table("shared-parent") if r["rule"] == "native" and r["split"] == "null")
+    add("shared-parent", "Shared parent", fixed_null_ranges(
+        rows, GRID_IDS | {("fisher_z", "ols"): "fisher_z"}, [(w, d) for w in (.4, 1.6) for d in (2, 3)], 1000))
+    rows = (((r["method"], r["setting"]), r["split"], r) for r in published_table("shared-parent/gp")
+            if r["rule"] == "native" and r["split"] == "null")
+    add("shared-parent/gp", "Shared parent", fixed_null_ranges(
+        rows, {("kci", "gp"): "kci_causal_learn_gp"}, ["null"], 1000))
+    return panels
+
+
+def nonempty_network_counts(methods, strata):
+    """Reconcile order counts against each network, sample size and implementation."""
+    def counts(row):
+        values = tuple(int(row[k]) for k in ("null_queries", "null_ok", "null_rejections"))
+        if not 0 <= values[2] <= values[1] <= values[0]:
+            raise ValueError("Invalid network counts")
+        return values
+
+    def key(row):
+        return row["case"], row["n"], row["method"]
+
+    totals = {key(r): counts(r) for r in methods}
+    grouped = defaultdict(dict)
+    for row in strata:
+        if row["stratum"] != "order":
+            continue
+        k, order = key(row), int(row["value"])
+        if order not in (0, 1, 2) or order in grouped[k]:
+            raise ValueError(f"Unexpected network order {order} for {k}")
+        grouped[k][order] = counts(row)
+    if len(totals) != len(methods) or totals.keys() != grouped.keys():
+        raise ValueError("Network settings differ by source")
+    result = {}
+    for k, orders in grouped.items():
+        if tuple(map(sum, zip(*orders.values()))) != totals[k]:
+            raise ValueError(f"Network order totals differ for {k}")
+        result[k] = tuple(a - b for a, b in zip(totals[k], orders.get(0, (0, 0, 0))))
+    return result
+
+
+def coverage_range(label, rates, total):
+    count = str(total) if len(rates) == total else f"{len(rates)}/{total} eligible"
+    return f"{label} {rate_range(rates)} [{count}]"
+
+
+def connected_ranges(nonempty, rows, ranges):
+    """Count supported network × n cells separately from the 95% completion screen."""
+    support = defaultdict(list)
+    remaining = set(nonempty)
+    for row in rows:
+        if row["stratum"] != "connected":
+            continue
+        k = row["case"], row["n"], row["method"]
+        scheduled, valid, rejected = (int(row[c]) for c in ("scheduled", "valid", "rejected"))
+        rate = number(row["rate"])
+        if (k not in remaining or not 0 <= rejected <= valid <= scheduled
+                or scheduled != 48 * int(row["questions"])
+                or rate != (rejected / valid if valid else None)):
+            raise ValueError(f"Invalid connected network cell {k}")
+        remaining.remove(k)
+        residual = [a - b for a, b in zip(nonempty[k], (scheduled, valid, rejected))]
+        if not 0 <= residual[2] <= residual[1] <= residual[0]:
+            raise ValueError(f"Connected queries exceed the nonempty bank for {k}")
+        support[k[-1]].append((scheduled, valid, rate))
+    if remaining:
+        raise ValueError("Incomplete connected network panel")
+    result = {}
+    for row in ranges:
+        if (row["panel"], row["stratum"]) != ("all", "connected"):
+            continue
+        m = row["method"]
+        cells = support.pop(m, [])
+        observed = [r for _, _, r in cells if r is not None]
+        eligible = [r for n, valid, r in cells if n and valid / n >= MIN_COMPLETION]
+        supported = sum(n > 0 for n, _, _ in cells)
+        if (not cells or int(row["cells"]) != len(cells) or int(row["observed"]) != len(observed)
+                or number(row["rate_min"]) != min(observed, default=None)
+                or number(row["rate_max"]) != max(observed, default=None)):
+            raise ValueError(f"Inconsistent connected network range for {m}")
+        lost = supported - len(eligible)
+        exclusions = f", {lost} below 95%" if lost else ""
+        result[m] = f"Connected {rate_range(eligible)} [{len(eligible)}/{len(cells)} cells{exclusions}]"
+    if support:
+        raise ValueError("Missing connected network ranges")
+    return result
+
+
+def network_ranges():
+    counts = nonempty_network_counts(published_table("networks", "methods.csv"),
+                                     published_table("networks", "strata.csv"))
+    connected = connected_ranges(counts, published_table("networks/adjustment"),
+                                 published_table("networks/adjustment", "ranges.csv"))
+    per_method = defaultdict(list)
+    for (_, _, m), (scheduled, completed, rejected) in counts.items():
+        if scheduled:
+            per_method[m].append(rejected / completed if completed >= MIN_COMPLETION * scheduled else None)
+    return {m: coverage_range("Orders 1–2", [v for v in rates if v is not None], len(rates))
+            + "<br>" + connected[m]
+            for m, rates in per_method.items()}
+
+
 def native_sources(records):
     sources = defaultdict(list)
     for r in records:
@@ -443,14 +624,16 @@ def native_sources(records):
     spans = []
     for label, rows in sources.items():
         rates = [r.rate for r in rows if r.eligible]
-        count = str(len(rates)) if len(rates) == len(rows) else f"{len(rates)}/{len(rows)} eligible"
-        spans.append(f"{label} {rate_range(rates)} [{count}]")
+        spans.append(coverage_range(label, rates, len(rows)))
     return "<br>".join(spans) or "—"
 
 
-def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired):
+def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired, additional):
     rows = []
     grades = []
+    conditional = network_ranges()
+    if not (conditional.keys() | additional.keys()) <= catalog.keys():
+        raise ValueError("Unregistered configuration in a follow-up")
     for profile in profiles:
         for method in profile["ids"]:
             records = by_method[method]
@@ -472,27 +655,34 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
                 span = rate_range(paired[method].values(), 2)
                 matched += f"<br>[Paired {span}](#linear-nulls-under-both-signs) [{len(paired[method])}]"
             graph = graph_rates[method]
-            earlier = native_sources(records)
+            earlier = native_sources(r for r in records if r.source != "External networks")
+            network = native_sources(r for r in records if r.source == "External networks")
+            queries = []
+            if network != "—":
+                queries.extend([network + " (all orders)", conditional[method]])
+            if graph:
+                queries.append(f"Designed {rate_range(graph)} [{len(graph)}]")
             structure = profile["structure"]
             if method == "kci_causal_learn_gp":
                 measured = "Continuous (sensitivity study)"
                 matched = "[GP, d = 3, 5.20% / 4.75%](../../results/gp-sign/README.md)"
-                earlier = "[Sensitivity 3.25–6.75%](../../results/sensitivity/rates.csv) [7]"
+                earlier = ("[Sensitivity 3.25–6.75%](../../results/sensitivity/rates.csv) [7]<br>"
+                           "[Pilot d = 20, 36/58 and d = 50, 60/60](../../results/kci-dimension/gp.csv)")
                 structure = "Fits two Gaussian processes for the conditioning kernels and penalties."
             elif method == "crt_local_binary":
                 measured = "Mixed (endpoint-order study)"
                 earlier = "[Binary X, 4.7%](../../results/endpoint-order/summary.csv) [1]<br>Outside the grades"
+            matched = "<br>".join(filter(None, [matched, *additional.get(method, ())]))
             rows.append((f"{title}<br>{measured}", matched or "—", earlier,
-                         f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
-                         tuning, structure))
+                         "<br>".join(queries) or "—", tuning, structure))
     graded = [r for (_, kind), r in stability.items() if kind == "All" and r["observed_power_grade"] != "—"]
     changed = [r for r in graded if r["observed_power_grade"] != r["complete"]]
     weak = sum(r["observed_power_grade"] == "Weak" for r in graded)
     moved = sum(r["observed_power_grade"] == "Weak" for r in changed)
     weak_count = f"all {weak}" if moved == weak else f"{moved} of {weak}"
     intro = INTRO.format(shared=shared, draws=plan["evaluation"])
-    evidence = md_table(("Configuration and earlier inputs", "Shared Type I", "Earlier Type I",
-                         "Designed graph Type I", "Settings and sensitivity", "Working model or statistic"), rows)
+    evidence = md_table(("Configuration and earlier inputs", "Shared simulations", "Other simulations",
+                         "Graph queries", "Settings and sensitivity", "Working model or statistic"), rows)
     history = HISTORICAL.format(stability=STABILITY, screen=SCREEN, graded=len(graded),
                                 changed=len(changed), weak=f"{weak_count} Weak grades")
     return "\n\n".join((intro + evidence, history + md_table(("Configuration", "Calibrated power"), grades), RUBRIC))
@@ -616,8 +806,9 @@ def network_examples(panel, methods, design, rows):
             raise ValueError(f"Incomplete network panel for {method}")
         case, n = max(cells, key=cells.get)
         maxima.append(f"{SHORT_NAMES[method]} {cells[case, n]:.1%} ({case.upper()}, n = {n:,})")
-    return ("**Highest observed null rejection on fitted networks.** "
-            + " · ".join(maxima) + ". [Counts and intervals](../../results/networks/methods.csv)")
+    return ("**Highest observed null rejection on fitted networks, including order 0 where available.** "
+            + " · ".join(maxima) + ". [Counts and intervals](../../results/networks/methods.csv) · "
+            "[Marginally d-connected pairs](../../results/networks/adjustment/README.md)")
 
 
 # The balanced kernel and the median-XY hybrid have no matching catalog rows.
@@ -754,7 +945,8 @@ def fresh_panels(plan, owners):
     return "\n\n".join(sections), summaries, paired
 
 
-def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired):
+def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired,
+                 additional):
     body = [
         f"# {profile['title']}",
         "[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · "
@@ -862,7 +1054,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
     if len(profile["ids"]) > 1:
         body.append(" · ".join(f"[`{method}`](#{anchor(method)})" for method in profile["ids"]))
     if any(r.path == NETWORK_RANKS for method in profile["ids"] for r in by_method[method]):
-        body.append("For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). "
+        body.append("Network rates include order 0 where available. For nonempty conditioning sets, "
+                    "compare [orders 1–2](README.md#compare-configurations) with "
+                    "[marginally d-connected pairs](../../results/networks/adjustment/README.md). "
+                    "Network power summaries use [inclusive ranks](network-ranks.csv). "
                     "The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original "
                     "fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)")
     for method in profile["ids"]:
@@ -875,6 +1070,10 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         ])
         if config["oracle"] == "True":
             body.append("This oracle comparison requires a known conditional law for X given Z.")
+        if method in additional:
+            body.append("**Native Type I error in separate follow-ups.** "
+                        + " · ".join(additional[method]) + ". Brackets count settings. "
+                        "[Designs and sample sizes](README.md#compare-configurations)")
         if fresh[method]:
             ranges = [f"[{span} across {count} {kind} settings](README.md#{slug})"
                       for kind, slug, span, count in fresh[method]]
@@ -1038,14 +1237,16 @@ def render(destination):
     resources = resource_tables()
     plan = json.loads((ROOT / "suites/challenge-v2.json").read_text(encoding="utf-8"))
     shared, fresh, paired = fresh_panels(plan, owners)
+    additional = additional_nulls()
     stability = stability_rows(read_csv("results/rating-stability/stability.csv"),
                                read_csv("results/rating-stability/omit-design.csv"))
     stability = screening_rows(stability, read_csv("results/size-selection/grades.csv"))
-    guide = index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired)
+    guide = index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh, paired, additional)
     (destination / "README.md").write_text(guide, encoding="utf-8")
     for profile in profiles:
         (destination / f"{profile['slug']}.md").write_text(
-            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired),
+            profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resources, stability, fresh, paired,
+                         additional),
             encoding="utf-8")
     # The frozen common-panel manifest pins this original evidence file.
     evidence_csv(destination / "evidence.csv", original, original_diffs)

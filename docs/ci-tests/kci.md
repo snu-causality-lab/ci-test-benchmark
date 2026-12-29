@@ -64,6 +64,8 @@ For power against opposite directions of dependence, see the [separate compariso
 
 Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
 
+**Native Type I error in separate follow-ups.** [Four designs 7.50–15.00%](../../results/budget-scale/README.md) [4] · [Shared parent 9.30–14.50%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
+
 **Post hoc comparison on 240 nulls per setting.** Native Type I error was [1.25–24.58% across 8 continuous settings](README.md#continuous-inputs). This empirical bandwidth configuration joined the comparison after the original evaluation. At n = 256 with 50 conditioning variables in the linear design, calibrated power against the stronger local alternative was 69.6% for empirical KCI and 32.1% for dense median KCI. Attained Type I error after calibration was 6.25% and 4.58%, respectively. [Rates and intervals](../../results/kci-dimension/rates.csv)
 
 **Paired linear nulls.** The observed range of native Type I error was 0.65–20.05% across both signs and five conditioning dimensions. This separate study used 2,000 pairs of datasets at n = 256 per dimension. [Compare configurations](README.md#linear-nulls-under-both-signs) · [Counts and intervals](../../results/sign-dimensions/rates.csv)
@@ -103,6 +105,8 @@ The [Gaussian PC-Stable results](../../results/graph-gaussian/README.md) include
 
 Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 
+**Native Type I error in separate follow-ups.** [Linear d ≥ 20 28.30–85.15%](../../results/paired-grid/README.md) [6] · [Four designs 6.88–10.63%](../../results/budget-scale/README.md) [4] · [Shared parent 6.20–7.10%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | Standalone 4.2–12.5% [4] | × [4]<br>99.40% repeat | With screen · Standard [8] †<br>59.70% repeat<br>1/2 changed<br>No screen · Standard [8] | 39.0% | +6.7 |
@@ -116,6 +120,8 @@ Gaussian median bandwidths, gamma null, no GP, HSIC for empty Z.
 `kci_causal_learn_gp` · causal-learn==0.1.4.8 · Minimum conditioning variables 0.
 
 Gaussian empirical endpoint bandwidths, GP-tuned conditioning kernels and ridge penalties, gamma null, default KCI unconditional fallback.
+
+**Native Type I error in separate follow-ups.** [Shared parent 5.20%](../../results/shared-parent/gp/README.md) [1]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 **Two linear Gaussian nulls.** [At d = 3](../../results/gp-sign/README.md), GP KCI rejected 5.20% and 4.75% in the two linear null designs, versus 12.40% and 12.95% for empirical KCI. Allow for about 3.4 seconds per call in this run. Across 4,000 calls, 2,072 raised convergence warnings. [GP KCI and GCM on a shared nonlinear cause](../../results/shared-parent/gp/README.md) show how power depends on the regression setting and effect direction.
 

@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the six graph settings, network controls and orientation analysis](#replay-graph-settings-and-network-controls) from v2.15.0 and four earlier archives.
+
 [Replay the paired nulls and graph searches](#replay-paired-nulls-and-graph-searches) through v2.14.0. One command checks the reported tables and three figures. For the earlier studies see [collider controls and GFCM](graph-comparisons.md) and [conditioning dimension, common HSIC and matched tuning](comparison-replay.md).
 
 [Replay the expanded KCI comparison, kernel ridge GCM contrasts and HEALTHCARE selection](diagnostics-replay.md) using the recorded trial data.
@@ -32,6 +34,17 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay graph settings and network controls
+
+Use the [recorded Linux environment](#install-the-recorded-backends) from the repository root. The [replay script](../extension/replay-settings.sh) downloads six archives and checks hashes, input identities and 16 CSV and JSON files. It binds one CPU and sets numerical libraries to one thread. Select a new destination on every run.
+
+```bash
+ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
+bash extension/replay-settings.sh "$ci_python" "$PWD/.runs/settings-replay"
+```
+
+To replay offline, pass a third argument containing the directory with all six archives. The new files are [listed with checksums](../results/frequency/settings/SHA256SUMS). The other four come from v2.9.0, v2.11.0, v2.12.0 and v2.13.0. See the instructions for [graph settings](../results/frequency/settings/README.md), [conditioning in the network queries](../results/networks/adjustment/README.md) and [orientation with conflicting collider decisions](../results/frequency/orientation/resolved/README.md). Compact network replay uses archived query labels and p-values. Rebuilding those labels and the marginal permutation controls requires the original fitted models and simulated samples.
 
 ## Replay paired nulls and graph searches
 

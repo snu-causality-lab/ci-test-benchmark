@@ -38,6 +38,8 @@ The tables cover the earlier standalone simulations and external network queries
 
 causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
 
+**Native Type I error in separate follow-ups.** [Four designs 13.13–26.88%](../../results/budget-scale/README.md) [4] · [Shared parent 7.20–10.10%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | Standalone 6.5–21.8% [4] | × [4]<br>100.00% repeat | With screen · Standard [8] †<br>65.10% repeat<br>2/2 same<br>No screen · Standard [8] | 25.5% | -0.7 |

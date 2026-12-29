@@ -1,0 +1,27 @@
+{
+  "archive_sha256": "cf6eb9e7759950f6116c3b0718c4a9a37a12d7228b27ed96668a385c209e343f",
+  "bootstrap": 2000,
+  "dependencies": {
+    "ci_benchmark.graph": "95deb748c994cb8e03de62e6da56fcd94b768406bbf351a891fbe062fa54cfa3",
+    "ci_benchmark.runner": "e5648d350c12e8041784523a9f2b62ee0758b269f493739df06ddda4badd3a55",
+    "extension.check_networks": "8a3f89fb20b346255ffb5fc90fb3fafc27825c8f059e6e2716a8f3fb3d9d20cc",
+    "extension.network_truth": "8a8c93c1c3025d68af08153349dc545e9195304372284568765df1f541a4c565",
+    "extension.networks": "7df63ed062dbbfa146a08bc98c5eb60fbce2633160dae3e7d23ab829a95add41",
+    "extension.summarize_networks": "07a39bee6e3ffbd088f288ff4c90fbd9bb103f9b6f97de585e0adab53850a356"
+  },
+  "manifest": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "marginal_connected": 24,
+  "null_calls": 101760,
+  "original_summary": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "permutations": 199,
+  "queries": 92,
+  "seed": 2026122319,
+  "source": "de26cc914015e3937c484799451aad7972f4537de5c5eb84ef3f5fa66cc83606",
+  "stream": "network-ignore-z-1",
+  "tables": {
+    "questions.csv": "2b20c0d96764150f352a9380c3dbefdf70d484e8725a2ba9ab523cdd136818a1",
+    "ranges.csv": "a245fcf221b9443ca7f93d241cf58926c6a0e3764f768d2bfa33565fede108f5",
+    "rates.csv": "e919e86e39407fd84d36e5601496d09bb62b9154723ae182089783579ea7719a"
+  },
+  "unique_controls": 21120
+}

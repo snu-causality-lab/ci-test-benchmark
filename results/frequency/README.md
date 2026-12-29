@@ -1,5 +1,7 @@
 # How do the parent function and search threshold affect PC-Stable?
 
+[Compare ten settings](settings/README.md) on the same graph searches at n = 256. The median KCI rule came closer to nominal size than empirical KCI on the fixed nulls at both frequencies, but improved adjacency F1 only at ω = 0.4.
+
 **The ordering depends on the KCI configuration, the parent function, sample size and α.** At n = 256 and ω = 0.4, [switching to balanced KCI](balanced/README.md) changed the F1 difference from GCM at α = .10 from −.029 to +.027. At n = 1,024, both KCI configurations retained more true edges and more false edges than GCM at that frequency. GCM had higher adjacency F1. At 1.6 both configurations led GCM across both sample sizes and thresholds.
 
 Higher adjacency F1 can accompany many false rejections. At n = 256 and ω = 1.6, balanced KCI rejected [58 of 90 fixed order-three nulls with a common parent](nulls/README.md) at α = .05. Empirical KCI rejected 9. See [a separate common-parent simulation](../shared-parent/README.md) and the [cross-validated GCM comparison](cv/README.md).

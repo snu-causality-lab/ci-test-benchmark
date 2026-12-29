@@ -58,6 +58,8 @@ The tables cover the earlier standalone simulations and external network queries
 
 199 resamples. same half split and statistic as Gaussian CRT. training-half OLS shift with uniform nearest-neighbor residual weights, k=max(2,ceil(n_train**0.5)) on training-standardized Z, Gaussian response bandwidth k**(-1/5)*max(local residual sample SD, 0.05*global residual sample SD), unconditional KDE for empty or constant Z, same held-out statistic and 199 resamples as Gaussian CRT. continuous X.
 
+**Native Type I error in separate follow-ups.** [Four designs 8.13–15.63%](../../results/budget-scale/README.md) [4] · [Shared parent 8.00–46.70%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 4.5–12.0% [7] | × [7]<br>98.90% repeat | With screen · Standard [4] †<br>57.05% repeat<br>2/2 same<br>**No screen · Variable [12]** | 12.2% | -1.1 |

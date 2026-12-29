@@ -11,7 +11,8 @@
 | Does increasing n from 256 to 1,024 help? | [GCM and RCoT on paired nulls](paired-grid/size/README.md) · [PC-Stable on the same 48 graphs](frequency/size/README.md) |
 | Can column order change a decision? | [Tetrad FFCI on continuous inputs](sign-defaults/permutation/README.md) |
 | Does a choice from one linear null transfer to another? | [Four settings per method](paired-grid/README.md) · [Two high-dimensional nulls](high-dimensional/README.md) |
-| Can all collider decisions hold in one graph? | [Conflicts and CPDAG comparisons](frequency/orientation/README.md) |
+| Does lower null rejection predict better graph recovery? | [Median KCI, GCM penalties, RCIT and RCoT feature counts](frequency/settings/README.md) |
+| Can all collider decisions hold in one graph? | [Incompatible decisions](frequency/orientation/README.md) · [CPDAGs after conflict resolution](frequency/orientation/resolved/README.md) |
 | Does changing the KCI configuration alter PC-Stable recovery? | [Matched searches and false edges](frequency/balanced/README.md) |
 | Can fixed queries on training graphs select a test for evaluation graphs? | [Three procedures at three frequencies](frequency/queries/README.md) |
 | Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |
@@ -25,6 +26,7 @@
 | How does the sign effect vary with the number of covariates? | [Nine configurations and five dimensions](sign-defaults/README.md) · [Threshold sensitivity](paired-screen/README.md) · [GP fitting at three covariates](gp-sign/README.md) · [KCI cutoff transfer](kci-rank-transfer/README.md) |
 | What happens without adjustment on mixed inputs? | [Three marginal controls](mixed-marginal/README.md) |
 | Do power grades change with the same number of comparisons? | [Exact counts](grade-counts/README.md) |
+| Which network nulls require conditioning to block an open path? | [Marginal dependence, conditioning order and matched controls](networks/adjustment/README.md) |
 | Which queries changed the choice on HEALTHCARE? | [Separating the two classes](networks/healthcare-bank/classes/README.md) |
 | Does changing the queries change the selected test? | [Oracle queries on HEALTHCARE](networks/healthcare-bank/README.md) |
 | What if conservative tests are eligible? | [Size and power across 22 KCI configurations](kci-conservative/README.md) |

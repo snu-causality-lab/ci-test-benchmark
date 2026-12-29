@@ -34,7 +34,7 @@ The tables cover the earlier standalone simulations and external network queries
 
 [`rcot_causal_learn`](#rcot-causal-learn) · [`rcot_causal_learn_rff25`](#rcot-causal-learn-rff25)
 
-For external networks, the power summaries below use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
+Network rates include order 0 where available. For nonempty conditioning sets, compare [orders 1–2](README.md#compare-configurations) with [marginally d-connected pairs](../../results/networks/adjustment/README.md). Network power summaries use [inclusive ranks](network-ranks.csv). The [sensitivity table](power-by-rule.csv) compares grades and coverage with the original fractional boundary. [How ties affect eligibility](../../results/networks/rank-calibration/README.md)
 
 <a name="rcot-causal-learn"></a>
 
@@ -43,6 +43,8 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 `rcot_causal_learn` · causal-learn==0.1.4.8 + momentchi2==0.1.8 · Minimum conditioning variables 0.
 
 causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
+
+**Native Type I error in separate follow-ups.** [Four designs 13.13–35.63%](../../results/budget-scale/README.md) [4] · [Shared parent 7.30–9.70%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 **Original shared panel with 240 nulls per setting.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
@@ -72,6 +74,8 @@ Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 set
 `rcot_causal_learn_rff25` · causal-learn==0.1.4.8 + momentchi2==0.1.8 · Minimum conditioning variables 0.
 
 causal-learn Python port, standardized Gaussian random Fourier features (25 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
+
+**Native Type I error in separate follow-ups.** [Linear d ≥ 20 7.15–76.80%](../../results/paired-grid/README.md) [6] · [Four designs 8.13–81.25%](../../results/budget-scale/README.md) [4] · [Shared parent 6.80–10.00%](../../results/shared-parent/README.md) [4]. Brackets count settings. [Designs and sample sizes](README.md#compare-configurations)
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |

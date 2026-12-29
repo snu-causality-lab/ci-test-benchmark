@@ -53,10 +53,10 @@ All of the typed mixed scenarios below use one continuous and one nominal condit
 
 | X and Y | Examples in the measured comparisons | Where to look |
 | --- | --- | --- |
-| Continuous and nominal | MXM MM, MRCIT, GFCM, dense RBF × equality KCI | [Balanced and rare conditioning strata](../results/typed-mixed/accuracy/README.md#continuous-and-nominal-endpoints) |
+| Continuous and nominal | MXM MM, MRCIT, GFCM, dense RBF × equality KCI | [Category frequencies at fixed n](../results/rare-categories/README.md) · [Original comparison](../results/typed-mixed/accuracy/README.md#continuous-and-nominal-endpoints) |
 | Continuous and ordinal | MXM MM uses an ordered regression for the ordinal response. The listed FFCI, MRCIT, GFCM and mixed KCI configurations treat ordinal inputs as categorical. | [Ordinal response with a dispersion alternative](../results/typed-mixed/accuracy/README.md#continuous-and-ordinal-endpoints) |
 | Both nominal | MXM MM, CMIknnMixed, GFCM, dense RBF × equality KCI | [Nominal endpoints](../results/typed-mixed/accuracy/README.md#nominal-endpoints) |
-| Both continuous | GFCM, FFCI, MRCIT and dense RBF × equality KCI in the sawtooth design. The published replay also covers spread and shared-noise alternatives. | [Continuous endpoints with mixed conditioning](../results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning) · [Published generators](../results/mixed-replay/README.md#published-generators) |
+| Both continuous | In the sawtooth design, FFCI and MRCIT each rejected 160/160 nulls before calibration. [Ties at the p-value floor](../results/typed-mixed/README.md) prevented any rejection after calibration. Compare GFCM and dense RBF × equality KCI alongside their attained error rates. The published replay also covers spread and shared-noise alternatives. | [Continuous endpoints with mixed conditioning](../results/typed-mixed/accuracy/README.md#continuous-endpoints-with-mixed-conditioning) · [Published generators](../results/mixed-replay/README.md#published-generators) |
 
 Check the [configuration catalog](../results/typed-mixed/catalog/README.md) for backend, preprocessing, tuning, and calibration. The case matrix records scheduled configurations. Result tables report which calls completed. An oracle CRT uses the true conditional distribution from the simulation. A fitted CRT estimates a conditional distribution and has its own results. [Oracle information and tuning](protocol.md#comparability)
 

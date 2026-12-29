@@ -1,0 +1,23 @@
+{
+  "analysis": "5951b2a8d1337d4941432064bcd0057e91dc332429b465aacfa683337f42b698",
+  "archive_sha256": "273070fe23bc48b9dee2287c808d01304cbe205f93e63803a435391e6de1dbd1",
+  "bounds": "40e4a0c89f520f9218134287e1bc161b541725bac59b16c7c523c43efe7c8f0f",
+  "calls": 19200,
+  "failed": 788,
+  "packages": {
+    "JPype1": "1.6.0",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.12.0"
+  },
+  "plan": "887c5988195bfb8c48f5f29b1113213654d469a6ecffd54665cc1eab691da025",
+  "probabilities": 144,
+  "python": "3.11.18",
+  "repeats": 48,
+  "source": "19652b446e0bf062285044a01a3cca9d097e36b867f2b38dcf028c8f4b7a1e19",
+  "tables": {
+    "contrasts.csv": "4c657b439f910754c3db41d727e4eec67dd9d4df894caf67e864d5f672194f00",
+    "rates.csv": "072c59c6c7d5e22a7eb2266bde52e5bb6fedd778e2a746726e45bbd52d933b09"
+  },
+  "worker": "bfeb12705d416c76048584b51fe9b88f212f9a1670474743832a205c6a86c78e"
+}

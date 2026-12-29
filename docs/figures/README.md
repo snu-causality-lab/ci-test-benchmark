@@ -6,6 +6,8 @@ The [conditioning dimension heatmap](../../results/challenge-v2/size.svg) compar
 
 The [README heatmap](typed-overview.png) shows four typed scenarios. The [full heatmap](typed-mixed.png) adds rare nominal conditioning strata, a nominal endpoint pair, and an ordinal response. Each scenario shows nominal Type I error at 5%, calibrated Type I error, and calibrated power. The last two columns use the same test-specific cutoff, determined from reference nulls and applied to separate evaluation datasets. [Typed estimates, intervals, and failure counts](../../results/typed-mixed/accuracy/README.md)
 
+In the sawtooth columns, FFCI and MRCIT rejected 160/160 nulls each at nominal 5%. Their smallest observed adjusted p-values were 68/101 and 15/101, respectively, because 67 and 14 of the 100 reference p-values reached the respective floors. Both calibrated powers were therefore zero. [Calibration counts](../../results/typed-mixed/accuracy/calibration.csv) · [Backend replay](../../results/typed-mixed/README.md)
+
 Rows follow [method classes](../methods.md#method-classes). A dash marks an unscheduled call, `NA` marks an unavailable estimate, and an asterisk marks incomplete calls. The oracle CRT uses the true conditional law. Sawtooth uses an adaptation of the MixCIT design. [Data provenance](../data.md)
 
 Regenerate both typed images with `python3 plot_typed_mixed.py` from the repository root.

@@ -10,6 +10,8 @@ Use this benchmark to diagnose failures in conditional independence (CI) tests. 
 
 The three columns per scenario show Type I error at nominal 5%, Type I error after calibration, and power after calibration. We estimate the calibrated cutoff on separate reference null simulations and apply it to the evaluation nulls and alternatives. [All seven scenarios and figure guide](docs/figures/README.md) · [Browse test configurations](results/typed-mixed/catalog/README.md)
 
+**Read the sawtooth zeros with the null rates.** FFCI and MRCIT each rejected all 160 evaluation nulls at nominal 5%. Ties at their p-value floors left even the smallest observed ranks above 5%, so neither test rejected any alternative after calibration. [Check the backend replay](results/typed-mixed/README.md).
+
 ## Find results for your data
 
 [Add your own CI test](docs/add-a-test.md) · [Replay the paired nulls and graph searches](docs/reproduction.md#replay-paired-nulls-and-graph-searches) · [Earlier trials](docs/reproduction.md#replay-the-second-release) · [Prespecified evaluation plan](docs/evaluation-plan-v2.md)
@@ -26,7 +28,7 @@ For continuous endpoints and mixed covariates, see the [comparison at n = 1,000]
 | Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
 | Continuous with nonlinear or tail dependence | [Sign-changing association](results/extension-accuracy/accuracy/README.md#continuous-sign-changing-association) · [Tail dependence](results/extension-accuracy/accuracy/README.md#continuous-tail-dependence) |
 | Categorical | [Dense binary strata](results/extension-categorical/accuracy/README.md#dense-binary-strata) · [Sparse binary strata](results/extension-categorical/accuracy/README.md#sparse-binary-strata) |
-| Mixed or ordinal | [Choose by the types of X, Y, and the conditioning variables](docs/methods.md#mixed-data) · [Type I error and power](results/typed-mixed/accuracy/README.md) |
+| Mixed or ordinal | [Rare categories at fixed n](results/rare-categories/README.md) · [Choose by the types of X, Y, and the conditioning variables](docs/methods.md#mixed-data) · [Type I error and power](results/typed-mixed/accuracy/README.md) |
 | Runtime, memory, or hyperparameters | [Single-CPU profiles](results/README.md#time-and-memory) · [Sensitivity to kernel width, feature count, and ridge](results/sensitivity/README.md) |
 
 ## Can a 5% rejection rate hide poor adjustment?

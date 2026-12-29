@@ -1,0 +1,15 @@
+{
+  "n": 256,
+  "omega": [0.4, 1.6],
+  "dz": [2, 3],
+  "weight": 0.85,
+  "counts": {"reference": 1000, "null": 1000, "positive": 500, "negative": 500},
+  "correlations": {"reference": 0, "null": 0, "positive": 0.20, "negative": -0.20},
+  "grid_sha256": "0a99cf22270ccab71e1c5988d9888d6c5de004c2762e504886d994474efcf0b3",
+  "extra": [["kci", "balanced_wide_1_gamma"], ["gcm_krr", "cv"], ["fisher_z", "ols"]],
+  "alpha": 0.05,
+  "block": 25,
+  "seed": 442916157,
+  "bootstrap": 2000,
+  "bootstrap_seed": 22112947
+}

@@ -1,0 +1,20 @@
+{
+  "description": "Retrospective extension to every grid method at or below 7.5% native rejection in the cancellation screen.",
+  "screen_manifest_sha256": "56c1a42d318b055b616e4cc6c68adc63a67492e9aa262271d6a699c52f4c241e",
+  "screen_archive_sha256": "6245c6c31a8e38a1f10cb4a4bb588217335f66a4a7face7bc42c064c47b17fc0",
+  "splits": ["null", "local_3"],
+  "cases": [0, 1],
+  "methods": [
+    "median_1_gamma", "median_1_spectral",
+    "narrow_0.001_gamma", "narrow_0.001_spectral",
+    "narrow_0.1_gamma", "narrow_0.1_spectral",
+    "narrow_1_gamma", "narrow_1_spectral",
+    "wide_0.1_gamma", "wide_0.1_spectral",
+    "wide_1_gamma", "wide_1_spectral",
+    "broad_0.1_gamma", "broad_0.1_spectral",
+    "broad_1_gamma", "broad_1_spectral",
+    "balanced_1_gamma", "balanced_1_spectral",
+    "balanced_wide_1_gamma", "balanced_wide_1_spectral",
+    "cl_empirical", "cl_median_xy"
+  ]
+}

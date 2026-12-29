@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Reproduce the follow-up analyses](followups.md) added after v2.19.0.
+
 [Replay the three graph comparisons](#replay-the-three-graph-comparisons) with v2.19.0 and two earlier archives.
 
 [Replay the marginal baselines and WGCM](#replay-the-marginal-baselines-and-wgcm) including pilot selection with v2.18.0 and earlier trials.

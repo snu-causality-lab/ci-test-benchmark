@@ -103,7 +103,7 @@ def test_published_prediction_is_a_paired_comparison():
         a, b = [sum(int(row[col]) for row in group) for group in by_method]
         assert a-b == expected
     line = f"+{delta.mean():.4f} [95% interval +{lo:.4f}, +{hi:.4f}]"
-    assert line.replace("0.", ".") in (root/"README.md").read_text()
+    assert line.replace("0.", ".") in (root/"EVIDENCE.md").read_text()
 
 
 def test_threshold_transfer_uses_only_past_training_means():

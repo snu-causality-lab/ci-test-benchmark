@@ -109,7 +109,7 @@ def test_reported_marginal_baselines():
     assert tanh.keys() == shared.keys()
     assert all(float(r["simultaneous_lo"]) > .13 for r in tanh.values())
 
-    page = (h.ROOT.parents[1]/"README.md").read_text()
+    page = (h.ROOT.parents[1]/"EVIDENCE.md").read_text()
     assert f"HSIC selected .01 and reached {float(empirical['hsic_adj_f1']):.3f}".replace("0.", ".") in page
     high_rows = [r for r in chosen if r["omega"] == "1.6"] + median
     for r in high_rows:

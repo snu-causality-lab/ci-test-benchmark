@@ -113,4 +113,4 @@ def test_published_large_graph_table_and_contrasts():
                 assert lo > 0
     order = [report.HSIC, *study.METHODS, "gcm_krr", "kci_causal_learn"]
     line = " | ".join(f"{means[.05, m]:.3f}"[1:] for m in order)
-    assert line in (root/"README.md").read_text()
+    assert line in (root/"EVIDENCE.md").read_text()

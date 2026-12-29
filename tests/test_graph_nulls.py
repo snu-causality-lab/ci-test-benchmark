@@ -71,7 +71,7 @@ def test_high_frequency_overview_counts():
     root = Path(__file__).resolve().parents[1]
     with (root/"results/frequency/nulls/rates.csv").open(newline="") as f:
         rates = {(r["order"], r["subset"], r["method"]): r for r in csv.DictReader(f) if r["omega"] == "1.6"}
-    overview = (root/"README.md").read_text()
+    overview = (root/"EVIDENCE.md").read_text()
     lines = overview.split("| Conditioning variables | Null queries |")[1].split("\n\n", 1)[0].splitlines()[2:]
     assert len(lines) == 4
     methods = ["balanced_wide_1_gamma", "kci_causal_learn", "gcm_krr", "gcm_cv", "fisher_z"]

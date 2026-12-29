@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 400" role="img">
+<title>Calibrated power difference in percentage points, kernel ridge GCM .0001 minus median KCI</title>
+<desc>In both studies GCM led for both correlations and KCI led for both direct effects.</desc>
+<rect width="1030" height="400" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-variant-numeric="tabular-nums">
+<text x="22" y="34" font-size="25" fill="#17344c" text-anchor="start" font-weight="700">Calibrated power difference</text>
+<text x="22" y="62" font-size="18" fill="#17344c" text-anchor="start" font-weight="400">Kernel ridge GCM .0001 minus median KCI, percentage points</text>
+<text x="230" y="100" font-size="17" fill="#17344c" text-anchor="start" font-weight="700">← Higher power for KCI</text>
+<text x="905" y="100" font-size="17" fill="#17344c" text-anchor="end" font-weight="700">Higher power for GCM →</text>
+<rect x="8" y="222" width="1014" height="110" fill="#f2f6f9" rx="6"/>
+<path d="M230.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="230.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−60</text>
+<path d="M305.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="305.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−50</text>
+<path d="M380.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="380.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−40</text>
+<path d="M455.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="455.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−30</text>
+<path d="M530.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="530.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−20</text>
+<path d="M605.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="605.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">−10</text>
+<path d="M680.0 111v221" stroke="#17344c" stroke-width="2"/>
+<text x="680.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">0</text>
+<path d="M755.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="755.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">10</text>
+<path d="M830.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="830.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">20</text>
+<path d="M905.0 111v221" stroke="#d9e2ec" stroke-width="1"/>
+<text x="905.0" y="353" font-size="16" fill="#17344c" text-anchor="middle" font-weight="400">30</text>
+<text x="22" y="145" font-size="19" fill="#17344c" text-anchor="start" font-weight="600">Correlation +.20</text>
+<path d="M722.0 129H785.76" stroke="#60748e" stroke-width="3"/>
+<path d="M722.0 124v10" stroke="#60748e" stroke-width="2"/>
+<path d="M785.76 124v10" stroke="#60748e" stroke-width="2"/>
+<text x="993" y="135" font-size="17" fill="#60748e" text-anchor="end" font-weight="400">+9.6</text>
+<rect x="747.0" y="124" width="10" height="10" fill="white" stroke="#60748e" stroke-width="3"/>
+<rect x="687" y="27" width="10" height="10" fill="white" stroke="#60748e" stroke-width="3"/>
+<text x="22" y="200" font-size="19" fill="#17344c" text-anchor="start" font-weight="600">Correlation −.20</text>
+<path d="M767.0 184H852.5" stroke="#60748e" stroke-width="3"/>
+<path d="M767.0 179v10" stroke="#60748e" stroke-width="2"/>
+<path d="M852.5 179v10" stroke="#60748e" stroke-width="2"/>
+<text x="993" y="190" font-size="17" fill="#60748e" text-anchor="end" font-weight="400">+17.2</text>
+<rect x="804.0" y="179" width="10" height="10" fill="white" stroke="#60748e" stroke-width="3"/>
+<text x="22" y="255" font-size="19" fill="#17344c" text-anchor="start" font-weight="600">Direct effect +.55</text>
+<path d="M335.74 239H443.0" stroke="#60748e" stroke-width="3"/>
+<path d="M335.74 234v10" stroke="#60748e" stroke-width="2"/>
+<path d="M443.0 234v10" stroke="#60748e" stroke-width="2"/>
+<text x="993" y="245" font-size="17" fill="#60748e" text-anchor="end" font-weight="400">−38.4</text>
+<rect x="387.0" y="234" width="10" height="10" fill="white" stroke="#60748e" stroke-width="3"/>
+<text x="22" y="310" font-size="19" fill="#17344c" text-anchor="start" font-weight="600">Direct effect −.55</text>
+<path d="M284.0 294H406.26" stroke="#60748e" stroke-width="3"/>
+<path d="M284.0 289v10" stroke="#60748e" stroke-width="2"/>
+<path d="M406.26 289v10" stroke="#60748e" stroke-width="2"/>
+<text x="993" y="300" font-size="17" fill="#60748e" text-anchor="end" font-weight="400">−44.8</text>
+<rect x="339.0" y="289" width="10" height="10" fill="white" stroke="#60748e" stroke-width="3"/>
+<text x="707" y="38" font-size="18" fill="#60748e" text-anchor="start" font-weight="600">Original</text>
+<path d="M695.0 150H787.26" stroke="#006d73" stroke-width="3"/>
+<path d="M695.0 145v10" stroke="#006d73" stroke-width="2"/>
+<path d="M787.26 145v10" stroke="#006d73" stroke-width="2"/>
+<text x="993" y="156" font-size="17" fill="#006d73" text-anchor="end" font-weight="700">+8.2</text>
+<circle cx="741.5" cy="150" r="6" fill="#006d73"/>
+<circle cx="820" cy="32" r="6" fill="#006d73"/>
+<path d="M746.0 205H855.5" stroke="#006d73" stroke-width="3"/>
+<path d="M746.0 200v10" stroke="#006d73" stroke-width="2"/>
+<path d="M855.5 200v10" stroke="#006d73" stroke-width="2"/>
+<text x="993" y="211" font-size="17" fill="#006d73" text-anchor="end" font-weight="700">+18.4</text>
+<circle cx="818.0" cy="205" r="6" fill="#006d73"/>
+<path d="M335.74 260H449.0" stroke="#006d73" stroke-width="3"/>
+<path d="M335.74 255v10" stroke="#006d73" stroke-width="2"/>
+<path d="M449.0 255v10" stroke="#006d73" stroke-width="2"/>
+<text x="993" y="266" font-size="17" fill="#006d73" text-anchor="end" font-weight="700">−37.8</text>
+<circle cx="396.5" cy="260" r="6" fill="#006d73"/>
+<path d="M275.0 315H389.0" stroke="#006d73" stroke-width="3"/>
+<path d="M275.0 310v10" stroke="#006d73" stroke-width="2"/>
+<path d="M389.0 310v10" stroke="#006d73" stroke-width="2"/>
+<text x="993" y="321" font-size="17" fill="#006d73" text-anchor="end" font-weight="700">−45.4</text>
+<circle cx="339.5" cy="315" r="6" fill="#006d73"/>
+<text x="835" y="38" font-size="18" fill="#006d73" text-anchor="start" font-weight="600">Fresh samples</text>
+<text x="22" y="385" font-size="16" fill="#17344c" text-anchor="start" font-weight="400">Approximate simultaneous 95% intervals for four contrasts within each study. Original setting selection was retrospective.</text>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+# Recompute small HSIC probabilities
+
+The [two selections at n = 1,024](../results/frequency/large-rcot/selected/README.md) reached the boundary of each candidate set. This follow-up reuses those graphs after inspecting both results. It changes how we compute the tail probability, then varies the threshold grid separately. Leave the conditional searches and their original marginal screens unchanged.
+
+On all 72 graphs at frequency 1.6, compute the same empirical-width HSIC statistic and fitted gamma parameters as causal-learn 0.1.4.8. Record both one minus the CDF and the survival function. Verify the original decisions and count numerical zeros and disagreements at the 16 previous positive cutoffs. Select first on that same positive grid. Then append powers of ten with exponents −12, −14, −16, −18, −20, by −5 through −100 and by −25 through −300. Count any survival function underflows. No cutoff equals zero.
+
+Repeat the [training and resampling procedure](large-hsic-plan.md) separately for each candidate set. Select on the same 24 training graphs. Compare against eight existing procedures on the same 48 evaluation graphs. Report every candidate and all eight contrasts per grid. The intervals address graph resampling within each grid. The design and candidate grids reflect prior results. The gamma approximation at extreme probabilities has no validation from skeleton recovery alone.

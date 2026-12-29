@@ -23,7 +23,7 @@ On the [17-cutoff grid](thresholds.csv), zero maximized training F1 in the origi
 
 After seeing the zero selection, we repeated selection on the [16 positive candidates](positive.csv). The smallest, $10^{-10}$, won in the sample and every resample. It gave evaluation F1 .9171. With 100 features at .10, the RCoT difference became +.0234 [+.0062, +.0406]. The other three RCoT intervals included zero. Empirical KCI scored higher and GCM lower at both thresholds. [Eight sensitivity comparisons](positive-contrasts.csv) use a separate simultaneous correction.
 
-Both choices lie at the edge of the grid. The positive grid still accepts numerical zeros. It does not establish how these outcomes would change with higher precision or a different tail computation.
+Both choices lie at the edge of the grid. The positive grid still accepts numerical zeros. A [follow-up with the gamma survival function](../tail/README.md) removed all numerical zeros, reproduced the decisions on this positive grid and reached .9454 after extending the grid.
 
 ## What the baseline gets to see
 

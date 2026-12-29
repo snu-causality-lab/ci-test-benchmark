@@ -66,7 +66,7 @@ def test_reported_weighted_power_and_costs():
     with (path/"costs.csv").open(newline="") as f:
         costs = list(csv.DictReader(f))
     assert sum(int(r["scheduled"]) for r in costs) == 4000 and all(r["failed"] == "0" for r in costs)
-    page = (root/"README.md").read_text()
+    page = (root/"EVIDENCE.md").read_text()
     for mode in ("direct", "correlation"):
         rates = [float(rows[mode, s, "matched"]["rate"]) for s in ("positive", "negative")]
         assert f"{rates[0]:.1%} and {rates[1]:.1%}" in page

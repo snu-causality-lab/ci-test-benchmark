@@ -115,7 +115,7 @@ def test_readme_graph_differences_use_all_24_contrasts():
     with (root / "results/frequency/balanced/contrasts.csv").open(newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["metric"] == "adj_f1" and r["right"] == "gcm_krr"]
     assert len(rows) == 16
-    table = (root / "README.md").read_text().split("| Empirical KCI − GCM | Balanced KCI − GCM |\n")[1]
+    table = (root / "EVIDENCE.md").read_text().split("| Empirical KCI − GCM | Balanced KCI − GCM |\n")[1]
     data = table.split("\n\n")[0].splitlines()[1:]
     assert len(data) == 8
     for line in data:

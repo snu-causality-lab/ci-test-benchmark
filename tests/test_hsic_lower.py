@@ -70,7 +70,7 @@ def test_lower_grid_selection_and_inference_are_reported():
     assert float(empirical["difference_simultaneous_lo"]) < 0 < float(empirical["difference_simultaneous_hi"])
     assert float(empirical["hsic_alpha"]) == .0001
     assert all(float(r["difference_simultaneous_lo"]) > 0 for r in results if r["omega"] != "1.6")
-    page = (h.ROOT.parents[1]/"README.md").read_text()
+    page = (h.ROOT.parents[1]/"EVIDENCE.md").read_text()
     lo, hi = (float(empirical["difference_simultaneous_"+s]) for s in ("lo", "hi"))
     line = f"+{float(empirical['difference']):.3f} [simultaneous 95% interval {lo:.3f}, +{hi:.3f}]"
     assert line.replace("0.", ".").replace("-", "−") in page

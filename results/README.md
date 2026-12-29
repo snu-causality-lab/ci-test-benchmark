@@ -1,5 +1,7 @@
 # Results
 
+[Recent checks and their data sources](../docs/followups.md) · [Detailed tables by research question](../EVIDENCE.md)
+
 ## Paired comparisons
 
 | Question | Evidence |

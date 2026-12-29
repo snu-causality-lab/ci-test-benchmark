@@ -68,7 +68,7 @@ def test_overview_reports_matched_power_and_achieved_size():
         direct = {(r["method"], r["setting"], r["split"]): r for r in csv.DictReader(f)
                   if r["mechanism"] == "direct" and r["rule"] == "matched"}
     assert len(direct) == 48
-    table = (root / "README.md").read_text().split("| Direct +.55 | Direct −.55 | CPU (ms) |\n")[1]
+    table = (root / "EVIDENCE.md").read_text().split("| Direct +.55 | Direct −.55 | CPU (ms) |\n")[1]
     rows = table.split("\n\n")[0].splitlines()[1:]
     labels = {
         "RCIT, 25 features": ("rcit", "25"),

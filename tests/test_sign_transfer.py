@@ -11,7 +11,7 @@ def test_overview_matches_plotted_counts():
     svg = plot.render()
     assert svg == (folder / "transfer.svg").read_text()
     assert ElementTree.fromstring(svg).tag.endswith("}svg")
-    table = (plot.ROOT / "README.md").read_text().split("| Test and setting |")[1].split("\n\n", 1)[0]
+    table = (plot.ROOT / "EVIDENCE.md").read_text().split("| Test and setting |")[1].split("\n\n", 1)[0]
     rows = table.splitlines()[2:]
     labels = ["Fisher Z, all covariates", "Kernel ridge GCM, .001", "Kernel ridge GCM, .01",
               "Kernel ridge GCM, separate cross-validation", "Empirical causal-learn KCI",

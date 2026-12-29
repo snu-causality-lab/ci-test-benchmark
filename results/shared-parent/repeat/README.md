@@ -11,6 +11,10 @@
 
 All [8,000 calls](costs.csv) completed without warnings. This comparison covers two previously selected settings under one common cause. Both strength and functional form change across alternatives. The result supports different orderings for these alternatives. It does not isolate their cause or predict PC-Stable performance.
 
+![Paired differences for the original comparison and fresh samples](power.svg)
+
+The [plot](../../../extension/plot_parent_repeat.py) reads both verified contrast tables. Run `python -m extension.plot_parent_repeat` from the repository root in a scratch copy without the output SVG.
+
 ## What was independent?
 
 The [original direct-effect samples](../direct/README.md) shared the innovations from the correlation experiment used to choose the two settings. We fixed a [local protocol](../../../docs/parent-repeat-plan.md) before the new draws. The seed changed for the data, method keys and order. Each split has independent draws. Within a sign the two alternatives share the underlying Gaussian draws. Both settings receive identical inputs for every comparison.

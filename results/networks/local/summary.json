@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "bootstrap": 2000,
+  "draws_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "new_ci_calls": 0,
+  "plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "source_sha256": "0268a1656c02fd3123dafbbb45d68526e28e8d88df7b7aaf5d196d4eddff0f45",
+  "tables": {
+    "choices.csv": "3d597267c8c18485d814fc54ae782c0c6aaf7755e8742798b3c60608eff0e252",
+    "contrasts.csv": "67224146199ba3a360bd3feaa26fa98ff0c3f70cbb6636d7cb2922f954f89858",
+    "overview.csv": "29f286b31bb1e249bfb1641e0c6d025a6b0d26ade24ad02ae655e0a642e3c735"
+  },
+  "trials": 10080
+}

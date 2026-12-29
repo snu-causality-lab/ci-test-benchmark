@@ -10,6 +10,8 @@ These tables show how rejection rates depend on the data generator and the choic
 
 The CI tests target **5%**. Within each row, the tests used the same 240 null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
 
+Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
+
 **Two follow-ups reuse the same observations.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. The control tests marginal correlation. Its column shows how often it rejects when conditional independence holds. A dash marks an untested case.
 
 [Original design](../evaluation-plan-v2.md#new-standalone-comparisons) · [Original pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Original paired differences](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
@@ -18,7 +20,7 @@ The CI tests target **5%**. Within each row, the tests used the same 240 null da
 
 Only two variables affect the endpoints. In the linear design their contributions to marginal covariance nearly cancel. Ignoring Z gives 24 rejections in 240 draws. All four dimensions reuse the same endpoints. See the [paired sign reversal](../../results/sign-extension/README.md) for stronger marginal association.
 
-**KCI depends on its configuration.** At 100 conditioning variables in the linear design, dense median KCI rejected 240 of 240 nulls and empirical causal-learn KCI rejected 3. The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing as well as bandwidth. [Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · [40 configurations](../../results/kci-dimension/README.md)
+**KCI depends on its configuration.** At 100 conditioning variables in the linear design, dense median KCI rejected 240 of 240 nulls and empirical causal-learn KCI rejected 3. The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing as well as bandwidth. [Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · [40 configurations](../../results/kci-dimension/README.md) · [All six with near-nominal size under cancellation](../../results/kci-screen/README.md)
 
 | Design | n | d | [Fisher Z](fisher-z.md#fisher-z) | [OLS GCM](gcm.md#gcm-linear) | [Kernel ridge GCM](gcm.md#gcm-krr) | [RCoT](rcot.md#rcot-causal-learn) | [Dense median KCI](kci.md#kci-rbf-median) | [Empirical KCI](kci.md#kci-causal-learn)<br>Post hoc | [Ignoring Z](../../results/size-selection/challenge-marginal.csv)<br>Control |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -35,14 +37,18 @@ Only two variables affect the endpoints. In the linear design their contribution
 | Curved, small noise | 256 | 2 | 100.0% | 100.0% | 30.8% | 12.5% | 5.8% | — | — |
 | Curved, Student t(3) | 256 | 2 | 14.2% | 12.1% | 6.7% | 5.0% | 5.4% | — | — |
 
+**Highest observed null rejection on fitted networks.** Fisher Z 6.9% (ECOLI70, n = 100) · OLS GCM 7.3% (ECOLI70, n = 100) · RCoT 8.7% (ECOLI70, n = 500). [Counts and intervals](../../results/networks/methods.csv)
+
 ### Categorical inputs
 
-All variables are binary. The number of possible strata rises from four to 64. The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z rejected only 12 of 240 times on the endpoints shared by both rows. It uses a Gaussian reference even here. A rate near 5% alone cannot establish successful adjustment.
+All variables are binary. The number of possible strata rises from four to 64. The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z rejected only 12 of 240 times on the endpoints shared by both rows. It uses a Gaussian reference even here. On [2,000 fresh pairs](../../results/binary-sign/README.md), reversing one coefficient raised the control from 6.65% to 76.20%. Permutation G², DG LRT and GFCM remained between 4.65% and 5.75%.
 
 | Design | n | d | [Asymptotic G²](g2.md#g2-stratified-asymptotic) | [Permutation G²](g2.md#g2-stratified-perm) | [DG LRT](dg-lrt.md#dg-lrt-tetrad) | [GFCM](gfcm.md#gfcm-author) | [Ignoring Z](../../results/size-selection/challenge-marginal.csv)<br>Control |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Binary | 256 | 2 | 5.0% | 2.9% | 3.8% | 2.5% | 5.0% |
 | Binary | 256 | 6 | 77.5% | 5.8% | 4.2% | 3.8% | 5.0% |
+
+**Highest observed null rejection on fitted networks.** Asymptotic G² 10.2% (INSURANCE, n = 250) · DG LRT 5.9% (ALARM, n = 100) · GFCM 28.3% (ALARM, n = 500). [Counts and intervals](../../results/networks/methods.csv)
 
 ### Mixed covariates
 
@@ -54,9 +60,11 @@ The endpoints are simulated. The conditioning variables are two measurements and
 | Continuous / binary | 256 | 4 | 10.0% | 5.0% | 6.7% | 10.4% |
 | Binary / binary | 256 | 4 | 7.9% | 3.8% | 6.7% | 8.3% |
 
+**Highest observed null rejection on fitted networks.** GFCM 20.7% (MEHRA, n = 1,000) · FFCI 67.2% (HEALTHCARE, n = 2,000) · DG LRT 22.9% (HEALTHCARE, n = 2,000). [Counts and intervals](../../results/networks/methods.csv)
+
 **Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
 
-**Using CI tests in PC-Stable.** On nine fitted networks, choosing by fixed-query balanced accuracy trailed the data-type defaults by [1.10 adjacency F1 points](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) on a 0–100 scale. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
+**Using CI tests in PC-Stable.** When choosing a test by fixed-query balanced accuracy on two other networks, mean adjacency F1 trailed the type-specific default by 1.10 and 0.96 points in two splits. Omitting HEALTHCARE as an evaluation target changed the differences to −0.17 and +0.26. Selection on separate target draws gave +0.15 and −0.33 across all nine networks. The [paired intervals](../../results/networks/local/README.md) include zero for the latter two comparisons with reselection. The [development simulations](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) gave +0.25 [−0.12, +0.61] points. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
 
 ## Compare configurations
 

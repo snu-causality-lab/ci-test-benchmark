@@ -4,11 +4,13 @@
 
 | Question | Evidence |
 | --- | --- |
+| Do fixed queries predict which test will work in PC-Stable? | [Training on the target or other networks](networks/local/README.md) and nine separate target omissions |
+| Can the same test look calibrated when adjustment is poor? | [Binary data with 64 strata](binary-sign/README.md) and [all six KCI settings qualifying on the earlier null](kci-screen/README.md) |
 | Can a test miss dependence in one direction? | [Positive and negative alternatives](direction/README.md) on the same draws |
 | Can a change in the common causes affect Type I error? | [Paired nulls](sign-extension/README.md) and [OLS degrees of freedom](sign-extension/ols.md) |
 | Does strong adjacency recovery imply accurate collider decisions? | [Linear and curved graphs](nonlinear-graphs/README.md) and [two ways to use separating sets](collider-rules/README.md) |
 
-[Replay the initial studies](../docs/paired-replay.md) · [Replay the follow-up comparisons](../docs/robustness-replay.md)
+[Reproduce network selection and sign comparisons](../docs/selection-replay.md) · [Replay the initial studies](../docs/paired-replay.md) · [Replay the follow-up comparisons](../docs/robustness-replay.md)
 
 [Compare CI tests](../docs/ci-tests/README.md) · [Standalone accuracy](#test-accuracy-and-cost) · [External networks](networks/README.md) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 

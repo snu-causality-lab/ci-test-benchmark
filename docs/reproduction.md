@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay network selection and the two sign comparisons](selection-replay.md) with the v2.5.0 assets and original KCI controls.
+
 [Replay the signal direction, collider and OLS comparisons](robustness-replay.md) from the v2.4.0 and v2.3.0 trial archives.
 
 [Replay the paired sign and graph comparisons](paired-replay.md) or run them with the recorded backends.

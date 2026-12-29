@@ -1,0 +1,7 @@
+method,grid_rejections,grid_draws,cancellation_in_band,reinforcement_in_band,left_only,right_only,diff,diff_lo,diff_hi
+broad_1_gamma,9,240,True,False,239,56,0.0915,0.0755,0.1075
+broad_1_spectral,8,240,True,False,235,53,0.091,0.0755,0.10701249999999993
+balanced_1_gamma,18,240,True,False,527,41,0.243,0.2219875,0.2625
+balanced_1_spectral,16,240,True,False,490,36,0.227,0.207,0.247
+balanced_wide_1_gamma,12,240,True,False,1081,24,0.5285,0.5045,0.551
+balanced_wide_1_spectral,10,240,True,False,1048,23,0.5125,0.4895,0.535

@@ -251,6 +251,8 @@ These tables show how rejection rates depend on the data generator and the choic
 
 The CI tests target **5%**. Within each row, the tests used the same {draws} null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
 
+Each table also gives the highest observed rate on [fixed queries from fitted networks](../../results/networks/README.md) for configurations in both studies. Each maximum is over three networks and five sample sizes. These selected extremes illustrate sensitivity to the setting. Sample sizes, conditioning sets and query distributions differ from the shared simulations.
+
 **Two follow-ups reuse the same observations.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. The control tests marginal correlation. Its column shows how often it rejects when conditional independence holds. A dash marks an untested case.
 
 [Original design](../evaluation-plan-v2.md#new-standalone-comparisons) · [Original pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Original paired differences](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
@@ -259,7 +261,7 @@ The CI tests target **5%**. Within each row, the tests used the same {draws} nul
 
 **Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. Avoid choosing a test from those power estimates alone when the direction is unknown. A [paired follow-up](../../results/direction/README.md) reversed the correlation while holding the common causes fixed. With two covariates in the curved model, empirical KCI trailed Fisher Z by 22.9 percentage points after calibration in the positive direction and led by 40.4 points in the negative direction. Their native null rejection rates were 5.8% and 44.2%. A different question is whether the association changes sign *within* a dataset. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
 
-**Using CI tests in PC-Stable.** On nine fitted networks, choosing by fixed-query balanced accuracy trailed the data-type defaults by [1.10 adjacency F1 points](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) on a 0–100 scale. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
+**Using CI tests in PC-Stable.** When choosing a test by fixed-query balanced accuracy on two other networks, mean adjacency F1 trailed the type-specific default by 1.10 and 0.96 points in two splits. Omitting HEALTHCARE as an evaluation target changed the differences to −0.17 and +0.26. Selection on separate target draws gave +0.15 and −0.33 across all nine networks. The [paired intervals](../../results/networks/local/README.md) include zero for the latter two comparisons with reselection. The [development simulations](../../results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks) gave +0.25 [−0.12, +0.61] points. For collider decisions, check [precision and recall under both rules](../../results/collider-rules/README.md).
 
 ## Compare configurations
 
@@ -502,12 +504,12 @@ SHARED_PANELS = {
                    "The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing "
                    "as well as bandwidth. "
                    "[Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · "
-                   "[40 configurations](../../results/kci-dimension/README.md)"),
+                   "[40 configurations](../../results/kci-dimension/README.md) · [All six with near-nominal size under cancellation](../../results/kci-screen/README.md)"),
     "categorical": ("Categorical inputs", "Design",
                     "All variables are binary. The number of possible strata rises from four to 64. "
                     "The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z "
                     "rejected only 12 of 240 times on the endpoints shared by both rows. It uses a "
-                    "Gaussian reference even here. A rate near 5% alone cannot establish successful adjustment."),
+                    "Gaussian reference even here. On [2,000 fresh pairs](../../results/binary-sign/README.md), reversing one coefficient raised the control from 6.65% to 76.20%. Permutation G², DG LRT and GFCM remained between 4.65% and 5.75%."),
     "mixed": ("Mixed covariates", "X / Y",
               "The endpoints are simulated. The conditioning variables are two measurements and two "
               "nominal attributes from the [Palmer penguins data](../../extension/challenge-data/README.md)."),
@@ -571,6 +573,30 @@ def challenge_followups(plan, rates, kci_rows, marginal_rows):
     return empirical, marginal
 
 
+def network_examples(panel, methods, design, rows):
+    """Give the observed maximum for each overlapping method and name its setting."""
+    expected = {(c["id"], n) for c in design["cases"] if c["panel"] == panel for n in design["n"]}
+    maxima = []
+    for method in methods:
+        if method not in design["panels"][panel]:
+            continue
+        cells = {}
+        for row in rows:
+            if row["panel"] != panel or row["method"] != method:
+                continue
+            key = row["case"], int(row["n"])
+            tried, ok, rejected = (int(row[k]) for k in ("null_queries", "null_ok", "null_rejections"))
+            if key in cells or not (0 <= rejected <= ok == tried and tried > 0):
+                raise ValueError(f"Invalid fixed null counts for {method} on {key}")
+            cells[key] = rejected / tried
+        if set(cells) != expected:
+            raise ValueError(f"Incomplete network panel for {method}")
+        case, n = max(cells, key=cells.get)
+        maxima.append(f"{SHORT_NAMES[method]} {cells[case, n]:.1%} ({case.upper()}, n = {n:,})")
+    return ("**Highest observed null rejection on fitted networks.** "
+            + " · ".join(maxima) + ". [Counts and intervals](../../results/networks/methods.csv)")
+
+
 def fresh_panels(plan, owners):
     """Tables and ranges use the same rows, separate from the historical rating inputs."""
     rates = challenge_nulls(plan, read_csv("results/challenge-v2/rates.csv"))
@@ -578,6 +604,8 @@ def fresh_panels(plan, owners):
                                              read_csv("results/size-selection/challenge-marginal.csv"))
     sections = []
     summaries = defaultdict(list)
+    network_plan = json.loads((ROOT / "suites/networks.json").read_bytes())
+    network_rows = read_csv(f"{NETWORKS}/methods.csv")
     for kind, (heading, label, note) in SHARED_PANELS.items():
         methods = plan["panels"][kind]
         cases = [(i, DESIGNS[family][1], n, d) for i, (family, n, d) in enumerate(plan["cases"])
@@ -595,6 +623,7 @@ def fresh_panels(plan, owners):
             for (i, *_), row in zip(cases, rows):
                 row.append(f"{marginal[i]:.1%}" if i in marginal else "—")
         sections.extend([f"### {heading}", note, md_table((label, "n", "d", *titles), rows)])
+        sections.append(network_examples(kind, methods, network_plan, network_rows))
         for method in methods:
             span = rate_range([rates[i, method] for i, *_ in cases])
             summaries[method].append((kind, slug, span, len(cases)))

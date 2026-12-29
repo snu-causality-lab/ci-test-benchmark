@@ -1,0 +1,19 @@
+{
+  "both": 0,
+  "cancellation": 6,
+  "datasets": 4000,
+  "independent_probes": 36,
+  "manifest": "56c1a42d318b055b616e4cc6c68adc63a67492e9aa262271d6a699c52f4c241e",
+  "metadata_sha256": "ed752eae8730e462b4c11d0cc003df8a6d38e2f05b891e69452706f07c5263ab",
+  "ordered_sha256": "a493221629b557e68583d193cb56e80321b0b0fbc0cb47da48ebf416c55ef897",
+  "reinforcement": 0,
+  "repeated_answers": 8000,
+  "shards": 50,
+  "source": "2b48f36606df565dc1e0d44c7e4e58a56e7440910321c7f1eb5a87bc7db11b14",
+  "summary": "09296a8963d7bdba0dd1207f30f3843aa4b1444c8828582073cfad9dc7653cfd",
+  "tables": {
+    "contrasts.csv": "46aba1c9dc82ca6103fd1f1ec23c0a951a66afdeded58ef57c6c8a990d8ff773",
+    "rates.csv": "af97864614fc9379e640f04f99c3422ab594e31d506afc5b6cf60cb3636389ca"
+  },
+  "trials": 24000
+}

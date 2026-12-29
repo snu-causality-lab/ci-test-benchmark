@@ -1,5 +1,7 @@
 # Tests
 
+Selection checks cover [training and evaluation splits](test_network_local.py), [binary nulls](test_binary_sign.py), [KCI inclusion and paired comparisons](test_kci_screen.py) and [archive replay](test_replay_selection.py).
+
 The sensitivity analyses cover [opposite alternatives](test_direction.py), [OLS scaling](test_ols_sensitivity.py), [collider rules](test_collider_rules.py), [error counts](test_collider_checks.py) and [archive validation](test_robustness_archive.py).
 
 The paired follow-up checks [sign contrasts](test_sign_extension.py), [adaptive searches and threshold selection](test_nonlinear_graphs.py), [trace replay](test_check_nonlinear_graphs.py) and [archive validation](test_paired_archive.py).

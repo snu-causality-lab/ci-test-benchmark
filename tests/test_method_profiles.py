@@ -175,3 +175,22 @@ def test_all_profiles_rebuild_byte_for_byte(tmp_path):
     assert {p.name for p in tmp_path.iterdir()} == expected
     for name in expected:
         assert (tmp_path / name).read_bytes() == (GUIDE / name).read_bytes()
+
+
+def test_network_examples_match_the_shared_configurations_and_all_fifteen_cells():
+    import json
+    from extension.build_method_profiles import ROOT, network_examples
+    shared = json.loads((ROOT / "suites/challenge-v2.json").read_bytes())["panels"]
+    design = json.loads((ROOT / "suites/networks.json").read_bytes())
+    rows = read_csv("results/networks/methods.csv")
+    mixed = network_examples("mixed", shared["mixed"], design, rows)
+    assert "FFCI 67.2% (HEALTHCARE, n = 2,000)" in mixed
+    assert "GFCM 20.7% (MEHRA, n = 1,000)" in mixed
+    cat = network_examples("categorical", shared["categorical"], design, rows)
+    assert "GFCM 28.3% (ALARM, n = 500)" in cat
+    assert "FFCI" not in cat and "Permutation" not in cat
+    row = next(r for r in rows if r["panel"] == "mixed" and r["method"] == "gfcm_author")
+    for bad in ([r for r in rows if r is not row], rows + [row],
+                [dict(r, null_ok="0") if r is row else r for r in rows]):
+        with pytest.raises(ValueError):
+            network_examples("mixed", shared["mixed"], design, bad)

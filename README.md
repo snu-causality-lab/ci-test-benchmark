@@ -4,7 +4,7 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**An apparently well-calibrated result can depend on how the common causes combine.** Changing one coefficient in a linear Gaussian model raised the null rejection rate of one KCI setting from **4.55% to 57.40%**. RCoT went from **20.40% to 48.55%**. All tests below used the same 2,000 pairs of datasets. The target was 5%.
+**A null rejection rate near 5% can conceal poor adjustment.** Six of 40 KCI settings met a 2.5–7.5% criterion when two common causes nearly cancelled. On 2,000 separate pairs of linear Gaussian datasets, [all six](results/kci-screen/README.md) stayed in that range under cancellation. **None did when the causes reinforced each other.** Changing one coefficient preserved conditional independence. The table compares selected configurations on the same pairs at a nominal 5%.
 
 | CI test | Near cancellation | Reinforcement | Paired change in percentage points |
 | --- | ---: | ---: | ---: |
@@ -15,9 +15,11 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 | RCoT | 20.40% | 48.55% | +28.15 |
 | Empirical causal-learn KCI | 0.65% | 7.15% | +6.50 |
 
+We highlighted the largest KCI change. That setting first drew attention [after we observed exactly 12 rejections in 240 nulls](docs/kci-replication-plan.md). The six qualifying settings combine three kernel choices with two null approximations. Their rates ranged from 3.30–4.95% under cancellation and 12.40–57.40% under reinforcement. The empirical-width causal-learn configuration fell below the original criterion.
+
 The two GCM rows use different residual fits. The ordering depends on the OLS scale. A [diagnostic degrees-of-freedom adjustment](results/sign-extension/ols.md) moved the OLS rate to 5.30% in both designs.
 
-[Paired intervals and power](results/sign-extension/README.md) · [KCI configurations on shared data](docs/ci-tests/README.md#continuous-inputs) · [PC-Stable on nonlinear graphs](results/nonlinear-graphs/README.md) · [Replay the original comparisons](docs/paired-replay.md) · [Replay the sensitivity analyses](docs/robustness-replay.md)
+[Paired intervals and power](results/sign-extension/README.md) · [All six KCI settings](results/kci-screen/README.md) · [Binary data](results/binary-sign/README.md) · [Reproduction](docs/selection-replay.md)
 
 **Would you choose the same test for the opposite effect?** With two covariates in a curved model, reversing the innovation correlation from +3/16 to −3/16 changed Fisher Z's rejections after calibration from **148 to 0** out of 240. Empirical KCI went from **93 to 97**. Their native null rejection rates were 44.2% and 5.8%, respectively. Calibration used a separate sample from the exact null and yielded 2.5% and 2.1% on held-out nulls. [All six tests and paired intervals](results/direction/README.md)
 
@@ -37,7 +39,7 @@ Two controlled comparisons show why the configuration matters. In a sign-switchi
 
 ### When two common causes cancel
 
-Changing the sign of one coefficient raised the Type I error of Balanced KCI with doubled Z width and ridge 1 from **4.55% to 57.40%**. Both linear models satisfy conditional independence. Fisher Z with all 100 covariates rejected the same 5.40% of nulls in both. Each column uses 2,000 fresh datasets with 256 observations. The unadjusted Fisher Z row shows what happens if we ignore Z.
+With 256 observations and 100 covariates, [the original paired comparisons](results/kci-controls/README.md) include five KCI configurations and three Fisher Z controls. The unadjusted Fisher Z row shows what happens when we ignore Z.
 
 [![CI-null rejection for five KCI settings and three Fisher Z controls in two paired linear designs and a separate curved model](results/kci-controls/controls.svg)](results/kci-controls/README.md)
 
@@ -49,6 +51,7 @@ Changing the sign of one coefficient raised the Type I error of Balanced KCI wit
 
 | Inputs or priority | Where to look |
 | --- | --- |
+| Binary data and sparse strata | [Stratified G² with two null references, DG LRT and GFCM](results/binary-sign/README.md) |
 | Many conditioning variables or weak dependence | [17 cases with up to 100 covariates, local alternatives and semi-synthetic data](results/challenge-v2/README.md) |
 | Tuning under a time limit or running many queries | [Five tuning grids and throughput at 10,000 and 50,000 observations](results/budget-scale/README.md) |
 | Continuous and approximately Gaussian | [Gaussian control and Fisher Z](results/typed-mixed/accuracy/README.md#continuous-gaussian) |
@@ -61,7 +64,15 @@ Changing the sign of one coefficient raised the Type I error of Balanced KCI wit
 
 On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z. KCI's collider F1 was only **0.377**. Of 2,456 declared unshielded colliders, 1,819 were false. Voting across separating sets raised KCI's collider precision from 25.9% to 33.6% but lowered recall from 65.5% to 49.7%. [Where the errors arose](results/collider-rules/README.md)
 
-**Can accuracy on fixed queries guide test selection for PC-Stable?** On nine fitted networks, selection by fixed-query balanced accuracy fell **1.10 adjacency F1 points below** the type-specific defaults on a 0–100 scale, and 0.96 points below with the split reversed. It beat uniform choice. [Selection rules and uncertainty](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
+**Can fixed CI queries guide test selection for PC-Stable?** The source of the training data mattered. The table shows mean adjacency F1 relative to the data-type default, in points on a 0–100 scale. Selection used balanced accuracy on labeled fixed queries. The columns reverse the training and evaluation halves.
+
+| Training source and evaluation targets | Even draws train | Odd draws train |
+| --- | ---: | ---: |
+| Two other networks of the same type, all nine targets | −1.10 | −0.96 |
+| Same choices, omitting HEALTHCARE as a target | −0.17 | +0.26 |
+| Target network simulations, all nine targets | +0.15 | −0.33 |
+
+The transferred choices lost most of their ground on HEALTHCARE. Training on the target requires labeled simulations, and its advantage over transfer was uncertain after repeating selection. Training on a separate development suite gave +0.25 [−0.12, +0.61] points. [Paired intervals and all omissions](results/networks/local/README.md) · [Rules, costs and defaults](results/networks/README.md#test-selection-for-pc-stable-on-held-out-networks)
 
 | What you want to know | Results |
 | --- | --- |

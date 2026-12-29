@@ -1,0 +1,6 @@
+method,scheduled,complete_pairs,reinforcement_only,cancellation_only,diff,diff_lo,diff_hi
+g2_stratified_asymptotic,2000,2000,314,324,-0.005,-0.03,0.0195
+g2_stratified_perm,2000,2000,81,97,-0.008,-0.0215,0.005
+dg_lrt_tetrad,2000,2000,99,85,0.007,-0.0065,0.0205
+gfcm_author,2000,2000,92,97,-0.0025,-0.0165,0.011
+fisher_none,2000,2000,1419,28,0.6955,0.674,0.7155

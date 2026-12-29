@@ -1,5 +1,7 @@
 # When common causes cancel or reinforce each other
 
+The [comparison across six configurations](../kci-screen/README.md) covers every KCI setting with 6 to 18 rejections among 240 evaluation nulls in the earlier linear design with 100 conditioning variables.
+
 [Four more tests on the same paired linear samples](../sign-extension/README.md) include OLS and kernel ridge GCM, RCoT and causal-learn KCI with empirical widths.
 
 **One change in a linear Gaussian model moved the Type I error of a KCI setting from 4.55% to 57.40%.** The difference was 52.85 percentage points (paired 95% interval 50.45–55.10). Both models satisfy conditional independence. They differ in the sign of one coefficient.

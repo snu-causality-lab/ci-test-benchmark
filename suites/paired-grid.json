@@ -1,0 +1,18 @@
+{
+  "dimensions": [20, 50, 100],
+  "cases": ["cancellation", "reinforcement"],
+  "seed": 2026122803,
+  "n": 256,
+  "alpha": 0.05,
+  "null_draws": 2000,
+  "block": 40,
+  "bootstrap": 2000,
+  "methods": [
+    "cl_empirical", "cl_median", "cl_median_xy", "cl_median_z",
+    "rcot_100", "rcot_25", "rcot_50", "rcot_200",
+    "gcm_krr_0.001", "gcm_krr_0.0001", "gcm_krr_0.01", "gcm_krr_0.1"
+  ],
+  "grid_manifest": "95c2837ecec70754a67d216cf14a9e3ae337393d4d5d8e28f7427b16917c8c5e",
+  "selection": "cf53bd71d54a2a69741cefa3daa52aaa34858a282ba4fd6f4cf5f3e8c0920b09",
+  "paired_source": "0a3a9d1a289ab49b0748b94d0a64156f7c4dfea6847aff4d770e085c296428e9"
+}

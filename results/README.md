@@ -1,5 +1,9 @@
 # Results
 
+## Paired comparisons
+
+Changing one sign reversed the null rejection order of OLS and kernel ridge GCM. The [paired controls](sign-extension/README.md) add RCoT and empirical KCI to this comparison. The [graph study](nonlinear-graphs/README.md) puts six configurations through PC-Stable with thresholds selected on separate training DAGs. [Replay the two studies](../docs/paired-replay.md)
+
 [Compare CI tests](../docs/ci-tests/README.md) · [Standalone accuracy](#test-accuracy-and-cost) · [External networks](networks/README.md) · [Time and memory](#time-and-memory) · [Calibration](#calibration) · [PC-Stable and FCI](#causal-discovery)
 
 ## Comparing tests on the same data

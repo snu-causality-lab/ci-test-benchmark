@@ -1,6 +1,6 @@
 # Fisher Z
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -40,14 +40,16 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 OLS on Z with intercept, normal-reference Fisher transform under joint Gaussianity.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [6.7–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+
+Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | Standalone 2.5–7.2% [7]<br>Network 4.0–6.9% [15] | ○ [22] †<br>7.75% repeat | With screen · Variable [26]<br>91.85% repeat<br>1/6 changed<br>No screen · Variable [28] | 31.7% | +1.4 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
-
-**Shared data, separate from the ratings.** Native Type I error was [6.7–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
-
-Native Type I error on designed-graph fixed queries was 2.0–30.4% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from extension.build_method_profiles import (
-    Cell, GUIDE, challenge_nulls, omission_label, power_grade, rank_evidence, read_csv,
+    Cell, GUIDE, challenge_followups, challenge_nulls, omission_label, power_grade, rank_evidence, read_csv,
     reference_differences, render, screening_rows, stability_rows,
 )
 
@@ -118,15 +118,37 @@ def test_shared_nulls_require_the_complete_matched_panel():
             challenge_nulls(plan, broken)
 
 
+def test_followups_match_the_frozen_design_and_repeated_controls():
+    plan = dict(cases=[["linear", 256, 2]], evaluation=20)
+    frozen = {(0, "fisher_z"): .10, (0, "kci_rbf_median"): .25}
+    row = dict(case="0", family="linear", n="256", dz="2", split="null", scheduled="20")
+    base = dict(row, method="base", completed="20", native_rate="0.25", native_rejected="5")
+    post = dict(base, method="cl_empirical", native_rate="0.15", native_rejected="3")
+    control = dict(row, panel="continuous", marginal_rate="0.05", marginal_rejections="1",
+                   adjusted_rate="0.1")
+    assert challenge_followups(plan, frozen, [base, post], [control]) == ({0: .15}, {0: .05})
+    for broken in ([post], [base], [base, post, post], [base, dict(post, dz="20")],
+                   [base, dict(post, completed="19")], [base, dict(post, native_rejected="6")],
+                   [dict(base, native_rate="0.3", native_rejected="6"), post]):
+        with pytest.raises(ValueError):
+            challenge_followups(plan, frozen, broken, [control])
+    for broken in ([], [control, control], [dict(control, adjusted_rate="0.2")],
+                   [dict(control, marginal_rate="0.1")], [dict(control, split="local_3")]):
+        with pytest.raises(ValueError):
+            challenge_followups(plan, frozen, [base, post], broken)
+
+
 def test_guide_separates_matched_rates_from_historical_ratings():
     guide = (GUIDE / "README.md").read_text(encoding="utf-8")
     shared, configurations = guide.split("## Compare configurations")
-    table, _ = configurations.split("## How to read the ratings")
+    table, grades = configurations.split("## Historical power grades")
+    assert "With screen" not in table and "With screen" in grades
     designs = [line for line in shared.splitlines() if line.startswith("| ") and "%" in line]
-    assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80
-    assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% |" in shared
-    assert "| Binary | 256 | 6 | 77.5% | 5.8% |" in shared
+    assert len(designs) == 17 and sum(line.count("%") for line in designs) == 80 + 8 + 6
+    assert "| Linear | 256 | 100 | 8.3% | 19.2% | 13.8% | 18.8% | 100.0% | 1.25% | 10.0% |" in shared
+    assert "| Binary | 256 | 6 | 77.5% | 5.8% | 4.2% | 3.8% | 5.0% |" in shared
     assert "| Binary / binary | 256 | 4 |" in shared
+    assert "Ignoring Z" in shared and "Post hoc" in shared and "results/sign-extension" in shared
     assert "○" not in table and "△" not in table
     ols, krr, dense = [next(line for line in table.splitlines() if suffix in line) for suffix in
                        ("gcm.md#gcm-linear)", "gcm.md#gcm-krr)", "kci.md#kci-rbf-median)")]
@@ -134,6 +156,11 @@ def test_guide_separates_matched_rates_from_historical_ratings():
     assert "5.4–36.7%" in krr and "Standalone 3.8–11.8% [8]" in krr
     assert "2.9–100.0%" in dense and "results/kci-dimension" in dense
     assert "Unmeasured" not in dense
+    empirical = next(line for line in table.splitlines() if "kci.md#kci-causal-learn)" in line)
+    assert "Post hoc" in empirical and "1.25–24.58%" in empirical and "[8]" in empirical
+    kci = (GUIDE / "kci.md").read_text(encoding="utf-8")
+    assert "1.25–24.58% across 8 continuous settings" in kci
+    assert "results/kci-dimension/rates.csv" in kci
     gcm = (GUIDE / "gcm.md").read_text(encoding="utf-8")
     assert "○ [15] †<br>31.60% repeat" in gcm and "× [8]<br>98.95% repeat" in gcm
     assert "README.md#continuous-inputs" in gcm

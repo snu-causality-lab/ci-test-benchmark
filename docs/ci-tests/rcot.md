@@ -1,6 +1,6 @@
 # Randomized Conditional Correlation Test (RCoT)
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -40,15 +40,17 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 causal-learn Python port, standardized Gaussian random Fourier features (100 for Z, 5 for each other map), nonzero median distance on first 500 rows, ridge 1e-10, LPB4 null (upstream HBE fallback), RIT for empty Z. With NumPy 2, momentchi2 0.1.8's LPB4 implementation falls back to HBE because it uses the removed numpy.math API. This port's random features differ from the authors' seeded R implementation.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+
+Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | Standalone 5.0–27.0% [7]<br>Network 4.2–8.7% [15] | × [22]<br>100.00% repeat | With screen · Variable [29] †<br>64.45% repeat<br>1/5 changed<br>No screen · Variable [29] | 28.3% | -0.3 |
 
 **Power by design.** Omitting `gaussian_copula` changes the continuous grade from Variable to Standard.
-
-**Shared data, separate from the ratings.** Native Type I error was [5.0–36.2% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
-
-Native Type I error on designed-graph fixed queries was 3.6–9.5% across 30 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Extension fresh-worker trials](../../results/extension-cost/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)
 

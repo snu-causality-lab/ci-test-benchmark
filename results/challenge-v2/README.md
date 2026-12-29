@@ -1,5 +1,7 @@
 # CI tests under dimensionality, sparse strata, and mixed covariates
 
+See the [two later KCI and unadjusted comparisons](../../docs/ci-tests/README.md#continuous-inputs) on these draws and the [separate paired experiment](../sign-extension/README.md) on near cancellation and reinforcement.
+
 The standalone comparison covers **17 settings, 20,400 distinct datasets, and 96,000 completed test calls**. Each setting has 240 reference nulls, 240 evaluation nulls, and 240 draws for each alternative. Every candidate receives the same observations. The dimension comparisons share endpoints and the original covariate columns as additional irrelevant variables enter. [Frozen design](../../docs/evaluation-plan-v2.md#new-standalone-comparisons) · [Manifest](../../suites/challenge-v2.json)
 
 [Rates and costs](rates.csv) · [Paired differences](paired.csv) · [Common comparison coverage](coverage.csv) · [Type I error tables by input type](../../docs/ci-tests/README.md#native-type-i-error-on-shared-data)

@@ -1,0 +1,109 @@
+{
+  "alpha": 0.05,
+  "calls": 364,
+  "decision_disagreements": 0,
+  "manifest": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "methods": {
+    "fisher_z": {
+      "calls": 62,
+      "calls_with_warnings": 0,
+      "categories": {},
+      "max_reference_error": 7.027711745877241e-14,
+      "max_runner_error": 0.0,
+      "messages": {},
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 14
+      },
+      "searches": 8
+    },
+    "gcm_krr": {
+      "calls": 54,
+      "calls_with_warnings": 0,
+      "categories": {},
+      "max_reference_error": 3.68594044175552e-14,
+      "max_runner_error": 0.0,
+      "messages": {},
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 14,
+        "3": 8
+      },
+      "searches": 8
+    },
+    "gcm_linear": {
+      "calls": 62,
+      "calls_with_warnings": 0,
+      "categories": {},
+      "max_reference_error": 4.440892098500626e-16,
+      "max_runner_error": 0.0,
+      "messages": {},
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 14
+      },
+      "searches": 8
+    },
+    "kci_causal_learn": {
+      "calls": 64,
+      "calls_with_warnings": 0,
+      "categories": {},
+      "max_reference_error": 0.0,
+      "max_runner_error": 0.0,
+      "messages": {},
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 16
+      },
+      "searches": 8
+    },
+    "normal_score_fisher_z": {
+      "calls": 62,
+      "calls_with_warnings": 0,
+      "categories": {},
+      "max_reference_error": 3.042011087472929e-14,
+      "max_runner_error": 0.0,
+      "messages": {},
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 14
+      },
+      "searches": 8
+    },
+    "rcot_causal_learn": {
+      "calls": 60,
+      "calls_with_warnings": 60,
+      "categories": {
+        "DeprecationWarning": 480
+      },
+      "max_reference_error": 0.0,
+      "max_runner_error": 0.0,
+      "messages": {
+        "numpy_math": 480
+      },
+      "orders": {
+        "0": 16,
+        "1": 16,
+        "2": 16,
+        "3": 12
+      },
+      "searches": 8
+    }
+  },
+  "sample": "rep 0 per density and split, both models, first and last answered call per order",
+  "searches": 48,
+  "source": "00fe90e45a3e1c66274ffc404355a6aa7ffb8f0d751c025432d09b4dee3b78e0",
+  "tolerance": 1e-07,
+  "verifier": "da91ff9e0b35553e4a9219684bd54162bd724dedf425042d323af9f59629bc4f",
+  "warning_events": 480,
+  "warning_scope": "Sampled runner calls only. Original warnings were recorded as counts."
+}

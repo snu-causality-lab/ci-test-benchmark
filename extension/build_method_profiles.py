@@ -186,10 +186,10 @@ def anchor(method):
     return method.replace("_", "-")
 
 
-def rate_range(rates):
+def rate_range(rates, digits=1):
     if not rates:
         return "—"
-    low, high = f"{100 * min(rates):.1f}", f"{100 * max(rates):.1f}"
+    low, high = f"{100 * min(rates):.{digits}f}", f"{100 * max(rates):.{digits}f}"
     return f"{low}%" if low == high else f"{low}–{high}%"
 
 
@@ -241,33 +241,41 @@ def validate(profiles, catalog):
 
 INTRO = """# CI test comparison guide
 
-[Continuous](#continuous-inputs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [How to read the ratings](#how-to-read-the-ratings)
+[Continuous](#continuous-inputs) · [Categorical](#categorical-inputs) · [Mixed](#mixed-covariates) · [All configurations](#compare-configurations) · [Historical power grades](#historical-power-grades)
 
-Choose a row close to your data and compare rejection rates under conditional independence. Open a method name for assumptions, tuning, power and costs. Check whether the methods saw the same conditions before comparing their ranges.
+These tables show how rejection rates depend on the data generator and the choice of implementation. Open a method name for assumptions, tuning, power and costs. A rate close to 5% in one row gives little evidence about adjustment in a different design.
 
 [Choose by the types of X, Y, and Z](../methods.md#choose-a-ci-test) · [Calibrated power on common conditions](../../results/common-panel-power/README.md) · [Runtime and memory](../../results/README.md#time-and-memory) · [Discovery results](../../results/README.md#causal-discovery)
 
 ## Native Type I error on shared data
 
-The target is **5%**. Within each row, every method received the same {draws} null datasets and completed every call. Rates use each test’s own p-values before reference calibration. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
+The CI tests target **5%**. Within each row, the tests used the same {draws} null datasets and their own p-values. All reported calls completed. **n** counts observations and **d** counts conditioning variables. Differences of a few percentage points can reflect sampling variation.
 
-[Designs and assumptions](../evaluation-plan-v2.md#new-standalone-comparisons) · [Pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Paired differences from the first test in each table](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
+**Two follow-ups reuse the same observations.** The original panels were fixed before evaluation. We added empirical KCI and the [Fisher Z control ignoring Z](../../results/challenge-v2/README.md#what-happens-if-we-ignore-z) after inspecting the results. The control tests marginal correlation. Its column shows how often it rejects when conditional independence holds. A dash marks an untested case.
+
+[Original design](../evaluation-plan-v2.md#new-standalone-comparisons) · [Original pointwise 95% intervals](../../results/challenge-v2/rates.csv) · [Original paired differences](../../results/challenge-v2/paired.csv) · [Power and coverage](../../results/challenge-v2/README.md)
 
 {shared}
 
+**Scope of the power comparisons.** All three shared alternatives use nonnegative latent innovation correlations. They leave out sign-changing associations, which can have zero average residual covariance. See the [separate sign-changing and tail alternatives](../../results/extension-accuracy/accuracy/README.md).
+
 ## Compare configurations
 
-**Read across a row to see where a configuration was tested.** The shared ranges link to the comparisons above. Earlier standalone simulations, [external network queries](../../results/networks/README.md) and [designed graph queries](../../results/discovery/recovery.csv) cover different conditions by method. Each range gives the lowest and highest native Type I error, with the number of settings in brackets. A dash means no eligible result here.
+Each range gives the lowest and highest native Type I error, with the number of settings in brackets. Shared ranges link to the tables above. **The earlier columns cover different conditions by method.** For example, the earlier OLS GCM estimates use three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. A dash means no eligible result in that study.
 
-**Example.** The earlier OLS GCM results cover three linear Gaussian networks with [at most two conditioning variables](../../suites/networks.json). Kernel ridge GCM used separate standalone simulations. OLS GCM rejected more often than kernel ridge GCM under the null in [11 of the 12 shared continuous settings](#continuous-inputs).
+[Earlier simulations and network queries](evidence.csv) · [Designed graph queries](../../results/discovery/recovery.csv) · [Power on common conditions](../../results/common-panel-power/README.md)
 
-**Removing the size screen changes {changed} of {graded} overall power grades**, including {weak}. [CMIknnMixed](cmiknnmixed.md) gains enough comparisons for a first grade. The shared panels above and the [larger graph study](../../results/large-graphs/README.md) remain separate from both calculations.
+"""
+
+HISTORICAL = """## Historical power grades
+
+Only [two of 29 grades](../../results/rating-stability/README.md) met the repeat and design count thresholds and survived every single-design omission. Use these grades to examine the sensitivity of the earlier standalone and network results. The shared panels above and the [larger graph study](../../results/large-graphs/README.md) are separate evaluations.
+
+**Removing the size screen changes {changed} of {graded} overall power grades**, including {weak}. [CMIknnMixed](cmiknnmixed.md) gains enough comparisons for a first grade. Calibrating power in this benchmark requires simulated reference nulls. [Rating rules](#how-to-read-the-ratings)
 
 {screen}
 
 {stability}
-
-Of the 29 overall power grades, seven met both the repeat and design count thresholds. **Five of those seven changed from Variable to Standard when one design was omitted.** [See which designs mattered](../../results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
 """
 
@@ -429,6 +437,7 @@ def native_sources(nulls):
 
 def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, shared, fresh):
     rows = []
+    grades = []
     for profile in profiles:
         for method in profile["ids"]:
             records = by_method[method]
@@ -436,6 +445,7 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
             title = f"[{catalog[method]['label']}]({profile['slug']}.md#{anchor(method)})"
             size, power, nulls, _ = scope(records, diffs)
             _, power = annotate(size, power, stability[method, "All"])
+            grades.append((title, power))
             sensitivity = profile.get("configuration_sensitivity", {}).get(method, profile["sensitivity"])
             if method == "kci_rbf_median":
                 sensitivity = link("Sensitive in 40-setting study", "results/kci-dimension/README.md")
@@ -443,21 +453,23 @@ def index(profiles, catalog, by_method, diffs, graph_rates, stability, plan, sha
             tuning = sensitivity if method in ("fisher_z", "gcm_linear") else f"{settings}<br>{sensitivity}"
             matched = "<br>".join(f"[{kind.title()} {rates}](#{slug}) [{count}]"
                                   for kind, slug, rates, count in fresh[method])
+            if method == "kci_causal_learn":
+                matched = f"Post hoc<br>{matched}"
             graph = graph_rates[method]
             rows.append((f"{title}<br>{measured}", matched or "—", native_sources(nulls),
-                         f"{rate_range(graph)} [{len(graph)}]" if graph else "—", power,
+                         f"{rate_range(graph)} [{len(graph)}]" if graph else "—",
                          tuning, profile["structure"]))
     graded = [r for (_, kind), r in stability.items() if kind == "All" and r["observed_power_grade"] != "—"]
     changed = [r for r in graded if r["observed_power_grade"] != r["complete"]]
     weak = sum(r["observed_power_grade"] == "Weak" for r in graded)
     moved = sum(r["observed_power_grade"] == "Weak" for r in changed)
     weak_count = f"all {weak}" if moved == weak else f"{moved} of {weak}"
-    intro = INTRO.format(stability=STABILITY, shared=shared, draws=plan["evaluation"], screen=SCREEN,
-                         graded=len(graded), changed=len(changed),
-                         weak=f"{weak_count} Weak grades")
-    return intro + md_table(("Configuration and earlier inputs", "Shared Type I", "Earlier Type I",
-                             "Designed graph Type I", "Calibrated power", "Settings and sensitivity",
-                             "Working model or statistic"), rows) + "\n\n" + RUBRIC
+    intro = INTRO.format(shared=shared, draws=plan["evaluation"])
+    evidence = md_table(("Configuration and earlier inputs", "Shared Type I", "Earlier Type I",
+                         "Designed graph Type I", "Settings and sensitivity", "Working model or statistic"), rows)
+    history = HISTORICAL.format(stability=STABILITY, screen=SCREEN, graded=len(graded),
+                                changed=len(changed), weak=f"{weak_count} Weak grades")
+    return "\n\n".join((intro + evidence, history + md_table(("Configuration", "Calibrated power"), grades), RUBRIC))
 
 
 DESIGNS = {
@@ -479,12 +491,21 @@ SHORT_NAMES = {
 }
 SHARED_PANELS = {
     "continuous": ("Continuous inputs", "Design",
-                   "Only two variables affect the endpoints. Additional columns are irrelevant. "
-                   "The two effects nearly cancel in the linear design. See the "
-                   "[sign reversal study](../../results/kci-controls/README.md) for a stronger marginal association."),
+                   "Only two variables affect the endpoints. In the linear design their contributions to "
+                   "marginal covariance nearly cancel. Ignoring Z gives 24 rejections in 240 draws. "
+                   "All four dimensions reuse the same endpoints. See the [paired sign reversal]"
+                   "(../../results/sign-extension/README.md) for stronger marginal association.\n\n"
+                   "**KCI depends on its configuration.** At 100 conditioning variables in the linear design, "
+                   "dense median KCI rejected 240 of 240 nulls and empirical causal-learn KCI rejected 3. "
+                   "The latter uses causal-learn 0.1.4.8. The implementations differ in preprocessing "
+                   "as well as bandwidth. "
+                   "[Post hoc rates and intervals](../../results/kci-dimension/rates.csv) · "
+                   "[40 configurations](../../results/kci-dimension/README.md)"),
     "categorical": ("Categorical inputs", "Design",
-                    "Both endpoints and all conditioning variables are binary. The number of possible "
-                    "conditioning strata rises from four to 64."),
+                    "All variables are binary. The number of possible strata rises from four to 64. "
+                    "The shared causes nearly cancel before thresholding. A Fisher Z test ignoring Z "
+                    "rejected only 12 of 240 times on the endpoints shared by both rows. It uses a "
+                    "Gaussian reference even here. A rate near 5% alone cannot establish successful adjustment."),
     "mixed": ("Mixed covariates", "X / Y",
               "The endpoints are simulated. The conditioning variables are two measurements and two "
               "nominal attributes from the [Palmer penguins data](../../extension/challenge-data/README.md)."),
@@ -512,9 +533,47 @@ def challenge_nulls(plan, rows):
     return rates
 
 
+def challenge_followups(plan, rates, kci_rows, marginal_rows):
+    """Match follow-ups by design and compare repeated results with the original panel."""
+    cases = {i: tuple(case) for i, case in enumerate(plan["cases"])}
+    kci_cases = {i for i, (family, n, _) in cases.items() if family in {"linear", "curved"} and n == 256}
+    controls = {i for i, (family, _, _) in cases.items() if family in {"linear", "binary"}}
+
+    def collect(rows, expected, estimate, count, method=None):
+        values = {}
+        for row in rows:
+            if row["split"] != "null" or row.get("method") != method:
+                continue
+            i, scheduled = int(row["case"]), int(row["scheduled"])
+            design = row["family"], int(row["n"]), int(row["dz"])
+            rate = float(row[estimate])
+            if (i in values or i not in expected or cases[i] != design or scheduled != plan["evaluation"]
+                    or not 0 <= rate <= 1 or int(row[count]) / scheduled != rate):
+                raise ValueError(f"Invalid follow-up null for case {i}, {method}")
+            if method is not None:
+                if int(row["completed"]) != scheduled:
+                    raise ValueError("Incomplete KCI result")
+            elif (row["panel"] != DESIGNS[design[0]][0]
+                  or number(row["adjusted_rate"]) != rates.get((i, "fisher_z"))):
+                raise ValueError("Mismatched marginal control")
+            values[i] = rate
+        if values.keys() != expected:
+            raise ValueError(f"Incomplete follow-up for {method}")
+        return values
+
+    base = collect(kci_rows, kci_cases, "native_rate", "native_rejected", "base")
+    if any(rates[i, "kci_rbf_median"] != value for i, value in base.items()):
+        raise ValueError("The repeated dense KCI results differ from the original panel")
+    empirical = collect(kci_rows, kci_cases, "native_rate", "native_rejected", "cl_empirical")
+    marginal = collect(marginal_rows, controls, "marginal_rate", "marginal_rejections")
+    return empirical, marginal
+
+
 def fresh_panels(plan, owners):
     """Tables and ranges use the same rows, separate from the historical rating inputs."""
     rates = challenge_nulls(plan, read_csv("results/challenge-v2/rates.csv"))
+    empirical, marginal = challenge_followups(plan, rates, read_csv("results/kci-dimension/rates.csv"),
+                                             read_csv("results/size-selection/challenge-marginal.csv"))
     sections = []
     summaries = defaultdict(list)
     for kind, (heading, label, note) in SHARED_PANELS.items():
@@ -522,11 +581,21 @@ def fresh_panels(plan, owners):
         cases = [(i, DESIGNS[family][1], n, d) for i, (family, n, d) in enumerate(plan["cases"])
                  if DESIGNS[family][0] == kind]
         titles = [f"[{SHORT_NAMES[m]}]({owners[m]}.md#{anchor(m)})" for m in methods]
-        rows = [(name, n, d, *(f"{rates[i, m]:.1%}" for m in methods)) for i, name, n, d in cases]
+        rows = [[name, n, d, *(f"{rates[i, m]:.1%}" for m in methods)] for i, name, n, d in cases]
+        slug = heading.lower().replace(" ", "-")
+        if kind == "continuous":
+            titles.append("[Empirical KCI](kci.md#kci-causal-learn)<br>Post hoc")
+            for (i, *_), row in zip(cases, rows):
+                row.append(f"{empirical[i]:.2%}" if i in empirical else "—")
+            summaries["kci_causal_learn"].append((kind, slug, rate_range(empirical.values(), 2), len(empirical)))
+        if kind in ("continuous", "categorical"):
+            titles.append("[Ignoring Z](../../results/size-selection/challenge-marginal.csv)<br>Control")
+            for (i, *_), row in zip(cases, rows):
+                row.append(f"{marginal[i]:.1%}" if i in marginal else "—")
         sections.extend([f"### {heading}", note, md_table((label, "n", "d", *titles), rows)])
         for method in methods:
             span = rate_range([rates[i, method] for i, *_ in cases])
-            summaries[method].append((kind, heading.lower().replace(" ", "-"), span, len(cases)))
+            summaries[method].append((kind, slug, span, len(cases)))
     return "\n\n".join(sections), summaries
 
 
@@ -535,6 +604,7 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         f"# {profile['title']}",
         "[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · "
         "[Compare all configurations](README.md#compare-configurations) · "
+        "[Historical power grades](README.md#historical-power-grades) · "
         "[Rating rules](README.md#how-to-read-the-ratings)",
         "## When to try it",
         profile["fit"],
@@ -583,6 +653,29 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         ])
         if config["oracle"] == "True":
             body.append("This oracle comparison requires a known conditional law for X given Z.")
+        if fresh[method]:
+            ranges = [f"[{span} across {count} {kind} settings](README.md#{slug})"
+                      for kind, slug, span, count in fresh[method]]
+            if method == "kci_causal_learn":
+                body.append(f"**Post hoc comparison on the same draws.** Native Type I error was {ranges[0]}. "
+                            "This empirical bandwidth configuration joined the comparison after the "
+                            "original evaluation. At n = 256 with 50 conditioning variables in the linear "
+                            "design, calibrated power against the stronger local alternative was 69.6% "
+                            "for empirical KCI and 32.1% for dense median KCI. Attained Type I error after "
+                            "calibration was 6.25% and 4.58%, respectively. "
+                            "[Rates and intervals](../../results/kci-dimension/rates.csv)")
+            else:
+                body.append("**Original shared panel, separate from the ratings.** Native Type I error was "
+                            + " and ".join(ranges) + ". "
+                            "[Designs and findings](../../results/challenge-v2/README.md) · "
+                            "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
+            if any(kind == "continuous" for kind, *_ in fresh[method]):
+                body.append("In the shared linear design, the two common causes nearly cancel. "
+                            "[Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).")
+        if graph_rates[method]:
+            body.append(f"Native Type I error on designed-graph fixed queries was "
+                        f"{rate_range(graph_rates[method])} across {len(graph_rates[method])} settings. "
+                        "[See graph recovery and warm search costs](../../results/discovery/recovery.csv).")
         summary = []
         scopes = [kind for kind in PANELS if any(r.panel == kind for r in records)]
         if len(scopes) > 1:
@@ -603,17 +696,6 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                 body.append("**Power by design.** " + notes)
         else:
             body.append("The rating sources have no comparable rows for this configuration.")
-        if fresh[method]:
-            ranges = [f"[{span} across {count} {kind} settings](README.md#{slug})"
-                      for kind, slug, span, count in fresh[method]]
-            body.append("**Shared data, separate from the ratings.** Native Type I error was "
-                        + " and ".join(ranges) + ". "
-                        "[Designs and findings](../../results/challenge-v2/README.md) · "
-                        "[Per-case estimates and intervals](../../results/challenge-v2/rates.csv)")
-        if graph_rates[method]:
-            body.append(f"Native Type I error on designed-graph fixed queries was "
-                        f"{rate_range(graph_rates[method])} across {len(graph_rates[method])} settings. "
-                        "[See graph recovery and warm search costs](../../results/discovery/recovery.csv).")
         if resources[method]:
             body.append("**Measured time and memory.** " + " · ".join(resources[method]))
         if method in extras:

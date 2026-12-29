@@ -1,5 +1,7 @@
 # CI tests and orientation on 20–100 variables
 
+The [paired 20-variable graph study](../nonlinear-graphs/README.md) changes the structural equations themselves and varies the testing threshold. This study changes the measurement scale of continuous Gaussian variables.
+
 This experiment asks whether a CI test chosen for skeleton recovery also finds the right unshielded colliders. PC-Stable searches use 500 observations per DAG, a nominal 5% threshold and a maximum conditioning order of two or three. The [frozen design](../../suites/large-graphs.json) covers 36 new DAGs with 20, 50 or 100 observed variables. Every method and depth in a panel uses exactly the same sample.
 
 [Held-out recovery](recovery.csv) · [Selection and regret](selection.csv) · [Depth changes](depth.csv) · [Density strata](density.csv) · [Graph oracles](oracles.csv) · [All searches](trials.csv)

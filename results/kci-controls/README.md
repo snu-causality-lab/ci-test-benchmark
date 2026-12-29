@@ -1,5 +1,7 @@
 # When common causes cancel or reinforce each other
 
+[Four more tests on the same paired linear samples](../sign-extension/README.md) include OLS and kernel ridge GCM, RCoT and causal-learn KCI with empirical widths.
+
 **One change in a linear Gaussian model moved the Type I error of a KCI setting from 4.55% to 57.40%.** The difference was 52.85 percentage points (paired 95% interval 50.45–55.10). Both models satisfy conditional independence. They differ in the sign of one coefficient.
 
 [Design fixed before sampling](https://github.com/snu-causality-lab/ci-test-benchmark/blob/49579c24dc5688726552493d22197787068edcb4/docs/kci-controls-plan.md) · [Rates, intervals and costs](controls.csv) · [Paired differences](contrasts.csv) · [Repeated tuning](#how-often-did-tuning-choose-the-same-setting) · [Reproduction](#reproduction)

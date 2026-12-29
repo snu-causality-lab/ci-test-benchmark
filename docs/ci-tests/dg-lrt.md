@@ -1,6 +1,6 @@
 # Degenerate Gaussian likelihood-ratio test (DG-LRT)
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -38,6 +38,10 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Tetrad default Gaussian likelihood-ratio reference with categorical indicator columns.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [3.8–4.2% across 2 categorical settings](README.md#categorical-inputs) and [6.7% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+Native Type I error on designed-graph fixed queries was 1.4–7.8% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 3.1–8.8% [7]<br>Network 1.4–22.9% [30] | × [37]<br>100.00% repeat | With screen · Variable [34]<br>85.60% repeat<br>1/10 changed<br>No screen · Variable [37] | 57.3% | +0.0 |
@@ -46,9 +50,5 @@ Tetrad default Gaussian likelihood-ratio reference with categorical indicator co
 | Mixed | Standalone 3.1–5.0% [5]<br>Network 1.4–22.9% [15] | × [20]<br>100.00% repeat | With screen · Variable [18]<br>85.60% repeat<br>2/6 changed<br>No screen · Variable [20] | 50.0% | +0.0 |
 
 **Power by design.** Omitting `mehra` changes the overall grade from Variable to Standard. Omitting `healthcare` or `mehra` changes the mixed grade from Variable to Standard.
-
-**Shared data, separate from the ratings.** Native Type I error was [3.8–4.2% across 2 categorical settings](README.md#categorical-inputs) and [6.7% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
-
-Native Type I error on designed-graph fixed queries was 1.4–7.8% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

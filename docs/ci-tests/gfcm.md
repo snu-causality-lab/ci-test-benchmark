@@ -1,6 +1,6 @@
 # GFCM
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -38,6 +38,10 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Published unified_test defaults: five-fold spline nuisance fit, rank-transformed Z, absolute scale residuals, quantiles .1/.5/.9, chi-square block calibration and p3 combination. declared column types and per-query seed.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 6.2–14.4% [12]<br>Network 4.7–28.3% [45] | × [57]<br>100.00% repeat | With screen · Variable [51]<br>82.00% repeat<br>1/14 changed<br>No screen · Variable [60] | 42.9% | -1.7 |
@@ -46,9 +50,5 @@ Published unified_test defaults: five-fold spline nuisance fit, rank-transformed
 | Mixed | Standalone 6.9–13.1% [6]<br>Network 5.9–20.7% [15] | × [21]<br>100.00% repeat | With screen · Variable [16] †<br>79.10% repeat<br>2/5 changed<br>No screen · Variable [22] | 50.3% | +0.0 |
 
 **Power by design.** Omitting `mixed_cont_nominal` changes the overall grade from Variable to Standard. Omitting `healthcare` or `mixed_cont_nominal` changes the mixed grade from Variable to Standard.
-
-**Shared data, separate from the ratings.** Native Type I error was [2.5–3.8% across 2 categorical settings](README.md#categorical-inputs) and [7.9–10.0% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
-
-Native Type I error on designed-graph fixed queries was 2.8–8.5% across 50 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

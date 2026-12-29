@@ -1,6 +1,6 @@
 # Fourier Feature Conditional Independence (FFCI)
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -38,15 +38,15 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Native FfCi defaults using declared column types, including its continuous-only delegate. one-hot categorical features, 10 XY and 100 Z features, ridge 1, gamma null, native seed. new test and dataset per query.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [3.8–5.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 0.6–100.0% [12]<br>Network 2.6–67.2% [29] | × [41]<br>100.00% repeat | With screen · Standard [30] †<br>31.10% repeat<br>10/10 same<br>**No screen · Variable [40]** | 63.3% | +0.0 |
 | Continuous | Standalone 4.4–10.6% [3] | × [3] †<br>68.55% repeat | With screen · Unrated [1]<br>No screen · Variable [5] | 81.2% | +0.0 |
 | Categorical | Standalone 5.0–51.9% [3]<br>Network 4.2–9.9% [14] | × [17]<br>100.00% repeat | With screen · Standard [12]<br>100.00% repeat<br>4/4 same<br>No screen · Standard [13] | 68.1% | -0.1 |
 | Mixed | Standalone 0.6–100.0% [6]<br>Network 2.6–67.2% [15] | × [21]<br>100.00% repeat | With screen · Standard [17]<br>81.30% repeat<br>5/5 same<br>**No screen · Variable [22]** | 57.3% | +2.9 |
-
-**Shared data, separate from the ratings.** Native Type I error was [3.8–5.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
-
-Native Type I error on designed-graph fixed queries was 2.4–40.3% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [GFCM/FFCI fresh-worker trials](../../results/gfcm-ffci/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

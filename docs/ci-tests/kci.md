@@ -1,6 +1,6 @@
 # Kernel Conditional Independence (KCI)
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -40,11 +40,13 @@ The tables cover the earlier standalone simulations and external network queries
 
 standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized Gram ridge 0.001, full dense gamma moments, HSIC for empty Z.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | Continuous | Standalone 7.5% [1] | ○ [1] †<br>59.00% repeat | With screen · Unrated [0]<br>No screen · Unrated [1] | — | — |
-
-**Shared data, separate from the ratings.** Native Type I error was [2.9–100.0% across 12 continuous settings](README.md#continuous-inputs). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)
 
@@ -55,6 +57,10 @@ standardized (X,Z), Y, Z, separate nonzero median distance widths, unnormalized 
 `kci_causal_learn` · causal-learn==0.1.4.8 · Minimum conditioning variables 0.
 
 Gaussian empirical bandwidths, gamma null, no GP, HSIC for empty Z.
+
+**Post hoc comparison on the same draws.** Native Type I error was [1.25–24.58% across 8 continuous settings](README.md#continuous-inputs). This empirical bandwidth configuration joined the comparison after the original evaluation. At n = 256 with 50 conditioning variables in the linear design, calibrated power against the stronger local alternative was 69.6% for empirical KCI and 32.1% for dense median KCI. Attained Type I error after calibration was 6.25% and 4.58%, respectively. [Rates and intervals](../../results/kci-dimension/rates.csv)
+
+In the shared linear design, the two common causes nearly cancel. [Compare the effects of reversing one coefficient](../../results/sign-extension/README.md).
 
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
@@ -110,6 +116,8 @@ The [bandwidth sensitivity experiment](../../results/sensitivity/README.md#which
 
 Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal columns use equality.
 
+**Original shared panel, separate from the ratings.** Native Type I error was [7.9–10.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 5.6–11.2% [7] | × [7]<br>86.75% repeat | With screen · Weak [2] †<br>14.55% repeat<br>2/2 unrated<br>**No screen · Standard [7]** | 55.6% | -11.9 |
@@ -118,7 +126,5 @@ Same ridge, statistic and gamma reference as median RBF KCI. nominal and ordinal
 | Mixed | Standalone 5.6–11.2% [5] | × [5]<br>81.55% repeat | With screen · Weak [2] †<br>15.75% repeat<br>2/2 unrated<br>**No screen · Standard [5]** | 55.6% | -11.9 |
 
 **Power by design.** Omitting `mixed_cont_nominal` or `mixed_nominal_nominal` leaves too few comparisons to assign the overall and mixed grades.
-
-**Shared data, separate from the ratings.** Native Type I error was [7.9–10.4% across 3 mixed settings](README.md#mixed-covariates). [Designs and findings](../../results/challenge-v2/README.md) · [Per-case estimates and intervals](../../results/challenge-v2/rates.csv)
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv)

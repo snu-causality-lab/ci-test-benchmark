@@ -1,6 +1,6 @@
 # MXM symmetric mixed regressions
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -38,13 +38,13 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Native symmetric directional p merge. linear, binomial, multinomial or ordinal fits.
 
+Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 2.5–8.1% [7]<br>Network 3.0–21.6% [30] | × [37]<br>100.00% repeat | With screen · Standard [31] †<br>76.65% repeat<br>9/9 same<br>**No screen · Variable [36]** | 55.7% | +0.6 |
 | Continuous | Standalone 2.5% [1] | ○ [1] †<br>56.65% repeat | With screen · Unrated [1]<br>No screen · Unrated [1] | 95.0% | +13.7 |
 | Categorical | Standalone 8.1% [1]<br>Network 3.0–7.8% [15] | △ [16] †<br>65.55% repeat | With screen · Standard [15]<br>100.00% repeat<br>3/3 same<br>No screen · Standard [16] | 57.5% | +0.7 |
 | Mixed | Standalone 3.8–5.6% [5]<br>Network 4.2–21.6% [15] | × [20]<br>100.00% repeat | With screen · Standard [15]<br>82.70% repeat<br>5/5 same<br>No screen · Standard [19] | 55.5% | +0.0 |
-
-Native Type I error on designed-graph fixed queries was 2.8–7.6% across 20 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

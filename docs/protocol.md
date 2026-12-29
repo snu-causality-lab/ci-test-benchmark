@@ -1,5 +1,7 @@
 # Experimental protocol
 
+The later [sign comparison](sign-extension-plan.md) adds four methods to the existing linear controls. The [nonlinear graph plan](nonlinear-graphs-plan.md) uses separate training graphs to choose among three thresholds per method. The original schedules below retain their original thresholds and rosters.
+
 ## KCI settings in high dimension
 
 The [sensitivity study](kci-dimension-plan.md) reuses the first eight standalone cases from v2.0.0. Development samples have a separate seed. The [replication](kci-replication-plan.md) evaluates five fixed settings on fresh draws at dimension 100. Two were chosen on development samples and two were identified after inspecting the original evaluation results. The fifth is the original configuration. [Results and reproduction](../results/kci-dimension/README.md)

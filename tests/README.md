@@ -1,5 +1,7 @@
 # Tests
 
+The paired follow-up checks [sign contrasts](test_sign_extension.py), [adaptive searches and threshold selection](test_nonlinear_graphs.py), [trace replay](test_check_nonlinear_graphs.py) and [archive validation](test_paired_archive.py).
+
 The paired KCI controls cover [shared innovations and contrasts](test_kci_controls.py), [independent numerical checks](test_check_kci_controls.py) and [resampling with reselection](test_kci_reselection.py).
 
 The KCI dimension checks cover [the grid](test_kci_dimension.py), [independent numerical calculations](test_check_kci_dimension.py), [development selection and inference](test_kci_inference.py), [costs and failure handling](test_kci_dimension_summary.py), [independent counts](test_check_kci_tables.py) and [fresh replication](test_kci_replication.py).

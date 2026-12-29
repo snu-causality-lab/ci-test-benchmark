@@ -1,0 +1,27 @@
+{
+  "checker_sha256": "408077727b3e06cb9f040c78a5a7fde84360d7f13eec8dff76392e889784d13b",
+  "contrasts": 14,
+  "datasets": 8000,
+  "decision_disagreements": 0,
+  "numerical": {
+    "gcm_krr": {
+      "max_abs_difference": 2.930988785010413e-14,
+      "probes": 12
+    },
+    "gcm_linear": {
+      "max_abs_difference": 1.1102230246251565e-15,
+      "probes": 12
+    },
+    "kci_causal_learn": {
+      "max_abs_difference": 0.0,
+      "probes": 12
+    },
+    "rcot_causal_learn": {
+      "max_abs_difference": 0.0,
+      "probes": 12
+    }
+  },
+  "rates": 16,
+  "summary_sha256": "bbc2f80b91376475a53271bfe743784d547ebe367ccbcd57f5bae4d56af47391",
+  "trials": 32000
+}

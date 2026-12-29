@@ -4,7 +4,17 @@ Compare conditional independence (CI) tests on shared continuous, categorical, a
 
 [Compare tests on the same data](docs/ci-tests/README.md#native-type-i-error-on-shared-data) · [Browse 38 configurations](docs/ci-tests/README.md#compare-configurations) · [Choose by data type](docs/methods.md#choose-a-ci-test) · [All results](results/README.md) · [Quickstart](docs/reproduction.md#quickstart)
 
-**Start with Type I error in a setting like yours.** At 256 observations in a linear Gaussian model, OLS GCM rejected 7.1% of nulls with two conditioning variables and 19.2% with 100. Kernel ridge GCM rejected 8.8% and 13.8% on the same draws. [See all 17 settings](docs/ci-tests/README.md#native-type-i-error-on-shared-data)
+**A single coefficient reversed the comparison between two tests.** At a nominal 5% level, kernel ridge GCM rejected fewer nulls than OLS GCM when two common causes nearly cancelled. It rejected more when they reinforced each other. The same 2,000 pairs of datasets gave the following native rejection rates.
+
+| CI test | Near cancellation | Reinforcement | Paired change in percentage points |
+| --- | ---: | ---: | ---: |
+| Fisher Z adjusting for all 100 covariates | 5.40% | 5.40% | 0.00 |
+| OLS GCM | 13.10% | 13.10% | 0.00 |
+| Kernel ridge GCM | 9.20% | 14.65% | +5.45 |
+| RCoT | 20.40% | 48.55% | +28.15 |
+| Empirical causal-learn KCI | 0.65% | 7.15% | +6.50 |
+
+[Paired intervals and power](results/sign-extension/README.md) · [KCI configurations on shared data](docs/ci-tests/README.md#continuous-inputs) · [PC-Stable on nonlinear graphs](results/nonlinear-graphs/README.md) · [Reproduce both studies](docs/paired-replay.md)
 
 **Power grades depend on which comparisons qualify.** Removing the 2.5–7.5% requirement on observed Type I error after calibration changed **13 of 29** grades, including all four Weak grades. The guide shows both results. [Why the grades change](results/size-selection/README.md) · [How much individual designs matter](results/rating-stability/README.md#what-changes-when-one-design-is-omitted)
 
@@ -44,8 +54,11 @@ Changing the sign of one coefficient raised the Type I error of Balanced KCI wit
 
 ## Causal discovery and test selection
 
+On [paired 20-variable graphs](results/nonlinear-graphs/README.md), empirical KCI reached adjacency F1 of **0.906** versus **0.504** for normal-score Fisher Z under curved structural equations. With linear equations the order reversed (0.750 versus 0.802). Each test used a threshold chosen on separate training graphs. On curved data the median search took 35.83 seconds for KCI and 0.27 seconds for normal-score Fisher Z.
+
 | What you want to know | Results |
 | --- | --- |
+| Does the test choice change with nonlinear structural equations or α? | [Six CI tests on 72 paired DAGs](results/nonlinear-graphs/README.md) |
 | Does the best test for finding edges also recover colliders? | [PC-Stable on 20, 50 and 100 variables](results/large-graphs/README.md) |
 | How do tests perform on published networks? | [Nine fitted networks and 2,160 simulated datasets](results/networks/README.md) · [Per-test error, power, time, and memory](results/networks/methods.csv) |
 | Does calibration change the comparison? | [How ties affect mixed-data coverage](results/networks/rank-calibration/README.md) · [PC-Stable on MEHRA with test-specific cutoffs](results/networks/mehra-cutoffs/README.md) |

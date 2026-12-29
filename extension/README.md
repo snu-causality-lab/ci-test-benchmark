@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Replay both paired studies](replay_paired.py) from the [checked archive](paired_archive.py). Sign controls use a [runner](sign_extension.py), [analysis](sign_extension_summary.py) and [numerical check](sign_extension_check.py). The nonlinear graph study has a [runner](nonlinear_graphs.py), [threshold selection and scoring](nonlinear_graphs_summary.py) and [independent trace replay](check_nonlinear_graphs.py).
+
 The [power sensitivity analysis](../results/size-selection/README.md#reproduce) uses [archived ranks and panel selection](size_selection.py), [challenge controls and paired resampling](challenge_diagnostics.py), and an [independent rank and grade check](check_size_selection.py).
 
 The [KCI follow-up](../results/kci-controls/README.md) pairs [linear sign changes](kci_controls.py) and estimates [rejection differences](kci_controls_summary.py). A [separate analysis](kci_reselection.py) repeats tuning on the archived grid. [Numerical checks](check_kci_controls.py) · [Scalar selection check](check_kci_reselection.py) · [Figure](plot_kci_controls.py) · [Trial replay](replay_kci_controls.py)

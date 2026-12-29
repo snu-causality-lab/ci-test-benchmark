@@ -1,0 +1,20 @@
+{
+  "cpu_s": 18653.056069888,
+  "dags": 72,
+  "manifest": "edb6da75f489a988f38d388df1e50e19fb301e3aa43c53e00eefbdfb64ef00b4",
+  "queries": 2475956,
+  "searches": 2592,
+  "source": "00fe90e45a3e1c66274ffc404355a6aa7ffb8f0d751c025432d09b4dee3b78e0",
+  "statuses": {
+    "ok": 2592
+  },
+  "summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+  "tables": {
+    "fixed.csv": "be0ac020e3f4ed4bbd8dc32a766c6e2745babd5ccd7e6076c8396a49bfd2666a",
+    "oracles.csv": "828cb89f1cd9a037315ced3b57fba534258e75b25bb579270a3cb7a20cfec3a2",
+    "selection.csv": "731e03394935aa6bb0d07d7413fc7d2392365671cfd25b64658c7ebe37b6a554",
+    "shards.csv": "0dfc3679af71b6a07276cb243e824fda65a93f96fb6ef2e7bf900c3b0e604bfb",
+    "trials.csv": "a158527710353f34aeb4963b3789752154d6d7fda7f648900b34a0e1cc941ac3"
+  },
+  "warnings": 2775800
+}

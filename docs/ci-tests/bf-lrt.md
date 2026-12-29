@@ -1,6 +1,6 @@
 # Basis-function likelihood-ratio test (BF-LRT)
 
-[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Rating rules](README.md#how-to-read-the-ratings)
+[Native Type I error on shared data](README.md#native-type-i-error-on-shared-data) · [Compare all configurations](README.md#compare-configurations) · [Historical power grades](README.md#historical-power-grades) · [Rating rules](README.md#how-to-read-the-ratings)
 
 ## When to try it
 
@@ -38,6 +38,8 @@ For external networks, the power summaries below use [inclusive ranks](network-r
 
 Explicit basis truncation 2 and ridge 1e-6. nominal indicators for ordered and unordered factors.
 
+Native Type I error on designed-graph fixed queries was 1.6–7.6% across 10 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
+
 | Inputs | Native Type I by source | Historical size | Calibrated power | Median calibrated power | Median difference |
 | --- | --- | --- | --- | --- | --- |
 | All | Standalone 1.2–37.5% [7]<br>Network 1.4–33.3% [15] | × [22]<br>100.00% repeat | With screen · Variable [19] †<br>36.90% repeat<br>2/7 changed<br>No screen · Variable [22] | 50.0% | -0.5 |
@@ -46,7 +48,5 @@ Explicit basis truncation 2 and ridge 1e-6. nominal indicators for ordered and u
 | Mixed | Standalone 1.2–37.5% [5]<br>Network 1.4–33.3% [15] | × [20]<br>100.00% repeat | With screen · Variable [18] †<br>35.40% repeat<br>2/6 changed<br>No screen · Variable [20] | 49.7% | -0.4 |
 
 **Power by design.** Omitting `healthcare` or `mixed_cont_nominal` changes the overall and mixed grades from Variable to Standard.
-
-Native Type I error on designed-graph fixed queries was 1.6–7.6% across 10 settings. [See graph recovery and warm search costs](../../results/discovery/recovery.csv).
 
 **Measured time and memory.** [Typed fresh-worker trials](../../results/typed-mixed/cost/metrics.csv) · [External warm query and search phases](../../results/networks/methods.csv)

@@ -28,3 +28,16 @@ def test_query_failure_remains_in_trace_and_limit_is_visible():
 def test_order_statistic_and_graph_input_validation():
     with pytest.raises(ValueError):
         ng.population(dict(next(ng.schedule()), model="other"))
+
+
+def test_alpha_selection_uses_only_training_and_resamples_whole_graphs():
+    from extension.nonlinear_graphs_summary import evaluate, resamples, scores
+    train = np.array([[[.4, .6], [.6, .4]], [[.9, .1], [.1, .9]]])
+    test = np.array([[[.1, .3], [.1, .3]], [[1., .2], [1., .2]]])
+    idx = np.array([[0, 0], [1, 1]])
+    r, held, repeated = evaluate((train, test), [.05, .1], None, idx, idx, tune=True)
+    assert r["alpha"] == .05 and r["repeat"] == .5 and r["adj_f1"] == .1
+    assert held[:, 0].tolist() == [.1, .1] and repeated[:, 0].tolist() == [1., .1]
+    draws = resamples(3, 5)
+    assert (draws[:, :3] < 3).all() and (draws[:, 3:] >= 3).all()
+    assert scores({1}, {1}, False, "adj")["adj_f1"] == 0.

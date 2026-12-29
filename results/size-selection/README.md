@@ -76,7 +76,7 @@ We refit cutoffs and reapply the screen in 2,000 paired bootstrap resamples, pre
 
 ## Reproduce
 
-Use the current checkout with the [recorded Python environment](../../docs/reproduction.md#install-the-recorded-backends) and the [v2.0.0 trial archive](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.0.0). From the repository root, set `archive` to the downloaded file and `work` to a fresh path on a compute host. The first step checks the published SHA-256 before extracting.
+For a byte-for-byte match including historical source hashes, use [the analysis commit](https://github.com/snu-causality-lab/ci-test-benchmark/tree/17b194512645fd4cc84056c05f90c2fc29df314b) with the [recorded Python environment](../../docs/reproduction.md#install-the-recorded-backends) and the [v2.0.0 trial archive](https://github.com/snu-causality-lab/ci-test-benchmark/releases/tag/v2.0.0). From the repository root, set `archive` to the downloaded file and `work` to a fresh path on a compute host. The first step checks the published SHA-256 before extracting.
 
 ```bash
 set -eu

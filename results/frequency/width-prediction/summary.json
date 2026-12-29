@@ -1,0 +1,41 @@
+{
+  "analysis": "908634ddce34f3a26c2c6713fb6ecb29df6790aff827f61c543e39c74f26c375",
+  "archive_sha256": "13655d137fdae8b0c87b64b249a38e89195815efe8a75a68f71a783a4223329b",
+  "bootstrap": 4000,
+  "bootstrap_seed": 2026123020,
+  "checks": {
+    "calls": 74259,
+    "conditional_probes": 286,
+    "distinct_dags": 48,
+    "distinct_samples": 48,
+    "excluded_prior_dags": 144,
+    "marginal_calls": 18240,
+    "marginal_probes": 96,
+    "probe_atol": 1e-06,
+    "searches": 96
+  },
+  "dependencies": {
+    "extension.check_kci_dimension": "35376c6ada9d41809a43278d7f805be19217ba6b821416c6576a929e4aa88fcc",
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.common_hsic_summary": "bf21d5837b794b3f1d99f1bb371a2c72bbd0948a8afead798ffda17bce32798e",
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.frequency_summary": "4c47191cde04a639dd4aa2c6508f114238b9c763ab51f6a03849ffa5b51df227",
+    "extension.graph_queries_summary": "0786d5d4de7ef9ccc15c62ef96ad6e192fb3cd26ad53ffda5c4d928945f0bb06",
+    "extension.kci_dimension_summary": "02a62bcee296b670137013195633a20a6ef7873f9f5c456965ac04e69044fef4",
+    "extension.monotone_screen": "afd5aea30890049be4e2e4afc4ea6fae09af3733717cdaede50f68d05183b010",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.replay_selection": "ae32d559b183d5f877a652b9dc4b18ddcb602e3cfb728e9640c4282a637b6a31",
+    "extension.size_graph_summary": "fdc56b16a1379d83ed5bbfe59d10df84c70ca08748982125220a379467bcce23"
+  },
+  "design": "f97d9b5564fc08097b25f597c7d44d116187b1ba45a4b04af43d537963fe50bf",
+  "failures": {},
+  "script": "1df60ead108ded5f162e375fc24fb060918e48c8aaa47343c49f4718cfd3d5b6",
+  "seed": 2026123019,
+  "source": "5c50ead24b9d99ff1a774c8dc28b273674f34c4bd61a59e78527600bb684bc40",
+  "tables": {
+    "contrasts.csv": "ac85270de1830873825407587a57672120eedc67bbc2055c2df24c001aafee4e",
+    "scores.csv": "1e1bbaabb72b2ec4836fffa2b48708f7c30edace383ad4ebc46372f5f7e3c082",
+    "trials.csv": "42a5f20845ff74f89654e3a5480fb53774c1cd035dfddecca5d4b5cbdc88c006"
+  }
+}

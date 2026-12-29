@@ -20,6 +20,8 @@ Compare OLS GCM when both conditional means are plausibly linear. For smooth non
 
 **Shared nonlinear parent.** Compare [native Type I error and power in both directions](../../results/shared-parent/README.md) for four settings on the same samples. Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) on the same covariates. Check the attained null rejection after calibration. The [tuning overview](../../results/sensitivity/coverage.md) covers four other designs.
 
+**Larger graph samples.** At n = 1,024 compare [RCoT with 25 and 100 features](../../results/frequency/large-rcot/README.md) with empirical KCI, kernel ridge GCM and stopping after marginal HSIC. All used the same 48 graphs.
+
 **When does weighted GCM help?** Compare [WGCM, unweighted GCM and median KCI](../../results/shared-parent/weighted/README.md) on the same samples. WGCM uses additive regression and GCM uses kernel ridge regression here. Both the regression and the statistic change.
 
 **What does conditioning add?** Compare with stopping at HSIC on [sine and cosine](../../results/frequency/baseline/README.md) and [tanh graphs](../../results/frequency/monotone/screen/README.md). The [pilot comparison](../../results/frequency/pilot/README.md) selects a setting on separate labeled graphs.

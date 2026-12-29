@@ -1,5 +1,7 @@
 # Does lower null rejection predict better graph recovery?
 
+[RCoT at n = 1,024](../large-rcot/README.md) · [Changing the bandwidth only on Z](../width-prediction/README.md) · [Extending the marginal threshold grid](../baseline/lower/README.md)
+
 **The two bandwidth rules for causal-learn KCI give a counterexample.** At n = 256, median bandwidths gave native rejection closer to 5% than empirical bandwidths at both frequencies used in PC-Stable. Median bandwidths improved adjacency F1 at ω = 0.4 and reduced it at ω = 1.6. This comparison holds the implementation, regularization and Gamma reference fixed.
 
 [CPDAG errors for all ten settings](orientation/README.md) · [Marginal HSIC on the same pairs](marginal/README.md) · [Direct edges and training on fixed queries](../selector/README.md)

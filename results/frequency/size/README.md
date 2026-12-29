@@ -1,5 +1,7 @@
 # Does the PC-Stable ordering persist at 1,024 observations?
 
+[Compare two RCoT settings with empirical KCI, GCM and stopping after HSIC](../large-rcot/README.md) at ω = 1.6 on these same 1,024-row samples.
+
 **At both tested thresholds, kernel ridge GCM led at sine frequency 0.4 and empirical KCI led at 1.6.** KCI's advantage at 1.6 shrank as the sample grew, but remained above .15 in mean adjacency F1. Across the four settings, median elapsed time per search ranged from about 33 to 40 minutes for KCI and 1 to 2 minutes for GCM.
 
 The [balanced KCI follow-up](../balanced/README.md) shows that the low-frequency result depends on the configuration at n = 256. At n = 1,024 GCM retained fewer true edges and fewer false edges than both KCI configurations at ω = 0.4.

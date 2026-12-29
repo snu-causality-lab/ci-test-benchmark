@@ -1,0 +1,40 @@
+{
+  "analysis": "63fc21fe476cec080f3cebaaefa61897b8d3e9affc2ef33e08a324d030f7b75c",
+  "archive_sha256": "a93c6019f92601e48ac4cdfb1c4902a2a1eb5e7de2101de403a60afbc9b2b2e9",
+  "bootstrap": 4000,
+  "checks": {
+    "conditional_probes": 24,
+    "rcot_marginal": 36480,
+    "rcot_queries": 194835,
+    "rcot_repeated_conditional": 69748,
+    "rcot_searches": 192,
+    "reference_marginal": 36480,
+    "reference_queries": 198402,
+    "reference_repeated_conditional": 71715,
+    "reference_searches": 192
+  },
+  "dependencies": {
+    "extension.check_kci_dimension": "35376c6ada9d41809a43278d7f805be19217ba6b821416c6576a929e4aa88fcc",
+    "extension.check_nonlinear_graphs": "f6ea64ba8209772b9192f13df4956e1d5483754c64876101a4e744ce3aad02da",
+    "extension.common_hsic_summary": "bf21d5837b794b3f1d99f1bb371a2c72bbd0948a8afead798ffda17bce32798e",
+    "extension.cv_graph_summary": "edd2b21656d521e69b6262a1e12b49ded9ac50b5025c268d8bb5361966d711f7",
+    "extension.fixed_alpha": "5bc57382e415fe96c94d359d1adf559bc6da82b80679cf3a658f8bd9d7fcb7b4",
+    "extension.frequency_summary": "4c47191cde04a639dd4aa2c6508f114238b9c763ab51f6a03849ffa5b51df227",
+    "extension.graph_settings_summary": "e6ee216fc9f3b551d5bb9a870229cd8e23adcd76ee1d998d95bf9c38a58f19bd",
+    "extension.nonlinear_graphs_summary": "9afe38b1bd23e30f815bf6f184f0440cdbeaa70976c3d313ab73502d8f0cfd87",
+    "extension.paired_archive": "e3ff2db4b8ade4dac073f60e29876a63b16b2e881099b13d6d2cabd9c02f1e17",
+    "extension.size_graph_scores": "af02fd4ccde30d9444cd1ea0ac8fc02f9fc5c27084eb94c735c2cc2b8ec4a13c",
+    "extension.size_graph_summary": "fdc56b16a1379d83ed5bbfe59d10df84c70ca08748982125220a379467bcce23"
+  },
+  "design": "9343e481f888e1b83c2df031eda9ed4c8f3b5194d71e57678f58172345d8eb5a",
+  "failures": {},
+  "prior_trials": "75d1a1c132f3112b660067042fe0dd870fef74eddf5d11fd3630eeefdad124bd",
+  "reference_sha256": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9",
+  "simultaneous_contrasts": 20,
+  "source": "79e7dea9aefd11ca2c6c36057c537facf5297100eac54e1818a15cbb98e825a1",
+  "tables": {
+    "comparison.csv": "2a38b362c4193c3625fb2fe43c8864920c9972b95c8a9aca20101dcbe4298a67",
+    "contrasts.csv": "fa03b85a512375d05d8ebccac60e9829abef158ab2d44326d8ae80b3bc68de50",
+    "trials.csv": "1d5b40e2485ba433405360f7255141321b4d748cc4c36ae7d5d26ad297b2ad67"
+  }
+}

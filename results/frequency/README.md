@@ -1,5 +1,9 @@
 # How do the parent function and search threshold affect PC-Stable?
 
+**Use ω = 1.6 to investigate edge losses.** When we [extended the HSIC grid below .01](baseline/lower/README.md), the advantage of empirical KCI over stopping at the marginal step fell from .052 to .003 [−.019, +.025] at n = 256. The large KCI–GCM difference alone does not justify choosing a CI test for other graphs.
+
+[RCoT at n = 1,024](large-rcot/README.md) · [A prediction on 48 new graphs](width-prediction/README.md) · [Lower HSIC thresholds](baseline/lower/README.md)
+
 [How much did conditioning add?](baseline/README.md) · [Stopping after HSIC on tanh graphs](monotone/screen/README.md) · [Selection by pilot searches](pilot/README.md)
 
 [Fresh graphs with monotone effects](monotone/README.md) · [Test a choice made on training graphs](selector/README.md) · [Check marginal HSIC detection](settings/marginal/README.md)

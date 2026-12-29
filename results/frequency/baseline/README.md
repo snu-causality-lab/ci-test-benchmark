@@ -1,10 +1,12 @@
 # What does PC-Stable gain after marginal screening?
 
-**At ω = 1.6, stopping after HSIC achieved mean adjacency F1 of .855.** When each procedure chose its own threshold, empirical KCI reached .906 and kernel ridge GCM reached .629. At ω = .4 and .8, both conditional procedures improved on the marginal baseline.
+**HSIC reached .903 at ω = 1.6 when allowed to choose smaller thresholds.** Empirical KCI’s advantage was uncertain at +.003 [−.019, +.025]. See the [extended threshold comparison](lower/README.md) before interpreting the original grid.
+
+**On the original six thresholds**, stopping after HSIC achieved mean adjacency F1 of .855 at ω = 1.6. When each procedure chose its own threshold, empirical KCI reached .906 and kernel ridge GCM reached .629. At ω = .4 and .8, both conditional procedures improved on the marginal baseline.
 
 HSIC alone keeps every pair with marginal p ≤ α. PC-Stable starts with those same edges at a shared α and can remove more at conditioning orders one through three. The [frequency study](../README.md) uses 20 nodes and n = 256. The same DAGs, weights and innovations appear at all three frequencies.
 
-## When each procedure chooses α
+## When each procedure chooses α on the original grid
 
 We maximized mean adjacency F1 on 24 labeled training DAGs separately for each procedure and frequency. Ties go to the first threshold in the original order (.05, .01, .10, .20, .30, .50). HSIC chose .01, the smallest value tried, at every frequency and in all 4,000 resamples. The table shows means on the other 48 graphs and paired F1 differences from HSIC with simultaneous 95% intervals.
 
@@ -35,7 +37,7 @@ Only the two original conditional procedures have training searches at all six t
 | RCoT 25 | .760 | .813 ↑ | .689 ↓ | .739 ↓ |
 | RCoT 100 | .753 | .798 | .686 ↓ | .731 ↓ |
 
-At ω = 1.6 and α = .05, all seven GCM, RCIT and RCoT settings also fell below HSIC at the **same** α. At .10 both RCoT settings improved on the shared screen but fell below HSIC at .01. At ω = .4, both RCIT settings showed the same pattern at .10.
+At ω = 1.6 and α = .05, the three kernel ridge GCM settings and both feature counts for each of RCIT and RCoT also fell below HSIC at the **same** α. At .10 both RCoT settings improved on the shared screen but fell below HSIC at .01. At ω = .4, both RCIT settings showed the same pattern at .10.
 
 At ω = 1.6, only empirical KCI cleared a .01 improvement over selected HSIC by the simultaneous lower bound. Median KCI gained .0128 [−.0143, .0399] at .05 and .0272 [−.0007, .0552] at .10. Its pointwise interval at .10 was [.0115, .0431].
 
@@ -49,7 +51,7 @@ Yes. We applied the marginal p-value to each [fixed question](../selector/README
 | .8 | .8666 | 24.13% | 97.79% | .8683 |
 | 1.6 | .9248 | 14.59% | 98.61% | .9201 |
 
-At 1.6, HSIC scored above the seven GCM, RCIT and RCoT settings on evaluation balanced accuracy. The simultaneous intervals excluded zero against GCM and RCIT and included zero against RCoT. All three KCI scores were higher (.9367–.9522). At .4 all ten conditional settings scored above HSIC, including both RCIT settings whose searches lost F1.
+At 1.6, HSIC scored above the tested GCM, RCIT and RCoT configurations on evaluation balanced accuracy. The simultaneous intervals excluded zero against GCM and RCIT and included zero against RCoT. All three KCI scores were higher (.9367–.9522). At .4 all ten conditional settings scored above HSIC, including both RCIT settings whose searches lost F1.
 
 The null pairs have [open paths before conditioning](../settings/marginal/README.md). Their rejection rate measures errors against the conditional labels. It cannot assess the size of a marginal test under marginal independence. Each direct edge receives just one fixed conditioning set. High balanced accuracy alone establishes neither adequate adjustment nor successful recovery through repeated adaptive queries.
 

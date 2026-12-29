@@ -1,6 +1,8 @@
 # Can pilot PC-Stable searches guide test selection?
 
-**Selecting by pilot adjacency F1 chose the highest observed evaluation mean in all three settings.** Both rules chose the same KCI configuration at each sine frequency. On tanh graphs, pilot searches chose cross-validated GCM and fixed queries chose median KCI. The estimated gain was .0131 F1, with a paired 95% interval reaching zero.
+The candidate set excludes stopping after marginal screening. At ω = 1.6, [choosing a smaller HSIC threshold](../baseline/lower/README.md) gave F1 of .903 on the same evaluation graphs. This used a wider threshold grid than the pilot, which held α at .05. The ten-setting maximum is specific to that candidate list.
+
+**Selecting by pilot adjacency F1 chose the highest observed evaluation mean in all three settings.** The two rules agreed at each sine frequency and chose different KCI configurations across frequencies. On tanh graphs, pilot searches chose cross-validated GCM and fixed queries chose median KCI. The estimated gain was .0131 F1, with a paired 95% interval reaching zero.
 
 This comparison requires **labeled training graphs from the target mechanism**. We designed it after seeing the evaluation scores and the earlier choices. The results describe these simulations and leave transfer to a new population open.
 

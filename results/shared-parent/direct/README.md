@@ -2,6 +2,8 @@
 
 **Kernel ridge GCM with penalty .0001 had higher power than median KCI for correlated innovations and lower power for a nonlinear direct effect.** Both signs gave the same ordering within each alternative. The native results and the results after independent null calibration agree on the direction of all four differences.
 
+[A prediction tested on 48 new graphs](../../frequency/width-prediction/README.md) used the comparison between empirical KCI and the median width on Z alone. It tests whether the direction of one difference transfers to graph recovery.
+
 For the same samples, the [weighted GCM comparison](../weighted/README.md) changes both the regression model and the statistic.
 
 The middle columns give calibrated power in percent. The last two columns give paired GCM minus median KCI differences in percentage points. The approximate simultaneous 95% intervals cover the four calibrated differences.

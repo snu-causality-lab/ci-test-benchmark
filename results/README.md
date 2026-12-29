@@ -6,6 +6,9 @@
 | --- | --- |
 | How does power depend on the kind of alternative? | [Direct effects and correlated innovations across 24 settings](shared-parent/direct/README.md) |
 | Does the large sign effect replicate on new samples? | [Kernel ridge GCM and Fisher Z with 50 covariates](paired-grid/cv/fresh/README.md) |
+| How sensitive is HSIC alone to the threshold grid? | [Smaller thresholds on labeled training graphs](frequency/baseline/lower/README.md) |
+| Did changing only the bandwidth on Z improve search? | [A prediction on 48 new graphs](frequency/width-prediction/README.md) |
+| Is RCoT competitive at n = 1,024? | [Two feature counts and two thresholds](frequency/large-rcot/README.md) |
 | How much did conditioning add after marginal HSIC? | [Three frequencies and threshold selection](frequency/baseline/README.md) · [Monotone effects](frequency/monotone/screen/README.md) |
 | Does selecting by pilot adjacency F1 help? | [720 training searches and two rules](frequency/pilot/README.md) |
 | How did weighted GCM perform on identical samples? | [Direct effects and correlated innovations](shared-parent/weighted/README.md) |

@@ -1000,6 +1000,17 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "Compare those results with [nonlinear direct effects](../../results/shared-parent/direct/README.md) "
                     "on the same covariates. Check the attained null rejection after calibration. The [tuning overview]"
                     "(../../results/sensitivity/coverage.md) covers four other designs.")
+    if profile["slug"] in ("rcot", "gcm", "kci"):
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Larger graph samples.** At n = 1,024 compare [RCoT with 25 and 100 features]"
+                    "(../../results/frequency/large-rcot/README.md) with empirical KCI, kernel ridge GCM "
+                    "and stopping after marginal HSIC. All used the same 48 graphs.")
+    if profile["slug"] == "kci":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Changing the bandwidth on Z alone.** See the [prediction on 48 new graphs]"
+                    "(../../results/frequency/width-prediction/README.md). The [lower HSIC thresholds]"
+                    "(../../results/frequency/baseline/lower/README.md) show why the marginal comparison "
+                    "depends on the threshold grid.")
     if profile["slug"] in ("wgcm", "gcm", "kci"):
         body.insert(body.index("## Results by configuration and input type"),
                     "**When does weighted GCM help?** Compare [WGCM, unweighted GCM and median KCI]"

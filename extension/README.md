@@ -1,5 +1,7 @@
 # Extension execution and verification
 
+[Replay three graph comparisons](replay-graph-checks.sh) with [lower HSIC thresholds](hsic_lower.py), [RCoT at n = 1,024](large_rcot.py) and [two bandwidth rules on new graphs](width_prediction.py).
+
 [Replay the marginal baselines and WGCM](replay-baselines.sh) using the [sine](hsic_baseline.py) and [tanh](monotone_screen.py) comparisons, [pilot searches](pilot_search.py) and [weighted GCM](weighted_parent.py).
 
 [Replay the alternative mechanisms](replay-mechanisms.sh) using [fresh signs](fresh_sign.py), [direct effects](direct_parent.py), [monotone graphs](monotone_graph.py) and [CPDAG comparisons](settings_orientation.py).

@@ -1,5 +1,7 @@
 # Run the benchmark
 
+[Replay the three graph comparisons](#replay-the-three-graph-comparisons) with v2.19.0 and two earlier archives.
+
 [Replay the marginal baselines and WGCM](#replay-the-marginal-baselines-and-wgcm) including pilot selection with v2.18.0 and earlier trials.
 
 [Replay the alternative mechanisms](#replay-the-alternative-mechanisms), fresh sign replication and expanded CPDAG comparison with v2.17.0 and earlier trials.
@@ -40,6 +42,39 @@ python -m ci_benchmark.metrics suites/quickstart.json .runs/quickstart-warm .run
 Both smoke checks should report 24 successful calls. Inspect `.runs/quickstart-summary/metrics.csv` for the rejection and cost columns. The quickstart's two reference draws give a minimum adjusted p-value of one third, so use the frozen suites below to assess error rates and power.
 
 Each suite writes a CSV and a JSON sidecar per shard. The sidecar records the source and suite digests, versions, platform, affinity and execution mode. Inspect the CSV for backend failures and timeouts, which can occur even when the runner exits successfully. The smoke checker requires successful calls. The full summary requires all scheduled rows. Use a fresh output directory for each rerun.
+
+## Replay the three graph comparisons
+
+Use the [recorded Linux environment](#install-the-recorded-backends). From the repository root, pass a fresh output directory to the [replay script](../extension/replay-graph-checks.sh). To use local copies, add the directory containing all four archives as a third argument.
+
+```bash
+ci_python="$PWD/.runs/runtime/env/author-env/bin/python"
+bash extension/replay-graph-checks.sh "$ci_python" "$PWD/.runs/graph-checks"
+```
+
+The script checks the [two release files](../results/frequency/width-prediction/SHA256SUMS) and the original frequency and size archives. It replays the [lower HSIC thresholds](../results/frequency/baseline/lower/README.md), [RCoT at n = 1,024](../results/frequency/large-rcot/README.md) and [width prediction on new graphs](../results/frequency/width-prediction/README.md). It also [applies the earlier HSIC choice to the new graphs](../results/frequency/width-prediction/transfer/README.md). Only RCoT and the two KCI searches collected new CI calls.
+
+To repeat collection, use the [single-CPU setup](#fresh-trials-for-the-paired-studies) with a new work directory. Run each command for indices 0–47 in a separate array. The two commands use different DAGs.
+
+```bash
+ci_trial extension.large_rcot "$work/large-rcot" "$index"
+ci_trial extension.width_prediction "$work/width-prediction" "$index"
+```
+
+After collection, set `archives` to the directory containing the original size archive and run the two summaries.
+
+```bash
+ci_trial extension.large_rcot_summary "$work/large-rcot" "$work/large-tables" \
+    --reference "$archives/size-graph-v2.11.0.tar.gz" --pack "$work/large-rcot.tar.gz"
+ci_trial extension.width_prediction_summary "$work/width-prediction" "$work/width-tables" \
+    --pack "$work/width-prediction.tar.gz"
+```
+
+To inspect warning categories on a sample of RCoT queries, use the same one-CPU environment. This separate check repeats 576 calls from the larger searches and compares each result with the stored p-value and decision.
+
+```bash
+ci_trial extension.rcot_warning_probe "$archives/large-rcot-v2.19.0.tar.gz"
+```
 
 ## Replay the marginal baselines and WGCM
 

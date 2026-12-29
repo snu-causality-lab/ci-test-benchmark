@@ -1,0 +1,19 @@
+{
+  "description": "DAG-defined conditional queries and retrospective test selection for PC-Stable.",
+  "frequency_manifest": "32667ba5a97bf20a8cad8c913fb667c4f2dcfb7ad9162845c8077bd6f18d308b",
+  "frequency_archive": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "frequency_trials": "6aee3b4a1eb0bbdedef45e6d6bd620ce2364d212b78ba1ce7061ec39efb4358d",
+  "fisher_manifest": "8d46db90826cc6cdca02d619475e5b1c805ab8e4aa1736d3518bc48bd1eedab6",
+  "fisher_archive": "66adbba32fdc32cc2f5bc07b22aa55269befaefe3038470065b48e0fa0de74ab",
+  "fisher_trials": "6f3a0973733b95afb392ebfa7fe979fee687d71f642c3e67e97e26e0ecdc768d",
+  "n": 256,
+  "nodes": 20,
+  "omega": [0.4, 0.8, 1.6],
+  "depth": 3,
+  "alpha": 0.05,
+  "methods": ["kci_causal_learn", "gcm_krr", "fisher_z"],
+  "query_seed": 2026122921,
+  "schedule_seed": 2026122922,
+  "bootstrap": 4000,
+  "shortfall_margin": 0.01
+}

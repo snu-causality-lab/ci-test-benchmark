@@ -1,0 +1,22 @@
+{
+  "base": "size-graph.json",
+  "sha256": "911bbbe1ef8206cb11ed9b90810393593b3977891a4340e9593b151e88de2d2b",
+  "reference_archive_sha256": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "split": "evaluation",
+  "n": [
+    1024,
+    256
+  ],
+  "prefix": 256,
+  "omega": [
+    0.4,
+    1.6
+  ],
+  "alpha": [
+    0.05,
+    0.1
+  ],
+  "bootstrap": 4000,
+  "method": "balanced_wide_1_gamma",
+  "size_archive_sha256": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9"
+}

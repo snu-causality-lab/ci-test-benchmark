@@ -1,0 +1,19 @@
+{
+  "description": "Selection by endpoint prediction loss with kernel ridge, lasso, and both options on paired linear nulls.",
+  "n": 256,
+  "dimensions": [20, 50, 100],
+  "cases": ["cancellation", "reinforcement"],
+  "seed": 2026122803,
+  "alpha": 0.05,
+  "null_draws": 2000,
+  "bootstrap": 2000,
+  "block": 40,
+  "folds": 5,
+  "penalties": [0.001, 0.0001, 0.01, 0.1],
+  "width_factors": [1.0, 0.5, 2.0],
+  "lasso_fractions": [0.5, 0.25, 0.125, 0.0625, 0.03125],
+  "max_iter": 5000,
+  "tol": 1e-9,
+  "cv_manifest": "a83f92b9f2eb4fc835795b9476cc705e5a6cf7becd7c9b8b52a74d9e86848479",
+  "cv_summary": "26e63e099732ed35de21af343952cf967a2dce796ad3c577a382bc2faa0532ba"
+}

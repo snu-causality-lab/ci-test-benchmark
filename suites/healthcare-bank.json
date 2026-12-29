@@ -1,0 +1,14 @@
+{
+  "design": "Retrospective comparison of two fixed query banks for choosing a test on HEALTHCARE",
+  "case": "healthcare",
+  "panel": "mixed",
+  "oracle_queries": 198,
+  "archive_plan_sha256": "19282fd38581a2c152d61e2ffec83e04c98ea3c9d951b05b76389428c90d9981",
+  "archive_summary_sha256": "a52383245374a68a9e544d8490d8b38327a6388a8b03b9e77fc56da38752276b",
+  "matched_banks_sha256": "d315ada27fe92cb9ebcc20c8b40e6a088b5ab837ac414e731b659933554f1fb5",
+  "paired_scores_sha256": "18aa318be85c68dd969a02da5099bdf211f334e3126866ac37594eb89e16b240",
+  "local_choices_sha256": "3d597267c8c18485d814fc54ae782c0c6aaf7755e8742798b3c60608eff0e252",
+  "minimum_dependence_witness": 1e-7,
+  "selection": "Use all unique d-separation oracle queries through order two. Check fitted-distribution witnesses separately. Use 24 same-network training draws and score on the 24 opposite-parity archived searches. Swap the halves and repeat.",
+  "outcome": "Equally weighted mean adjacency F1 at the five original sample sizes. Compare oracle-query selection with original-query selection and the mixed-data default."
+}

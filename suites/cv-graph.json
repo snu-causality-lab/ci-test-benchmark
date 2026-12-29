@@ -1,0 +1,13 @@
+{
+  "method": "gcm_cv",
+  "comparators": ["gcm_krr", "balanced_wide_1_gamma", "kci_causal_learn"],
+  "n": 256,
+  "split": "evaluation",
+  "omega": [0.4, 1.6],
+  "alpha": [0.05, 0.1],
+  "bootstrap": 4000,
+  "balanced_manifest": "700340e468ef0325a498182d9c9c76471de77130280e46bcd2e9e036329225ff",
+  "cv_manifest": "a83f92b9f2eb4fc835795b9476cc705e5a6cf7becd7c9b8b52a74d9e86848479",
+  "frequency_archive": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "balanced_archive": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122"
+}

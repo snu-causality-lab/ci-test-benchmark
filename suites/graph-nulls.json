@@ -1,0 +1,18 @@
+{
+  "description": "Native rejection on the fixed null queries from the 48 PC-Stable evaluation DAGs.",
+  "query_manifest": "bc0f9e2138982930ac31ac9edc35f5be84787775abe6af721e21db2e58c90e76",
+  "query_archive": "e69b8d88fcdb62c12695a2274885964f84ceb18f6de71d7fb31cb081131f43d7",
+  "balanced_manifest": "700340e468ef0325a498182d9c9c76471de77130280e46bcd2e9e036329225ff",
+  "balanced_archive": "07676526242305f5ee339dad77442552eaa5e89b608affe3c4bca5c70b5bd122",
+  "cv_manifest": "a83f92b9f2eb4fc835795b9476cc705e5a6cf7becd7c9b8b52a74d9e86848479",
+  "n": 256,
+  "omega": [0.4, 0.8, 1.6],
+  "alpha": 0.05,
+  "split": "evaluation",
+  "orders": [1, 2, 3],
+  "counts": [2440, 1785, 916],
+  "methods": ["balanced_wide_1_gamma", "gcm_cv"],
+  "paired_reference": ["kci_causal_learn", "gcm_krr"],
+  "additional_reference": "fisher_z",
+  "bootstrap": 4000
+}

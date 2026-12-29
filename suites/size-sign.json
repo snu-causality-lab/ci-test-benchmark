@@ -1,0 +1,14 @@
+{
+  "description": "Nested samples under both signs at 256 and 1024 observations",
+  "reference_archive": "1722af2b8810748561372612863c9479237fe85c22dfd5aff9e6661bb8d37447",
+  "prefix": 256,
+  "n": 1024,
+  "append_seed": 2026122927,
+  "dimensions": [20, 50, 100],
+  "methods": ["gcm_krr_0.001", "gcm_krr_0.01", "rcot_25", "rcot_100"],
+  "cases": ["cancellation", "reinforcement"],
+  "pairs": 2000,
+  "alpha": 0.05,
+  "block": 40,
+  "bootstrap": 2000
+}

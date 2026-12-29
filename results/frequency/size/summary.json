@@ -1,0 +1,27 @@
+{
+  "analysis": "0da5ee6cfb9e879cf9de58589c9252aae2b3326fe74041f2c53d579ab04ba58b",
+  "archive_sha256": "901a776bc2955d3408f5bef85cf057fe8f76fe22d2f5b279dd60b55eb90ac1e9",
+  "calls": 465158,
+  "checks": {
+    "marginal_answers": 72960,
+    "original_stopping_queries": 694,
+    "repeated_stopping_queries": 585
+  },
+  "datasets": 96,
+  "manifest": "911bbbe1ef8206cb11ed9b90810393593b3977891a4340e9593b151e88de2d2b",
+  "reference_searches": 384,
+  "reference_sha256": "c1117725c37cbf102ff07e608ecb8858e4c582c09e40643c3a151b42d9a4975f",
+  "searches": 384,
+  "signals": "b65862de87d03ef27194375b29b4f34d476964b08aac3dcc2b018d6023c1fd23",
+  "source": "30b6572baf91b50806e47d8d7600c9b733a0b09253cbfe9dabe41c91c2e4b3c6",
+  "status": {
+    "ok": 384
+  },
+  "tables": {
+    "contrasts.csv": "7289da568f69d017ac7ecc048c47ae5dc2058cf33bc2b46e2d870a95b5e0f31f",
+    "fixed.csv": "30c35a71db01cb85db572f82d5fd04ee0c77d1e264a40dfe841b0818b672e49c",
+    "stopping.csv": "65ac429ce26f6c6d1a5212894a291e26f228eeda7ee2ed6156a663ad14e4b0d8",
+    "transitions.csv": "6a077d46f23b104957ee0a051af61d425db49067e99ad56a8febb9adb511000c",
+    "trials.csv": "75d1a1c132f3112b660067042fe0dd870fef74eddf5d11fd3630eeefdad124bd"
+  }
+}

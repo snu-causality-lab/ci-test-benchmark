@@ -4,6 +4,9 @@
 
 | Question | Evidence |
 | --- | --- |
+| What if each regression chooses its penalty by prediction error? | [Five-fold cross-validation and fixed penalties](paired-grid/cv/README.md) |
+| Does increasing n from 256 to 1,024 help? | [GCM and RCoT on paired nulls](paired-grid/size/README.md) · [PC-Stable on the same 48 graphs](frequency/size/README.md) |
+| Can column order change a decision? | [Tetrad FFCI on continuous inputs](sign-defaults/permutation/README.md) |
 | Does a choice from one linear null transfer to another? | [Four settings per method](paired-grid/README.md) · [Two high-dimensional nulls](high-dimensional/README.md) |
 | Does graph recovery depend on marginal screening? | [Matched thresholds](frequency/shared-alpha/README.md) · [Fisher Z after HSIC](frequency/fisher/README.md) |
 | Do collider decisions improve on declaring every candidate a collider? | [Common triples and marginal-only baseline](collider-baselines/README.md) |

@@ -1,6 +1,8 @@
 # How do the parent function and search threshold affect PC-Stable?
 
-**The ordering reverses when we change one coefficient inside the sine function.** With thresholds selected on training graphs, kernel ridge GCM had higher adjacency F1 at ω = 0.4. The interval included zero at 0.8. Empirical KCI had higher adjacency F1 at 1.6. Calling the model nonlinear is insufficient to choose between these tests.
+**At n = 256, changing the sine frequency reversed the ordering under the training rule.** With thresholds selected on training graphs, kernel ridge GCM had higher adjacency F1 at ω = 0.4. The interval included zero at 0.8. Empirical KCI had higher adjacency F1 at 1.6. Calling the model nonlinear is insufficient to choose between these tests.
+
+At a common α = .01, the point estimate at ω = 0.4 favored KCI. See [all six thresholds](shared-alpha/README.md). In a [paired extension to 1,024 observations](size/README.md), GCM led at 0.4 and KCI at 1.6 with common thresholds .05 and .10. At 1.6 and α = .10, the mean adjacency F1 difference fell from +.297 to +.190. The median search took 35.9 minutes for KCI and 72 seconds for GCM.
 
 The same 72 labeled graphs, edge weights and Gaussian innovations generate all three datasets per graph. A parent x contributes its weight times
 

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 520" role="img">
+<title>Rejection under two linear Gaussian nulls</title>
+<rect width="1140" height="520" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-variant-numeric="tabular-nums">
+<text x="18" y="30" font-size="24" font-weight="700" text-anchor="start" fill="#142f49">Type I error at nominal 5%</text>
+<text x="1120" y="30" font-size="18" font-weight="400" text-anchor="end" fill="#435d72">2,000 paired draws per comparison   /   n = 256</text>
+<text x="18" y="96" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Test</text>
+<text x="206" y="96" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Setting</text>
+<text x="498" y="67" font-size="19" font-weight="700" text-anchor="middle" fill="#142f49">20 covariates</text>
+<text x="438" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Cancel</text>
+<text x="558" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Reinforce</text>
+<text x="750" y="67" font-size="19" font-weight="700" text-anchor="middle" fill="#142f49">50 covariates</text>
+<text x="690" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Cancel</text>
+<text x="810" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Reinforce</text>
+<text x="1002" y="67" font-size="19" font-weight="700" text-anchor="middle" fill="#142f49">100 covariates</text>
+<text x="942" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Cancel</text>
+<text x="1062" y="96" font-size="17" font-weight="400" text-anchor="middle" fill="#435d72">Reinforce</text>
+<text x="18" y="137" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Fisher Z</text>
+<text x="206" y="137" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">All covariates</text>
+<rect x="380" y="110" width="116" height="40" rx="4" fill="#f4f6f8"/>
+<text x="438" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.15%</text>
+<rect x="500" y="110" width="116" height="40" rx="4" fill="#f4f6f8"/>
+<text x="558" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.15%</text>
+<rect x="632" y="110" width="116" height="40" rx="4" fill="#f4f7fa"/>
+<text x="690" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">4.95%</text>
+<rect x="752" y="110" width="116" height="40" rx="4" fill="#f4f7fa"/>
+<text x="810" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">4.95%</text>
+<rect x="884" y="110" width="116" height="40" rx="4" fill="#f5f5f5"/>
+<text x="942" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.40%</text>
+<rect x="1004" y="110" width="116" height="40" rx="4" fill="#f5f5f5"/>
+<text x="1062" y="137" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.40%</text>
+<text x="18" y="181" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Kernel ridge GCM</text>
+<text x="206" y="181" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">Penalty .001</text>
+<rect x="380" y="154" width="116" height="40" rx="4" fill="#f7eede"/>
+<text x="438" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.30%</text>
+<rect x="500" y="154" width="116" height="40" rx="4" fill="#f8eddb"/>
+<text x="558" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.55%</text>
+<rect x="632" y="154" width="116" height="40" rx="4" fill="#f7efe1"/>
+<text x="690" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.05%</text>
+<rect x="752" y="154" width="116" height="40" rx="4" fill="#f9e9d0"/>
+<text x="810" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">8.45%</text>
+<rect x="884" y="154" width="116" height="40" rx="4" fill="#fae6c7"/>
+<text x="942" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">9.20%</text>
+<rect x="1004" y="154" width="116" height="40" rx="4" fill="#f9d2a6"/>
+<text x="1062" y="181" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">14.65%</text>
+<text x="18" y="225" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Kernel ridge GCM</text>
+<text x="206" y="225" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">Penalty .01</text>
+<rect x="380" y="198" width="116" height="40" rx="4" fill="#f3f6fa"/>
+<text x="438" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">4.80%</text>
+<rect x="500" y="198" width="116" height="40" rx="4" fill="#f9d1a4"/>
+<text x="558" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">14.95%</text>
+<rect x="632" y="198" width="116" height="40" rx="4" fill="#f0f5fa"/>
+<text x="690" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">4.40%</text>
+<rect x="752" y="198" width="116" height="40" rx="4" fill="#c65538"/>
+<text x="810" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="white">48.75%</text>
+<rect x="884" y="198" width="116" height="40" rx="4" fill="#f4f6f8"/>
+<text x="942" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.20%</text>
+<rect x="1004" y="198" width="116" height="40" rx="4" fill="#872b43"/>
+<text x="1062" y="225" font-size="19" font-weight="700" text-anchor="middle" fill="white">77.75%</text>
+<text x="18" y="269" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Kernel ridge GCM</text>
+<text x="206" y="269" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">5-fold CV</text>
+<rect x="380" y="242" width="116" height="40" rx="4" fill="#f2f6fa"/>
+<text x="438" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">4.75%</text>
+<rect x="500" y="242" width="116" height="40" rx="4" fill="#fbe0b8"/>
+<text x="558" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">10.90%</text>
+<rect x="632" y="242" width="116" height="40" rx="4" fill="#f4f6f8"/>
+<text x="690" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">5.15%</text>
+<rect x="752" y="242" width="116" height="40" rx="4" fill="#f8c594"/>
+<text x="810" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">18.15%</text>
+<rect x="884" y="242" width="116" height="40" rx="4" fill="#f5f3ee"/>
+<text x="942" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">6.00%</text>
+<rect x="1004" y="242" width="116" height="40" rx="4" fill="#d9774f"/>
+<text x="1062" y="269" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">39.40%</text>
+<text x="18" y="313" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">KCI</text>
+<text x="206" y="313" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">Empirical widths</text>
+<rect x="380" y="286" width="116" height="40" rx="4" fill="#f8c08e"/>
+<text x="438" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">19.40%</text>
+<rect x="500" y="286" width="116" height="40" rx="4" fill="#f8bd8b"/>
+<text x="558" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">20.05%</text>
+<rect x="632" y="286" width="116" height="40" rx="4" fill="#f8ecda"/>
+<text x="690" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.65%</text>
+<rect x="752" y="286" width="116" height="40" rx="4" fill="#fbe0b9"/>
+<text x="810" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">10.80%</text>
+<rect x="884" y="286" width="116" height="40" rx="4" fill="#dae8fc"/>
+<text x="942" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">0.65%</text>
+<rect x="1004" y="286" width="116" height="40" rx="4" fill="#f7eee0"/>
+<text x="1062" y="313" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.15%</text>
+<text x="18" y="357" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">RCoT</text>
+<text x="206" y="357" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">25 features</text>
+<rect x="380" y="330" width="116" height="40" rx="4" fill="#f9e8cb"/>
+<text x="438" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">8.85%</text>
+<rect x="500" y="330" width="116" height="40" rx="4" fill="#ec9966"/>
+<text x="558" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">30.05%</text>
+<rect x="632" y="330" width="116" height="40" rx="4" fill="#f7eee0"/>
+<text x="690" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.15%</text>
+<rect x="752" y="330" width="116" height="40" rx="4" fill="#a43c3c"/>
+<text x="810" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="white">64.70%</text>
+<rect x="884" y="330" width="116" height="40" rx="4" fill="#f8ecd8"/>
+<text x="942" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">7.75%</text>
+<rect x="1004" y="330" width="116" height="40" rx="4" fill="#892c42"/>
+<text x="1062" y="357" font-size="19" font-weight="700" text-anchor="middle" fill="white">76.80%</text>
+<text x="18" y="401" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">RCoT</text>
+<text x="206" y="401" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">100 features</text>
+<rect x="380" y="374" width="116" height="40" rx="4" fill="#f8c595"/>
+<text x="438" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">18.00%</text>
+<rect x="500" y="374" width="116" height="40" rx="4" fill="#f8c392"/>
+<text x="558" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">18.70%</text>
+<rect x="632" y="374" width="116" height="40" rx="4" fill="#f8c190"/>
+<text x="690" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">19.05%</text>
+<rect x="752" y="374" width="116" height="40" rx="4" fill="#f1a26c"/>
+<text x="810" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">27.55%</text>
+<rect x="884" y="374" width="116" height="40" rx="4" fill="#f8bc89"/>
+<text x="942" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">20.40%</text>
+<rect x="1004" y="374" width="116" height="40" rx="4" fill="#c75539"/>
+<text x="1062" y="401" font-size="19" font-weight="700" text-anchor="middle" fill="white">48.55%</text>
+<text x="18" y="445" font-size="18" font-weight="700" text-anchor="start" fill="#142f49">Tetrad FFCI</text>
+<text x="206" y="445" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">Continuous</text>
+<rect x="380" y="418" width="116" height="40" rx="4" fill="#f8ead3"/>
+<text x="438" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">8.20%</text>
+<rect x="500" y="418" width="116" height="40" rx="4" fill="#f8c696"/>
+<text x="558" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">17.70%</text>
+<rect x="632" y="418" width="116" height="40" rx="4" fill="#f9e7ca"/>
+<text x="690" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">8.90%</text>
+<rect x="752" y="418" width="116" height="40" rx="4" fill="#b54738"/>
+<text x="810" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="white">56.70%</text>
+<rect x="884" y="418" width="116" height="40" rx="4" fill="#fae6c7"/>
+<text x="942" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="#111d2a">9.20%</text>
+<rect x="1004" y="418" width="116" height="40" rx="4" fill="#963440"/>
+<text x="1062" y="445" font-size="19" font-weight="700" text-anchor="middle" fill="white">71.10%</text>
+<text x="18" y="496" font-size="17" font-weight="400" text-anchor="start" fill="#435d72">Rejection rate</text>
+<rect x="170" y="480" width="27" height="20" rx="3" fill="#d6e6fc"/>
+<text x="204" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">0%</text>
+<rect x="270" y="480" width="27" height="20" rx="3" fill="#f4f7fa"/>
+<text x="304" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">5%</text>
+<rect x="370" y="480" width="27" height="20" rx="3" fill="#fbe3bd"/>
+<text x="404" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">10%</text>
+<rect x="470" y="480" width="27" height="20" rx="3" fill="#f6ab72"/>
+<text x="504" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">25%</text>
+<rect x="570" y="480" width="27" height="20" rx="3" fill="#c45035"/>
+<text x="604" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">50%</text>
+<rect x="670" y="480" width="27" height="20" rx="3" fill="#822844"/>
+<text x="704" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">80%</text>
+<rect x="770" y="480" width="27" height="20" rx="3" fill="#591833"/>
+<text x="804" y="496" font-size="16" font-weight="400" text-anchor="start" fill="#435d72">100%</text>
+</g></svg>

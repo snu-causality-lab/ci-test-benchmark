@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Verify archived calls, the paired null screen and the two figures.
+# Verify archived calls, the paired null screen and the three figures.
 set -euo pipefail
 umask 077
 
@@ -29,7 +29,8 @@ mkdir -- "$out"
 if (( $# == 2 )); then
     mkdir -- "$archives"
     url=https://github.com/snu-causality-lab/ci-test-benchmark/releases/download
-    for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz; do
+    for file in "v2.7.0/$prior" v2.9.0/{sign-defaults,gp-sign,frequency}-v2.9.0.tar.gz v2.10.0/{fisher,paired-grid}-v2.10.0.tar.gz \
+            v2.11.0/{ffci-permute,gcm-cv,size-sign,size-graph}-v2.11.0.tar.gz; do
         curl --fail --location --retry 3 "$url/$file" -o "$archives/${file##*/}"
     done
 fi
@@ -39,6 +40,7 @@ fi
     awk -v file="$prior" '$2 == file' "$root/results/sign-dimensions/SHA256SUMS" | sha256sum -c -
     sha256sum -c "$root/results/paired-screen/SHA256SUMS"
     sha256sum -c "$root/results/paired-grid/SHA256SUMS"
+    sha256sum -c "$root/results/paired-grid/cv/SHA256SUMS"
 )
 
 "${run[@]}" extension.sign_dimensions_summary "$archives/$prior" "$out/sign-dimensions" --verify
@@ -65,4 +67,14 @@ cmp "$out/fixed.csv" results/frequency/shared-alpha/contrasts.csv
 cmp "$out/bounds.csv" results/high-dimensional/bounds.csv
 "${run[@]}" extension.frequency_fisher_summary "$archives/fisher-v2.10.0.tar.gz" "$out/fisher" \
     --reference "$archives/frequency-v2.9.0.tar.gz" --verify-dir results/frequency/fisher
-echo 'Verified six archives, 30 CSV and JSON files, and two SVG figures.'
+"${run[@]}" extension.ffci_permute_summary "$archives/ffci-permute-v2.11.0.tar.gz" \
+    "$archives/sign-defaults-v2.9.0.tar.gz" "$out/ffci-permute" --verify-dir results/sign-defaults/permutation
+"${run[@]}" extension.gcm_cv_summary "$archives/gcm-cv-v2.11.0.tar.gz" \
+    "$archives/paired-grid-v2.10.0.tar.gz" "$out/gcm-cv" --verify-dir results/paired-grid/cv
+"${run[@]}" extension.size_sign_summary "$archives/size-sign-v2.11.0.tar.gz" \
+    "$archives/paired-grid-v2.10.0.tar.gz" "$out/size-sign" --verify-dir results/paired-grid/size
+"${run[@]}" extension.plot_sign_transfer "$out/transfer.svg"
+cmp "$out/transfer.svg" results/paired-grid/cv/transfer.svg
+"${run[@]}" extension.size_graph_summary "$archives/size-graph-v2.11.0.tar.gz" \
+    "$out/size-graph" --reference "$archives/frequency-v2.9.0.tar.gz" --verify-dir results/frequency/size
+echo 'Verified ten archives, 46 CSV and JSON files, and three SVG figures.'

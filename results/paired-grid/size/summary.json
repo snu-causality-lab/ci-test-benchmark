@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "851e640223790095a01d0fd6229090e4a6f0f91371c5e2abc289c3846d480062",
+  "failures": 0,
+  "manifest": "920474dc1f3b9d1c7da05c6e36a90ae91bf2cce10024f914d70c5f78bc6f572b",
+  "probes": 24,
+  "reference": "1722af2b8810748561372612863c9479237fe85c22dfd5aff9e6661bb8d37447",
+  "source": "1311bc070a6dfaaf648cd0d60c5af071e91ca21772598f37230d31e03e48e7bd",
+  "summary": "9ac90afa83a861ccc2480ad1c46bb20cf681082f78b27415f7e059cca2ec056f",
+  "tables": {
+    "contrasts.csv": "121972518af2297b344ff186c07550969d92f17d4cbfbb134d2a4f71e89e2e90",
+    "rates.csv": "f93f0e3c5f3bfbaeee8b7e567c1378d51e55477bf7640a8adc15f77db9105346"
+  },
+  "trials": 48000
+}

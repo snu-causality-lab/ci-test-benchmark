@@ -6,6 +6,8 @@
 
 The original [seven configurations](../sign-dimensions/README.md) and the two additions use the same 2,000 pairs at each dimension. The endpoints depend on only two covariates. Every extra column is irrelevant. Within each pair we change one coefficient sign. All datasets have n = 256 and satisfy conditional independence. These are single queries on continuous data. Neither the mixed-data performance nor the error rate of an adaptive search follows from these numbers.
 
+**Column order and seed.** The continuous delegate uses seed 1729. The intervals condition on that seed. [Permuting the covariates](permutation/README.md) across the same 2,000 pairs changed 19.8% of decisions under reinforcement at d = 100. The net increase was 2.30 points.
+
 ## Added configurations
 
 The difference is reinforcement minus near cancellation in percentage points. Brackets give pointwise 95% paired bootstrap intervals. The last column counts rejections under reinforcement alone and near cancellation alone. Under an unchanged rejection count a pair of tests can still disagree.

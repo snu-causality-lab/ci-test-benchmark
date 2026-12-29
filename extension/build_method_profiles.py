@@ -703,6 +703,8 @@ def paired_panel(owners):
 
 **The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
 
+**Settings and sample size.** Compare [fixed and cross-validated regression penalties](../../results/paired-grid/cv/README.md), [GCM and RCoT at n = 1,024](../../results/paired-grid/size/README.md) and [FFCI after permuting Z](../../results/sign-defaults/permutation/README.md). These follow-ups do not enter the ratings.
+
 [Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [GFCM and FFCI defaults](../../results/sign-defaults/README.md) · [Design](../sign-dimensions-plan.md)"""
     return text, paired
 
@@ -792,10 +794,15 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
         body.insert(body.index("## Results by configuration and input type"),
                     "**PC-Stable on nonmonotone additive equations.** The [paired searches]"
                     "(../../results/frequency/README.md) compare empirical KCI and kernel ridge GCM with the "
-                    "same marginal test. Check the parent function and the range of search thresholds "
-                    "before using the adjacency comparison. The [collider comparison]"
+                    "same marginal test. Compare [n = 256 and 1,024](../../results/frequency/size/README.md) "
+                    "at the same search threshold and parent function. The [collider comparison]"
                     "(../../results/collider-baselines/README.md) addresses a separate decision.")
     if profile["slug"] == "gcm":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Choosing a regression penalty.** At n = 256 and 100 covariates, [five-fold "
+                    "cross-validation](../../results/paired-grid/cv/README.md) gave 6.00% and 39.40% "
+                    "rejection under two linear Gaussian nulls. The [larger samples]"
+                    "(../../results/paired-grid/size/README.md) compare two fixed penalties only.")
         body.insert(body.index("## Results by configuration and input type"),
                     "**What dependence remains?** Kernel ridge GCM had high power for "
                     "[correlated innovations](../../results/direction/README.md) after nonlinear adjustment. "
@@ -818,7 +825,16 @@ def profile_page(profile, catalog, by_method, diffs, extras, graph_rates, resour
                     "was 25.10% and 61.55%. At 20 covariates its earlier linear and curved null rates were "
                     "20.83% and 21.67%. [All 22 settings and their power](../../results/kci-conservative/README.md) "
                     "· [Dimension comparison](../../results/kci-dimension/rates.csv)")
+    if profile["slug"] == "rcot":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Conditioning features.** At n = 1,024 and 100 covariates, the causal-learn port "
+                    "rejected 99.75% of the reinforcement nulls with 25 features and 88.40% with 100. "
+                    "[Both signs and both sample sizes](../../results/paired-grid/size/README.md)")
     if profile["slug"] == "ffci":
+        body.insert(body.index("## Results by configuration and input type"),
+                    "**Continuous inputs.** The pinned Tetrad delegate used seed 1729. "
+                    "[Permuting the 100 conditioning columns](../../results/sign-defaults/permutation/README.md) "
+                    "changed 396 of 2,000 decisions under reinforcement. The intervals condition on that seed.")
         body.insert(body.index("## Results by configuration and input type"),
                     "**Search completion.** On ALARM, FFCI completed 15, 17, 37, 47 and 48 of 48 PC-Stable "
                     "searches at n = 100, 250, 500, 1,000 and 2,000. At n = 100 it returned 544 of 576 "

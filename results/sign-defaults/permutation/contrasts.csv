@@ -1,0 +1,6 @@
+comparison,condition,scheduled,complete_pairs,left_only,right_only,diff,diff_lo,diff_hi,discordance_upper
+permuted minus original,cancellation,2000,2000,120,80,0.02,0.006987500000000001,0.034,
+permuted minus original,reinforcement,2000,2000,221,175,0.023,0.004,0.042,
+reinforcement minus cancellation,original,2000,2000,1281,43,0.619,0.595,0.6420125,
+reinforcement minus cancellation,permuted,2000,2000,1282,38,0.622,0.599,0.6435124999999999,
+change in sign contrast,permuted minus original,2000,2000,,,0.003,-0.021,0.0265,

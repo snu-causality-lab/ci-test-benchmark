@@ -1,0 +1,18 @@
+{
+  "archive_sha256": "a4936bbfae3680b934a36346757e12faac5561fd469cf541c93813a1fc941241",
+  "bootstrap": 2000,
+  "failures": {},
+  "fixed_checks": 48000,
+  "independent_checks": 6,
+  "manifest": "a83f92b9f2eb4fc835795b9476cc705e5a6cf7becd7c9b8b52a74d9e86848479",
+  "prior_archive_sha256": "1722af2b8810748561372612863c9479237fe85c22dfd5aff9e6661bb8d37447",
+  "shards": 150,
+  "source": "919f0c4209765c7fd41acbb9ca70b38b1bc811723c867072f9a384c9d6cc81c8",
+  "summary": "a7af5042528ba04af173abb5a7bf99c997bd309a326d2f45e710a8522a3dd03a",
+  "tables": {
+    "choices.csv": "e503b2a34da89eb553d88f6bd5c1f9cadbb69f555ea81637ffd75346ee6a2a0c",
+    "contrasts.csv": "a574dbfacfe6d29a7c22bb4150fc3f8b432540e75e73d08070aab658a808363a",
+    "rates.csv": "c63b08a2cdeb5aceb3f4a9a9e4f70320f21ecdd1c05ee550223b7d9cb82293fd"
+  },
+  "trials": 12000
+}

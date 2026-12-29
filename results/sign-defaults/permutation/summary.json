@@ -1,0 +1,19 @@
+{
+  "analysis": "5becd988e690de05a1c01a82aa1445e1f7334f31a9e09b2adc40f37b45f52aab",
+  "archive_sha256": "6cba7ed66b04351ecb07cc773fc45e4d7122f69df23de16de18b39e3e8ce578a",
+  "bootstrap": 2000,
+  "checked_against_prior": 4000,
+  "delegate": "edu.cmu.tetrad.search.test.FfCiContinuous",
+  "failures": {},
+  "manifest": "b97f041a25c7808cbc1e1854bb243d0ffd9348eaffe532d33827006ed9f5d5bb",
+  "max_absolute_error": 0.0,
+  "moved_over_margin": false,
+  "native_seed": 1729,
+  "prior_archive_sha256": "9680fda27c543ff93010e76992fb4b2495820361817eb194c6c934d0f4442f18",
+  "source": "95c957c308796f4d2bf5d83c6fa8e194ca140f6232500d809b351c69ed6c2308",
+  "tables": {
+    "contrasts.csv": "df2e8f35638da76d9c5ee174229fa4a746cd2ce2f33739df50938e322f45fa39",
+    "rates.csv": "5c04e069f70db3f144675df90d811be9a1c0c4f79a332d6b4fc4c08a35319035"
+  },
+  "trials": 8000
+}

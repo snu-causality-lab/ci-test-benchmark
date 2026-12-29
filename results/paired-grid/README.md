@@ -6,6 +6,8 @@ Each comparison holds the observations of the covariates and noise fixed and cha
 
 [Design](../../docs/paired-grid-plan.md) · [All rates, bounds and costs](rates.csv) · [Paired intervals and decisions](contrasts.csv) · [Development counts](../equal-tuning/selection.csv)
 
+[Cross-validation for each GCM regression](cv/README.md) · [Extending the same pairs to 1,024 observations](size/README.md)
+
 ## Choices made on separate linear development draws
 
 Each method received four settings, 160 development nulls and 160 alternatives per dimension. We took the choice with the most alternative rejections among those with 4–12 null rejections and complete responses. The first setting served as fallback if none qualified. We reused these choices without consulting the new paired outcomes. Some evaluation results at the default settings were already known.

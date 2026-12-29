@@ -18,6 +18,8 @@ Compare as a Tetrad candidate for typed queries, especially when categories are 
 
 **Tuning.** On fresh GFCM CC draws, adding stratum-specific slopes and reducing the ridge multiplier together lowered native null rejection from 100% to 5.4%. Each change alone left it at 100%.
 
+**Continuous inputs.** The pinned Tetrad delegate used seed 1729. [Permuting the 100 conditioning columns](../../results/sign-defaults/permutation/README.md) changed 396 of 2,000 decisions under reinforcement. The intervals condition on that seed.
+
 **Search completion.** On ALARM, FFCI completed 15, 17, 37, 47 and 48 of 48 PC-Stable searches at n = 100, 250, 500, 1,000 and 2,000. At n = 100 it returned 544 of 576 fixed null answers (94.4%). This falls below the 95% completion threshold for the network range. [All search and fixed-query counts](../../results/networks/methods.csv)
 
 ## Results by configuration and input type

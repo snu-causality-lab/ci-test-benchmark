@@ -61,6 +61,8 @@ Only two variables affect the endpoints. In the linear design their contribution
 
 **The KCI rows use different kernels.** Median XY uses median widths for (X, Z) and Y with an empirical width for Z. The final row uses the benchmark's dense implementation, scales Z by 1/√d in the joint kernel and uses a Gamma reference. The [six settings near 5% in the earlier screen](../../results/kci-screen/README.md) all used this dense implementation with ridge 1 across three kernel choices and two null approximations.
 
+**Settings and sample size.** Compare [fixed and cross-validated regression penalties](../../results/paired-grid/cv/README.md), [GCM and RCoT at n = 1,024](../../results/paired-grid/size/README.md) and [FFCI after permuting Z](../../results/sign-defaults/permutation/README.md). These follow-ups do not enter the ratings.
+
 [Counts and intervals](../../results/sign-dimensions/rates.csv) · [Paired differences](../../results/sign-dimensions/README.md) · [GFCM and FFCI defaults](../../results/sign-defaults/README.md) · [Design](../sign-dimensions-plan.md)
 
 ### Categorical inputs

@@ -1,0 +1,9 @@
+{
+  "base": "shared-parent.json",
+  "sha256": "6ab2cc0410c4711e1fc3820bc0a3c7483cb6cebe1f06a6a270ce0c0be8f317f9",
+  "omega": 1.6,
+  "dz": 3,
+  "block": 25,
+  "method": "kci_causal_learn_gp",
+  "cpu_limit_s": 60
+}
